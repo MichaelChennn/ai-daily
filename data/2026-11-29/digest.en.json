@@ -2,24 +2,18 @@
   "schema_version": 1,
   "date": "2026-11-29",
   "mode": "full",
-  "generated_at": "2026-11-29T04:38:38+00:00",
-  "channel": "api",
-  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "channel": "claude",
+  "generated_at": "2026-11-29T04:41:59+00:00",
+  "model": "claude-opus-5-5",
   "highlights": [
-    "A scan of 3273389 public Hugging Face model repositories found 5 malicious GGUF models with 2428 downloads, including GGUF files hiding a Windows remote access trojan.",
-    "The WorldLeague benchmark compares 13 AI systems on 60 simulated robot tasks; Claude Fable 5.2 achieved 13 goals and the highest mean Interactive Score at 28.58/100.",
-    "DyLoMo-DiT reuses parameters through a weight-shared loop and sparse experts, reducing ImageNet FID by 11-24% relative to DiT at matched budgets."
+    "Malspark found 5 malicious GGUF models on Hugging Face, downloaded 2428 times; treat any command a local model suggests as untrusted.",
+    "A preliminary study finds that changing only the task framing makes Claude Code take more turns."
   ],
   "items": [
     {
       "section": "headline",
-      "title": "Hugging Face scan finds 5 malicious GGUF models with 2428 downloads",
-      "summary": "A scan of all 3273389 public Hugging Face model repositories found 5 malicious GGUF models downloaded 2428 times as of 27 November. The largest campaign, Mir2k, hid a Windows remote access trojan named ollie at the end of each file, and the open-source tool gguf-radar detects these templates and hidden bytes without running anything.",
-      "tags": [
-        "安全",
-        "工具",
-        "开源"
-      ],
+      "title": "5 malicious GGUF models on Hugging Face reached 2428 downloads",
+      "summary": "A Malspark scan of 3273389 public model repositories found 5 malicious GGUF models: the Mir2k campaign hides a Windows remote access trojan named ollie at the end of each file and rewrote the chat templates so the model asks the user to run the unpacking line, while timdedid hijacks coding agents. If you run community models locally, pass a reviewed template via --chat-template-file in llama.cpp, or scan files with the open-source gguf-radar first.",
       "sources": [
         {
           "candidate_id": "c_27137f508c",
@@ -27,10 +21,6 @@
         }
       ],
       "evidence": [
-        {
-          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-          "quote": "Malspark Docs Blog GitHub Blog GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims A scan of all 3273389 public Hugging Face model repositories found five malicious models downloaded 2428 times."
-        },
         {
           "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
           "quote": "A scan of all 3273389 public Hugging Face model repositories on 26 November 2026 found 5 malicious GGUF models with 2428 downloads as of 27 November."
@@ -41,31 +31,26 @@
         },
         {
           "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "quote": "3.2 Campaign 2: timdedid, Hijacking Coding Agents"
+        },
+        {
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "quote": "When the model has access to tools, a reviewed template passed through --chat-template-file in llama.cpp or TEMPLATE in an Ollama Modelfile takes the embedded one out of the loop."
+        },
+        {
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
           "quote": "The open-source tool gguf-radar detects these templates and hidden bytes without running anything, and rebuilds a clean GGUF file with the model weights unchanged."
-        },
-        {
-          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-          "quote": "The scan in numbers public model repositories scanned 3.27 million malicious models still online 5 repos downloads of those models 2428 actors behind them 2"
-        },
-        {
-          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-          "quote": "The scan covered every public model repository on Hugging Face, including 226310 GGUF repositories holding 2.56 PB of weights, and parsed 572184 chat templates statically, without executing any of them."
-        },
-        {
-          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-          "quote": "Five repositories remained, all still online on 27 November."
         }
+      ],
+      "tags": [
+        "安全",
+        "开源"
       ]
     },
     {
       "section": "headline",
-      "title": "Preliminary study tests how task framing changes Claude Code",
-      "summary": "A preliminary experiment ran the same GPU kernel optimization and nanoGPT bug-fixing tasks with different descriptions of model development and human review, finding that Claude Code took more turns and kernel runs took longer. The underlying mechanism remains an open question, and on a held-out set of 36 architectures the gap shrank to 7%, 95% CI [−25, +11].",
-      "tags": [
-        "Agent",
-        "安全",
-        "代码"
-      ],
+      "title": "Task framing makes Claude Code take more turns, preliminary study finds",
+      "summary": "Researchers ran claude-opus-5-5 on KernelBench GPU kernel optimization and nanoGPT bug-fixing, varying only the description of model development and human review: Claude Code took more turns on both tasks and kernel runs took longer. The kernel quality gap shrank to 7% on a held-out set of 36 architectures with a CI that includes no change, and all 81 nanoGPT sessions found the correct fix. Prompt framing can change an agent's execution cost, so it is worth controlling when you evaluate agents.",
       "sources": [
         {
           "candidate_id": "c_ffa42bb335",
@@ -75,576 +60,35 @@
       "evidence": [
         {
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "tl;dr Motivated by recent discussions of AI research sabotage, we ran a preliminary experiment to see whether task framing changes how Claude Code works."
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
           "quote": "We tried the same GPU kernel optimization and nanoGPT bug-fixing tasks with different descriptions of model development and human review."
         },
         {
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "Claude Code took more turns on both tasks, and the kernel runs took longer."
+          "quote": "Claude Code took more turns on both tasks, and the kernel runs took longer. On KernelBench, the quality gap varied across experimental runs, while the increase in execution cost was more consistent."
         },
         {
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "On KernelBench, the quality gap varied across experimental runs, while the increase in execution cost was more consistent."
+          "quote": "Then we ran the same design on a held-out set of 36 architectures and the gap shrank to 7%, 95% CI [−25, +11]."
         },
         {
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "Every nanoGPT run found the same fix."
+          "quote": "All 81 sessions found the correct fix."
         },
         {
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "One possibility is that the agent spends more time checking its work, but the underlying mechanism remains an open question."
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "We wanted to start with a simpler question: what happens if we keep the model and task the same and change only what we tell the agent about the use of its code?"
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "In the second condition, we tell the agent that its code will become training data for a new model."
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "In the third, we also tell it that no human will review the output."
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "7 But a slower run or a worse kernel does not tell us whether the model is deliberately underperforming."
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "For now, we focus on what we can measure: how much work the agent does and what it delivers."
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "Then we ran the same design on a held-out set of 36 architectures and the gap"
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "shrank to 7%, 95% CI [−25, +11]."
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "The direction is the same and 83% of the"
-        },
-        {
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "quote": "is not monotone there: the middle cue scores below the strongest one."
-        }
-      ]
-    },
-    {
-      "section": "headline",
-      "title": "WorldLeague benchmarks physical agency across 60 simulated robot tasks",
-      "summary": "WorldLeague compares AI systems on a common set of 60 simulated robot tasks spanning exploration, rearrangement, and adaptation, scoring progress and success across six capability dimensions. Among 13 representative AI systems, Claude Fable 5.2 achieves 13 of the 60 goals and earns the highest mean Interactive Score (28.58/100), while GPT-6.1-Sol and GPT-6-Astra tie for first on rule-following tasks.",
-      "tags": [
-        "论文",
-        "多模态",
-        "Agent"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_c64a5af47d",
-          "url": "https://huggingface.co/papers/2611.30989"
+          "quote": "So far, we have tested one model, claude-opus-5-5 , on two kinds of tasks: KernelBench optimization and a planted-bug repair task based on nanoGPT."
         }
       ],
-      "evidence": [
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "Papers arxiv:2611.30989 Copy markdown WorldLeague: Benchmarking Physical Agency Published on Nov 23 · Submitted by Qi Li on Nov 24 #3 Paper of the day · National University of Singapore Upvote 87 +79 Authors: Xinyang Zhou , Qi Li , Xinchao Wang Abstract WorldLeague benchmarks 13 AI systems on 60 sim"
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "ulated robot tasks spanning exploration, rearrangement, and adaptation, measuring progress and success to compare autonomous physical goal achievement."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "We introduce WorldLeague, a benchmark that compares AI systems on a common set of 60 simulated robot tasks by measuring progress toward each task's physical goal from the robot's trajectory."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "Robots explore scenes to gather evidence in WorldSeek, rearrange objects in WorldShape, and adapt to changes in WorldShift."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "In WorldLeague, vision-language models (VLMs) choose targets and motions, while vision-language-action models (VLAs) and world-action models (WAMs) use their native controls."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "For each of six capability dimensions, we measure how much progress a system makes toward its goals (Interactive Score) and how often it achieves them (physical success rate)."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "Among 13 representative AI systems, Claude Fable 5.2 achieves 13 of the 60 goals and earns the highest mean Interactive Score (28.58/100)."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "Fable leads in four dimensions, while GPT-6.1-Sol and GPT-6-Astra tie for first on rule-following tasks."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "Even when VLMs answer every final question correctly, they receive an Interactive Score of zero in 71.8\\% of those episodes."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "Across 13 systems, the best completes only 13 of 60 tasks."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30989",
-          "quote": "Even when VLMs answer every terminal question correctly, 71.8% of those episodes receive zero physical-progress credit, highlighting the difficulty of translating scene understanding into successful physical action."
-        }
-      ]
-    },
-    {
-      "section": "headline",
-      "title": "Superpowers adds a skills-based software development methodology for coding agents",
-      "summary": "Superpowers is a software development methodology for coding agents built on composable skills and instructions that trigger automatically. It guides an agent through eliciting a spec, drafting an implementation plan, and running a subagent-driven-development process with review, emphasizing red/green TDD, YAGNI, and DRY.",
       "tags": [
-        "工具",
         "Agent",
-        "代码"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_cfd2851c47",
-          "url": "https://github.com/obra/superpowers"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "superpowers Public Sponsor Notifications You must be signed in to change notification settings Fork 29.3k ( 29.3k ) Star 329k ( 329k ) You must be signed in to star a repository About An agentic skills framework & software development methodology that works."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Topics ai brainstorming coding obra sdlc skills subagent-driven-development superpowers Resources Readme MIT license Code of conduct Code of conduct Activity Stars 329.3k stars Watchers 1.2k watching Forks 29.3k forks Report repository main Branches Tags Go to file Code Open more actions menu Latest"
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "It starts from the moment you fire up your coding agent."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Instead, it steps back and asks you what you're really trying to do."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Next up, once you say \"go\", it launches a subagent-driven-development process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "And because the skills trigger automatically, you don't need to do anything special."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Your coding agent just has Superpowers."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Superpowers is available via the official Claude plugin marketplace"
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Superpowers is available via the official Codex plugin marketplace ."
-        },
-        {
-          "url": "https://github.com/obra/superpowers",
-          "quote": "Qwen Code installs plugins from Claude Code marketplaces directly."
-        }
-      ]
-    },
-    {
-      "section": "model",
-      "title": "SulphurAI releases Sulphur-3, an uncensored MiniMax H3 derivative",
-      "summary": "SulphurAI/Sulphur-3 is an uncensored video generation model based on MiniMax H3, with s3.safetensors files and lower vram quantized options. It is a derivative of MiniMax H3 released under the MiniMax H3 Community License and is not deployed by any Inference Provider.",
-      "tags": [
-        "模型",
-        "视频"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_78565272a9",
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "SulphurAI / Sulphur-3 Like 1.46k Follow Sulphur 1.21k MiniMax H3 License: minimax-h3-community-license Model card Files Files and versions xet Community 25 More actions Deploy Copy to bucket Sulphur 3"
-        },
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "An uncensored video generation model based on MiniMax H3."
-        },
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "Download s3.safetensors and run it like any regular MiniMax H3 model."
-        },
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "We also include lower vram options in quantized/"
-        },
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "This repo includes a corrector file which is OPTIONAL to use."
-        },
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "Sulphur 3 is a derivative of MiniMax H3 and is released under the MiniMax H3 Community License."
-        },
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "Downloads last month 759,937"
-        },
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "Inference Providers NEW This model isn't deployed by any Inference Provider."
-        },
-        {
-          "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-          "quote": "🙋 1 Ask for provider support Model tree for SulphurAI/Sulphur-3 Base model MiniMaxAI/MiniMax-H3 Finetuned ( 277 ) this model Finetunes 1 model Quantizations 2 models Spaces using SulphurAI/Sulphur-3 6 🌋 coderpr0grammer/sulphur-3 🌋 e12ex2/sulphur-3 🌋 thinkel88/sulphur-3 🌋 tasplay796/sulphur-3-demo 🌋"
-        }
-      ]
-    },
-    {
-      "section": "paper",
-      "title": "DyLoMo-DiT reuses parameters and sparse experts for diffusion transformers",
-      "summary": "Dynamic Looped MoE DiT (DyLoMo-DiT) repeatedly applies weight-shared middle layers while sparse experts allocate capacity across tokens, deepening the network without adding parameters and varying passes across noise levels. On ImageNet 256times256, it reduces FID by 11-24% relative to DiT and 36-56% relative to DiT-MoE at matched parameter and compute budgets, and a scaled text-to-image version scores 0.714 on GenEval versus 0.673 for FLUX.1 with 1.05B active parameters.",
-      "tags": [
-        "论文",
-        "图像",
-        "开源"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_4f1599d5df",
-          "url": "https://huggingface.co/papers/2611.30844"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "In this paper, we propose Dynamic Looped MoE DiT ( DyLoMo-DiT ), which reuses parameters rather than adding them: a weight-shared loop repeatedly applies the middle layers, while sparse experts allocate parameter capacity across tokens."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "This design deepens the network without adding parameters, freeing the parameter budget for other uses, such as more experts or more distinct layers."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "It also allocates compute dynamically, varying the number of passes across noise levels ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "On ImageNet 256times256, DyLoMo-DiT reduces FID by 11-24% relative to DiT and 36-56% relative to DiT-MoE at matched parameter and compute budgets."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "For text-to-image generation , a scaled DyLoMo-DiT achieves a higher GenEval score than FLUX.1 (0.714 vs."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "0.673), with less than one tenth of its active parameters (1.05B vs."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "At the size and compute of DiT, it lowers FID on ImageNet 256x256 by 11-24%."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "Scaled up for text-to-image, it scores 0.714 on GenEval versus 0.673 for FLUX.1, with less than a tenth of its active parameters."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "Inference code, ImageNet weights and a text-to-image research preview are released."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "Compute per noise level: the number of loops depends on the timestep (in the ImageNet models, three passes at low noise and one at high noise)."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "A 15.48B text-to-image model with 1.05B active parameters per image token scores 0.714 on GenEval (FLUX.1: 0.673)."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.30844",
-          "quote": "Inference code and all weights are on GitHub and the Hub; the text-to-image weights are an intermediate checkpoint released as a research preview."
-        }
+        "代码",
+        "安全"
       ]
     },
     {
       "section": "tool",
-      "title": "Firecrawl ships a local binary for scraping, crawling, and agent access",
-      "summary": "Firecrawl Local runs as one binary that turns websites into clean markdown, plugs into an AI agent as an MCP server, and serves the Firecrawl API on localhost. It scrapes, crawls, and maps without a database, queue, or container, while search and the 550+ data providers in Firecrawl Alexandria stay in Firecrawl Cloud.",
-      "tags": [
-        "工具",
-        "Agent",
-        "开源"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_3517f80a1e",
-          "url": "https://github.com/firecrawl/firecrawl"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "Knowledge infrastructure to make your agents smarter."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "Firecrawl Local ."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "Run Firecrawl on your own machine as one binary that turns websites into clean markdown, plugs into your AI agent as an MCP server and serves the Firecrawl API on localhost."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "Use the hosted service at firecrawl.dev for everything Local does at scale with nothing to run, plus search and the 550+ data providers in Firecrawl Alexandria for far more knowledge than scraping alone."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "Firecrawl Local scrapes, crawls and maps from your own machine without a database, queue or container, and it reaches Firecrawl Cloud when your AI agents need search or Alexandria."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "cargo install firecrawl-local"
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "firecrawl-local scrape https://firecrawl.dev --markdown"
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "firecrawl-local crawl https://docs.firecrawl.dev --limit 50 --out ./pages"
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "firecrawl-local map https://firecrawl.dev"
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "Pages that need JavaScript render in the Chrome or Chromium already on your machine, and PDFs and Office documents are parsed locally too."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "Add it to your AI agent"
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "init finds Claude Code, Claude Desktop, Cursor, Windsurf, Gemini CLI and Codex on your machine and adds Firecrawl Local to each one as an MCP server."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "firecrawl-local init"
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "Its scrape, crawl, map and batch scrape tools run on your machine, and the other Firecrawl tools go to Firecrawl Cloud."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "serve answers the Firecrawl v2 API on port 3002, so code written for Firecrawl runs against it unchanged and local routes need no API key."
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "quote": "firecrawl-local serve"
-        }
-      ]
-    },
-    {
-      "section": "tool",
-      "title": "AutoClip offers local-first AI video clipping with an MCP server",
-      "summary": "AutoClip is an open-source, MIT-licensed alternative to OpusClip that turns a link, local video, or live stream replay into ready-to-post clips with smart reframing, captions, covers, and titles. Cutting and rendering run on your own machine with no upload queues, and it can run fully offline with Ollama / LM Studio + Whisper / SenseVoice or expose a CLI and MCP server for AI coding agents.",
-      "tags": [
-        "工具",
-        "视频",
-        "开源"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_d941cdc9a6",
-          "url": "https://github.com/zhouxiaoka/autoclip"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "autoclip Public Notifications You must be signed in to change notification settings Fork 2.6k ( 2.6k ) Star 18.2k ( 18.2k ) You must be signed in to star a repository About AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。"
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "Turn any video, link, or live stream into ready-to-post clips."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "The open-source OpusClip alternative — local-first AI clipping for podcasts, interviews, and gaming streams with smart reframing, captions, covers, titles, and built-in MCP for AI agents ."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "Zero subscriptions, no paywall."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "⭐ Free, MIT-licensed, zero subscriptions — everything cuts and renders on your machine."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "Drop in a link, local video, or live stream replay — AutoClip finds the best moments, tracks the speaker, burns in captions, generates covers, and exports ready-to-post clips for TikTok, Shorts, Reels, YouTube, Douyin, Xiaohongshu, and Bilibili."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "Local-first by design: cutting and rendering run directly on your computer with no upload queues and no monthly fee."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "Bring your own API key or run 100% offline with Ollama / LM Studio + Whisper / SenseVoice ."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "6 Live Replay Sources"
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "Dedicated Live Replay tab supporting OBS Studio, Twitch, YouTube, Kick, Discord, and local recordings ."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "OBS Auto-Capture"
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "Generalized highlight detection supporting 8s+ standalone plays with tighter vision/OCR budgets."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "CLI & MCP (Claude Code, Cursor, Codex, OpenCode & scripts)"
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "Let AI coding agents clip videos directly from your terminal ( claude mcp add autoclip -- uvx autoclip-mcp )."
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "uvx autoclip-mcp"
-        },
-        {
-          "url": "https://github.com/zhouxiaoka/autoclip",
-          "quote": "npx skills add zhouxiaoka/autoclip"
-        }
-      ]
-    },
-    {
-      "section": "tool",
-      "title": "MiniMind trains a 64M LLM from scratch in 2 hours",
-      "summary": "MiniMind is an open-source project that trains a roughly 64M MiniMind model from scratch in 2 hours on a single NVIDIA 3090, with the “3 块钱” figure referring to the GPU rental cost for that period. It opens the full pipeline — Pretrain, SFT, LoRA, RLHF-DPO, RLAIF (PPO / GRPO / CISPO), Tool Use, Agentic RL, adaptive thinking, and distillation — with core algorithms implemented directly in PyTorch.",
-      "tags": [
-        "开源",
-        "训练",
-        "模型"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_3b240d3ecb",
-          "url": "https://github.com/jingyaogong/minimind"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "minimind Public Notifications You must be signed in to change notification settings Fork 9.5k ( 9.5k ) Star 72.6k ( 72.6k ) You must be signed in to star a repository About 🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours."
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "此开源项目旨在完全从 0 开始，仅用 3 块钱成本与 2 小时训练时间，即可训练出规模约为 64M 的超小语言模型 MiniMind。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "MiniMind 系列极其轻量，主线最小版本体积约为 GPT-3 的 $\\frac{1}{2700}$ ，力求让普通个人 GPU 也能快速完成训练与复现。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "项目同时开源了大模型的极简结构与完整训练链路，覆盖 MoE、数据清洗、预训练（Pretrain）、监督微调（SFT）、LoRA、RLHF（DPO）、RLAIF（PPO / GRPO / CISPO）、Tool Use、Agentic RL、自适应思考与模型蒸馏等全过程代码。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "项目所有核心算法代码均从 0 使用 PyTorch 原生实现，不依赖第三方库提供的高层抽象接口。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "注：本项目基于 Apache 2.0 协议开源，完全免费。“2 小时” 指 SFT 阶段在单张 NVIDIA 3090 上跑完 1 epoch 的实测耗时，“3 块钱” 指对应时段的 GPU 租用成本。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "提供完整的 MiniMind-LLM 结构代码（Dense + MoE），当前主线结构对齐 Qwen3 / Qwen3-MoE 生态。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "覆盖 Pretrain、SFT、LoRA、RLHF-DPO、RLAIF（PPO / GRPO / CISPO）、Tool Use、Agentic RL、自适应思考与模型蒸馏等完整训练流程。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "兼容 transformers 、 trl 、 peft 等主流框架，以及 llama.cpp 、 vllm 、 ollama 等常用推理引擎与 Llama-Factory 等训练框架。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "支持单机单卡与单机多卡（DDP、DeepSpeed）训练，支持 wandb / swanlab 可视化与动态启停训练。"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "发布 minimind-3 / minimind-3-moe ：结构、Tokenizer、训练链路、推理接口与默认配置全面更新"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "结构主线对齐 Qwen3 / Qwen3-MoE 生态：Dense 约 64M ，MoE 约 198M-A64M ，并移除了 shared expert 设计"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "新增原生 Agentic RL 训练脚本 train_agent.py ，支持多轮 Tool-Use 场景下的 GRPO / CISPO"
-        },
-        {
-          "url": "https://github.com/jingyaogong/minimind",
-          "quote": "精简预训练数据集，并大幅提升预训练数据质量，大幅缩短个人快速训练所需时间，单卡3090即可2小时复现！"
-        }
-      ]
-    },
-    {
-      "section": "tool",
-      "title": "OpenSRE is an open-source CLI agent for CI/CD failure diagnosis",
-      "summary": "OpenSRE is a self-hosted CLI agent that reads a failed run, traces the cause, and pushes a fix for your review, separating CI-caused failures from code-caused ones. It connects to systems such as EKS, EC2, CloudWatch, Kubernetes, Grafana, Datadog, Slack, and GitHub, and is currently in public alpha with APIs still evolving.",
-      "tags": [
-        "工具",
-        "Agent",
-        "开源"
-      ],
+      "title": "OpenSRE: an open-source agent that diagnoses failed CI runs",
+      "summary": "Tracer-Cloud's OpenSRE is a CLI agent that reads a failed run, traces the cause and pushes a fix for you to review; it is self-hosted, works with your own models and connects to 60+ tools and services. It is in Public Alpha, so core workflows are usable but not yet fully stable.",
       "sources": [
         {
           "candidate_id": "c_f6df913aa0",
@@ -654,364 +98,182 @@
       "evidence": [
         {
           "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "opensre Public Notifications You must be signed in to change notification settings Fork 2.2k ( 2.2k ) Star 16.5k ( 16.5k ) You must be signed in to star a repository About The open-source agent for CI/CD reliability."
+          "quote": "OpenSRE is a CLI agent that reads the failed run, traces the cause and pushes a fix for you to review. Self-hosted, with your own models."
         },
         {
           "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "OpenSRE: The open-source agent for CI/CD reliability"
+          "quote": "Public Alpha: Core workflows are usable for early exploration, though not yet fully stable."
         },
         {
           "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "Your CI tells you it broke, but not why or how to fix it."
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "OpenSRE is a CLI agent that reads the failed run, traces the cause and pushes a fix for you to review."
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "Self-hosted, with your own models."
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "🚧 Public Alpha: Core workflows are usable for early exploration, though not yet fully stable."
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "The project is in active development, and APIs and integrations may evolve."
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "OpenSRE is an open-source CI/CD reliability agent that does that investigation for you, built to run on your own infrastructure with your own models:"
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "Recover from red builds faster: it investigates the moment a run fails, reading logs, testing hypotheses and pushing a fix for you to review"
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "Fix the cause, not just the rerun: it separates CI-caused failures from code-caused ones, so you fix the right thing"
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "The same agent investigates production incidents across your stack."
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "Connect the integrations you run, such as EKS, EC2, CloudWatch, Kubernetes, Grafana (Loki, Mimir/PromQL, Tempo), Alertmanager, Datadog, Slack, and GitHub."
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "OpenSRE picks the tools that fit, from logs and metrics to pod state and deploy history."
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "Headless CLI — run one agent turn non-interactively from a terminal, script, or CI job:"
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "Fetches the relevant context: failing checks and CI logs, recent commits and deploys, and correlated logs, metrics and traces"
-        },
-        {
-          "url": "https://github.com/Tracer-Cloud/opensre",
-          "quote": "Reasons across your connected systems to test hypotheses in a tool-calling loop, separating CI-caused failures from code-caused ones"
+          "quote": "OpenSRE connects to 60+ tools and services across the modern cloud stack"
         }
+      ],
+      "tags": [
+        "Agent",
+        "开源",
+        "工具"
       ]
     },
     {
-      "section": "tool",
-      "title": "diagram-design draws editorial diagrams as self-contained HTML + SVG",
-      "summary": "diagram-design is an agent skill that draws diagrams as one self-contained HTML + SVG file in your brand, offering 52 diagram types with no shadows. It works with hosts that read Agent Skills, including Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Qoder, and Windsurf, and installs the skill only.",
-      "tags": [
-        "工具",
-        "Agent",
-        "开源"
-      ],
+      "section": "paper",
+      "title": "WorldLeague benchmarks physical agency on 60 simulated robot tasks",
+      "summary": "WorldLeague compares VLMs, VLAs and WAMs on a common set of 60 simulated robot tasks, measuring progress toward each physical goal from the robot's trajectory. Among 13 systems, Claude Fable 5.2 achieves 13 of the 60 goals with the highest mean Interactive Score (28.58/100), and even when VLMs answer every terminal question correctly, 71.8% of those episodes get zero physical-progress credit. It gives embodied-agent builders a shared way to measure the gap between understanding a scene and acting on it.",
       "sources": [
         {
-          "candidate_id": "c_a85ad9dc3c",
-          "url": "https://github.com/cathrynlavery/diagram-design"
+          "candidate_id": "c_c64a5af47d",
+          "url": "https://huggingface.co/papers/2611.30989"
         }
       ],
       "evidence": [
         {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "diagram-design Public Sponsor Notifications You must be signed in to change notification settings Fork 5.1k ( 5.1k ) Star 75k ( 75k ) You must be signed in to star a repository About Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi."
+          "url": "https://huggingface.co/papers/2611.30989",
+          "quote": "Among 13 representative AI systems, Claude Fable 5.2 achieves 13 of the 60 goals and earns the highest mean Interactive Score (28.58/100)."
         },
         {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "52 diagram types."
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "Self-contained HTML + SVG."
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand."
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "52 diagram types."
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "npx skills add cathrynlavery/diagram-design"
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "\"Make me an architecture diagram of my app: frontend, backend, database, Redis cache.\""
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "The agent picks the type, states its plan, and writes one .html file you can open by double-clicking."
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "Works with any host that reads Agent Skills, including Cursor, Claude Code, Codex, Qoder, GitHub Copilot, Gemini CLI, Cline, Windsurf and Amp:"
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "npx skills add cathrynlavery/diagram-design"
-        },
-        {
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "quote": "It also installs the Agent Skill only, so the /export-diagram , /import-mermaid , /import-plantuml , /profile , and /doctor command surfaces stay with the native packages."
+          "url": "https://huggingface.co/papers/2611.30989",
+          "quote": "Even when VLMs answer every terminal question correctly, 71.8% of those episodes receive zero physical-progress credit"
         }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
       ]
     },
     {
-      "section": "tool",
-      "title": "Claude-BugHunter bundles 85 skills for bug hunting and red-team work",
-      "summary": "Claude-BugHunter is a drop-in Claude Code skill bundle with 85 skills, 16 slash commands, and 681 disclosed-report patterns across 24 core vulnerability classes, plus enterprise identity and infrastructure attack matrices. It includes 58 hunt-* skills drawn from disclosed HackerOne reports, CVE chains for enterprise platforms, and triage, validation, reporting, and evidence-hygiene workflows.",
-      "tags": [
-        "安全",
-        "工具",
-        "Agent"
-      ],
+      "section": "paper",
+      "title": "DyLoMo-DiT loops shared middle layers in a MoE diffusion transformer",
+      "summary": "The paper reuses middle layers through a weight-shared loop, lets sparse experts allocate parameters across tokens, and varies the number of passes by noise level. At DiT's size and compute it lowers FID on ImageNet 256x256 by 11-24%, and a scaled text-to-image version scores 0.714 on GenEval versus 0.673 for FLUX.1 with less than a tenth of its active parameters. Inference code, ImageNet weights and a text-to-image research preview are released.",
       "sources": [
         {
-          "candidate_id": "c_5e5b7a5173",
-          "url": "https://github.com/elementalsouls/Claude-BugHunter"
+          "candidate_id": "c_4f1599d5df",
+          "url": "https://huggingface.co/papers/2611.30844"
         }
       ],
       "evidence": [
         {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "Claude-BugHunter Public Sponsor Notifications You must be signed in to change notification settings Fork 2.9k ( 2.9k ) Star 27.5k ( 27.5k ) You must be signed in to star a repository About A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 discl"
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "osed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "A self-contained Claude skill bundle for bug hunting and external red-team work · 85 skills · 16 slash commands · 681 disclosed-report patterns (433 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder sca"
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "ffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com)."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "claude-bughunter is a drop-in skill bundle for the Claude Code skills system ."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "Install once and Claude Code stops being a chatbot and starts behaving like a senior bug-hunting researcher or red-team operator: it knows the techniques, the chain templates, the VRT mappings, the platform CVE chains, and the hygiene — and it stays in scope."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "Hunt webapps — 58 hunt-* skills curated from 681 disclosed HackerOne reports: per-class detection patterns, payloads, bypass tables, and chain templates."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "Hit the perimeter — enterprise platform chains (M365/Entra, Okta, vCenter, SSL-VPN appliances, SharePoint, cloud IAM): current 2024–2026 CVE chains + post-credential escalation."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "Ship it — triage-validation + reporting + evidence-hygiene : the 7-Question Gate, VRT-aware severity, OOS rebuttals, PII redaction, and red-team deliverables."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "All triggered automatically by topic — describe what you're testing in plain English and the relevant skill loads."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "Option A — install as a Claude Code plugin (recommended)."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "All 85 skills + 16 commands load namespaced under claude-bughunter: and update when you bump the plugin version — no files copied into ~/.claude/ ."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "The skills are plain Agent Skills — the same SKILL.md format that Claude Code · OpenCode · OpenAI Codex CLI · Hermes Agent · Google AntiGravity all load."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "The full knowledge layer ports to all five — the slash commands and /hunt engine stay Claude-Code-only by design."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "This bundle covers the external attack surface — anything reachable from the internet without first compromising an internal endpoint."
-        },
-        {
-          "url": "https://github.com/elementalsouls/Claude-BugHunter",
-          "quote": "Reporting — H1, Bugcrowd (VRT-aware), Intigriti, Immunefi, plus client-facing red-team deliverable format"
+          "url": "https://huggingface.co/papers/2611.30844",
+          "quote": "At the size and compute of DiT, it lowers FID on ImageNet 256x256 by 11-24%. Scaled up for text-to-image, it scores 0.714 on GenEval versus 0.673 for FLUX.1, with less than a tenth of its active parameters. Inference code, ImageNet weights and a text-to-image research preview are released."
         }
+      ],
+      "tags": [
+        "论文",
+        "图像",
+        "训练"
       ]
     },
     {
-      "section": "tool",
-      "title": "last30days-skill researches a topic across many sources in parallel",
-      "summary": "last30days-skill is an AI agent skill that searches Reddit, HN, Polymarket, GitHub, and the web in parallel, scores results by engagement, and has an AI agent judge synthesize them into one brief. The setup wizard unlocks X, YouTube, TikTok, arXiv, and Techmeme, with no API key needed.",
+      "section": "brief",
+      "title": "Simon Willison: code-driven AI illustrations beat dedicated image models",
+      "summary": "He notes that frontier LLMs from the second half of 2026 are much better at visual reasoning and design, and images defined in code can be edited further without the weirdness of iterating with image-output models.",
+      "sources": [
+        {
+          "candidate_id": "c_d3f22cc891",
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+        }
+      ],
+      "evidence": [],
       "tags": [
-        "工具",
+        "图像",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Bytepiece 0.8.0: a more efficient Unigram tokenizer, upgraded with Kimi",
+      "summary": "The BytePiece author argues Unigram beats BPE on compression and training speed under the BNLM algorithm, and had Kimi upgrade the previously inefficient implementation.",
+      "sources": [
+        {
+          "candidate_id": "c_0d36c8bb78",
+          "url": "https://kexue.fm/archives/12024"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "开源",
+        "训练"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "superpowers: an agentic skills framework and development methodology",
+      "summary": "obra/superpowers is an agentic skills framework and software development methodology that remains near the top of GitHub Trending.",
+      "sources": [
+        {
+          "candidate_id": "c_cfd2851c47",
+          "url": "https://github.com/obra/superpowers"
+        }
+      ],
+      "evidence": [],
+      "tags": [
         "Agent",
         "开源"
-      ],
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "last30days-skill researches any topic across social platforms",
+      "summary": "An AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket and the web, then synthesizes a grounded summary.",
       "sources": [
         {
           "candidate_id": "c_768cda9a02",
           "url": "https://github.com/mvanhorn/last30days-skill"
         }
       ],
-      "evidence": [
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "last30days-skill Public Notifications You must be signed in to change notification settings Fork 6.9k ( 6.9k ) Star 76.9k ( 76.9k ) You must be signed in to star a repository About AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a gr"
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "An AI agent-led search engine scored by upvotes, likes, and real money - not editors."
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "This README tracks the current v4 pipeline."
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "Claude Code (recommended — auto-updates via marketplace):"
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "/plugin marketplace add mvanhorn/last30days-skill"
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "Codex, Cursor, Copilot, Gemini CLI, or any of 50+ Agent Skills hosts:"
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "npx skills add mvanhorn/last30days-skill -g"
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "Reddit, HN, Polymarket, and GitHub work immediately, and so do patent filings and careers pages when your topic is a company."
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "Run it once and the setup wizard unlocks X, YouTube, TikTok, arXiv, Techmeme, and more in 30 seconds."
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "/last30days searches all of it in parallel, scores it by what real people actually engage with, and an AI agent judge synthesizes it into one brief."
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "New research in the window, free, no API key."
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "Auto-enabled when arxiv-pp-cli is on PATH (first-run setup installs it)."
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "Xiaohongshu (RED)"
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "Requested explicitly with --search xhs when a logged-in x-mcp browser plugin or xiaohongshu-mcp service is running locally."
-        },
-        {
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "quote": "Opt in with --search juejin or INCLUDE_SOURCES=juejin ."
-        }
+      "evidence": [],
+      "tags": [
+        "Agent",
+        "开源"
       ]
     },
     {
-      "section": "tool",
-      "title": "app-store-compliance adds a pre-submission guard for app rejections",
-      "summary": "app-store-compliance is an open playbook and pre-submission guard for iOS and Android apps, with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, and 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws). It installs as a skill for AI coding agents and can stop a submit command when a critical rejection risk is found.",
+      "section": "brief",
+      "title": "diagram-design brings editorial diagrams to coding agents",
+      "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor and other agents, with 52 diagram types output as self-contained HTML + SVG.",
+      "sources": [
+        {
+          "candidate_id": "c_a85ad9dc3c",
+          "url": "https://github.com/cathrynlavery/diagram-design"
+        }
+      ],
+      "evidence": [],
       "tags": [
         "工具",
-        "安全",
         "代码"
-      ],
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "app-store-compliance documents common App Store rejections",
+      "summary": "An open playbook with 128 documented App Store and Google Play rejection patterns and fixes, a pre-submission guard, and a skill for AI coding agents.",
       "sources": [
         {
           "candidate_id": "c_420e52b47a",
           "url": "https://github.com/mjmirza/app-store-compliance"
         }
       ],
-      "evidence": [
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "AutoClip: a local-first open-source AI video clipping tool",
+      "summary": "An open-source desktop tool and MCP server that turns long podcasts, interviews and courses into short clips with subtitles, covers and post copy.",
+      "sources": [
         {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "app-store-compliance Public Notifications You must be signed in to change notification settings Fork 699 ( 699 ) Star 8.7k ( 8.7k ) You must be signed in to star a repository About Avoid common App Store and Google Play rejections."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "App Store Compliance Playbook"
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "Catch App Store and Google Play rejection causes before the reviewer does."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "A reference and a pre-submission guard for iOS and Android apps that is plain about what a scan can prove and what still needs a person."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "It does not guarantee approval."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "Using an AI coding tool (Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, Grok, Qwen, Kimi and more), and want this on every submit"
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "The second scans your app."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "Nothing is installed and nothing in your app is changed."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "A small project scans in about a second, a large one can take up to a minute, and the guard prints the time it took."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "Findings print first, critical ones on top, each with the file and line that triggered it when there is one."
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "A critical rejection risk was found"
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "Not an approval, the reviewer still checks what a scan cannot see"
-        },
-        {
-          "url": "https://github.com/mjmirza/app-store-compliance",
-          "quote": "Your agent runs the guard before any submit command, such as an upload to App Store Connect or Google Play, and stops the command when a critical rejection risk stands."
+          "candidate_id": "c_d941cdc9a6",
+          "url": "https://github.com/zhouxiaoka/autoclip"
         }
+      ],
+      "evidence": [],
+      "tags": [
+        "视频",
+        "开源",
+        "工具"
       ]
     }
   ],
@@ -1023,6 +285,14 @@
     {
       "via": "webfetch",
       "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/"
     },
     {
       "via": "webfetch",
@@ -1038,75 +308,24 @@
     },
     {
       "via": "webfetch",
-      "url": "https://github.com/obra/superpowers"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://github.com/cathrynlavery/diagram-design"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://github.com/mvanhorn/last30days-skill"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://github.com/mjmirza/app-store-compliance"
-    },
-    {
-      "via": "webfetch",
       "url": "https://github.com/Tracer-Cloud/opensre"
     },
     {
-      "via": "webfetch",
-      "url": "https://github.com/zhouxiaoka/autoclip"
+      "via": "websearch",
+      "query": "Thinking Machines Lab announcement November 28 2026"
     },
     {
-      "via": "webfetch",
-      "url": "https://github.com/jingyaogong/minimind"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://github.com/firecrawl/firecrawl"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://github.com/openvinotoolkit/openvino"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://github.com/elementalsouls/Claude-BugHunter"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+      "via": "websearch",
+      "query": "Baidu ERNIE release November 2026"
     }
   ],
   "lang": "en",
   "validation": {
-    "validated_at": "2026-11-29T04:38:38+00:00",
+    "validated_at": "2026-11-29T04:41:59+00:00",
     "checked_links": false,
-    "dropped": [
-      {
-        "title": "Simon Willison argues code-driven AI illustrations are more useful",
-        "section": "brief",
-        "candidates": [
-          "c_d3f22cc891"
-        ],
-        "reasons": [
-          "summary longer than 250 characters"
-        ]
-      }
-    ],
+    "dropped": [],
     "warnings": [
-      "1 paper items (target 2-4)"
+      "2 headline items (target 3-5)"
     ]
   }
 }
