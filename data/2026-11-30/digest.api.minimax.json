@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "mode": "full",
+  "generated_at": "2026-11-30T04:41:18+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Liquid AI 发布 LFM3-1.7B：基于 tri-hybrid 架构，4-bit 精度下约占 1 GB 内存，面向本地 Agent 场景。",
+    "腾讯 IMA Product Center 与腾讯优图实验室开源 OmniEVIE-4B 检索模型，单线程 CPU 检索 1M 记录耗时 54.2 ms。",
+    "研究人员提出 TrojanMaxxing，用 Claude Opus 5.5 和 Mythos 5.2 Agent 直接编辑 VLM 权重植入后门，无需训练或优化。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Liquid AI 发布 LFM3-1.7B 本地 Agent 模型",
+      "summary": "Liquid AI 在 Hugging Face 发布 LFM3-1.7B，这是一个基于 tri-hybrid 架构的文本模型，针对本地 Agent、工具调用和结构化输出做了后训练，支持 256K-token context window。4-bit 精度下约占用 1 GB 内存，适合在手机或笔记本上运行，并可通过 Transformers、vLLM、SGLang、llama.cpp 等框架部署和微调。",
+      "tags": [
+        "模型",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_d0558e1230",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "LFM3-1.7B is a text model for local agents and specialized applications , based on our new tri-hybrid architecture."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "Agentic training: post-trained for agentic harnesses such as Hermes Agent, Pi, and OpenClaw, with a 256K-token context window."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "Designed for the edge: at 4-bit precision, it takes about 1 GB of memory, so it fits on any phone or laptop."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "Made to be specialized: adapt the model to your domains, formats, and tools via quick single-GPU fine-tuning."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "256K tokens (input + output)"
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "LFM3-1.7B is designed for local agents, tool calling, structured outputs, and domain-specific fine-tuning."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "vLLM , SGLang , Transformers"
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "Works with vLLM, SGLang, and LFM3-compatible llama.cpp builds."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "腾讯开源 OmniEVIE-4B 多模态检索模型",
+      "summary": "腾讯 IMA Product Center 与腾讯优图实验室发布 OmniEVIE-4B，这是一个 4.5B 参数的统一多模态多向量检索模型，在 MMEB-Leaderboard 上以 190 个任务排名第一（不含音频）。压缩模式下每条记录最多 128 × 64D int8 向量，单线程 CPU 检索 1M 记录耗时 54.2 ms，并可直接定位页面区域或视频时间戳。",
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_067723f5e1",
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "OmniEVIE-4B is a 4.5B-parameter unified multi-modal, multi-vector retrieval model by Tencent IMA Product Center and Tencent Youtu Lab , ranking #1 on the MMEB-Leaderboard (excluding audio) across 190 tasks (also #1 overall in Visual Doc 84.70 , Text 52.97 , and Agent 54.14 )."
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "Built on Qwen3.5 with bidirectional full-attention layers, Prefix-MRL projection, spatio-temporal Ward clustering ( ST-HAC ), and a learned query saliency gate ( query_gate.safetensors ), a single checkpoint serves two retrieval modes: Full retains every token at uncompressed 2048D precision ( 60.68"
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "), while Compressed distills each document into at most 128 × 64D int8 vectors ( ≤ 9,472 bytes/record , 8.82 GiB per 1M records ) — holding 60.06 while sweeping a million records in 54.2 ms on one CPU thread and tracing every hit straight back to its page region or video second."
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "Every retrieval hit carries its own spatial or temporal coordinates—highlighting the matched table row, cross-lingual answer sentence, chart bar, or timestamp span without external OCR or video-captioning models."
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "8.82 GiB / 1M records ( K128×d64 int8 ), or 2.15 GiB / 1M ( K32×d64 int8 )"
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "54.2 ms (1M) / 120.2 ms (5M) on a single CPU thread"
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "Evidence Localization"
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "TrojanMaxxing：Agent 一次编辑即可给 VLM 植入后门",
+      "summary": "论文 TrojanMaxxing 将视觉语言模型后门植入重新表述为权重空间编程任务，使用 Claude Opus 5.5 和 Mythos 5.2 Agent 检查模型权重并直接编辑，无需任何优化或训练方法，同时协同设计出难以察觉的视觉触发器。论文报告在内容审核上攻击成功率达 93%-100%，在 OCR 上为 78%-100%，并保持干净准确率。",
+      "tags": [
+        "论文",
+        "安全",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_38262b15ec",
+          "url": "https://arxiv.org/abs/2611.27425"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2611.27425",
+          "quote": "Title: TrojanMaxxing: One-shotting VLM Backdoors with Weight-Space Programming"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.27425",
+          "quote": "We propose TrojanMaxxing, a novel strategy to backdoor vision-language models (VLMs), by reframing it as a WSP task."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.27425",
+          "quote": "We use Claude Opus 5.5 and Mythos 5.2 agents to backdoor VLMs without any optimization or training methods."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.27425",
+          "quote": "The agents inspect the model weights, apply targeted edits, and co-design an imperceptible visual trigger that activates the backdoor."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.27425",
+          "quote": "TrojanMaxxing achieves attack success rates of 93%-100% on content moderation and 78%-100% on OCR while maintaining clean accuracy."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.27425",
+          "quote": "Perhaps most consequentially, we show that injecting backdoors in a training-free manner is possible by simply, \"asking an agent to do it\"."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Antigravity CLI 1.5.17 custom agent 配额消耗升至 4.00×",
+      "summary": "GitHub issue 报告 Antigravity CLI 1.5.17 中，agy acp --agent <custom-agent> 每 token 消耗的 Gemini weekly 与 5-hour 配额恰好为 1.5.16 的 4.00 倍，而默认 agent 两版本消耗相同。仓库维护者回应称这是有意设计：custom agent 的会话按 custom-agent 请求计费，配额费率高于默认 agent，默认与内置 agent 未改变。",
+      "tags": [
+        "工具",
+        "Agent",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_9350759a07",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "[Bug]: agy acp --agent <custom-agent> consumes 4x Gemini quota per token in 1.5.17 vs 1.5.16 #1890 New issue Copy link New issue Copy link Done Done [Bug]: agy acp --agent <custom-agent> consumes 4x Gemini quota per token in 1.5.17 vs 1.5.16 #1890 Copy link Labels 1.5.17 ACP bug Something isn't work"
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "Starting in agy 1.5.17 , running agy acp --agent <custom-agent> consumes exactly 4.00× Gemini weekly and 5-hour quota per token compared to 1.5.16 on the exact same custom agent, model, and prompt."
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "On the default agent ( agy acp without --agent ), 1.5.16 and 1.5.17 consume the exact same quota per token."
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "Nothing in the 1.5.17 release notes mentions a 4× multiplier for custom agents."
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "dbrenzis commented on Nov 27, 2026 dbrenzis on Nov 27, 2026 More actions same yaoshengzhe commented on Nov 27, 2026 yaoshengzhe on Nov 27, 2026 Collaborator More actions This is intentional, not a regression."
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "Conversations run by a custom agent ( .agents/agents/* , plugin agents, and their subagents) are billed as custom-agent requests, which draw quota at a higher rate than the default agent."
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "The default agent and built-in agents are unchanged."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "MiniMind 发布 minimind-3，覆盖完整 LLM 训练链路",
+      "summary": "jingyaogong 的 MiniMind 项目发布 minimind-3 / minimind-3-moe，结构主线对齐 Qwen3 / Qwen3-MoE 生态，Dense 约 64M、MoE 约 198M-A64M，并移除了 shared expert 设计。项目用 PyTorch 原生实现 Pretrain、SFT、LoRA、RLHF-DPO、RLAIF、Tool Use、Agentic RL 全流程代码，README 称 SFT 阶段在单张 NVIDIA 3090 上跑完 1 epoch 实测约 2 小时。",
+      "tags": [
+        "开源",
+        "训练",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_3b240d3ecb",
+          "url": "https://github.com/jingyaogong/minimind"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "此开源项目旨在完全从 0 开始，仅用 3 块钱成本与 2 小时训练时间，即可训练出规模约为 64M 的超小语言模型 MiniMind。"
+        },
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "注：本项目基于 Apache 2.0 协议开源，完全免费。“2 小时” 指 SFT 阶段在单张 NVIDIA 3090 上跑完 1 epoch 的实测耗时，“3 块钱” 指对应时段的 GPU 租用成本。"
+        },
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "提供完整的 MiniMind-LLM 结构代码（Dense + MoE），当前主线结构对齐 Qwen3 / Qwen3-MoE 生态。"
+        },
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "覆盖 Pretrain、SFT、LoRA、RLHF-DPO、RLAIF（PPO / GRPO / CISPO）、Tool Use、Agentic RL、自适应思考与模型蒸馏等完整训练流程。"
+        },
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "关键训练算法与核心模块均从 0 实现，不依赖第三方框架封装。"
+        },
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "发布 minimind-3 / minimind-3-moe ：结构、Tokenizer、训练链路、推理接口与默认配置全面更新"
+        },
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "结构主线对齐 Qwen3 / Qwen3-MoE 生态：Dense 约 64M ，MoE 约 198M-A64M ，并移除了 shared expert 设计"
+        },
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "新增原生 Agentic RL 训练脚本 train_agent.py ，支持多轮 Tool-Use 场景下的 GRPO / CISPO"
+        },
+        {
+          "url": "https://github.com/jingyaogong/minimind",
+          "quote": "精简预训练数据集，并大幅提升预训练数据质量，大幅缩短个人快速训练所需时间，单卡3090即可2小时复现！"
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "OpenVINO 持续扩展推理部署与生态集成",
+      "summary": "OpenVINO 是用于优化和部署深度学习模型的开源工具包，支持 PyTorch、TensorFlow、ONNX、Keras、PaddlePaddle 和 JAX/Flax 等框架训练出的模型，可脱离原框架完成转换与部署。其推理覆盖 CPU（x86、ARM）、GPU（Intel 集成与独显）和 AI 加速器（Intel NPU），并提供 C++、Python、C、NodeJS API 与 GenAI API。",
+      "tags": [
+        "工具",
+        "开源",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_d96d67a492",
+          "url": "https://github.com/openvinotoolkit/openvino"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "quote": "Open-source software toolkit for optimizing and deploying deep learning models."
+        },
+        {
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "quote": "Inference Optimization : Boost deep learning performance in computer vision, automatic speech recognition, generative AI, natural language processing with large and small language models, and many other common tasks."
+        },
+        {
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "quote": "Flexible Model Support : Use models trained with popular frameworks such as PyTorch, TensorFlow, ONNX, Keras, PaddlePaddle, and JAX/Flax."
+        },
+        {
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "quote": "Convert and deploy models without original frameworks."
+        },
+        {
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "quote": "Broad Platform Compatibility : Reduce resource demands and efficiently deploy on a range of platforms from edge to cloud."
+        },
+        {
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "quote": "OpenVINO™ supports inference on CPU (x86, ARM), GPU (Intel integrated & discrete GPU) and AI accelerators (Intel NPU)."
+        },
+        {
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "quote": "OpenVINO supports the CPU, GPU, and NPU devices and works with models from PyTorch, TensorFlow, ONNX, TensorFlow Lite, PaddlePaddle, and JAX/Flax frameworks ."
+        },
+        {
+          "url": "https://github.com/openvinotoolkit/openvino",
+          "quote": "It includes APIs in C++, Python, C, NodeJS, and offers the GenAI API for optimized model pipelines and performance."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Firecrawl 推出可本地运行的 Firecrawl Local",
+      "summary": "Firecrawl 仓库新增 Firecrawl Local，可在本机以单个二进制运行，把网站转为干净 markdown，并作为 MCP server 接入 AI Agent、在 localhost 提供 Firecrawl API。它支持 scrape、crawl、map 等操作，能直接识别并配置 Claude Code、Claude Desktop、Cursor、Windsurf、Gemini CLI 与 Codex，需要时再调用 Firecrawl Cloud 的 search 和 Alexandria 等 550+ 数据源能力。",
+      "tags": [
+        "工具",
+        "开源",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_3517f80a1e",
+          "url": "https://github.com/firecrawl/firecrawl"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three."
+        },
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "Run Firecrawl on your own machine as one binary that turns websites into clean markdown, plugs into your AI agent as an MCP server and serves the Firecrawl API on localhost."
+        },
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "Use the hosted service at firecrawl.dev for everything Local does at scale with nothing to run, plus search and the 550+ data providers in Firecrawl Alexandria for far more knowledge than scraping alone."
+        },
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "Firecrawl Local scrapes, crawls and maps from your own machine without a database, queue or container, and it reaches Firecrawl Cloud when your AI agents need search or Alexandria."
+        },
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "init finds Claude Code, Claude Desktop, Cursor, Windsurf, Gemini CLI and Codex on your machine and adds Firecrawl Local to each one as an MCP server."
+        },
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "Its scrape, crawl, map and batch scrape tools run on your machine, and the other Firecrawl tools go to Firecrawl Cloud."
+        },
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "serve answers the Firecrawl v2 API on port 3002, so code written for Firecrawl runs against it unchanged and local routes need no API key."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Claude-BugHunter 开源 85 个安全审计 Skill",
+      "summary": "Claude-BugHunter 是一套面向漏洞挖掘和外部红队的 Claude Code skill bundle，包含 85 skills、16 个 slash commands，以及覆盖 24 类核心漏洞的 681 个已披露报告模式，并附带企业身份与基础设施攻击矩阵。这些技能是标准 Agent Skills 格式，可被 Claude Code、OpenCode、OpenAI Codex CLI、Hermes Agent、Google AntiGravity 加载，支持按主题自动触发。",
+      "tags": [
+        "开源",
+        "安全",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5e5b7a5173",
+          "url": "https://github.com/elementalsouls/Claude-BugHunter"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "quote": "Claude-BugHunter Public Sponsor Notifications You must be signed in to change notification settings Fork 3k ( 3k ) Star 28.9k ( 28.9k ) You must be signed in to star a repository About A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed"
+        },
+        {
+          "url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "quote": "-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices."
+        },
+        {
+          "url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "quote": "A self-contained Claude skill bundle for bug hunting and external red-team work · 85 skills · 16 slash commands · 681 disclosed-report patterns (608 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder sca"
+        },
+        {
+          "url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "quote": "claude-bughunter is a drop-in skill bundle for the Claude Code skills system ."
+        },
+        {
+          "url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "quote": "Install once and Claude Code stops being a chatbot and starts behaving like a senior bug-hunting researcher or red-team operator: it knows the techniques, the chain templates, the VRT mappings, the platform CVE chains, and the hygiene — and it stays in scope."
+        },
+        {
+          "url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "quote": "All triggered automatically by topic — describe what you're testing in plain English and the relevant skill loads."
+        },
+        {
+          "url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "quote": "The skills are plain Agent Skills — the same SKILL.md format that Claude Code · OpenCode · OpenAI Codex CLI · Hermes Agent · Google AntiGravity all load."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Google Labs 发布 Stitch 设计 Agent Skills 库",
+      "summary": "google-labs-code 推出 stitch-skills，这是面向 Google Stitch MCP server 的 Agent Skills 与插件合集，遵循 Agent Skills 开放标准，可配合 Codex、Antigravity、Gemini CLI、Claude Code、Cursor 与 OpenCode 使用。插件分为 stitch-design、stitch-build 和 stitch-utilities 三部分，覆盖从前端代码生成设计稿、提取 DESIGN.md，到生成 React / React Native 组件与设计规范等流程。",
+      "tags": [
+        "开源",
+        "工具",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_828729b7e7",
+          "url": "https://github.com/google-labs-code/stitch-skills"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/google-labs-code/stitch-skills",
+          "quote": "stitch-skills Public Notifications You must be signed in to change notification settings Fork 1.8k ( 1.8k ) Star 14.4k ( 14.4k ) You must be signed in to star a repository About A library of Agent Skills designed to work with the Stitch MCP server."
+        },
+        {
+          "url": "https://github.com/google-labs-code/stitch-skills",
+          "quote": "Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
+        },
+        {
+          "url": "https://github.com/google-labs-code/stitch-skills",
+          "quote": "A collection of agent skills and plugins for Google Stitch , following the Agent Skills open standard."
+        },
+        {
+          "url": "https://github.com/google-labs-code/stitch-skills",
+          "quote": "Compatible with coding agents such as Codex, Antigravity, Gemini CLI, Claude Code, Cursor, and OpenCode (manual install)."
+        },
+        {
+          "url": "https://github.com/google-labs-code/stitch-skills",
+          "quote": "stitch-design — design-focused skills"
+        },
+        {
+          "url": "https://github.com/google-labs-code/stitch-skills",
+          "quote": "stitch-build — build and component skills"
+        },
+        {
+          "url": "https://github.com/google-labs-code/stitch-skills",
+          "quote": "stitch-utilities — utility and helper skills"
+        },
+        {
+          "url": "https://github.com/google-labs-code/stitch-skills",
+          "quote": "These skills require the Stitch MCP server to be configured and running in your agent's environment."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2611.27425"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://pequalnp.com/pnp"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/tencent/OmniEVIE-4B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/jingyaogong/minimind"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openvinotoolkit/openvino"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/google-labs-code/stitch-skills"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-11-30T04:41:18+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "Sulphur-3：基于 MiniMax H3 的无审查视频生成模型",
+        "section": "brief",
+        "candidates": [
+          "c_78565272a9"
+        ],
+        "reasons": [
+          "summary longer than 120 characters"
+        ]
+      }
+    ],
+    "warnings": [
+      "0 paper items (target 2-4)"
+    ]
+  }
+}
