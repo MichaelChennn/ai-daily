@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-11-30T04:41:29+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Liquid AI released LFM3-1.7B, a 1.73B-parameter model for local agents with a 256K-token context that takes about 1 GB of memory at 4-bit.",
+    "Antigravity CLI 1.5.17 bills custom-agent requests at a higher quota rate, and a maintainer says this is intentional.",
+    "Floodgates speeds up lossless decoding of looped models by up to 7.5x, while TrojanMaxxing has LLM agents backdoor VLMs by editing weights directly."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Liquid AI releases LFM3-1.7B for local agents",
+      "summary": "LFM3-1.7B is a 1.73B-parameter text model from Liquid AI built on a tri-hybrid architecture of gated short convolutions plus sliding-window and global attention. It has a 256K-token context window, takes about 1 GB of memory at 4-bit precision, and is post-trained for harnesses such as Hermes Agent, Pi, and OpenClaw. Liquid AI says it can power agentic applications that used to need 9B parameters but does not recommend it for agentic coding or complex multi-step reasoning, so it fits on-device tool calling and quick single-GPU fine-tuning.",
+      "sources": [
+        {
+          "candidate_id": "c_d0558e1230",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "LFM3-1.7B is a text model for local agents and specialized applications , based on our new tri-hybrid architecture. Agentic training: post-trained for agentic harnesses such as Hermes Agent, Pi, and OpenClaw, with a 256K-token context window."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "Designed for the edge: at 4-bit precision, it takes about 1 GB of memory, so it fits on any phone or laptop."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "Parameters 1.73B Architecture 24 layers: 13 gated short convolutions, 5 sliding-window attention, 6 global attention"
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "LFM3-1.7B can power agentic applications that used to need 9B parameters."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "It is not recommended for agentic coding or complex multi-step reasoning due to its small size."
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "quote": "Made to be specialized: adapt the model to your domains, formats, and tools via quick single-GPU fine-tuning."
+        }
+      ],
+      "tags": [
+        "模型",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Antigravity CLI 1.5.17 charges custom agents more quota",
+      "summary": "A user reported that running agy acp --agent with a custom agent consumes 4x Gemini quota per token in 1.5.17 vs 1.5.16. A maintainer replied that this is intentional: custom agents, plugin agents and their subagents are billed at a higher rate, while the default and built-in agents are unchanged. To keep the standard rate, drop --agent and move instructions into AGENTS.md / GEMINI.md rules or skills.",
+      "sources": [
+        {
+          "candidate_id": "c_9350759a07",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "[Bug]: agy acp --agent <custom-agent> consumes 4x Gemini quota per token in 1.5.17 vs 1.5.16"
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "This is intentional, not a regression. Conversations run by a custom agent ( .agents/agents/* , plugin agents, and their subagents) are billed as custom-agent requests, which draw quota at a higher rate than the default agent."
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "quote": "The default agent and built-in agents are unchanged. For the standard rate, run without --agent and put your instructions in rules ( AGENTS.md / GEMINI.md ) or skills."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Tencent releases OmniEVIE-4B multi-vector retrieval model",
+      "summary": "OmniEVIE-4B is a 4.5B-parameter multi-modal, multi-vector retrieval model from Tencent IMA Product Center and Tencent Youtu Lab, built on Qwen3.5, and each hit returns a page bounding box or video timestamp interval. Tencent reports it ranks #1 on the MMEB-Leaderboard (excluding audio) across 190 tasks and searches 1M records in 54.2 ms on a single CPU thread. It is Apache-2.0 and works with Sentence Transformers, making it a candidate retrieval layer for multimodal RAG.",
+      "sources": [
+        {
+          "candidate_id": "c_067723f5e1",
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "OmniEVIE-4B is a 4.5B-parameter unified multi-modal, multi-vector retrieval model by Tencent IMA Product Center and Tencent Youtu Lab , ranking #1 on the MMEB-Leaderboard (excluding audio) across 190 tasks"
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "Built on Qwen3.5 with bidirectional full-attention layers"
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "Search Latency 54.2 ms (1M) / 120.2 ms (5M) on a single CPU thread Evidence Localization Direct page bounding box & video timestamp interval from retrieval argmax License Apache-2.0"
+        },
+        {
+          "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+          "quote": "OmniEVIE-4B also integrates directly with Sentence Transformers ( >=6.3.0 ) via MultiVectorEncoder"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "GigaAM-v4 brings streaming Russian and English ASR",
+      "summary": "ai-sage released GigaAM-v4, a speech recognition model supporting full-context and streaming (160ms, 320ms, 640ms) recognition with both raw and e2e transcripts. Its model card reports a Russian average WER of 5.99 for the RNN-T variant versus 16.01 for Whisper large-v3, which makes it worth testing for Russian speech products.",
+      "sources": [
+        {
+          "candidate_id": "c_ed3986c2af",
+          "url": "https://huggingface.co/ai-sage/GigaAM-v4"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+          "quote": "Model supports full-context and streaming (160ms, 320ms, 640ms), providing both raw and e2e transcripts with dual-head ASR and shared encoder."
+        },
+        {
+          "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+          "quote": "Average 5.99 6.33 9.51 9.72 16.01 14.48 12.84 19.20 English: Results on the public subset of the Open ASR benchmark"
+        },
+        {
+          "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+          "quote": "Russian WER (%) Lower is better. All models use full-context E2E outputs. Test set or group GigaAM-v4 RNN-T GigaAM-v4 CTC GigaAM-v3 RNN-T GigaAM-v3 CTC Whisper large-v3 (auto)"
+        }
+      ],
+      "tags": [
+        "模型",
+        "语音",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Floodgates speeds up looped models up to 7.5x losslessly",
+      "summary": "Floodgates is a self-speculative decoding method for looped language models: it appends a block of mask tokens and uses low-rank adaptation so shallow loops draft several tokens in parallel. Across seven models and five benchmarks it is the fastest lossless decoding method in most cases, attaining up to 7.5x acceleration, giving a speedup that does not change outputs.",
+      "sources": [
+        {
+          "candidate_id": "c_0072eb9edd",
+          "url": "https://arxiv.org/abs/2611.33896"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2611.33896",
+          "quote": "we present Floodgates, a simple self-speculative decoding method that appends a block of mask tokens as a suffix and learns via low-rank adaptation to draft these tokens in parallel."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.33896",
+          "quote": "Across seven models, five benchmarks, a range of batch sizes, and both greedy and sampled decoding, Floodgates is the fastest lossless decoding method in most cases, attaining up to 7.5x acceleration."
+        }
+      ],
+      "tags": [
+        "论文",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "TrojanMaxxing backdoors VLMs by having agents edit weights",
+      "summary": "The paper treats backdooring vision-language models as weight-space programming: an LLM inspects a model's weights and edits them directly without gradient-based optimization. TrojanMaxxing reaches attack success rates of 93%-100% on content moderation and 78%-100% on OCR while maintaining clean accuracy, a warning that third-party weights can be trojaned without any training run.",
+      "sources": [
+        {
+          "candidate_id": "c_38262b15ec",
+          "url": "https://arxiv.org/abs/2611.27425"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2611.27425",
+          "quote": "Given only a natural-language objective, an LLM can inspect a model's weights, understand what they compute, and edit them directly without gradient-based optimization. This capability, termed weight-space programming (WSP)"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.27425",
+          "quote": "TrojanMaxxing achieves attack success rates of 93%-100% on content moderation and 78%-100% on OCR while maintaining clean accuracy."
+        }
+      ],
+      "tags": [
+        "论文",
+        "安全",
+        "多模态"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2611.33896"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2611.27425"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/tencent/OmniEVIE-4B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/ai-sage/GigaAM-v4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+    },
+    {
+      "via": "websearch",
+      "query": "Anthropic cryptanalysis lattice result November 2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-11-30T04:41:29+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": [
+      "6 items, fewer than 8: 这一期可能有信源漏抓了"
+    ]
+  }
+}
