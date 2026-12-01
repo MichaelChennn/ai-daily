@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-01T04:44:15+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Anthropic published lattice cryptography results discovered by an internal research Claude model, with a Lean 4 formalization; CIRG says the quantum attack falls far short of compromising ML-KEM and ML-DSA.",
+    "Mistral released Clipstral, a 1.2B open-weight multimodal embedding model, and Ai2 released Olmicro, five fully open hybrid base models.",
+    "Claude projects entered beta on Team and Enterprise plans, with a coordinator chat that runs work in parallel threads."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Anthropic publishes Claude-discovered lattice results; CIRG says current standards hold",
+      "summary": "Anthropic released four papers on lattice problems plus a Lean 4 formalization, with results discovered by an internal research Claude model; the headline result is a quantum, quasi-polynomial-time algorithm for certain module-lattice problems, including some versions of Module-LWE. In its initial assessment, CIRG says the attack requires vastly more computation than the best previously known attacks against ML-KEM and ML-DSA and falls far short of compromising the current NIST standards, and that no classical attack was improved. Teams should keep migrating to post-quantum cryptography, while noting that AI is now producing formally verified cryptanalysis research.",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+          "title": "anthropics/formal-math: lattices"
+        },
+        {
+          "candidate_id": "c_15863d8427",
+          "url": "https://cirg.org/statements/1/?dedupe"
+        },
+        {
+          "candidate_id": "c_15863d8427",
+          "url": "https://news.ycombinator.com/item?id=50707834"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+          "quote": "This folder holds four papers on lattice problems and lattice-based cryptography, and a Lean 4 formalization of their results. The results were discovered by an internal research Claude model."
+        },
+        {
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+          "quote": "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA."
+        },
+        {
+          "url": "https://cirg.org/statements/1/?dedupe",
+          "quote": "Anthropic’s most prominent claim is a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems, including some versions of Ring- and Module-LWE."
+        },
+        {
+          "url": "https://cirg.org/statements/1/?dedupe",
+          "quote": "Anthropic said it found no improvement in classical (non-quantum) attacks on any mainstream lattice cryptosystems of either flavor, or in quantum attacks on the unstructured ones."
+        },
+        {
+          "url": "https://cirg.org/statements/1/?dedupe",
+          "quote": "At present, when applied to NIST’s structured-lattice standards (currently ML-KEM and ML-DSA), Anthropic’s attack algorithm requires vastly more computation than the best previously known attacks."
+        },
+        {
+          "url": "https://cirg.org/statements/1/?dedupe",
+          "quote": "We recommend continuing the transition to post-quantum cryptography. At present, the reported attack falls far short of compromising the current NIST standards"
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Mistral open-sources Clipstral, a 1.2B multimodal embedding model",
+      "summary": "Mistral Multimodal Embed (Clipstral) embeds images, video and multilingual text into one shared space with 1.24B parameters, and its weights and inference code are on Hugging Face under the Apache 2.0 licence. Mistral says it has the strongest image and video retrieval among open-weight multimodal models up to 4B parameters, with 80.2% mean R@1 on image retrieval. It runs on a single NVIDIA H100 or H200 GPU, so media search and deduplication can stay on-premise or in a VPC.",
+      "sources": [
+        {
+          "candidate_id": "c_5b4c0f83b6",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+        },
+        {
+          "candidate_id": "c_fa47b3041b",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "At 1.2B parameters, it delivers the strongest image and video retrieval performance among open-weight multimodal models with up to 4B parameters for image and video retrieval."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "Clipstral has 1.24B parameters: a 409M vision transformer, a 50M spatio-temporal encoder for video and a 783M text encoder."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "The weights and the inference code are available on Hugging Face under the Apache 2.0 licence, together with the technical report ."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "80.2% 77.5% 74.4% 75.8% 73.8% 75.6% 75.5% Clipstral · 1.24B Qwen3-VL-Emb-2B · 2.13B"
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "Clipstral runs on a single NVIDIA H100 or H200 GPU, so it can be deployed on-premise or in your VPC"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Ai2 releases Olmicro, fully open small hybrid models",
+      "summary": "Olmicro is a suite of five base models from 275M to 2.7B parameters that combine 80% recurrent Gated DeltaNet layers with 20% full-attention layers, with context extended to 64k tokens and 1,707 intermediate checkpoints released. Olmicro 2.7B averages 56.5 on OlmoBaseEval, roughly matching SmolLM3 3B at 56.7 while using less than half the training tokens. It is the first of four releases Ai2 is making this week, and gives researchers with modest compute a fully open base for studying training dynamics and hybrid architectures.",
+      "sources": [
+        {
+          "candidate_id": "c_4bbcb537a2",
+          "url": "https://allenai.org/blog/olmicro"
+        },
+        {
+          "candidate_id": "c_120555713e",
+          "url": "https://huggingface.co/blog/allenai/olmicro"
+        },
+        {
+          "candidate_id": "c_d493e20b13",
+          "url": "https://allenai.org/blog/beyond-the-model"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/olmicro",
+          "quote": "Ai2 Share Tech Report Models Code Today we’re releasing Olmicro , a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters."
+        },
+        {
+          "url": "https://allenai.org/blog/olmicro",
+          "quote": "All Olmicro models share a hybrid architecture that combines 80% recurrent Gated DeltaNet layers with 20% full-attention layers, building on our Olmo Hybrid architecture."
+        },
+        {
+          "url": "https://allenai.org/blog/olmicro",
+          "quote": "We train all five sizes (275M, 450M, 810M, 1.4B and 2.7B parameters) with the same three-stage recipe."
+        },
+        {
+          "url": "https://allenai.org/blog/olmicro",
+          "quote": "long-context extension adds another 100 billion, which extends the context length to 64k tokens."
+        },
+        {
+          "url": "https://allenai.org/blog/olmicro",
+          "quote": "we’re releasing 1,707 intermediate checkpoints, saved every 1,000 training steps"
+        },
+        {
+          "url": "https://allenai.org/blog/olmicro",
+          "quote": "Olmicro 2.7B averages 56.5 across OlmoBaseEval’s five task clusters, roughly matching SmolLM3 3B at 56.7 while using less than half the training tokens (5.27 trillion versus 11.2 trillion)."
+        },
+        {
+          "url": "https://allenai.org/blog/beyond-the-model",
+          "quote": "This week, we're advancing our approach even further with four releases spanning different parts of the AI stack."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "训练"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Claude projects enter beta on Team and Enterprise plans",
+      "summary": "Each new project has a main chat called the coordinator, where you describe the work and Claude creates threads to carry it out; you can open any thread to direct the details. Eligible Team organizations get projects turned on by default December 9, Enterprise Owners must turn them on, and existing projects become classic projects. Teams can track multi-chat work in one place, though a project uses plan limits faster than a single chat.",
+      "sources": [
+        {
+          "candidate_id": "c_baf1cb8dc2",
+          "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+          "quote": "Now each new project has a main chat, called the coordinator, where you describe the work and Claude helps manage and guide it to completion by creating threads. You can follow progress in that chat or open any thread to direct the details."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+          "quote": "For eligible Team organizations, projects start turning on by default December 9 unless an Owner selects Keep disabled . On Enterprise, projects stay off until an Owner turns them on. A project uses plan limits faster than a single chat does."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+          "quote": "Your existing projects are now called classic projects and keep working as they do today"
+        }
+      ],
+      "tags": [
+        "产品",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "OpenAI proposes two principles for shared AI safety standards",
+      "summary": "OpenAI proposes evolving limits on how smart superintelligence becomes relative to people, with progress past each capability threshold conditioned on adequate safeguards. It says perplexity, used alongside other evaluations, is the most promising basis for capability thresholds, that the criteria for proceeding beyond the first threshold should focus on monitorability, and that it will publish its perplexity progress over time. The proposal could shape how frontier labs discuss common safety rules.",
+      "sources": [
+        {
+          "candidate_id": "c_453a7f5a85",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "quote": "We propose two principles for shaping such standards: First, there should be evolving limits on how smart superintelligence becomes relative to people."
+        },
+        {
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "quote": "We currently believe that perplexity —our closest approximation of model IQ—used alongside other evaluations offers the most promising basis for establishing shared standards based on capability thresholds."
+        },
+        {
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "quote": "we believe the criteria for proceeding beyond the first threshold should focus on monitorability."
+        },
+        {
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "quote": "We decided to publish our perplexity progress over time, despite its competitive sensitivity"
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "IBM releases Granite Docling V2 for document conversion",
+      "summary": "Granite Docling V2 comes in 2B and 500M versions under the Apache 2.0 license and converts whole pages into DocLang, an open document format. The 2B model has the highest accuracy across ten benchmarks, and the 500M model runs at 18.49 pages per second on a single GPU. Both run with Transformers, vLLM, MLX-VLM and Docling, making them a practical option for turning PDFs, tables and formulas into structured data for RAG.",
+      "sources": [
+        {
+          "candidate_id": "c_71331debda",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "candidate_id": "c_3b630e2278",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Granite Docling V2 2B : our most accurate model, with the highest accuracy across ten benchmarks and the best page layout."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Granite Docling V2 500M : close behind in accuracy at 18.49 pages per second on a single GPU."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Both models are open under the Apache 2.0 license and run with Hugging Face Transformers , vLLM for fast serving, MLX-VLM on Apple silicon, and Docling ."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Both models speak DocLang , an open format for documents"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Tencent open-sources Hy-MT3 translation models covering 102 languages",
+      "summary": "Hy-MT3 comes in 1.8B, 7B and 30B-A3B (MoE) sizes and expands coverage from 38 languages in Hy-MT2 to 102 languages. Tencent says Hy-MT3-30B-A3B, with only 3B activated parameters, achieves the best overall performance among all evaluated models in non-thinking mode, and that mistranslations fell by 43% versus Hy-MT2. Teams self-hosting multilingual translation get a dedicated alternative to general-purpose LLMs.",
+      "sources": [
+        {
+          "candidate_id": "c_44fa91f5dc",
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+          "quote": "It includes three model sizes: 1.8B, 7B, and 30B-A3B (MoE), and expands language coverage from 38 languages in Hy-MT2 to 102 languages ."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+          "quote": "on real-world scenario data, the share of samples with mistranslations is reduced by 43% , omissions or additions by 74% , and instruction-following errors by 40% . With only 3B activated parameters, Hy-MT3-30B-A3B achieves the best overall performance among all evaluated models in non-thinking mode"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "ByteDance Seed releases Seed Audio 1.5 with six-minute generation",
+      "summary": "Seed Audio 1.5 extends the maximum duration of a single generation from two minutes to six, accepts text, audio and video references, and takes up to six audio clips in a single request. Timestamp controls now cover music, sound effects and ambience as well as dialogue, and the model is available on Dreamina and other platforms. Multi-track separation makes the output easier to edit in post-production.",
+      "sources": [
+        {
+          "candidate_id": "c_37852b5ed0",
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Seed Audio 1.5 extends the maximum duration of a single generation from two minutes to six."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Timestamp controls now cover music, sound effects, and ambience as well as dialogue, giving creators finer control over longer audio productions."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Seed Audio 1.5 is now available on Dreamina and other platforms."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Creators can also supply up to six audio clips in a single request."
+        }
+      ],
+      "tags": [
+        "语音",
+        "多模态",
+        "产品"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Baidu open-sources Unlimited-SVG to redraw images as editable SVG",
+      "summary": "Unlimited-SVG, built on DeepSeek-OCR, redraws any image as a structured, editable SVG using 0.5B activated parameters, released under MIT. Its DeepEncoder compresses a 2048 × 2048 image into 1024 vision tokens to cope with SVG outputs that often exceed 10,000 tokens. Developers working on icon vectorization or design-to-code can try it.",
+      "sources": [
+        {
+          "candidate_id": "c_9e2df66e4e",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "We present Unlimited-SVG , a multimodal model that redraws any image as a structured, editable SVG using just 0.5B activated parameters."
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "Generating a complete SVG for a complex image often exceeds 10,000 tokens—a long-context regime where large models quickly become slow and prohibitive. Built on DeepSeek-OCR"
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "DeepEncoder compresses an entire 2048 × 2048 image into just 1024 vision tokens"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "图像"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "DMTP: native MTP starts each draft block, DFlash fills in the rest",
+      "summary": "DMTP is a speculative decoding framework where native MTP proposes the first token of each block and DFlash generates the rest in parallel. On Qwen3.6-27B and other models, it improves accepted length by up to 35.64% over DFlash2 on long-context workloads and serving throughput over DFlash by 17.10%-23.75%. An sglang-based implementation is available for teams tuning inference speed.",
+      "sources": [
+        {
+          "candidate_id": "c_4a26c5a5fd",
+          "url": "https://huggingface.co/papers/2611.37561"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.37561",
+          "quote": "arks on Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B, DMTP consistently outperforms DFlash and DFlash2"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37561",
+          "quote": "It improves accepted length by up to 35.64\\% over DFlash2 on long-context workloads and boosts workload-serving throughput over DFlash by 17.10\\%--23.75\\%."
+        }
+      ],
+      "tags": [
+        "论文",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "A more informed teacher can hurt on-policy distillation for RAG",
+      "summary": "The paper finds that giving the teacher gold evidence in privileged on-policy distillation does not reliably improve the student, and on HotpotQA it reduces F1 by 2.05. The authors explain the reversal through reachability, projection and compatibility. Teams using OPD to train RAG models should not assume a better-informed teacher yields better supervision.",
+      "sources": [
+        {
+          "candidate_id": "c_5d999740e4",
+          "url": "https://huggingface.co/papers/2611.36826"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "BaseRSI writes harness gains back into model weights without training",
+      "summary": "BaseRSI has a base vision-language model improve its harness, then write what the harness adds into its own weights through training-free, block-wise edits, round after round. Experiments on ten visual reasoning benchmarks show consistent gains both in distribution and on held-out benchmarks, and the code is public. It offers a way to bake prompt- and tool-level gains into a model without gradient training.",
+      "sources": [
+        {
+          "candidate_id": "c_b224b1a5c9",
+          "url": "https://huggingface.co/papers/2611.24578"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "the base model improves its harness, then writes what the harness adds into its own weights through training-free edits , round after round on its own responses."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "Experimental results on ten visual reasoning benchmarks show that BaseRSI consistently improves a base vision-language model both in distribution and on held-out benchmarks."
+        }
+      ],
+      "tags": [
+        "论文",
+        "训练",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "LongWM-Bench tests world models over 60-180 second interactions",
+      "summary": "LongWM-Bench has 300 tasks with target rollout durations of 60-180 seconds, covering sustained control and revisit memory. Evaluating 12 interactive world models shows that models with similar appearance consistency differ substantially in revisit retention, and accurate camera responses can coexist with weak physical and causal validity. It exposes failures that short-clip evaluations miss.",
+      "sources": [
+        {
+          "candidate_id": "c_a9a055038c",
+          "url": "https://huggingface.co/papers/2611.36088"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "视频"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "NVIDIA open-sources AutoFA for model failure analysis",
+      "summary": "AutoFA classifies each failed evaluation attempt against a fixed taxonomy, attributing it to the model, harness or task, and uses a coding agent to discover new failure modes as reusable Python detectors. Run on 4,110 failed attempts, it found that 11% of CharXiv's failures came from incorrect reference answers rather than model errors. Evaluation teams can use it to move from aggregate scores to concrete causes.",
+      "sources": [
+        {
+          "candidate_id": "c_735dcabb14",
+          "url": "https://huggingface.co/blog/nvidia/autofa"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/autofa",
+          "quote": "AutoFA: a new open-source toolkit for failure analysis"
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/autofa",
+          "quote": "AutoFA and a one-pass agent baseline on the same 4,110 failed attempts by Nemotron 3.5 Super VL."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/autofa",
+          "quote": "The fine-grained taxonomy also reveals flaws in the benchmark itself: 11% of CharXiv’s failures are attributable to incorrect reference answers rather than model errors."
+        }
+      ],
+      "tags": [
+        "工具",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.333 adds REVIEW.md support to /code-review",
+      "summary": "Local /code-review now follows the root REVIEW.md on the repository's default branch, Claude can stop one running agent of a workflow while the others continue, and /plugin gains a Built-in tab. Teams can encode review conventions in REVIEW.md so local reviews apply them consistently.",
+      "sources": [
+        {
+          "candidate_id": "c_e563fbd3ca",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Hugging Face publishes its Fall 2026 state of open source report",
+      "summary": "The report says open models trail the proprietary frontier by only a few months at roughly a tenth of the cost, and scientific datasets are being shared at more than four times last year's pace.",
+      "sources": [
+        {
+          "candidate_id": "c_ddeb044c2c",
+          "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+          "quote": "Open models overall now trail the proprietary frontier by only a few months at roughly a tenth of the cost."
+        },
+        {
+          "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+          "quote": "Researchers are sharing scientific datasets on the Hub at more than four times last year’s pace."
+        }
+      ],
+      "tags": [
+        "开源",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Microsoft Research: unlearned models still leak under adversarial prompts",
+      "summary": "On Llama-3.2-3B-Instruct, the unlearning methods that looked best still revealed targeted facts in 72.8% to 84.3% of adversarial attempts, close to 87.5% for a model that never tried to forget.",
+      "sources": [
+        {
+          "candidate_id": "c_290fd9d49f",
+          "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "安全",
+        "训练"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Claude Mythos 5.2 comes to AWS GovCloud for U.S. public sector cyber defense",
+      "summary": "Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5 and Sonnet 5.5 for cyber defense in AWS GovCloud (US).",
+      "sources": [
+        {
+          "candidate_id": "c_d344ef6f8c",
+          "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "安全",
+        "产品"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://cirg.org/statements/1/?dedupe"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/allenai/olmicro"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+    },
+    {
+      "via": "websearch",
+      "query": "Anthropic lattice cryptography ML-KEM quantum algorithm announcement"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-models-safety-concerns"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.37561"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.24578"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/nvidia/autofa"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/beyond-the-model"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.36826"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.36088"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
+    {
+      "via": "websearch",
+      "query": "Anthropic pause release advanced AI models November 30 2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-01T04:44:15+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
