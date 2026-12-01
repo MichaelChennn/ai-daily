@@ -1,0 +1,882 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "mode": "full",
+  "generated_at": "2026-12-01T04:47:46+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Mistral 发布开源权重多模态嵌入模型 Clipstral，把图像、视频与多语言文本映射到同一向量空间。",
+    "字节 Seed Audio 1.5 支持视频参考、多轨分离与最长六分钟音频生成。",
+    "腾讯开源 Hy-MT3 多语翻译模型，支持 102 种语言，并附带 TransRubric 自动评测套件。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Mistral 开源多模态嵌入模型 Clipstral",
+      "summary": "Mistral 发布 Mistral Multimodal Embed（aka Clipstral），一个 1.2B 参数的开源权重多模态嵌入模型，把图像、视频和任意长度多语言文本编码到同一向量空间，支持按原生分辨率处理图像与视频片段。官方称其在不超过 4B 参数的开源权重模型中图像与视频检索、分类表现最强，权重与推理代码以 Apache 2.0 许可发布在 Hugging Face。开发者可用它做跨模态搜索、分类、去重和数据集整理。",
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5b4c0f83b6",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+        },
+        {
+          "candidate_id": "c_fa47b3041b",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "Thinking Summary Mistral Multimodal Embed, aka Clipstral, is a powerful 1.2B-parameter open-weight multimodal model that unifies images, videos, and multilingual text into a shared embedding space, outperforming larger models in zero-shot image and video retrieval and classification."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "It handles native-resolution inputs and arbitrarily long text in multiple languages, while optimizing for accuracy, latency, and efficiency, with weights and code available on Hugging Face."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "Today, we're releasing Mistral Multimodal Embed, aka Clipstral, an open-weight model that embeds images, videos and multilingual text into one shared embedding space."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "At 1.2B parameters, it delivers the strongest image and video retrieval performance among open-weight multimodal models with up to 4B parameters for image and video retrieval."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "The weights and the inference code are available on Hugging Face under the Apache 2.0 licence, together with the technical report ."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "quote": "Search, classification and deduplication all reduce to a fast nearest-neighbour lookup in the shared embedding space."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "字节 Seed Audio 1.5 支持视频参考与多轨分离",
+      "summary": "字节跳动 Seed 发布 Seed Audio 1.5 音频创作模型，新增视频参考生成、可按角色或音效类型拆分的多轨分离，以及单次最长六分钟的音频生成（此前为两分钟）。时间戳控制从对话扩展到音乐、音效与环境音，视频配音支持 30+ 语言，模型已在 Dreamina 等平台上线。对做影视、广告、有声书和播客后期的开发者，这意味着音画对轨和分轨编辑可以在同一模型里完成。",
+      "tags": [
+        "模型",
+        "语音",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_37852b5ed0",
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Today, we are introducing Seed Audio 1.5, our next-generation audio creation model."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Designed for professional production, it adds support for video references, flexible multi-track separation, and up to six minutes of audio per generation."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "The model also supports video dubbing in 30+ languages."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Seed Audio 1.5 can output voices, sound effects as separate tracks, with further separation by speaker or sound category."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Seed Audio 1.5 extends the maximum duration of a single generation from two minutes to six."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Seed Audio 1.5 is now available on Dreamina and other platforms."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Seed Audio 1.5 also supports video dubbing in 30+ languages."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Seed Audio 1.5 can output voices, sound effects, and ambience as separate tracks, with further separation by character or sound type."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Generate up to six minutes of audio with precise timing control Seed Audio 1.5 supports more complex productions with up to six minutes of audio per generation and timestamp controls for all audio elements, including voices, music, sound effects, and ambience."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+          "quote": "Seed Audio 1.5 extends this capability to all audio elements, including music, sound effects, and ambience."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "腾讯开源 Hy-MT3 多语翻译模型，支持 102 种语言",
+      "summary": "腾讯开源 Hy-MT3 多语翻译模型系列，包含 1.8B、7B 和 30B-A3B（MoE）三个尺寸，语言覆盖从 Hy-MT2 的 38 种扩展到 102 种，权重以 Apache 2.0 许可发布在 Hugging Face 与 ModelScope。官方称 Hy-MT3-30B-A3B 在非思考模式下整体表现居评测模型首位，翻译错误、漏译增译和指令遵循错误相对 Hy-MT2 分别下降 43%、74% 和 40%；同时开源了基于评分标准的翻译自动评测套件 TransRubric。",
+      "tags": [
+        "模型",
+        "开源",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_44fa91f5dc",
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+          "quote": "Hy-MT3 is the third generation of the Tencent Hy multilingual translation model family."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+          "quote": "It includes three model sizes: 1.8B, 7B, and 30B-A3B (MoE), and expands language coverage from 38 languages in Hy-MT2 to 102 languages ."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+          "quote": "Compared with Hy-MT2, Hy-MT3 translates more accurately, more completely and more faithfully to user constraints : on real-world scenario data, the share of samples with mistranslations is reduced by 43% , omissions or additions by 74% , and instruction-following errors by 40% ."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+          "quote": "With only 3B activated parameters, Hy-MT3-30B-A3B achieves the best overall performance among all evaluated models in non-thinking mode , including flagship models such as Qwen3.8-Max, Kimi-K3.1-Pro and DeepSeek-V4.1-Flash, and approaches the strongest closed-source thinking models such as GPT-6.1-S"
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+          "quote": "In this release, we also open-source TransRubric , a rubric-based automatic evaluation suite for translation."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+          "quote": "2026.11.24 We open-sourced Hy-MT3-1.8B / Hy-MT3-7B / Hy-MT3-30B-A3B on HuggingFace and ModelScope, and released TransRubric on GitHub."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "IBM 发布 Granite Docling V2 文档转换模型",
+      "summary": "IBM Docling 团队发布 Granite Docling V2，包含 2B 和 500M 两个紧凑开源模型，可把整页内容一次性转换为保留位置与阅读顺序的结构化文档。两个模型均使用 DocLang 这一开放文档格式，输出可直接转成 Markdown、HTML 或 JSON 用于搜索、RAG 和 Agent；500M 模型在单 GPU 上达到 18.49 pages per second，2B 模型在十个基准上准确率最高，两个模型均以 Apache 2.0 许可开放。",
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_71331debda",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "candidate_id": "c_3b630e2278",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Today the Docling team at IBM is releasing Granite Docling V2 : two compact, open models that turn any page into a complete, structured document in a single step, with every element in its place."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Granite Docling V2 2B : our most accurate model, with the highest accuracy across ten benchmarks and the best page layout."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Granite Docling V2 500M : close behind in accuracy at 18.49 pages per second on a single GPU."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Granite Docling V2 sets the accuracy–speed frontier across ten document conversion benchmarks: the 2B model is the most accurate, and the 500M model delivers close accuracy at much higher speed."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Both models speak DocLang , an open format for documents developed by a working group founded by IBM, NVIDIA, Red Hat, ABBYY and HumanSignal under LF AI & Data."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Every heading, paragraph, table, formula and picture keeps its type, its place on the page and its position in the reading order, so nothing is flattened into plain text."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "One output converts easily into Markdown, HTML or JSON with Docling, ready for search, RAG and agents."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "quote": "Both models are open under the Apache 2.0 license and run with Hugging Face Transformers , vLLM for fast serving, MLX-VLM on Apple silicon, and Docling ."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "BaseRSI：把工具与提示的增益写回基座模型权重",
+      "summary": "香港中文大学（深圳）团队提出 BaseRSI，让基座视觉语言模型先改进自己的 harness，再用免训练（training-free）的权重编辑把 harness 带来的增益写回模型自身，整个递归过程只靠前向传播完成。方法包含 ReGap（按 transformer block 的激活差异更新低维子空间）和 ReKey（把该信号回归写入每个 block 的少数 key-value 神经元），在十个视觉推理基准上对基座模型有稳定提升，代码与编辑后的 checkpoint 均已公开。",
+      "tags": [
+        "论文",
+        "多模态",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_b224b1a5c9",
+          "url": "https://huggingface.co/papers/2611.24578"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "o Dong , Qiang Huang , Rui Qian , Yanjin Li , Zhenyu Liu , Xiao Huang , Zihao Yang , Jian Wang , Pinjia He , Xiaoying Tang Abstract BaseRSI internalizes harness improvements into a base model's weights through training-free, block-wise activation-guided edits, enabling recursive self-improvement tha"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "To address these challenges, we propose BaseRSI , a new paradigm of Recursive Harness Internalization : the base model improves its harness, then writes what the harness adds into its own weights through training-free edits , round after round on its own responses."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "To support this paradigm, we introduce ReGap , a mechanism that supervises every transformer block with the high-dimensional activation difference that the harness makes at that block alone, and updates the block's weights along this signal in a low-dimensional subspace ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "Building on this mechanism, we further propose ReKey , an algorithm that writes this signal by regression into a few key-value neurons of every block, and measures the site and strength of each edit on the model's own responses."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "Moreover, the base model fills every role of this recursion with forward passes alone, and its edits, written at different sites, compose in one checkpoint without refitting."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "Experimental results on ten visual reasoning benchmarks show that BaseRSI consistently improves a base vision-language model both in distribution and on held-out benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.24578",
+          "quote": "Our code is available at https://github.com/beita6969/ BaseRSI ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "DMTP：用原生 MTP 提议首个 token 的推测解码",
+      "summary": "论文提出 DMTP 推测解码框架：由原生 MTP 模块提议每个草稿块的第一个 token，再把 MTP 的隐藏状态注入 DFlash 并行生成其余续写，从而在保留并行起草速度的同时继承 MTP 的首 token 准确率。在 Qwen3.6-27B、Qwen3.6-35B-A3B 和 Qwen3.8-Next-120B 上，长上下文场景相对 DFlash2 的接受长度最高提升 35.64%，服务吞吐相对 DFlash 提升 17.10%–23.75%，代码已开源。",
+      "tags": [
+        "论文",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4a26c5a5fd",
+          "url": "https://huggingface.co/papers/2611.37561"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.37561",
+          "quote": "To address these limitations, we introduce DMTP , a cooperative speculative decoding framework where native MTP initiates each block and DFlash generates the remaining continuation in parallel."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37561",
+          "quote": "Specifically, MTP proposes the first token and injects its hidden state into DFlash via a lightweight residual on that token's embedding to leverage extra predictive information from MTP."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37561",
+          "quote": "Across short- and long-context benchmarks on Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B, DMTP consistently outperforms DFlash and DFlash2 while surpassing Native MTP on nearly all workloads."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37561",
+          "quote": "It improves accepted length by up to 35.64\\% over DFlash2 on long-context workloads and boosts workload-serving throughput over DFlash by 17.10\\%--23.75\\%."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37561",
+          "quote": "View arXiv page View PDF Project page GitHub 28 Add to collection Community tuidan Paper submitter about 19 hours ago Speculative decoding is an important component of LLM inference infrastructure."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EponaX：世界-动作模型上车的训练与部署方案",
+      "summary": "地平线团队提出 EponaX，面向真实车辆部署世界-动作模型：训练时预测未来外观、几何与语义以编码长时程动态，部署时只保留轨迹规划路径，并用 TrajLoop 随轨迹假设演化更新块级条件。模型用约 35K 小时真实驾驶数据训练，在 NAVSIM v1 上达到 91.9 PDMS（GRPO 后 92.5），并在四条城市场景路线约 240 km 上以 10 Hz 在车运行。",
+      "tags": [
+        "论文",
+        "多模态",
+        "硬件"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_148ee31934",
+          "url": "https://huggingface.co/papers/2611.35081"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "W e i n t r o d u c e E p o n a X , w h i c h s c a l e s w o r l d - a c t i o n m o d e l i n g b y r e t h i n k i n g h o w d r i v i n g e v i d e n c e i s r e p r e s e n t e d a n d c o n v e r t e d i n t o a c t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "P r e d i c t i n g f u t u r e a p p e a r a n c e , g e o m e t r y , a n d s e m a n t i c s d u r i n g t r a i n i n g e n c o u r a g e s t h e s h a r e d b a c k b o n e t o e n c o d e l o n g - h o r i z o n s c e n e d y n a m i c s , w h i l e d e p l o y m e n t r e t a i n s o n l y t"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "F o r a c t i o n g e n e r a t i o n , E p o n a X c o u p l e s a c o m p a c t t r a j e c t o r y l a t e n t w i t h t h e c o m p l e t e b a c k b o n e h i e r a r c h y , w h i l e T r a j L o o p u p d a t e s b l o c k - l o c a l c o n d i t i o n s a s t h e t r a j e c t o r y h y p o"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "T r a i n e d o n a p p r o x i m a t e l y 3 5 K h o u r s o f r e a l - w o r l d d r i v i n g d a t a , E p o n a X a c h i e v e s 9 1 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "9 P D M S o n N A V S I M v 1 b e f o r e G R P O a n d 9 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "8 E P D M S o n n a v t e s t a f t e r G R P O a n d a c o m b i n e d 4 8 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "E p o n a X s u s t a i n s o n b o a r d p l a n n i n g a t 1 0 H z o v e r a p p r o x i m a t e l y 2 4 0 k m a c r o s s f o u r u r b a n r o u t e s , a v e r a g i n g 3 - 5 s a f e t y - r e l a t e d d r i v e r i n t e r v e n t i o n s p e r 1 0 0 k m ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "We tested it over roughly 240 km across four urban routes, where it updated its plan 10 times per second and averaged 3–5 safety-related driver interventions per 100 km."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Maco-RL：混合任务强化学习扩展 Agent 能力",
+      "summary": "论文提出 Maco-RL 用于扩展混合任务强化学习（MixRL）：用配额制调度器协调多任务域的异步 rollout 以稳定训练并缓解 off-policy 效应，同时引入 Tri-Buffer Sampling 在不同掌握程度的样本之间分配算力。五个基准上，Qwen3.5-27B 的总分从 43.6 提升到 54.2，持续扩展任务域后达到 60.1；在同一算力下其 Pass@1 优于三个独立训练的专家模型。",
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_2fdb62cae4",
+          "url": "https://huggingface.co/papers/2611.34703"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.34703",
+          "quote": "To address these challenges, we propose Maco-RL , an approach that effectively scales MixRL ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34703",
+          "quote": "Specifically, Maco-RL employs a quota-based scheduler for asynchronous rollouts across multiple task domains, thereby stabilizing training by balancing gradient contributions and mitigating off-policy effects ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34703",
+          "quote": "Along an orthogonal axis, Maco-RL further introduces Tri-Buffer Sampling ( TBS ) to allocate compute among samples with varying levels of mastery, promoting sustained frontier exploration while preserving acquired capabilities."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34703",
+          "quote": "Experiments on five benchmarks show Maco-RL raises Qwen3.5-27B's overall score from 43.6 to 54.2 and then to 60.1 with continual expansion, reaching the frontier held by Qwen3.8-27B, which is further pushed outward by +5.7."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34703",
+          "quote": "Maco-RL also achieves a higher mean Pass@1 than three independently trained specialists at comparable compute cost."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "REE：面向科研 Agent 的开放式研究入学考试",
+      "summary": "REE（Research Entrance Exam）是一个测试 AI Agent 科研能力的基准，包含 100 道覆盖五大科学领域、23 个学科方向的开放式研究题，每题给出可运行的初始方案，Agent 有最多 12 小时迭代改进，并与同等条件下评测的专家方案按统一尺度打分。评测的四个前沿 Agent 中，Claude Opus 5.5 和 GPT-6.1 Sol 分别在 86% 和 81% 的题目上超过专家方案，且平均在前两小时内即完成超越。",
+      "tags": [
+        "论文",
+        "Agent",
+        "评测"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_98a1924282",
+          "url": "https://huggingface.co/papers/2611.34646"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.34646",
+          "quote": "W e i n t r o d u c e R E E ( R e s e a r c h E n t r a n c e E x a m ) , a b e n c h m a r k t h a t t e s t s A I a g e n t s o n s c i e n t i f i c r e s e a r c h ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34646",
+          "quote": "I t c o n s i s t s o f 1 0 0 o p e n - e n d e d r e s e a r c h p r o b l e m s s p a n n i n g f i v e b r o a d s c i e n t i f i c a r e a s a n d 2 3 d o m a i n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34646",
+          "quote": "E a c h p r o b l e m i s p o s e d a s a t a s k o f i t e r a t i v e i m p r o v e m e n t : a n a g e n t h a s u p t o 1 2 h o u r s t o i m p r o v e a w o r k i n g s t a r t e r s o l u t i o n , a n d R E E s c o r e s t h e r e s u l t o n a c o m m o n s c a l e a g a i n s t a n e s t a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34646",
+          "quote": "b l i s h e d e x p e r t s o l u t i o n e v a l u a t e d u n d e r c o m p a r a b l e c o n d i t i o n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34646",
+          "quote": "1 S o l , o u t p e r f o r m t h e e x p e r t s o l u t i o n s o n 8 6 % a n d 8 1 % o f p r o b l e m s , a c r o s s a l l f i v e s c i e n t i f i c a r e a s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34646",
+          "quote": "T h e i r r u n s a l s o s h o w h o w t h e y d o s o : b o t h a g e n t s s u r p a s s t h e e x p e r t s o l u t i o n s w i t h i n t h e f i r s t t w o h o u r s o n a v e r a g e , a n d t h e i r b e s t s o l u t i o n s m o s t l y t a i l o r o r c o m b i n e e s t a b l i s h e d m"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "LongWM-Bench：长时交互世界模型的持久性与导航评测",
+      "summary": "LongWM-Bench 是一套面向交互式世界模型的基准，包含 300 个任务，目标 rollout 时长为 60–180 秒，通过两套任务分别考察持续控制与重访记忆，评估维度覆盖视觉质量、时间一致性、重访保留、物理与因果有效性以及相机对动作的响应。评测 12 个交互式世界模型后发现，外观一致性相近的模型在重访保留上差异明显，场景演化的连贯性是普遍短板。",
+      "tags": [
+        "论文",
+        "评测",
+        "视频"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_a9a055038c",
+          "url": "https://huggingface.co/papers/2611.36088"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.36088",
+          "quote": "We introduce LongWM-Bench , a benchmark of 300 tasks with target rollout durations of 60-180 seconds."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36088",
+          "quote": "Two task suites evaluate sustained control and revisit memory through combined inputs, repeated changes in control, and six families of trajectories with delayed and repeated revisits."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36088",
+          "quote": "We combine automatic visual and motion measurements with checklists tailored to each scene to assess visual quality, temporal consistency , revisit retention , physical and causal validity , and camera responses to actions ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36088",
+          "quote": "Evaluating 12 interactive world models reveals distinct capability profiles: models with similar appearance consistency differ substantially in revisit retention , while accurate camera responses can coexist with weak physical and causal validity ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36088",
+          "quote": "Coherent scene evolution remains a common weakness in our evaluation."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Bathys：面向深度搜索的 9B 与 27B Agent",
+      "summary": "Bathys 发布 9B 和 27B 两个深度搜索 Agent，训练框架覆盖可验证问题合成、后训练与上下文压缩下的在线强化学习：数据构造把每条线索改写为需要独立检索的间接引用并保留证据链，训练管线为 SFT → KTO → CM-GSPO。采用轨迹自验证与条件重试的评测协议下，Bathys 9B 与 27B 在 BrowseComp 上分别达到 66.51% 和 80.49%，模型权重与部分 SFT、KTO 数据已开源。",
+      "tags": [
+        "论文",
+        "Agent",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_2ec17d56f1",
+          "url": "https://huggingface.co/papers/2611.32660"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.32660",
+          "quote": "To address these requirements, we present Bathys 9B and 27B deep search agents built around a training framework that spans verifiable question synthesis , post-training , and online reinforcement learning (RL) under context compression ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32660",
+          "quote": "Our high-quality data construction ensures both search depth and reliability: each clue is reformulated as an indirect reference requiring independent retrieval, and retained evidence chains enable verification that the clues jointly determine a unique answer."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32660",
+          "quote": "Curated trajectories underpin a pipeline of supervised fine-tuning ( SFT ), Kahneman-Tversky Optimization ( KTO ), and Compaction-Managed Group Sequence Policy Optimization ( CM-GSPO ): SFT provides a stable foundation for tool use over long horizons and query reformulation ; KTO uses binary feedbac"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32660",
+          "quote": "Bathys 9B and 27B attain 66.51% and 80.49% on BrowseComp , respectively, under an evaluation protocol with trajectory self-verification and conditional retries ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32660",
+          "quote": "View arXiv page View PDF Project page Add to collection Community skyblooms Paper author Paper submitter about 22 hours ago We release Bathys 9B and 27B, open deep search agents trained with verifiable multi-hop data and an SFT → KTO → CM-GSPO pipeline that ends with online RL under context compress"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32660",
+          "quote": "Model weights and part of our SFT and KTO training data are available at https://huggingface.co/Bathys ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "CameraLogBench：在无元数据下识别相机 Log 曲线",
+      "summary": "MediaStormBench 的首个子集 CameraLogBench 用专业拍摄素材测试多模态模型能否在缺少元数据时判断素材所用的 Log 曲线，这是素材入库与初始调色的基础环节。基准用去掉正确选项的探针暴露猜测，并设计渐变负片、合成同场景帧、上下文规格摘要和免训练公式基线四组对照，把语义先验与光度测量区分开来；11 个模型的真实素材准确率普遍只比始终猜同一个曲线高出一点。",
+      "tags": [
+        "论文",
+        "评测",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_60abcb7e73",
+          "url": "https://huggingface.co/papers/2611.32172"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.32172",
+          "quote": "W e r e l e a s e i t s f i r s t s u b s e t , M e d i a S t o r m B e n c h - C a m e r a L o g ( C a m e r a L o g B e n c h ) , o n a c o m m o n f o u n d a t i o n a l t a s k i n f o o t a g e i n g e s t a n d i n i t i a l c o l o r g r a d i n g : i d e n t i f y i n g t h e L o g c u r v"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32172",
+          "quote": "e o f a c l i p w i t h o u t m e t a d a t a ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32172",
+          "quote": "C a m e r a L o g B e n c h i s b u i l t o n p r o f e s s i o n a l l y s h o t f o o t a g e a n d t e s t s w h e t h e r m u l t i m o d a l m o d e l s c a n i d e n t i f y t h e c u r v e , w i t h a p r o b e t h a t r e m o v e s t h e c o r r e c t o p t i o n t o e x p o s e g u e s s i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32172",
+          "quote": "B e c a u s e e v e r y c a n d i d a t e c u r v e i s s t r i c t l y d e f i n e d b y a p u b l i s h e d v e n d o r f o r m u l a , w e d e r i v e f o u r c o n t r o l s f r o m o n e i m p l e m e n t a t i o n o f t h e s e f o r m u l a s : g r a d e d n e g a t i v e s , s y n t h e t i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32172",
+          "quote": "A c r o s s 1 1 m o d e l s , r e a l - f o o t a g e a c c u r a c y b a r e l y e x c e e d s a l w a y s g u e s s i n g t h e m o s t f r e q u e n t c u r v e ; w h e n t h e c o r r e c t o p t i o n i s r e m o v e d , m o d e l s a l m o s t n e v e r a b s t a i n , r e v e a l i n g h e a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.32172",
+          "quote": "S u p p l y i n g t h e v e n d o r s p e c i f i c a t i o n s h a r p l y i m p r o v e s r e c o g n i t i o n o n c a l i b r a t e d c h a r t s b u t h a r d l y h e l p s o n n a t u r a l i m a g e s w i t h o u t a p h o t o m e t r i c r e f e r e n c e , e x p o s i n g a g a p b e t w e"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "MeshAxiom：为 Agent 设计的低多边形 3D 生成栈",
+      "summary": "MeshAxiom 是一套面向 Agent 构建可编程世界的 3D 基础栈，其几何后端 MeshAxiom-Base 从单张图像和目标面数直接生成顶点与三角面，训练数据为 600,000 个面数低于 20,000 的真实 Unreal Engine 资产。在 500 个物体的开发集上，按 2K、4K、8K 面数请求时，其 Chamfer、Hausdorff、边距距离与 ULIP 相似度均优于 TRELLIS、TRELLIS.2 和 Pixal3D 简化到 8K 面后的结果；资产库、推理代码与模型权重均已公开。",
+      "tags": [
+        "论文",
+        "3D",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_6ad5e11605",
+          "url": "https://huggingface.co/papers/2611.36484"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.36484",
+          "quote": "W e p r e s e n t M e s h A x i o m , a n a g e n t - n a t i v e 3 D f o u n d a t i o n s t a c k f o r b u i l d i n g p r o g r a m m a b l e w o r l d s f r o m e x p l i c i t l o w - p o l y g o n m e s h e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36484",
+          "quote": "I t s g e o m e t r y b a c k e n d , M e s h A x i o m - B a s e , g e n e r a t e s v e r t i c e s a n d t r i a n g l e s f r o m a s i n g l e i m a g e a n d a t a r g e t f a c e c o u n t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36484",
+          "quote": "W e t r a i n i t o n 6 0 0 , 0 0 0 r e a l - w o r l d U n r e a l E n g i n e ( U E ) a s s e t s , e a c h w i t h f e w e r t h a n 2 0 , 0 0 0 f a c e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36484",
+          "quote": "O n a d e v e l o p m e n t s e t o f 5 0 0 o b j e c t s , M e s h A x i o m - B a s e a t 2 K , 4 K a n d 8 K r e q u e s t e d f a c e s o b t a i n s l o w e r C h a m f e r , H a u s d o r f f a n d e d g e d i s t a n c e s a n d h i g h e r U L I P s i m i l a r i t y t h a n T R E L L I S ,"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36484",
+          "quote": "R e q u e s t s o f 2 K , 4 K a n d 8 K f a c e s y i e l d 1 , 9 7 8 , 4 , 1 8 8 a n d 8 , 8 3 7 f a c e s o n a v e r a g e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36484",
+          "quote": "T h e a s s e t l i b r a r y , i n f e r e n c e c o d e a n d m o d e l w e i g h t s a r e p u b l i c l y a v a i l a b l e ."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.333 增强插件与 mod API",
+      "summary": "Claude Code 发布 v2.1.333，为插件 mod 扩展了大量 API：新增流式 HTTP 与模型补全（$.http.stream、$.model.stream）、会话分支与回溯（$.session.load）、文件与存储的 compare-and-set（ifVersion）、UI 渲染与 toast 等能力。同时修复了一批实际使用中的问题，包括大文件与大 MCP 结果导致的长时间挂起、Linux 上文件频繁增删导致内存暴涨与 CPU 打满，以及后台会话因模型解析失败而报错。",
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_e563fbd3ca",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "quote": "Added lasts: \"transcript\" to $.state.set , so a mod's value comes back on resume and fork, follows a rewind and survives compaction"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "quote": "Added $.http.stream for mods to read a response body as it arrives, { base64 } request bodies on $.http.fetch , and timeoutMs (up to ten minutes) and redirect: \"manual\" on $.http.fetch"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "quote": "Added $.session.load for mods to resume, clear, branch or rewind the conversation between turns"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "quote": "Added compare-and-set for files in mods: $.fs.stat returns a version , and $.fs.write and $.fs.remove accept ifVersion"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "quote": "Added $.model.stream for mods: a model completion read piece by piece as it is written"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "quote": "Added schema and thinking to a mod's $.model.complete call, for JSON replies and extended thinking; results now name the model that answered"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "quote": "Fixed reading a larger file, large MCP results, @ mentions and /context hanging for 10 minutes or more when the token count request got no answer"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "quote": "Fixed memory growing by gigabytes and CPU staying at 100% on Linux while a build or other command creates and removes many files in the repository"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Anthropic 开源 openai-agents-python v0.26.1",
+      "summary": "openai-agents-python 发布 v0.26.1，为一组兼容性修复：工具审批与会话历史不再互相干扰，结构化输出会保留带注解的递归引用并包装非对象 RootModel 输出，流式 Chat Completions 保留具名函数选项，还修复了语音回合结束前引用、中文和日文句子未被流式输出的问题。升级无需迁移应用代码，Python 要求 3.10 或更新版本。",
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_617e90c549",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "0.26.1 (2026-11-30)"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "Keep placeholder response IDs out of continuation and compaction ( #6258 ) ( 39bf318 )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "memory: Match SQLite branch content in the copy transaction ( #6259 ) ( 080369d )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "Preserve annotated recursive references and wrap non-object RootModel outputs ( #6251 ) ( e1969b8 )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "Preserve named function choices in streamed Chat Completions ( #6256 ) ( 653fea2 )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "Stream quoted, Chinese, and Japanese sentences before the voice turn ends ( #6250 ) ( 693aa22 )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "🟢 GREEN LIGHT TO SHIP — Compatible fixes to tool approvals, session history, structured outputs and streaming."
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "No application migration required."
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+          "quote": "Python requirement of 3.10 or newer."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "微软研究：模型“遗忘”常只是被隐藏",
+      "summary": "微软研究院与 UMass Amherst 对比六种遗忘方法并做对抗攻击：在 Llama-3.2-3B-Instruct 上，攻击成功率仍达 72.8%–84.3%，接近未做遗忘的基线的 87.5%。",
+      "tags": [
+        "安全",
+        "论文",
+        "评测"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_290fd9d49f",
+          "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+          "quote": "We compared six popular unlearning methods under one unified, comprehensive evaluation framework in a controlled study."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+          "quote": "The methods that looked best at forgetting still revealed the targeted facts in 72.8% to 84.3% of adversarial attempts on Llama-3.2-3B-Instruct, close to the 87.5% rate for a model that never tried to forget at all."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+          "quote": "A model that had undergone no unlearning at all leaked at 87.5%, so the best method was only 14.7 percentage points safer than doing nothing."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+          "quote": "Across 40 targeted questions and eight attack suites, the four unlearning methods had average ASRs ranging from 72.8% to 84.3%."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI 提议用能力阈值建立共享安全标准",
+      "summary": "OpenAI 提议两条标准原则：超级智能相对人类的能力上限应随安全、对齐技术与人类能力提升而动态调整；跨过能力阈值后的进展应要求先证明有足够防护措施。",
+      "tags": [
+        "行业",
+        "安全"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_453a7f5a85",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "quote": "OpenAI November 30, 2026 Company People must remain in control of the future By Sam Altman, Greg Brockman, and OpenAI Share Our core belief is that AI should maximize human empowerment and ensure that people remain in control of the future."
+        },
+        {
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "quote": "AI developers must continue to compete commercially and nationally while also working together to establish common standards for superintelligence."
+        },
+        {
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "quote": "We propose two principles for shaping such standards: First, there should be evolving limits on how smart superintelligence becomes relative to people."
+        },
+        {
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "quote": "Second, progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.37561"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.24578"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/allenai/olmicro"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/beyond-the-model"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.35081"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.36088"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.34703"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.32172"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.32660"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.34646"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.35765"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.36484"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-01T04:47:47+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "Claude projects 在 Team 与 Enterprise 计划进入 beta",
+        "section": "brief",
+        "candidates": [
+          "c_baf1cb8dc2"
+        ],
+        "reasons": [
+          "summary longer than 120 characters"
+        ]
+      },
+      {
+        "title": "Claude Mythos 5.2 进入 AWS GovCloud (US)",
+        "section": "brief",
+        "candidates": [
+          "c_d344ef6f8c"
+        ],
+        "reasons": [
+          "summary longer than 120 characters"
+        ]
+      }
+    ],
+    "warnings": [
+      "8 paper items (target 2-4)"
+    ]
+  }
+}
