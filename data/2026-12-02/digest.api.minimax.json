@@ -1,0 +1,1296 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "mode": "full",
+  "generated_at": "2026-12-02T04:48:14+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Mistral 发布 Voxtral Transcribe 3 语音识别系列，支持 53 种语言并扩展到实时转写。",
+    "Transformers v5.25.0 让 kernels 成为默认依赖，并把 kernels 默认启用。",
+    "腾讯 Youtu-VL 2.0 用原生多模态 MoE 架构预训练 32B-A4B 模型，支持 256K 上下文。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Mistral 发布 Voxtral Transcribe 3，支持 53 种语言",
+      "summary": "Mistral 介绍了 Voxtral Transcribe 3 与 Voxtral Transcribe Realtime 3 的架构与训练方法：前者由双向音频编码器、MLP adapter 和语言模型解码器组成并端到端训练，后者使用因果音频编码器并通过 Ada-RMS Norm 接收转写延迟信号。语言支持扩展到 53 种，Mini 版本基于 Ministral 3B，可处理最长 60 分钟音频，价格为 $0.003/min；两个版本都支持 context-biasing，便于在生产环境接入领域专有名词。",
+      "tags": [
+        "语音",
+        "模型"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_697b9ba50c",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Research Voxtral Transcribe 3: Under the hood."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Thinking Summary In this blog post, we cover the architecture and training methods behind Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3, a family of speech recognition models that achieve state-of-the-art transcription and diarization scores."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "We present our evaluation methodology for multilingual transcription in over 50 languages, including details on our multilingual normalizer which we open-source to the community."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "The supported list of languages is expanded to 53, including 22 official EU languages and many low-resource Asian and Indic languages The Small version is built on Mistral Small 4 and achieves state-of-the-art results across both transcription and diarization."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "The Mini variant is built on Ministral 3B , enabling fast and accurate transcriptions on audios up to 60 minutes at a price of $0.003/min."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Both models support context-biasing, enabling them to be used in production settings with domain-specific vocabulary."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Modeling Architecture The architecture of Voxtral Transcribe 3 follows that of Voxtral, as detailed in the Voxtral Technical Report ."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "It consists of a bi-directional audio encoder, MLP adapter, and language modeling decoder."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "The three components are trained end-to-end."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Voxtral Transcribe Realtime 3 leverages a similar architecture to Voxtral Realtime , using a causal audio encoder with modern architecture choices (SwiGLU, RMSNorm, GQA)."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "As with Voxtral Realtime, it uses an Ada-RMS Norm conditioning for the transcription delay signal."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Both family of models use language decoders initialized from a text backbone."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Mini and Small are initialized from Ministral 3B and Mistral Small 4, respectively."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Multilingual Transcription Previous versions of Voxtral supported nine and 13 languages respectively."
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "In Voxtral Transcribe 3, the language set is extended to 53 languages, including 22 official EU languages and low-resource Asian and Indic languages."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Transformers v5.25.0 让 kernels 成为默认依赖",
+      "summary": "Transformers v5.25.0 把 kernels 列为基础依赖并默认启用，from_pretrained 会自动加载 Hub kernel，为 RMSNorm、RoPE 等算子带来开箱即用的性能提升。Flash Attention 现在也可以直接通过 attn_implementation=\"flash_attention_2\" 使用，未安装对应包时会自动回退到 Hub kernel；如需保留旧行为可传 use_kernels=False。",
+      "tags": [
+        "工具",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_2d199ee37c",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+          "quote": "Kernels becomes a default dependency"
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+          "quote": "Starting with this release, kernels is a base dependency of Transformers and is automatically installed with pip install transformers ."
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+          "quote": "Kernels are now enabled by default when loading models with from_pretrained , bringing out-of-the-box performance improvements to operations such as RMSNorm and RoPE, with particularly noticeable benefits for models using linear attention, such as Qwen3.5."
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+          "quote": "Another benefit is that Flash Attention is now available out of the box on supported hardware."
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+          "quote": "Simply pass attn_implementation=\"flash_attention_2\" when loading a model, and Transformers will automatically fall back to the corresponding Hub kernel if the Flash Attention package is not installed."
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+          "quote": "To restore the previous behavior, pass use_kernels=False to from_pretrained ."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "腾讯发布 Youtu-VL 2.0 原生多模态 MoE 架构",
+      "summary": "腾讯在 Youtu-VL 2.0 中提出原生多模态 Mixture-of-Experts 架构：Qwen3-VL 视觉 transformer 的特征进入同一个自回归解码器，KDA 与 gated DSA 层按 3:1 交错，并配上四路 Gated Residual 连接与模态感知的专家分配。团队在 15.2T tokens 上预训练 Youtu-VL2.0-32B-A4B-Base，每 token 激活约 4B 参数，支持 256K 上下文，并在 WeMath 与 RealWorldQA 上取得所评估五个基座模型中的最好成绩。",
+      "tags": [
+        "多模态",
+        "模型",
+        "论文"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_cf232ae2cd",
+          "url": "https://huggingface.co/papers/2611.40926"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "0 , a n a t i v e m u l t i m o d a l M i x t u r e - o f - E x p e r t s a r c h i t e c t u r e , a n d p r e - t r a i n Y o u t u - V L 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "0 - 3 2 B - A 4 B - B a s e o n t h i s d e s i g n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "V i s u a l f e a t u r e s f r o m a Q w e n 3 - V L v i s i o n t r a n s f o r m e r e n t e r a s h a r e d a u t o r e g r e s s i v e d e c o d e r t h a t i n t e r l e a v e s K D A a n d g a t e d D S A l a y e r s a t a 3 : 1 r a t i o ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "T h e b a c k b o n e p a i r s f i x e d - s i z e r e c u r r e n t s t a t e s w i t h s p a r s e l y a t t e n d e d , l a t e n t - c o m p r e s s e d k e y - v a l u e c a c h e s , a n d f o u r - s t r e a m G a t e d R e s i d u a l c o n n e c t i o n s r e g u l a t e i n f o r m a t i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "o n f l o w a c r o s s d e p t h ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "T o b a l a n c e c r o s s - m o d a l f u s i o n w i t h m o d a l i t y - s p e c i f i c s p e c i a l i z a t i o n , a s i n g l e t o k e n - l e v e l m o d a l i t y l a b e l c o o r d i n a t e s t h r e e m e c h a n i s m s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "S p e c i f i c a l l y , M M o E p a r t i t i o n s a l w a y s - a c t i v e s h a r e d e x p e r t s b y m o d a l i t y w h i l e p r e s e r v i n g a c o m m o n r o u t e d p o o l , m o d a l i t y - a w a r e Q u a n t i l e B a l a n c i n g r e g u l a t e s r o u t e d c a p a c i t y"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "u s i n g i n d e p e n d e n t t e x t a n d v i s i o n b i a s s t a t e s w i t h o u t a u x i l i a r y l o s s e s , a n d t e x t - s e l e c t i v e E n g r a m p r o v i d e s l e x i c a l N - g r a m m e m o r y w h i l e z e r o i n g l o o k u p r e s i d u a l s a t v i s u a l p o s"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "W e t r a i n t h e m o d e l o n 1 5 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "2 T t o k e n s u s i n g a m u l t i - s t a g e c u r r i c u l u m t h a t e n f o r c e s e x a c t p e r - s t e p v i s i o n - l a n g u a g e s a m p l e q u o t a s p e r d a t a - p a r a l l e l r a n k , s c a l i n g t o a 2 5 6 K c o n t e x t w i n d o w w i t h s q u a r e - r o o t"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "s a m p l e - l e n g t h r e w e i g h t i n g a n d a w a r m - u p t r a n s i t i o n t o s p a r s e D S A ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "We introduce a native multimodal mixture-of-experts architecture in which visual features and text tokens interact in the same decoder from the start of pretraining."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "Both modalities draw on a common pool of experts, while each also has a dedicated expert branch."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "The model balances expert usage separately for vision and text, and gives text tokens access to a memory of short token sequences."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "We trained the first model in this family, Youtu-VL2.0-32B-A4B-Base, on 15.2 trillion tokens."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "It activates approximately 4 billion parameters per token and supports a 256K-token context window."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40926",
+          "quote": "In a common three-shot evaluation, the model scored 50.00 on WeMath for visual mathematical reasoning and 79.61 on RealWorldQA for real-world visual question answering, ranking first among the five base models evaluated on both benchmarks."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "AllenAI 开源 DR Tulu 2 深度研究智能体与 DR-Anything",
+      "summary": "DR Tulu 2 是一个 4B 参数、无需蒸馏的开放深度研究智能体，配套的 DR-Anything 框架用于自动构建模拟搜索环境；权重、方法、训练基础设施和模拟环境一并开放。DR-Anything 把搜索放到本地进行，实验中搜索 API 成本从 $4,548 降到 $17.52，rollout 等待时间从平均 186 秒降到 0.8 秒；DR-Tulu2-4B 相比带页面摘要器的最强开放基线 Tongyi DeepResearch 在十个基准上平均高 9.7 分。",
+      "tags": [
+        "Agent",
+        "开源",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5e8e8184e3",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2"
+        },
+        {
+          "candidate_id": "c_846b5fc88f",
+          "url": "https://allenai.org/blog/dr-tulu2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "Today we’re releasing DR Tulu 2 , a state-of-the-art truly open deep research (DR) agent, and DR-Anything, the framework we developed to automatically build and scale its simulated training environments."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "With just 4B parameters without any distillation, DR-Tulu2-4B – our model – sets a new state of the art among open DR agents on 9 of 10 challenging benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "We wanted to bring that approach to deep research, so we developed DR-Anything, which lets researchers automatically generate diverse search tasks and simulated search environments they fully own."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "Starting with a document collection and a small set of seed questions, DR-Anything builds a local search environment complete with training questions and grading criteria."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "By moving search offline during training, the framework makes it practical to train agents on more demanding research tasks without incurring costs for web search."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "DR-Tulu2-4B outperforms the strongest open DR baseline, Tongyi DeepResearch with a page summarizer, by 9.7 points on average across ten benchmarks spanning general web, financial, and scientific research."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "We’re releasing the DR Tulu 2 model weights, methodology, DR-Anything training infrastructure, and simulated environments so researchers and developers can reproduce our training, examine the data, and build environments of their own."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "DR-Anything instead collects target web pages ahead of time and serves them locally during training, eliminating recurring search API fees and exposure to third-party rate limits and outages."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "In our experiments, search API costs were $17.52 in simulation compared with $4,548 on the live web, and rollouts waited an average of 0.8 seconds on search rather than 186 seconds, making long-horizon RL feasible."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "quote": "While prior open DR agents train with context windows of 16,000 to 64,000 tokens and, in some cases, as few as 10 tool calls per attempt, we trained DR-Tulu2-4B with a 128,000-token context window and up to 150 tool calls per attempt."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "LoopTitan：参数复用对 MoE 增益有限",
+      "summary": "上海人工智能实验室等机构的 LoopTitan 研究指出，looped MoE 的参数复用（parameter revisit）本身几乎不带来收益：在参数、FLOPs 与 KV cache 匹配的条件下，不复用的对照模型保留了全部增益，收益主要来自网络形状与残差缩放，而残差缩放的作用等价于对被复用层施加更小的学习率。作者据此提出 LoopTitan-Base 作为更强的标准 MoE 基线，并开源 LoopTitan 与 17 个预训练模型。",
+      "tags": [
+        "论文",
+        "训练",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_661aa95770",
+          "url": "https://huggingface.co/papers/2611.34821"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Published on Nov 25 · Submitted by Zichen Tian on Dec 1 #2 Paper of the day · Shanghai AI Laboratory Upvote 98 +90 Authors: Zichen Tian , Yudong Lu , Xuansheng Wu , Na Zou , Xia Hu , Guanchu Wang , Qianru Sun Abstract Parameter revisit in looped Mixture-of-Experts provides little intrinsic benefit;"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "observed gains stem mainly from network shape, residual scaling/optimizer effects, and added compute, motivating LoopTitan-Base as a stronger standard MoE baseline."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash Looped Mixture-of-Experts ( MoE ) architectures revisit layer parameters across depths."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "This design increases effective depth without adding parameters."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "A non-revisit control retains all the gain."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Most comes from network shape , and the rest from residual scale ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "We prove this scale acts as a lower learning rate on revisited layers."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "This helps under AdamW 's uneven layer step sizes , but disappears under Muon , which keeps them nearly equal."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Overall, gains come from network shape , the optimizer and added compute, which a standard MoE can adopt."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Accordingly, we propose LoopTitan-Base as a stronger MoE baseline."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Under Muon , it matches the strongest looped recipe without revisit or residual scale ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control)."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Google DeepMind 发布开放模型 CellGemma",
+      "summary": "Google DeepMind 发布 CellGemma，一个预测细胞对候选治疗反应的开放基础模型，构建在 Gemma 4 E4B 架构上，训练数据覆盖 564 million 个以上细胞状态，可预测小分子药物、细胞因子、CRISPR 基因扰动和真实治疗的反应。它为每个基因提供近 20,000 个专属 token，并只输出相对平均响应上调或下调的基因列表；在 32 项基准评估中只有它全面超过群体平均。模型以 Apache 2.0 许可发布，可在 Hugging Face、Google Colab 和 Google AI Studio 使用。",
+      "tags": [
+        "模型",
+        "开源",
+        "论文"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_854f585f23",
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "Today, we are introducing CellGemma, Google DeepMind's next-generation open foundation model for predicting cellular responses to candidate treatments."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "By modeling how human cells react to medicines, CellGemma helps researchers screen thousands of drugs and gene targets virtually and prioritize the most promising treatment strategies."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "Built on the Gemma 4 E4B architecture, it doesn't require expensive cloud computing clusters for heavy workloads."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "Instead, CellGemma’s small footprint means biological scientists around the world can run large-scale virtual screens quickly, privately and affordably, directly on a single modern workstation GPU."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "Trained on more than 564 million cell states, CellGemma predicts how cells react across four major types of biological interventions: Chemical medicines (small-molecule drugs) Immune signaling proteins (cytokines) CRISPR genetic perturbations Real-world treatments (from patient tumor datasets) It ca"
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "To achieve this, we made three key design choices in how the model processes cells and treatments: A built-in vocabulary of whole genes: Standard language models split unfamiliar gene names into smaller pieces called tokens."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "Instead, we gave CellGemma nearly 20,000 dedicated tokens so each human gene is treated as a single whole unit."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "Instead, CellGemma generates a compact list of only the genes that shift upward or downward relative to the expected average response, capturing how specific cells resist treatment or activate backup survival pathways."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "This makes CellGemma the only model in our study to beat the population average across all 32 benchmark evaluations measuring how accurately a model predicts changes in gene activity."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "Getting started with CellGemma By releasing CellGemma under an open Apache 2.0 license, we want to put these tools directly into the hands of the scientific community."
+        },
+        {
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "quote": "lab bench, in oncology and beyond: Read the full scientific preprint: \" Predicting Transcriptional Responses to Diverse Perturbations with CellGemma \" Try CellGemma: Available on Hugging Face , Google Colab , and Google AI Studio ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Skill-Venus：面向 Agent 的技能搜索框架",
+      "summary": "inclusionAI 提出 Skill-Venus，把技能搜索本身封装成一个 meta-skill，让 Agent 在执行过程中根据当前步骤自主生成查询、检视候选技能、加载合适技能并继续搜索。团队用合成流程产出近 100K 个可执行任务、抽取 156K 个 query–skill 对来训练检索器，配套开源 0.6B 模型权重与 CLI；在三个 Agent 上相比 Qwen3-Embedding-0.6B，任务分数平均提升 6.3%，技能搜索调用减少 26.4%。",
+      "tags": [
+        "Agent",
+        "论文",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_00a40f1005",
+          "url": "https://huggingface.co/papers/2611.38132"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "Changshuo Zhang , Keping Bi , Changhua Meng , Weiqiang Wang Abstract Skill-Venus enables LLM agents to autonomously search for and load skills during task execution, using synthesized trajectories and a masked contrastive objective to improve end-to-end task scores while reducing skill search calls."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "To address this limitation, we introduce Skill-Venus, an agent-oriented skill search framework that enables a new paradigm of on-demand skill acquisition through a skill-search meta-skill ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "Agents use the meta-skill to autonomously formulate queries for the current step, inspect candidate skills, load suitable ones, and search again as new needs arise."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "To obtain these data, we develop a skill-grounded synthesis pipeline that produces nearly 100K executable tasks and collect trajectories from agents performing them."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "From these trajectories, we extract search queries and derive supervision based on skill relevance , adoption, and utility to train our skill search er with a masked contrastive objective ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "Notably, across three agent models , Skill-Venus improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%, demonstrating the value of skill search aligned with agents' evolving capability needs."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "We synthesized nearly 100K executable tasks from existing skills and traced how agents solved them."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "From those runs, we extracted 156K query–skill pairs, each linking an agent’s search to a skill it used to move the task forward."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "Across three agents, switching from Qwen3-Embedding-0.6B to our 0.6B retriever led to 6.3% higher task scores with 26.4% fewer skill searches on average."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "🧩 Skill-search meta-skill + CLI · 0.6B model weights"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38132",
+          "quote": "🗂️ 964,775 skills + prebuilt search indexes · 70K training queries"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "AgentDoG2：长程 Agent 任务的风险对齐框架",
+      "summary": "上海 AI Laboratory 提出 AgentDoG2，用于刻画、评估和缓解长程 Agent 执行中涌现的隐蔽安全风险，并配套更新了安全分类体系 ATBench-Pro 与新的 ManipulationArena 基准及目标操纵攻击方法。团队训练了 0.8B、2B、4B、8B、9B 多个规格的 AgentDoG2、AgentDoG-Jev 与 AgentDoG-Step，用于轨迹级与步骤级安全评估，相比闭源模型（如 GPT-6.1-Sol）表现更好且相对 AgentDoG1.5 有近 100x 加速，全部模型与数据集开放。",
+      "tags": [
+        "安全",
+        "Agent",
+        "论文"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_3804c28249",
+          "url": "https://huggingface.co/papers/2611.41434"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "Papers arxiv:2611.41434 Copy markdown AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks Published on Nov 30 · Submitted by Dongrui Liu on Dec 1 · Shanghai AI Laboratory Upvote 59 +51 Authors: Dongrui Liu , Qingyu Liu , Tianyi Zhou , Donghang Duan , Yilian Shi"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "I n t h i s w o r k , w e p r o p o s e a n e f f i c i e n t f r a m e w o r k f o r c h a r a c t e r i z i n g , e v a l u a t i n g , a n d m i t i g a t i n g t h e s e r i s k s i n l o n g - h o r i z o n a g e n t t a s k s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "S p e c i f i c a l l y , w e u p d a t e t h e a g e n t i c s a f e t y t a x o n o m y t o a c c o m m o d a t e e m e r g e n t r i s k s f r o m l o n g - h o r i z o n e x e c u t i o n s c e n a r i o s w i t h A T B e n c h - P r o ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "W e f u r t h e r d e v e l o p M a n i p u l a t i o n A r e n a a n d i n t r o d u c e g o a l m a n i p u l a t i o n a t t a c k m e t h o d s , w h i c h f r e q u e n t l y o c c u r i n l o n g - h o r i z o n a g e n t t a s k s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "T o i d e n t i f y t h e s e r i s k s m o r e e f f i c i e n t l y , w e t r a i n A g e n t D o G 2 , A g e n t D o G - J e v , a n d A g e n t D o G - S t e p ( 0 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "8 B , 2 B , 4 B , 8 B , a n d 9 B p a r a m e t e r s ) f o r t r a j e c t o r y - a n d s t e p - l e v e l s a f e t y e v a l u a t i o n , o u t p e r f o r m i n g c l o s e d - s o u r c e m o d e l s ( e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "1 - S o l ) w i t h a l m o s t 1 0 0 x s p e e d u p c o m p a r e d t o A g e n t D o G 1 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "F i n a l l y , w e e x p l o r e a p r e l i m i n a r y s a f e a g e n t i c r e c u r s i v e s e l f - i m p r o v e m e n t m e t h o d w i t h A g e n t D o G f o r a u t o - a l i g n m e n t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41434",
+          "quote": "A l l m o d e l s a n d d a t a s e t s a r e o p e n l y r e l e a s e d ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Mundo：用可编辑场景程序做可控世界模拟",
+      "summary": "Mundo 提出一种可自定义的世界模型，把场景中的物体及其物理属性表示为可编辑、可执行的场景程序，由视觉-语言 Agent 从上下文视角恢复物体布局，并通过自动视觉校验与数值拟合持续精化。执行该程序可以在给定动作、力与物理设置下计算运动与接触，结果状态渲染为代理帧来引导视频模型；作者称其在 3D proxy 重建与相机可控视频生成上优于已有方法。",
+      "tags": [
+        "论文",
+        "多模态",
+        "视频"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_23c15b3dd4",
+          "url": "https://huggingface.co/papers/2611.37932"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.37932",
+          "quote": ", Fei Wang , Zhi Hou , Xiaogang Wang , Xingang Pan , Chen Change Loy Abstract Mundo is a customizable world model that uses editable scene programs to separate object layout and physical properties from appearance, enabling controllable physical simulation and video generation that improves 3D proxy"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37932",
+          "quote": "reconstruction and camera-controlled video generation."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37932",
+          "quote": "We present Mundo, a customizable world model that represents objects and their physical properties in an editable, executable scene program ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37932",
+          "quote": "Given context views of a scene, a vision-language agent recovers the object layout and refines it through automatic visual verification and numerical fitting ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37932",
+          "quote": "The program separates spatial layout and physical properties from appearance, allowing a coarse geometric proxy to support interaction while the images retain scene detail."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37932",
+          "quote": "Executing the program computes motion and contact under specified actions, forces, and physical settings."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37932",
+          "quote": "The resulting states are rendered as proxy frames that guide a video model, with the context views providing appearance references ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37932",
+          "quote": "Mundo supports spatial exploration and controllable physical simulation , while outperforming existing methods in 3D proxy reconstruction and camera-controlled video generation ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PAN 2：概念与感知联合建模的世界模型",
+      "summary": "Institute of Foundation Models 发布开源世界模型 PAN 2，在 generative latent prediction 架构中把预训练 LLM 预测的结构化概念状态与从头预训练的 latent diffusion model 预测的感知状态结合起来。PAN 2 在 6D-PI 上取得 84.5% 的分数，完整计划完成率为 34.0%、步骤完成率为 75.1%；去掉 LLM 概念推理或 LDM 感知推理中的一方，完整计划完成率会掉到 0%，模型权重、训练与推理代码均已公开。",
+      "tags": [
+        "论文",
+        "开源",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_2d29a21a5c",
+          "url": "https://huggingface.co/papers/2611.38268"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "Yi Gu , Matt Gwilliam , Guangyi Liu , Hongyi Xu , Zhiyang Xu , Ben Caffee , Xin Gao , Yingqing Guo , Ligong Han , Guowei He , Yiyan Hu , Mingjia Huo , Jeff Lai , Xuezhi Liang , Tingting Liao , William Lin , Zihan Liu , Kartik Patwari + 9 authors Abstract PAN 2 integrates a pretrained large language"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "model for conceptual state prediction and a latent diffusion model for perceptual state prediction within a generative latent prediction architecture to simulate physical outcomes, achieving high 6D-PI and full-plan completion."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "We build PAN 2, an open-source world model for these requirements, by combining a pretrained large language model (LLM) , which predicts the next conceptual state as a structured, time-grounded description , with a latent diffusion model (LDM) we pretrain from scratch on large-scale visual data to p"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "redict the corresponding perceptual state, within a generative latent prediction (GLP) architecture."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "We examine six dimensions of physical intelligence ( 6D-PI ) that faithful simulation requires, from physical consistency to viewpoint invariance , and the simulation of multi-step plans, checking every step."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "PAN 2 scores 84.5% on 6D-PI , exceeding or competitive with leading open-weight and proprietary baselines, and achieves the highest full-plan completion (34.0%, with 75.1% step completion )."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "Both LLM-based conceptual and LDM-based perceptual reasoning prove essential: without either, full-plan completion drops to 0% and step completion collapses."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "PAN 2 is an open source model: its model weights, training, and inference code are all publicly available."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "Training Code : https://github.com/ifm-ai/PAN2"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38268",
+          "quote": "Inference Code : Diffusers , vLLM-Omni , FastVideo"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EmbodiedExploreGym：3D 环境中的具身任务评测",
+      "summary": "NJU-LINK Lab 发布 EmbodiedExploreGym，一个构建在 UnrealZoo 之上的可配置 3D 交互环境，提供第一人称观测和统一的工具接口以处理空间计算与路径执行，让评测聚焦于任务规划。其配套基准 EmbodiedExploreBench 包含 307 个验证过的任务，覆盖 12 种任务类型与 11 个室内外场景；对 12 个 MLLM 的评测中，最强的 Gemini-4-Argon 完成了 67.43% 的任务，实验显示长期记忆是区分模型表现的关键因素。",
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_466973a045",
+          "url": "https://huggingface.co/papers/2611.36464"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.36464",
+          "quote": "Papers arxiv:2611.36464 Copy markdown EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory Published on Nov 26 · Submitted by Jiaheng Liu on Dec 1 #3 Paper of the day · NJU-LINK Lab Upvote 83 +75 Authors: Yiyan Ji , Ziteng Feng , Jiayi Tian , Qianqian Xie , wang"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36464",
+          "quote": "jingbo , Jiaming Wang , Hang Zhang , Fei Wang , Yuting Xu , Tianlin Zhang , Xu Hu , Xiuxian Li , Wei Zhang , Mingyang Yin , Jia Lu , Junran Peng , Zhaoxiang Zhang , Mu Xu , Jiaheng Liu Abstract A configurable 3D benchmark evaluates multimodal large language models as embodied planners across 307 ex"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36464",
+          "quote": "ploration and decision tasks, showing that long-term memory and cross-stage coordination drive success."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36464",
+          "quote": "We introduce EmbodiedExploreGym, a configurable 3D interactive environment built on UnrealZoo for constructing and evaluating embodied tasks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36464",
+          "quote": "The Gym provides first-person observations and a unified tool interface that handles spatial computation and path execution, so evaluation can focus on task planning ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36464",
+          "quote": "Within this environment, we construct EmbodiedExploreBench, comprising 307 validated tasks covering 12 task types in 11 indoor and outdoor scenes."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36464",
+          "quote": "Evaluation of 12 MLLMs on this benchmark measures sustained task execution, with the strongest model, Gemini-4-Argon, completing 67.43% of tasks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36464",
+          "quote": "Long-term memory distinguishes model performance, and the rankings by subtask completion and overall task success reveal the importance of coordinating execution across task stages."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "MarrBench：多模态 Agent 的视觉能力评测",
+      "summary": "MarrBench 面向通用多模态 Agent 提出经典视觉任务，并采用一条规则：图像只能进入模型视觉编码器，最终的结果图必须由 Agent 自己写的程序绘制、在没有图像的情况下重新执行并与隐藏真值比对。基准包含 54 个任务、8 个任务族，从边缘检测到科学图像结构提取；十个高投入多模态模型中 Gemini 4 Argon 以 65.2/100 领先，Claude Opus 5.5 与 GPT-6.1 Sol 为 60.2。",
+      "tags": [
+        "论文",
+        "多模态",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_cbf58a56e2",
+          "url": "https://huggingface.co/papers/2611.38006"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "Papers arxiv:2611.38006 Copy markdown MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "W e i n t r o d u c e M a r r B e n c h , w h i c h p o s e s c l a s s i c v i s i o n t a s k s t o g e n e r a l i s t a g e n t s u n d e r o n e r u l e : t h e i m a g e r e a c h e s o n l y t h e m o d e l ' s v i s i o n e n c o d e r , a n d t h e r e s u l t m a p m u s t b e d r a w n b"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "y a p r o g r a m t h e a g e n t w r i t e s , r e - e x e c u t e d w i t h o u t i m a g e s a n d s c o r e d a g a i n s t h i d d e n g r o u n d t r u t h ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "T h e s u i t e c o m p r i s e s 5 4 t a s k s i n e i g h t f a m i l i e s : d e t e c t i n g e d g e s a n d r e s t o r i n g s t r o k e s ; g r o u p i n g p i x e l s i n t o p a r t s a n d i n s t a n c e s ; s e p a r a t i n g s u r f a c e s , r e f l e c t a n c e , a n d i l l u m i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "E a c h t a s k i s s c o r e d b y t w o t o f i v e c h e c k p o i n t s w i t h f i x e d t a s k - s p e c i f i c w e i g h t s t h a t p r i o r i t i z e t h e d e f i n i n g p i x e l g e o m e t r y o f d e n s e o u t p u t s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "A c r o s s t e n h i g h - e f f o r t m u l t i m o d a l m o d e l s , G e m i n i 4 A r g o n l e a d s w i t h 6 5 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "2 / 1 0 0 , f o l l o w e d b y C l a u d e O p u s 5 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "5 a n d G P T - 6 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "1 S o l a t 6 0 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "E v e r y m o d e l e a r n s 1 4 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38006",
+          "quote": "4 p o i n t s m o r e c o a r s e - t h a n p i x e l - l e v e l c r e d i t w i t h i n t h e s a m e t a s k s , s o r e c o g n i t i o n r e m a i n s s u b s t a n t i a l l y e a s i e r t h a n p i x e l d e l i n e a t i o n ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "MeT：Transformer 的原生可扩展视觉记忆",
+      "summary": "HUST Vision Lab 提出 Memory Transformer（MeT），用分层递归记忆让视觉 Transformer 可以独立于骨干宽度和深度扩展记忆容量，保留状态在输入序列变长时仍然有界。实验覆盖三个模型规模与 15 种记忆容量配置，记忆加宽时单帧延迟变化不超过 0.03 ms；MeT-Large 相比同规模 ViT 在 THUMOS14 与 SSv2 上分别提升 6.69 mAP 与 26.91 Top-1 准确率，并比 TRecViT-Large 少用 92.7% 的持久状态。",
+      "tags": [
+        "论文",
+        "多模态",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_63950c0ab5",
+          "url": "https://huggingface.co/papers/2611.37432"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "Papers arxiv:2611.37432 Copy markdown Native Scalable Memory Models with Transformers Published on Nov 27 · Submitted by Ziyang Xu on Dec 1 · HUST Vision Lab Upvote 41 +33 Authors: Ziyang Xu , Lucia Cascone , Aniello Castiglione , Michele Nappi , Wenyu Liu , Xinggang Wang Abstract A hierarchical rec"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "urrent memory mechanism enables vision Transformers to scale memory capacity independently, improving video recognition accuracy with compact persistent state and minimal latency overhead."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash We introduce Memory Transformer (MeT) , a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "Its hierarchical memory maintains recurrent states updated from spatial features and returned through residual readouts , making persistent context an intrinsic part of the representation hierarchy ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "A separate hidden-state width controls memory capacity independently of backbone width and depth , while the retained state remains bounded as the input sequence grows."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "MeT reveals two complementary scaling trends : increasing memory capacity consistently improves accuracy at a fixed spatial backbone , and larger models deliver further gains at matched memory widths ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "Studies spanning three model sizes and fifteen capacity configurations demonstrate these gains with compact states and low computational overhead relative to same-size ViTs ; per-frame latency remains nearly unchanged during memory scaling ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "On THUMOS14 and SSv2 , MeT-Large outperforms state-of-the-art methods in accuracy, improving mAP and Top-1 accuracy over same-size ViTs by 6.69 and 26.91, respectively, with comparable parameter counts , GFLOPs , and GPU peak ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "Compared with TRecViT-Large , MeT-Large uses 92.7% less persistent state and provides approximately 3.0times faster causal framewise inference ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "Within each model size, widening memory changes THUMOS14 latency by at most 0.03 ms per frame ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.37432",
+          "quote": "With the same spatial backbone and ImageNet-1K initialization, MeT-Large outperforms ViT-Large by 6.69 mAP on THUMOS14 and 26.91 Top-1 accuracy on SSv2."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "AAAWorld：以玩家体验评估 AI 生成游戏",
+      "summary": "National University of Singapore 提出 AAAWorld，一个以人类评估为基础的游戏生成基准，包含 15 个主要与 42 个次要类型的 1,001 款游戏，用 play-before-judge 协议把同步游戏录像与输入配上人工评分，衡量相对参考游戏的 Reference Attainment。主实验中认证标注者对 979 个可玩版本给出 11,794 次合格评估，覆盖 8 个模型与 5 种 harness；结果还显示玩家反馈在可玩性与整体体验上都优于依赖自动报告的 Reward-driven Self-Improvement。",
+      "tags": [
+        "论文",
+        "代码",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_d47c951716",
+          "url": "https://huggingface.co/papers/2611.38800"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "Papers arxiv:2611.38800 Copy markdown AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "ie Lao , Qinglong Cao , Zhengfeiyang Zhang , Haoyuan Chen , Bin Xu , Yingxuan Ren , Xiaoda Yang , Yuhui Xie , Jianye Pang , Siyao Wang + 29 authors Abstract A s L a r g e L a n g u a g e M o d e l s ( L L M s ) a d v a n c e i n p r o g r a m m i n g , c o m p l e x g a m e g e n e r a t i o n h a s"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "W e i n t r o d u c e A A A W o r l d , a h u m a n - g r o u n d e d b e n c h m a r k o f 1 , 0 0 1 g a m e s a c r o s s 1 5 p r i m a r y a n d 4 2 s e c o n d a r y g e n r e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "O u r p l a y - b e f o r e - j u d g e p r o t o c o l p a i r s s y n c h r o n i z e d g a m e p l a y r e c o r d i n g s a n d i n p u t s w i t h h u m a n r a t i n g s t o m e a s u r e R e f e r e n c e A t t a i n m e n t ( R A ) , t h e p e r c e n t a g e o f q u a l i t y a c h i e v e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "d r e l a t i v e t o t h e r e f e r e n c e g a m e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "I n t h e m a i n s t u d y , c e r t i f i e d a n n o t a t o r s c o n t r i b u t e d 1 1 , 7 9 4 q u a l i f i e d e v a l u a t i o n s o v e r 9 7 9 p l a y a b l e v e r s i o n s a c r o s s e i g h t m o d e l s a n d f i v e h a r n e s s e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "M u l t i - r o u n d a n a l y s i s s h o w s p l a y e r f e e d b a c k o u t p e r f o r m s R e w a r d - d r i v e n S e l f - I m p r o v e m e n t ( R S I ) g u i d e d b y A u t o r e p o r t s a c r o s s b o t h p l a y a b i l i t y b o t t l e n e c k s a n d o v e r a l l e x p e r i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "We drew on 1,001 reference games across 15 genres and collected 11,794 player ratings across 979 playable builds."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "When agents revised their games, feedback from players improved playability more than automated reports did."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Δ-OPD：按进度调整的策略蒸馏",
+      "summary": "Δ-OPD 提出一种 progress-aware 的 on-policy distillation 方法，按学生实际取得的进度来条件化教师监督，以减少长程多模态任务中的低进度续查与预算耗尽。该方法完全基于学生自己生成的轨迹，不需要额外 rollout，也不引入推理时开销；在 OmniGAIA 上，Qwen3.5-4B 的准确率从标准 OPD 的 40.8% 提升到 45.4%，预算耗尽率从 15.3% 降到 9.8%。",
+      "tags": [
+        "论文",
+        "训练",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_53f8bf0a2c",
+          "url": "https://huggingface.co/papers/2611.40952"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "Papers arxiv:2611.40952 Copy markdown Progress-Aware On-Policy Distillation for Multimodal Agents Published on Nov 30 · Submitted by bowen xu on Dec 1 · ATH-MaaS Upvote 24 +16 Authors: Meng Yang , Rongxue Li , Shurui Li , Hao Zhou , Yongliang Tao , Lulu Hu , Bin Yang , Zhao Xu , Weihua Luo , Bowen X"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "u Abstract A progress-aware on-policy distillation method conditions teacher supervision on realized answer-readiness progress to reduce low-progress continuation and budget exhaustion in long-horizon multimodal agents."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "We identify low-progress continuation , where compact agents continue searching or invoking tools without meaningfully updating their answer state."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "We present Δ-OPD , a progress-aware distillation method that conditions teacher supervision on the student's realized progress."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "We quantify progress through the magnitude of the step-wise change in answer readiness , which measures the student's support for the reference answer at its current state."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "Δ-OPD retains reverse KL for progressing interactions and applies forward KL to low-progress interactions to strengthen supervision on teacher-supported alternatives ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "The method operates entirely on student-generated trajectories , requires no additional rollouts , and introduces no inference-time overhead ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "Experiments on OmniGAIA , VideoDR , and VisualSimpleQA show improved average accuracy for both Qwen3.5-4B and Qwen3.5-2B students."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.40952",
+          "quote": "On OmniGAIA , Δ-OPD improves Qwen3.5-4B accuracy from 40.8\\% under standard OPD to 45.4\\%, while reducing the budget-exhaustion rate from 15.3\\% to 9.8\\%, a relative reduction of 35.9\\%."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Google Antigravity 新增文献数据策展与引用校验",
+      "summary": "Google DeepMind 在 Antigravity 的 Scientific Literature 插件中新增两项定制：Dataset Curator 跨 PDF、图表和补充材料抽取并合并定量与定性数据，Curated Dataset Viewer 可把每个抽取单元格跳回原文对应位置做溯源核验；Citation Checker 则对照权威数据库核对参考文献条目，并检查被引文本是否支撑文中的论断。评测在 12 个专家策展基准（1,036 篇论文）上进行，Gemini 4 Carbon 取得 0.65 F1、平均每篇约 $1.05，Neon 为 0.63 F1、约 $0.38。",
+      "tags": [
+        "工具",
+        "Agent",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4df5dccad7",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "e time advancing scientific discovery, we are introducing new Scientific Literature customizations in Antigravity , our agentic science workbench."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Our two new Literature customizations are now available as part of the Scientific Literature plugin, a suite of skills and visualizers for interacting with papers and preprints."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "The new customizations are built around strict provenance and traceability and aim to support scientists by enhancing human-agent collaboration: Dataset Curator: Extracts and combines both quantitative and qualitative data across PDFs, figures, and supplementary materials."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "It condenses weeks of manual spreadsheet curation into hours, while linking extracted data points directly to their sources in the papers for easy provenance tracking."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Citation Checker: Audits scientific papers by verifying bibliography entries against authoritative databases and checking whether the cited work's text logically supports each in-text claim."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "To support both of these and other literature-based journeys on Antigravity, we are also improving agentic capabilities to retrieve open-access PDFs, XMLs, figures, and supplements across open repositories with the Paper Finder skill."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Each subagent extracts both the normalized value and its exact verbatim string, page, and table/figure or spreadsheet cell coordinates for provenance verification."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Built-in verification deterministically checks that every curated item matches its assigned source text or figure."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "The viewer helps users validate the quality of extracted data by clicking any cell to jump straight to its highlighted bounding box in the source paper, allowing for precise confirmation and understanding of the context surrounding the data."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Performance metrics To rigorously evaluate agentic systems in reproducing expert-curated datasets without LLM auto-raters, we benchmarked models and agent harnesses across 12 manually curated benchmarks (1,036 papers) from the natural, physical, and social sciences."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Gemini 4 Carbon on Google Antigravity achieves high overall accuracy (0.65 F1) at an average cost of ~$1.05 per paper with Neon performing nearly as well for a fraction of the cost (0.63 F1, ~$0.38 per paper)."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Carbon maximizes accuracy (0.65 F1, ~$1.05 per paper) while Neon provides excellent and economical performance (0.63 F1, ~$0.38 per paper) ."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "OpenAI Agents SDK v0.26.2 修复工具审批默认值风险",
+      "summary": "openai-agents-python v0.26.2 修复了一个安全问题：工具审批默认值变化后，之前被拒绝的工具调用可能被重新执行；该问题由 Luca Franco 披露。版本还包含会话窗口清理、按调用保留工具审批决定、sandbox 技能与 Cloudflare 工作区恢复重试等修复，并向官方 Chat Completions 改用 max_completion_tokens；该版本保持与 0.26.1 公共 API 兼容。",
+      "tags": [
+        "工具",
+        "安全",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4e7948997c",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "Thanks to Luca Franco for disclosing the risk of running a previously rejected tool call after a change to the tool's approval default."
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "Original report · Python fix"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "0.26.2 (2026-12-01)"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "clean the session window when a compaction wrapper's store applies the limit ( 81d25ba )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "preserve per-call decisions when changing tool approval defaults ( f59a089 )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "sandbox: omit unmaterialized eager skills when manifest owns skills path ( #6146 ) ( 6d1e385 )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "sandbox: resend the same Cloudflare workspace archive on hydrate retry ( 8949a45 )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "use max_completion_tokens for official Chat Completions ( 4c29ee6 )"
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "0.26.2 · Patch."
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+          "quote": "Compatible with the 0.26.1 public API and released checkpoints."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "SOC：简单的全模态 token 压缩带来加速",
+      "summary": "SOC 是免训练的全模态 token 压缩框架，用自研 Triton kernel 实现并集成到 vLLM，在 35% 保留率下于 LongShOT 取得 1.66x 推理加速。",
+      "tags": [
+        "论文",
+        "多模态",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_f70572ca96",
+          "url": "https://huggingface.co/papers/2611.39519"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.39519",
+          "quote": "These observations motivate Simple Omni Compression (SOC) , a training-free framework that allocates token budgets uniformly across time, retains salient and diverse tokens within each frame, and uses attention from question tokens to refine the visual context at the middle layer."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.39519",
+          "quote": "We implement SOC with custom Triton kernels and integrate it with vLLM ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.39519",
+          "quote": "SOC also translates reduced computation into practical acceleration, achieving a 1.66x inference speedup on LongShOT with 30B-A3B model at 35% retention, while more elaborate methods can run slower than the uncompressed model ."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "FrontierVideo 评测编码 Agent 的视频制作能力",
+      "summary": "FrontierVideo 是面向专业视频制作的编码 Agent 基准，含 100 个任务；最强系统总分 60.9/100。",
+      "tags": [
+        "论文",
+        "视频",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_991864c4be",
+          "url": "https://huggingface.co/papers/2611.39988"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.39988",
+          "quote": "W e i n t r o d u c e F r o n t i e r V i d e o , a b e n c h m a r k o f 1 0 0 t a s k s a c r o s s f i v e p r o d u c t i o n c a t e g o r i e s , w i t h 2 0 i n e a c h ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.39988",
+          "quote": "E a c h t a s k r e q u i r e s a n e d i t a b l e s o u r c e p r o j e c t a n d t h e v i d e o i t r e n d e r s , a n d F r o n t i e r V i d e o g r o u n d s i t s e v a l u a t i o n i n t h e o b j e c t s t h a t t h e t a s k s p e c i f i e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.39988",
+          "quote": "T h e s t r o n g e s t s y s t e m r e a c h e s 6 0 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.39988",
+          "quote": "9 / 1 0 0 o v e r a l l , a n d n o n e e x c e e d s 2 6 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.39988",
+          "quote": "4 o n M o t i o n F u s i o n ."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Sampler Replay：把 RLVR 的目标从 trainer 换成 sampler",
+      "summary": "Sampler Replay 在 trainer 前向传播中重放 sampler 的 hidden states、logits 与 routing decisions，以更接近地估计 sampler 的真实梯度。",
+      "tags": [
+        "论文",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_8b87b402c7",
+          "url": "https://huggingface.co/papers/2611.41862"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.41862",
+          "quote": "I n t h i s p a p e r , w e r e f r a m e t h e p r o b l e m : w e a r g u e t h a t R L V R s h o u l d s t r i v e t o t r a i n t h e s a m p l e r , s i n c e i t i s t h e s a m p l e r ' s p e r f o r m a n c e a t t e s t t i m e t h a t w e u l t i m a t e l y c a r e a b o u t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41862",
+          "quote": "T h e r e f o r e , w e v i e w t h e t r a i n e r m e r e l y a s a m e c h a n i s m t o g e t a n a p p r o x i m a t i o n o f t h e s a m p l e r ' s t r u e g r a d i e n t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41862",
+          "quote": "W e p r o p o s e S a m p l e r R e p l a y , a n a l g o r i t h m t h a t r e p l a y s t h e s a m p l e r ' s h i d d e n s t a t e s , l o g i t s , a n d r o u t i n g d e c i s i o n s i n t h e t r a i n e r ' s f o r w a r d p a s s t o b e t t e r a p p r o x i m a t e t h e s a m p l e r"
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "权重空间编程：小 VLM 上有效但补不了缺失能力",
+      "summary": "权重空间编程在小模型上找到闭式权重编辑，英文 OCR 字符错误率最多降低 46%，但补不了缺失的视觉能力。",
+      "tags": [
+        "论文",
+        "多模态",
+        "安全"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_86ea5a5c39",
+          "url": "https://huggingface.co/papers/2611.39858"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.39858",
+          "quote": "Across twelve runs, the agent found real, closed-form edits : last-layer readout corrections , position-keyed rank-1 updates and hand-built gated neurons ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.39858",
+          "quote": "On the private test sets they cut character error rate by up to 46% on English OCR and 20% on Arabic handwriting."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.39858",
+          "quote": "The edits changed how the model writes, not what it reads: where the model lacked the underlying skill, as in reading Arabic handwriting, no edit supplied it."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.40926"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/allenai/dr-tulu2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.41434"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.38132"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.34821"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.39988"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.38800"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.36464"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.38006"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.37932"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.37432"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.38268"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.40952"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.39858"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.41862"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.39519"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-02T04:48:14+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "OpenAI 与 AWS 扩展合作，Cyber 模型进入 Bedrock",
+        "section": "brief",
+        "candidates": [
+          "c_67d1a06270"
+        ],
+        "reasons": [
+          "'GPT-6' does not appear in the cited material"
+        ]
+      }
+    ],
+    "warnings": [
+      "21 items, more than 18 (expected about 15)",
+      "9 paper items (target 2-4)"
+    ]
+  }
+}
