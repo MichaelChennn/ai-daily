@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-02T04:43:17+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Amazon 开放 Ergo 权重：1.1T 总参数、每 token 55B 激活，面向编码和 Agent 工作流，可免费商用。",
+    "OpenAI 与 AWS 扩大合作，Codex 可在 Amazon Bedrock 上使用，Amazon Bedrock Managed Agents for OpenAI 进入公开预览。",
+    "Hetzner 推出兼容 OpenAI 和 Anthropic 格式的推理 API，模型全部跑在自有数据中心。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Amazon 开放 Ergo 权重：1.1T 总参数、55B 激活",
+      "summary": "Amazon Frontier Model Research 发布开放权重模型 Ergo，面向软件工程和 Agent 工作流：1.1T 总参数、每 token 55B 激活、1M tokens 上下文，DeepSWE 上 74.2%、Terminal-Bench 4.0 上 46.2%。权重许可免费，允许微调、再分发和商用；Amazon Bedrock 上的价格是每百万输入 tokens $1、输出 $3。需要可自托管、可商用的大型编码模型的团队多了一个选择。",
+      "sources": [
+        {
+          "candidate_id": "c_881e3af731",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Developer Amazon Frontier Model Research (FMR) Release date December 1, 2026 License Amazon Ergo Open-Weights License"
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Parameters 1.1T total, 55B active per token Precision MXFP4 Context window 1M tokens"
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Software engineering: 74.2% on DeepSWE, 31.5% on FrontierSWE v2, 46.2% on Terminal-Bench 4.0"
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Ergo is available on Amazon Bedrock at $1 per million input tokens, $0.03 per million cached input tokens, and $3 per million output tokens"
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "The license is free of charge. You can run, fine-tune, modify, and redistribute Ergo, and build it into commercial products, as long as you follow the acceptable use policy."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "代码"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "OpenAI 与 AWS 扩大合作：Codex 上 Bedrock，Managed Agents 公测",
+      "summary": "OpenAI 在 re:Invent 期间宣布扩大与 AWS 的合作：开发者可以在 Amazon Bedrock 上使用 Astra 等前沿模型和 Codex，Amazon Bedrock Managed Agents for OpenAI 进入公开预览；OpenAI 还为关键服务行业的合格客户提供最多 $25 million 的 AWS 额度，用于 Daybreak 安全模型。已经在 AWS 上的团队可以在现有云环境里直接接入 OpenAI 模型和编码 agent。",
+      "sources": [
+        {
+          "candidate_id": "c_67d1a06270",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/openai-aws-reinvent-2026",
+          "quote": "Developers can build with Astra and our other frontier models, and use Codex on Amazon Bedrock. Amazon Bedrock Managed Agents for OpenAI is available in public preview to help teams build agents that maintain context across longer tasks."
+        },
+        {
+          "url": "https://openai.com/index/openai-aws-reinvent-2026",
+          "quote": "up to $25 million in OpenAI-funded AWS credits to eligible AWS customers in essential services industries"
+        }
+      ],
+      "tags": [
+        "产品",
+        "行业",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Hetzner 推出推理 API：自有机房，兼容 OpenAI 和 Anthropic 格式",
+      "summary": "Hetzner 上线 Inference API，提供 GLM 5.3、GLM 5.3 Flash、Kolibri 1 和嵌入模型 BGE M3，按百万 tokens 计费，接口兼容 OpenAI 和 Anthropic API 格式。模型全部跑在 Hetzner 自己的数据中心，提示词和回答不存储、也不用于训练。需要把数据留在欧洲的团队，可以把现有 OpenAI 或 Anthropic 格式的代码迁过来调用开放模型。",
+      "sources": [
+        {
+          "candidate_id": "c_64fb6481a8",
+          "url": "https://www.hetzner.com/ai/inference-api/"
+        },
+        {
+          "candidate_id": "c_64fb6481a8",
+          "url": "https://news.ycombinator.com/item?id=50712416"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/ai/inference-api/",
+          "quote": "GLM 5.3 Flash Chat, code, vision € 0.1000, excl. VAT /mio. tokens"
+        },
+        {
+          "url": "https://www.hetzner.com/ai/inference-api/",
+          "quote": "Kolibri 1 Chat, code € 0.0700, excl. VAT /mio. tokens"
+        },
+        {
+          "url": "https://www.hetzner.com/ai/inference-api/",
+          "quote": "BGE M3 Embedding € 0.0100, excl. VAT /mio. tokens"
+        },
+        {
+          "url": "https://www.hetzner.com/ai/inference-api/",
+          "quote": "Our interface is compatible with the Anthropic API."
+        },
+        {
+          "url": "https://www.hetzner.com/ai/inference-api/",
+          "quote": "Without exception, the models run in our own data centers: GDPR-compliant and ISO 27001-certified."
+        },
+        {
+          "url": "https://www.hetzner.com/ai/inference-api/",
+          "quote": "Our zero-retention policy covers prompts and responses. We do not store them and do not use them to train or improve models."
+        }
+      ],
+      "tags": [
+        "产品",
+        "推理"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Mistral 公开 Voxtral Transcribe 3 技术细节：支持 53 种语言",
+      "summary": "Mistral 发布 Voxtral Transcribe 3 的技术解读：Small 版基于 Mistral Small 4，Mini 版基于 Ministral 3B，支持的语言扩展到 53 种；在 FLEURS 上 Small 平均 WER 为 4.0%，Mini 为 4.5%。流式版本的延迟可以通过 target_streaming_delay_ms 调整，官方推荐 480ms。做多语种转写或语音 agent 的开发者可以拿它和现有 ASR 方案对比。",
+      "sources": [
+        {
+          "candidate_id": "c_697b9ba50c",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "In Voxtral Transcribe 3, the language set is extended to 53 languages, including 22 official EU languages"
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "The Small version is built on Mistral Small 4 and achieves state-of-the-art results across both transcription and diarization. The Mini variant is built on Ministral 3B"
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "Model Avg Voxtral Small Transcribe 3 4.0% Voxtral Mini Transcribe 3 4.5%"
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "The delay is configurable in the API through the argument target_streaming_delay_ms"
+        },
+        {
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "quote": "We recommend a default value of 480ms, which provides a good trade-off between accuracy and latency."
+        }
+      ],
+      "tags": [
+        "语音",
+        "模型"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ai2 开源 4B 深度研究 Agent DR Tulu 2",
+      "summary": "Ai2 从 Qwen3.5-4B 出发，直接用强化学习训练出 DR-Tulu2-4B，训练用的搜索环境由新框架 DR-Anything 在本地模拟生成。它在十个基准上平均 49.3，在 10 个基准中的 9 个上取得开源深度研究 agent 的最好成绩；模拟环境的搜索 API 成本为 $17.52，真实网络上则是 $4,548。想训练自己的研究型 agent 的团队，可以借鉴这套不依赖付费搜索 API 的训练方式。",
+      "sources": [
+        {
+          "candidate_id": "c_846b5fc88f",
+          "url": "https://allenai.org/blog/dr-tulu2"
+        },
+        {
+          "candidate_id": "c_5e8e8184e3",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/dr-tulu2",
+          "quote": "December 1, 2026 Ai2 Share Tech Report Models Code Data Today we’re releasing DR Tulu 2 , a state-of-the-art truly open deep research (DR) agent, and DR-Anything"
+        },
+        {
+          "url": "https://allenai.org/blog/dr-tulu2",
+          "quote": "Starting from Qwen3.5-4B, we trained DR-Tulu2-4B through RL on General Web, followed by Science and Finance."
+        },
+        {
+          "url": "https://allenai.org/blog/dr-tulu2",
+          "quote": "With just 4B parameters without any distillation, DR-Tulu2-4B – our model – sets a new state of the art among open DR agents on 9 of 10 challenging benchmarks."
+        },
+        {
+          "url": "https://allenai.org/blog/dr-tulu2",
+          "quote": "DR-Tulu2-4B achieves an average of 49.3, improving on the starting model by between 5.7 and 28.2 points on every benchmark."
+        },
+        {
+          "url": "https://allenai.org/blog/dr-tulu2",
+          "quote": "In our experiments, search API costs were $17.52 in simulation compared with $4,548 on the live web"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "开源",
+        "训练"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Google DeepMind 开源 CellGemma：预测细胞对治疗的反应",
+      "summary": "CellGemma 基于 Gemma 4 E4B 架构，预测细胞对小分子药物、细胞因子、CRISPR 基因扰动等干预的反应，按 Apache 2.0 许可开放。它是研究中唯一在全部 32 项基准评测上都超过群体平均值的模型，体积小到可以在单块工作站 GPU 上跑虚拟筛选。做生物计算的开发者可以直接下载权重在本地实验。",
+      "sources": [
+        {
+          "candidate_id": "c_854f585f23",
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "title": "Google Blog"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "quote": "Built on the Gemma 4 E4B architecture, it doesn’t require expensive cloud computing clusters for heavy workloads."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "quote": "directly on a single modern workstation GPU"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "quote": "CellGemma predicts how cells react across four major types of biological interventions: Chemical medicines (small-molecule drugs) Immune signaling proteins (cytokines) CRISPR genetic per"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "quote": "the only model in our study to beat the population average across all 32 benchmark evaluations"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "quote": "By releasing CellGemma under an open Apache 2.0 license"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "NL2Repo-Pro：从零写出生产级代码库，最好成绩功能接受率 61.7%",
+      "summary": "NL2Repo-Pro 包含 150 个基于真实库的任务，agent 根据规格从零写出整个库，再按功能逐个用原仓库测试验收。Claude Opus 5.5 最强，测试通过率 87.2%，但功能接受率（FAR）只有 61.7%，150 个库里只有 7 个所有功能都被接受。它说明测试通过率会高估编码 agent 的实际交付程度。",
+      "sources": [
+        {
+          "candidate_id": "c_18d36d82db",
+          "url": "https://huggingface.co/papers/2611.38050"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.38050",
+          "quote": "Claude Opus 5.5 in Claude Code leads with a FAR of 61.7, followed by GPT-6.1 Sol in Codex at 47.1"
+        }
+      ],
+      "tags": [
+        "论文",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "LoopTitan：循环 MoE 的收益主要来自网络形状，不是参数复用",
+      "summary": "论文用预算匹配的对照实验拆解循环 MoE，发现参数复用本身几乎没有带来收益，增益主要来自网络形状、残差缩放和优化器；在 Muon 下，同参数同算力的更深标准 MoE 能拿到多一次复用收益的 90.2%。作者开源 LoopTitan，发布 17 个预训练模型，482 次实验以 GitHub issue 形式公开。比较 MoE 架构改进时，先对齐参数、FLOPs 和 KV cache 预算才有意义。",
+      "sources": [
+        {
+          "candidate_id": "c_661aa95770",
+          "url": "https://huggingface.co/papers/2611.34821"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control)."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.34821",
+          "quote": "We release 12 research questions (studies) and 482 runs as public GitHub issues."
+        }
+      ],
+      "tags": [
+        "论文",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "AAAWorld：让玩家试玩来评测 AI 生成的游戏",
+      "summary": "AAAWorld 收录 1,001 款参考游戏，用玩家试玩后的人工评分衡量生成游戏达到参考作品质量的程度，共收集 11,794 条有效评价。GPT-6 Astra 在三个 OpenCode 难度档上得分最高，在 Easy 和 Medium 上超过 Opus 5.5，尽管它的自动检查分更低；多轮修改时玩家反馈也比自动报告更有效。用 agent 生成游戏或交互应用时，自动化检查不能代替真人体验。",
+      "sources": [
+        {
+          "candidate_id": "c_d47c951716",
+          "url": "https://huggingface.co/papers/2611.38800"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.38800",
+          "quote": "We drew on 1,001 reference games across 15 genres and collected 11,794 player ratings across 979 playable builds. When agents revised their games, feedback from players improved playability more than automated reports did."
+        }
+      ],
+      "tags": [
+        "论文",
+        "代码"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Google Antigravity 推出科学文献插件：数据提取和引文核查",
+      "summary": "Google DeepMind 为 Antigravity 发布 Scientific Literature 插件，包含 Dataset Curator、Citation Checker 和 Paper Finder skill。Dataset Curator 从 PDF、图表和补充材料中抽取数据，并把每个数据点链接回论文出处；Citation Checker 核对参考文献是否存在、被引文献是否支持正文中的说法。做文献综述、整理数据集的研究者可以把这些手工活交给 agent，同时保留可追溯的出处。",
+      "sources": [
+        {
+          "candidate_id": "c_4df5dccad7",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Dataset Curator: Extracts and combines both quantitative and qualitative data across PDFs, figures, and supplementary materials."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "while linking extracted data points directly to their sources in the papers for easy provenance tracking"
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "Citation Checker: Audits scientific papers by verifying bibliography entries against authoritative databases and checking whether the cited work's text logically supports each in-text claim."
+        },
+        {
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "quote": "retrieve open-access PDFs, XMLs, figures, and supplements across open repositories with the Paper Finder skill"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Requesty 统计：Claude 缓存过期重建占编码账单 23.1%",
+      "summary": "AI 网关 Requesty 分析自家 30 天编码 agent 流量：开发者暂停后缓存过期、重新写入，在 Claude 上占总账单的 23.1%，在 GPT 上为 9.3%；差别来自默认缓存时长，Claude 为 5 分钟，GPT 至少 30 分钟。他们测得最有效的办法是空闲时发送 max_tokens: 0 的保活请求，净省约 8% 到 9%。用 Claude 跑编码 agent 的团队值得查一下自己暂停之后的缓存写入开销。",
+      "sources": [
+        {
+          "candidate_id": "c_59600ede00",
+          "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+        },
+        {
+          "candidate_id": "c_59600ede00",
+          "url": "https://news.ycombinator.com/item?id=50717029"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+          "quote": "Across 30 days of coding-agent traffic (October 24 to November 22, 2026), 23.1% of the total Claude bill across Claude Code, OpenCode, Codex, Pi, and Kilo went to rebuilding prompt caches that had expired while the developer was away."
+        },
+        {
+          "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+          "quote": "On GPT models across the same tools and window, the figure was 9.3%."
+        },
+        {
+          "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+          "quote": "Default TTL 5 minutes 30 minutes (minimum)"
+        },
+        {
+          "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+          "quote": "Adaptive keep-alive pings ( max_tokens: 0 ) ~8% to 9% net"
+        }
+      ],
+      "tags": [
+        "工具",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Codex 0.173.0：hook 失败时可以阻止工具运行",
+      "summary": "Codex 0.173.0 的命令和 MCP 工具 hook 可设置 onFailure 为 block，PreToolUse 检查失败就不运行工具，并默认共享 MCP 连接。",
+      "sources": [
+        {
+          "candidate_id": "c_fbb075bc10",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Claude Code v2.1.334：/code-review 支持文件夹级 REVIEW.md",
+      "summary": "Claude Code v2.1.334 让 /code-review 遵循改动所在目录上层的 REVIEW.md，并在模型超过 25 个时给 /model 加上搜索框。",
+      "sources": [
+        {
+          "candidate_id": "c_f7c3c739c2",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "openai-agents-python v0.26.2 修复工具审批默认值变更的风险",
+      "summary": "v0.26.2 修复了修改工具审批默认值后，可能运行此前已被拒绝的工具调用的问题，改为保留逐次调用的审批决定。",
+      "sources": [
+        {
+          "candidate_id": "c_4e7948997c",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "Agent",
+        "安全"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "GoModel：用 Go 写的开源 AI 网关，对标 LiteLLM",
+      "summary": "GoModel 是 MIT 许可的 AI 网关，兼容 OpenAI 和 Anthropic API，支持限流、护栏和 MCP 代理，作者称 Docker 镜像 23 MB，LiteLLM 为 396 MB。",
+      "sources": [
+        {
+          "candidate_id": "c_af2e180eef",
+          "url": "https://github.com/ENTERPILOT/GoModel/"
+        },
+        {
+          "candidate_id": "c_af2e180eef",
+          "url": "https://gomodel.enterpilot.io/"
+        },
+        {
+          "candidate_id": "c_af2e180eef",
+          "url": "https://news.ycombinator.com/item?id=50715415"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/ENTERPILOT/GoModel/",
+          "quote": "Readme MIT license"
+        }
+      ],
+      "tags": [
+        "工具",
+        "开源"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.hetzner.com/ai/inference-api/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/voxtral-transcribe-3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/dr-tulu2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/ENTERPILOT/GoModel/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.34821"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.38050"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.38800"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.40926"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-02T04:43:39+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": []
+  }
+}
