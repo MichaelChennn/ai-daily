@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-03T04:41:48+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Google 发布实时语音模型 Gemini 4 Live 和 Gemini 4 Live Translate，Gemini Live API 和 Google AI Studio 同步推出。",
+    "Z.ai 的 GLM-5.4 在 Mistral Cloud 上线；Ai2 开源 MolmoWeb 2 网页 Agent，公开权重和训练数据。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate",
+      "summary": "Gemini 4 Live 是实时语音模型，首个音频的等待时间比 Gemini 3.8 Live 缩短 3x 以上，初始延迟 0.39 秒，可调思考等级，Tau Voice v2 得分 79.6%；Gemini 4 Live Translate 支持 70 多种语言的实时语音翻译。两个模型正在 Google AI Studio 和 Gemini Live API 推出，开发者还能用 2,000 多个预设音色，做语音客服、实时翻译类应用可以直接评估。",
+      "sources": [
+        {
+          "candidate_id": "c_358180a877",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        },
+        {
+          "candidate_id": "c_358180a877",
+          "url": "https://news.ycombinator.com/item?id=50732125"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "quote": "Gemini 4 Live: Cuts time to first audio by over 3x compared to Gemini 3.8 Live, with an optional high thinking level that improves multi-step reasoning for more reliable task completion."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "quote": "It is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds (from over a second in our previous generation)."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "quote": "It reaches a 79.6% Tau Voice v2 score (up from 65.1% on Gemini 3.8 Live)"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "quote": "Both models are rolling out in Google AI Studio and the Gemini Live API ."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "quote": "Gemini 4 Live Translate reduces wait times for live speech translation across more than 70 languages. Developers can access over 2,000 preset voices"
+        }
+      ],
+      "tags": [
+        "模型",
+        "语音",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Z.ai 的 GLM-5.4 上线 Mistral Cloud：Loop Transformer 架构，1M 上下文",
+      "summary": "Mistral Cloud 首日上架 Z.ai 的旗舰编码和 Agent 模型 GLM-5.4，它是 Z.ai 第一个基于 Loop Transformer 架构的模型，把 GLM-5 基座的 28 层重复使用两轮，在同样规模下加深推理；支持图片输入、最长 1M token 输入和 128K 输出。模型 ID 为 zai-glm-5-4，走 EU 区域端点，价格与 GLM-5.3 相同（输入 $1.4、输出 $4.4 每百万 token），已在用 GLM-5.3 的团队可以直接切换。",
+      "sources": [
+        {
+          "candidate_id": "c_f24e07f4df",
+          "url": "https://mistral.ai/news/glm-5-4/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "GLM-5.4 is the first model built on Z.ai's Loop Transformer architecture, which adds reasoning depth without adding parameters. GLM-5.4 also takes image input"
+        },
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "The Loop Transformer reuses 28 layers of the GLM-5 base model across two iterations, so the model reasons in more depth at the same size."
+        },
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "with a context window of up to 1M tokens and up to 128K output tokens."
+        },
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "Model ID zai-glm-5-4 Available regions EU regional endpoints Input and output pricing Same list API pricing as GLM-5.3 Input (/M Tokens)- $1.4 Cached input (/M Tokens)- $0.14 Output (/M Tokens) - $4.4"
+        }
+      ],
+      "tags": [
+        "模型",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Ai2 开源 MolmoWeb 2：用强化学习训练的视觉网页 Agent",
+      "summary": "Ai2 发布 MolmoWeb 2，基于 Qwen3.5，从 4B 到 27B 共三个尺寸，公开模型权重和训练数据。27B 版本在 Online-Mind2Web 上的任务成功率从监督微调后的 64.8% 提升到 RL 后的 75.3%，在 Odysseys 上完美完成 46.0% 的任务，高于 Claude Opus 4.6 报告的 44.5%。想自建浏览器 Agent 的开发者可以拿它做起点，按自己的网站和流程继续训练。",
+      "sources": [
+        {
+          "candidate_id": "c_076486f093",
+          "url": "https://allenai.org/blog/molmoweb2"
+        },
+        {
+          "candidate_id": "c_aa8d540101",
+          "url": "https://huggingface.co/blog/allenai/molmoweb2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "December 2, 2026 Ai2 Share Tech Report Models and data Code Demo Today, we’re introducing MolmoWeb 2 , a family of visual web agents that can handle long-horizon browsing"
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "We’re releasing model weights and training data for three sizes, from a compact 4B model to our most capable 27B model."
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "MolmoWeb 2 builds on Qwen3.5, a multimodal model that processes both images and text."
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "For the 27B model, task success on Online-Mind2Web, which evaluates agents on tasks across live websites, rose from 64.8% after supervised fine-tuning (SFT) to 75.3% after RL."
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "It perfectly completes 46.0% of complex browsing tasks on Odysseys, ahead of Claude Opus 4.6’s reported 44.5%."
+        }
+      ],
+      "tags": [
+        "开源",
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Lumine Research 开源游戏 Agent Lumine2",
+      "summary": "Lumine2 基于 Qwen3.5-9B，看屏幕、用键盘鼠标操作玩游戏，自主通关了 Cyberpunk 2077 主线（23.7 h），在 35 个评测游戏上都取得了数小时的进展，其中 14 个训练时没见过。它能和游戏一起在单张 RTX 5090 上实时运行，权重采用 Apache License 2.0，适合做游戏测试和长时程电脑操作 Agent 的研究。",
+      "sources": [
+        {
+          "candidate_id": "c_8e6075953a",
+          "url": "https://huggingface.co/LumineResearch/Lumine2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "Built on Qwen3.5-9B , it runs in real time on a single RTX 5090 alongside the game."
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "Finishes the entire main story of Cyberpunk 2077 (23.7 h, faster than the average human player)"
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "makes hours of progress across 35 evaluated games, 14 of them unseen."
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "The model weights are released under the Apache License 2.0 ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Subquadratic 的 SubQ Savant：4M 上下文 API",
+      "summary": "SubQ Savant 是 Subquadratic 的长上下文模型，上下文窗口 4M，使用自研的 Subquadratic Sparse Attention（SSA），API 定价为输入 $0.10、输出 $0.50 每百万 token。需要一次性读入整个代码库或大批文档的场景可以拿它和现有长上下文模型对比，基准成绩为厂商自报。",
+      "sources": [
+        {
+          "candidate_id": "c_54f6223a9b",
+          "url": "https://subq.ai/"
+        },
+        {
+          "candidate_id": "c_54f6223a9b",
+          "url": "https://news.ycombinator.com/item?id=50731233"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://subq.ai/",
+          "quote": "SubQ Savant 4M context LLM for data-intensive work."
+        },
+        {
+          "url": "https://subq.ai/",
+          "quote": "Using a proprietary algorithm called Subquadratic Sparse Attention (SSA), it isolates the tokens and relationships that matter, ensuring compute is used efficiently."
+        },
+        {
+          "url": "https://subq.ai/",
+          "quote": "$0.10 Input tokens, per 1M $0.50 Output tokens, per 1M $0.01 Cached input tokens, per 1M"
+        }
+      ],
+      "tags": [
+        "模型",
+        "产品"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Freehand：少替模型做决定的 Agent harness 反而更强",
+      "summary": "Microsoft Research 提出 Freehand，只给模型一个 shell、它自己的记忆和一个计量器，其余全由模型决定。在全部 11 个设置中，它都超过 Codex、Claude Code 和 Gemini CLI 这些模型自家的 harness，平均高 5.1 分、成本低 49%；但换成较弱的模型时，自家 harness 又重新胜出。给前沿模型写 Agent 框架时，这是减少预设流程、超时和压缩策略的一个参考。",
+      "sources": [
+        {
+          "candidate_id": "c_4ac4d49fac",
+          "url": "https://huggingface.co/papers/2612.02442"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "#1 Paper of the day · Microsoft Research"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "LegoReview：用 PR 历史生成可验证的代码审查训练数据",
+      "summary": "LegoReview 从 556k 个已合并 PR 中重建审查任务，用后续讨论和改动判断哪些审查意见被采纳，得到 168k 个审查任务和 60k 条验证过的轨迹。用 60k 条轨迹微调 Qwen3.5-35B-A3B-Base，LegoReview-Bench 的 F1 从 5.7 升到 56.1；和审查数据联合训练后，SWE-bench Pro V2 Hard 从 62.8% 升到 70.6%。作者称代码、数据和模型都已开源。",
+      "sources": [
+        {
+          "candidate_id": "c_7d5e3ffdec",
+          "url": "https://huggingface.co/papers/2612.00862"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "Joint training with review trajectories lifts first-pass accuracy from 26.5% to 31.9% on DeepSWE and 62.8% to 70.6% on SWE-bench Pro V2 Hard"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "All code , datasets, and models are open-source."
+        }
+      ],
+      "tags": [
+        "论文",
+        "代码",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EvalOpt：用人类反馈迭代优化开放式任务的评估器",
+      "summary": "EvalOpt 在不改动基础模型权重的前提下，从人类偏好反馈中不断改写评估器。在 19 个领域上，它的留出集成对判断准确率为 69.6%，比最强基线 GEPA 高 5.5 个百分点。需要给开放式生成任务搭 LLM 评审的团队，可以参考它挖掘分歧样本的做法。",
+      "sources": [
+        {
+          "candidate_id": "c_94671384b0",
+          "url": "https://huggingface.co/papers/2612.02431"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02431",
+          "quote": "Across 19 domains, EvalOpt achieves 69.6% held-out decisive-pair accuracy , outperforming the initial Seed evaluator and GEPA , the strongest baseline, by 8.0 and 5.5 percentage points"
+        }
+      ],
+      "tags": [
+        "论文",
+        "训练"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.335：终端里添加远程 MCP connector，新增 Interrupt hook",
+      "summary": "新版加入 claude mcp add --web，可在终端里把远程 MCP 服务器添加为 claude.ai connector（付费计划）；新增 /claude-api harness-audit，查找为旧模型写的 Agent harness 代码并以 diff 形式给出修改建议；还加了在 turn 被中断时触发的 Interrupt hook 事件，云端会话也能加载仓库 .claude/skills 里的插件。",
+      "sources": [
+        {
+          "candidate_id": "c_17814b5083",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Bret Taylor 发布 Truss：面向 Agent 编写代码的编程语言原型",
+      "summary": "Truss 假设代码由 AI Agent 而不是人来写，以 contract 为基本单元，声明数据结构、函数和需要形式化验证的行为，实现附带可快速检查的证明文件。作者明确说它只是原型，采用 Apache-2.0 许可，可以当作“为 Agent 设计语言”的一个具体样本来看。",
+      "sources": [
+        {
+          "candidate_id": "c_aa503f5f81",
+          "url": "https://github.com/finiteloop/truss"
+        },
+        {
+          "candidate_id": "c_aa503f5f81",
+          "url": "https://news.ycombinator.com/item?id=50733838"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/finiteloop/truss",
+          "quote": "Truss is a programming language optimized for agent-written software."
+        },
+        {
+          "url": "https://github.com/finiteloop/truss",
+          "quote": "Truss is just a prototype, but I was hoping to start a conversation about the platforms we need to design to achieve that vision."
+        },
+        {
+          "url": "https://github.com/finiteloop/truss",
+          "quote": "The atomic unit of a Truss package is a contract."
+        },
+        {
+          "url": "https://github.com/finiteloop/truss",
+          "quote": "Truss is a project from Bret Taylor ."
+        },
+        {
+          "url": "https://github.com/finiteloop/truss",
+          "quote": "Readme Apache-2.0 license"
+        }
+      ],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Voice Code Bench 加入 Open ASR Leaderboard：考语音识别能否转对关键值",
+      "summary": "Besimple 的 Voice Code Bench 包含 300 段人工录制的英文工作场景音频和 1,482 个标注值（命令行参数、文件路径、电话号码等），排行榜在 WER 之外报告 Entity Match。Whisper large-v3 和 Parakeet TDT 0.6B v3 的 WER 都在 10% 左右，Entity Match 却分别是 87.31% 和 78.81%；语音输入要触发操作的应用，选型时应该看这项指标。",
+      "sources": [
+        {
+          "candidate_id": "c_034442edf2",
+          "url": "https://huggingface.co/blog/voice-code-bench"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "The benchmark contains 300 human-recorded English workplace clips with 1,482 annotated values, including command-line flags, file paths, and phone numbers."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "On Voice Code Bench, Whisper large-v3 and NVIDIA Parakeet TDT 0.6B v3 both landed near 10% WER. Their Entity Match scores were 87.31% and 78.81% , respectively."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "Besimple built Voice Code Bench to measure these errors."
+        }
+      ],
+      "tags": [
+        "语音",
+        "工具"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI 把 dots 开放给全球 ChatGPT Plus 用户",
+      "summary": "OpenAI 的主动式助手 dots 现已面向全球 ChatGPT Plus 开放，并扩展到 EEA、英国和瑞士的各个计划。",
+      "sources": [
+        {
+          "candidate_id": "c_3d872d602f",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "quote": "We’re bringing dots to ChatGPT Plus worldwide and expanding availability across plans to the European Economic Area (EEA), the UK, and Switzerland."
+        }
+      ],
+      "tags": [
+        "产品",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Anthropic 调研约 2,000 名 Claude 用户：用法比用量更关乎幸福感",
+      "summary": "Anthropic 发现，有意识地使用 AI 与各项幸福感指标正相关（自我认知 r = 0.36 最强），而 Claude.ai 使用量几乎无关，结论为相关而非因果。",
+      "sources": [
+        {
+          "candidate_id": "c_4187b3af91",
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "quote": "The link was strongest for self-knowledge (r = 0.36), then relationships (r = 0.29), capabilities (r = 0.21), and life satisfaction (r = 0.17)."
+        },
+        {
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+          "quote": "How people approached AI, such as how intentionally they used it, was associated with wellbeing, whereas the amount they used Claude.ai showed almost no association."
+        }
+      ],
+      "tags": [
+        "行业",
+        "安全"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Amazon、Anthropic、OpenAI 等联合声明支持迁移到后量子密码",
+      "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 联合声明，支持美国政府关于尽快迁移到 NIST 后量子密码（PQC）标准算法的指引。",
+      "sources": [
+        {
+          "candidate_id": "c_533db6d895",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "quote": "A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle : We strongly support the guidance issued by the U.S. government"
+        },
+        {
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "quote": "urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Mistral 公布 LLM 文本水印 Keyrings 和检测器 TextOrca",
+      "summary": "Keyrings 在采样时用 Gumbel-max 技巧加水印、不扭曲模型分布，Mistral 称最大并发下吞吐保持在原生 vLLM 的 0.82×，相关保证在 Lean 4 中机器验证。",
+      "sources": [
+        {
+          "candidate_id": "c_bc1b9c87b6",
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "Keyrings is a sampling-time watermark for LLM text, and TextOrca is its detector. Each token is drawn with the Gumbel-max trick"
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "On AR at engine maximum concurrency, they sustain 0.82× stock vLLM throughput"
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "The method's guarantees are machine-checked in Lean 4 + Mathlib ."
+        }
+      ],
+      "tags": [
+        "安全",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "综述：视频模型正在变成“生成式渲染器”",
+      "summary": "这篇综述梳理了 340 多项工作、对比 72 个代表系统，认为视频生成正从开放式创作转向按提示、参考图和空间代理忠实渲染。",
+      "sources": [
+        {
+          "candidate_id": "c_289fb7ed96",
+          "url": "https://huggingface.co/papers/2612.02428"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "视频"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/glm-5-4/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/molmoweb2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02442"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.00862"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02431"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/keyrings-textorca-watermark/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/voice-code-bench"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/finiteloop/truss"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://subq.ai/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/LumineResearch/Lumine2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/wellbeing-ai-use"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02428"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.41901"
+    },
+    {
+      "via": "websearch",
+      "query": "Z.ai GLM-5.4 release"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines Lab announcement December 2026"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-03T04:43:30+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": []
+  }
+}
