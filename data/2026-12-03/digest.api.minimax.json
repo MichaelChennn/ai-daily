@@ -1,0 +1,955 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "mode": "full",
+  "generated_at": "2026-12-03T04:47:54+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Mistral Cloud 首日上线 GLM-5.4，提供 1M tokens 上下文与图像输入，面向编码与 Agent 场景。",
+    "Ai2 开源 MolmoWeb 2 视觉网页 Agent 的权重、训练数据与训练代码，覆盖 4B 到 27B 三种规格。",
+    "微软研究团队的 Freehand 提出「只给模型 shell、记忆和 meter」的极简 Agent harness，在其评测中同时拿到更高分、更低成本和更快速度。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Mistral Cloud 首日上线 GLM-5.4",
+      "summary": "Mistral Cloud 现在提供 Z.ai 的 GLM-5.4，该模型面向编码与 Agent 任务，基于 Loop Transformer 架构，支持图像输入，上下文窗口最高 1M tokens、最高 128K 输出 tokens。开发者可通过同一 Mistral Cloud API 访问，适合需要处理大代码库、UI 截图或架构图的编码 Agent。",
+      "tags": [
+        "模型",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_f24e07f4df",
+          "url": "https://mistral.ai/news/glm-5-4/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "Engineering GLM-5.4 is now available on Mistral Cloud, on day zero."
+        },
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "Thinking Summary Mistral Cloud now offers GLM-5.4, Z.ai’s latest flagship coding and agentic model, featuring advanced reasoning, image input support, and a 1M-token context window."
+        },
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "Customers already building with GLM-5.3 can access the new model through the same Mistral Cloud API."
+        },
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "GLM-5.4 is the first model built on Z.ai's Loop Transformer architecture, which adds reasoning depth without adding parameters."
+        },
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "GLM-5.4 also takes image input, so your agents can work from UI screenshots and architecture diagrams."
+        },
+        {
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "quote": "GLM-5.4 supports thinking mode, function calling, context caching and structured output, with a context window of up to 1M tokens and up to 128K output tokens."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Claude Managed Agents 登陆 Amazon Bedrock 公测",
+      "summary": "Claude Managed Agents for Amazon Bedrock 进入公测，Bedrock 用户可以在既有的 AWS 治理与基础设施下构建和部署自主 Agent。AWS 负责运行该服务，提示词、输出、Agent 记忆与会话历史保留在 AWS 内，工具和运行环境位于用户自己的 AWS 账户，支持 IAM 策略与 CloudTrail 审计。",
+      "tags": [
+        "Agent",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_bc67f9a117",
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock"
+        },
+        {
+          "candidate_id": "c_1f0f2a447a",
+          "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "naged Agents for Amazon Bedrock is now available in public preview."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "Bedrock customers can build autonomous agents with the infrastructure and data processing managed by AWS."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "Building agents with Claude on Amazon Bedrock Claude Managed Agents (opens in new tab) is a suite of composable APIs for building and deploying agents at scale, with the harness, security controls, and infrastructure to get long-running agents into production."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "Teams on Amazon Bedrock can now build with Claude Managed Agents under the governance and infrastructure they already use."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "Your prompts, outputs, agent memory, and session history stay within AWS, and the tools and environment your agents use to run code stay in your own AWS account."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "Security and compliance teams can govern agents through their usual Bedrock reviews and policies."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "Encryption at rest, IAM policies, and CloudTrail are included."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Ai2 开源 MolmoWeb 2 视觉网页 Agent",
+      "summary": "Ai2 发布 MolmoWeb 2，一组用强化学习训练的开放视觉网页 Agent，同时释出 4B 到 27B 三种规格的模型权重、训练数据、技术报告，以及数据生成流水线、训练代码和评测框架。其 27B 版本在 Online-Mind2Web 上取得 75.3% 任务成功率，在 Odysseys 上完美完成率从 37.8% 提升到 46.0%，开发者可以在此基础上适配自己的网站或工作流。",
+      "tags": [
+        "开源",
+        "Agent",
+        "模型"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_076486f093",
+          "url": "https://allenai.org/blog/molmoweb2"
+        },
+        {
+          "candidate_id": "c_aa8d540101",
+          "url": "https://huggingface.co/blog/allenai/molmoweb2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning December 2, 2026 Ai2 Share Tech Report Models and data Code Demo Today, we’re introducing MolmoWeb 2 , a family of visual web agents that can handle long-horizon browsing tasks out of the box and give developers a s"
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "We’re releasing model weights and training data for three sizes, from a compact 4B model to our most capable 27B model."
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "Developers can start with the released agents and adapt them to the websites or workflows they care about."
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "We’re releasing the model weights, training data , and technical report , along with the data generation pipeline, training code, and evaluation harness for easy setup of MolmoWeb 2 on your own machine."
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "For the 27B model, task success on Online-Mind2Web, which evaluates agents on tasks across live websites, rose from 64.8% after supervised fine-tuning (SFT) to 75.3% after RL."
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "On Odysseys, which tests longer, more complex browsing workflows, the share of tasks completed perfectly rose from 37.8% to 46.0%."
+        },
+        {
+          "url": "https://allenai.org/blog/molmoweb2",
+          "quote": "On Online-Mind2Web, the 27B model achieves 75.3% task success with a GPT-6 Luna judge, ahead of GLM-5.3-Flash (70.7%) and Claude Opus 4.6 (65.8%)."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Freehand：极简 Agent harness 论文",
+      "summary": "微软研究团队提出通用 Agent harness Freehand，只保留一个约 200 词的运行时提示、一个 bash 工具、可自行编辑的对话历史和每轮的用量计量，其余交给模型决定。在 Terminal-Bench 4 等 5 个基准、3 个前沿模型家族的 11 种组合中，Freehand 平均比各模型第一方 harness 高 5.1 分、成本低 49%，且平均速度最快。",
+      "tags": [
+        "论文",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4ac4d49fac",
+          "url": "https://huggingface.co/papers/2612.02442"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": ", Chong Luo Abstract A general-purpose agent harness that gives models a shell, memory, and a meter while minimizing preset decisions outperforms first-party and other harnesses across domains and frontier models, especially as models grow stronger."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "Across five domains and three frontier model families , Freehand is better, cheaper, and faster at the same time."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "Freehand keeps very little:"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "a ~200-word prompt that only describes the runtime, with no workflows or behavioral rules"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "one bash tool, where the model sets each command's timeout"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "a conversation history the model can edit itself, so there is no fixed-threshold compaction"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "a meter after every turn: context size, tokens, cost, and elapsed time"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "We tested 5 benchmarks (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1, AutomationBench) with GPT-6-astra, Claude Opus 5.5, and Gemini 4 Carbon:"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "Freehand had the highest score and the lowest cost in all 11 of 11 settings."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "Compared with each model's own harness (Codex, Claude Code, Gemini CLI), it scored 5.1 points higher on average at 49% lower cost."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "In a controlled side-by-side rerun, each of the other harnesses took 17–62% longer."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02442",
+          "quote": "Freehand is open source (MIT), with a terminal UI, a web UI, and a desktop app (beta):"
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Sage-Interaction：全双工交互与异步任务委派模型",
+      "summary": "上海人工智能实验室等提出 Sage-Interaction 交互式全能模型，把实时全双工通话与后台异步任务委派结合起来：实时前端继续与用户对话，长任务交由后端执行，结果再融回对话。论文报告其在 FD-Bench V1.5 上取得 80.73 的综合分和 1.29 秒的轮次切换延迟，Daily Delegation 委派 F1 为当前最好，time-to-speech 延迟为 1.02 秒。",
+      "tags": [
+        "论文",
+        "多模态",
+        "语音",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_6bf4c85875",
+          "url": "https://huggingface.co/papers/2612.02084"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02084",
+          "quote": "Lei , Changlian Ma , Yuhan Zhu , Xuyang Hu , Yang Yang , Qi Zhang , Yafu Li , Tong Zhu , Limin Wang , Yu Cheng Abstract Sage-Interaction is an interaction omni-model that supports real-time full-duplex conversation while asynchronously delegating longer tasks to a backend, trained with a role-playi"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02084",
+          "quote": "We present Sage-Interaction, an interaction omni-model that combines full-duplex communication with agentic task delegation through asynchronous background execution ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02084",
+          "quote": "To train Sage-Interaction, we develop a role-playing multi-agent system that generates interaction data from real-world scenarios, such as travel planning and scientific calculation."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02084",
+          "quote": "At inference time, a real-time frontend delegates longer-running tasks to a backend while continuing to interact with the user; the frontend then incorporates returned results into the ongoing conversation."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02084",
+          "quote": "Across full-duplex audio evaluations, Sage-Interaction achieves state-of-the-art performance on FD-Bench V1.5 with an aggregate score of 80.73 and a turn-taking latency of 1.29 seconds."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02084",
+          "quote": "On agentic tasks, it achieves state-of-the-art delegation F1 on Daily Delegation , with a time-to-speech latency of 1.02 seconds."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Lumine 2：开源通用游戏 Agent，单卡实时运行",
+      "summary": "LumineResearch 发布 Lumine2，一个基于 Qwen3.5-9B 的开放通用游戏 Agent，通过看屏幕、键鼠操作与按需思考来玩游戏，在单张 RTX 5090 上实时运行。它完成了《Cyberpunk 2077》《Marvel's Spider-Man 2》等现代 AAA 游戏的主线，并泛化到未训练过的游戏与 35 款评测游戏中的 14 款。",
+      "tags": [
+        "开源",
+        "模型",
+        "Agent",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_8e6075953a",
+          "url": "https://huggingface.co/LumineResearch/Lumine2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "LumineResearch / Lumine2 Like 199 Follow Lumine Research 62 Image-Text-to-Text Safetensors LumineResearch/Lumine2-data English Chinese qwen3_5 game-agent generalist-agent keyboard-and-mouse multimodal real-time lumine2 conversational arxiv: 2612.02332 arxiv: 2511.08892 License: apache-2.0 Model card"
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "Lumine 2 is an open generalist game agent that watches the screen, plays with a keyboard and mouse, and thinks when it needs to, like a human player."
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "It is the first agent to complete the full main storylines of modern AAA games, and it plays games it never saw during training."
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "Built on Qwen3.5-9B , it runs in real time on a single RTX 5090 alongside the game."
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "Completes full AAA main storylines: Finishes the entire main story of Cyberpunk 2077 (23.7 h, faster than the average human player) and Marvel's Spider-Man 2 (~23 h) autonomously."
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "Generalizes to unseen games: Completes the Cyberpunk 2077: Phantom Liberty expansion without training on it, and makes hours of progress across 35 evaluated games, 14 of them unseen."
+        },
+        {
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "quote": "Real time on one consumer GPU: Sees the screen at 5 Hz and presses keys at 30 Hz, averaging 136 ms per step and peaking at 14.1 GB VRAM while sharing a single RTX 5090 D v2 with Genshin Impact ."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Mistral 提出无失真水印 Keyrings 与检测器 TextOrca",
+      "summary": "Mistral 发布 Keyrings 文本水印方法与配套检测器 TextOrca：前者用带密钥 PRF 的 Gumbel-max 采样，不对 token 分布做偏置，并通过多组隐藏 keyring 保持多样性；后者给出有闭式尾概率的保守 p 值，无需校准即可用于检测，还兼容 speculative decoding。论文报告在 0.1% FPR 目标下检测率为 91–95%，保证由 Lean 4 + Mathlib 机器检验。",
+      "tags": [
+        "论文",
+        "安全",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_bc1b9c87b6",
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "Thinking Summary Keyrings introduces a distortion-free LLM watermarking method using Gumbel-max sampling with secret PRF keys, ensuring undistorted token distributions while maintaining diversity through multiple hidden keyrings and optional Gaussian-copula mixing."
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "Its detector, TextOrca, provides exact conservative p-values via probability-binned weighting, outperforming existing detectors (including TextSeal’s) in detection power without calibration."
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "The system supports speculative decoding, preserves output quality, and is validated with machine-checked proofs, achieving 91–95% detection rates at 0.1% FPR while maintaining near-native diversity and serving efficiency."
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "Each token is drawn with the Gumbel-max trick , using Gumbel noise from a secret PRF keyed on the previous tokens, so every individual step is exactly distributed as the model's next-token law."
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "Keyrings holds L keyrings of m keys and samples one hidden keyring per request, which restores diversity across repeated prompts."
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "TextOrca returns a grounded conservative p-value : a weighted sum of exponentials with a closed-form tail."
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "At matched diversity cost on 256-token ML4 outputs and 0.1% FPR target, Keyrings and Keyrings + Copula detect 91–95% of watermarked responses, ahead of comparable SynthID-Text, textGrain, and TextSeal-2 (both official and with TextOrca), and keep that lead on Qwen3.6-27B and Qwen3.5-9B."
+        },
+        {
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "quote": "The method's guarantees are machine-checked in Lean 4 + Mathlib ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "视频模型正变成生成式渲染器",
+      "summary": "香港中文大学等团队提出把视频模型当作「生成式渲染器」的视角：视频内容与展开方式更多由上游的提示词、参考图、片段或空间代理指定，模型负责保留已指定信息并补齐视觉细节。作者综合 340 余项工作和 72 个代表系统，提出从文本提示到外部构造结构的规格阶梯，并综述接口、训练、流式生成与贴合度评测。",
+      "tags": [
+        "论文",
+        "视频",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_289fb7ed96",
+          "url": "https://huggingface.co/papers/2612.02428"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02428",
+          "quote": "o r s p a t i a l p r o x i e s f r o m a r t i s t s , p r o g r a m s , g a m e e n g i n e s , a n d s i m u l a t o r s - - l e a v i n g t h e v i d e o m o d e l t o p r e s e r v e w h a t i s s p e c i f i e d a n d f i l l i n t h e r e m a i n i n g v i s u a l d e t a i l ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02428",
+          "quote": "W e c a l l v i d e o m o d e l s u s e d t h i s w a y g e n e r a t i v e r e n d e r e r s , a n d a r g u e t h a t v i d e o g e n e r a t i o n i s s h i f t i n g f r o m o p e n - e n d e d c o n t e n t i n v e n t i o n t o w a r d f a i t h f u l c o n d i t i o n a l r e n d e r i n g ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02428",
+          "quote": "W e o r g a n i z e e x t e r n a l i n p u t s a l o n g a s p e c i f i c a t i o n l a d d e r : t e x t p r o m p t s ( t i e r 0 ) , s u b j e c t r e f e r e n c e s ( t i e r 1 ) , c o m b i n a t i o n s o f i m a g e s , c l i p s , a u d i o , a n d t i m e d t e x t ( t i e r 2 ) , a n d"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02428",
+          "quote": "e x t e r n a l l y c o n s t r u c t e d s t r u c t u r e ( t i e r 3 ) , s u p p l i e d a s a f i x e d c l i p b e f o r e g e n e r a t i o n ( 3 a ) o r s t r e a m e d f r o m a n e v o l v i n g s t a t e ( 3 b ) ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02428",
+          "quote": "S y n t h e s i z i n g o v e r 3 4 0 w o r k s a n d c o m p a r i n g 7 2 r e p r e s e n t a t i v e s y s t e m s a c r o s s t i e r s 1 - 3 , w e e x a m i n e w h y t h i s s h i f t i s h a p p e n i n g n o w ( p h y s i c s , m e m o r y , i t e r a t i o n c o s t ) , w h y c o m p l e t"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02428",
+          "quote": "W e t h e n r e v i e w i n t e r f a c e s , p r o x y i n t e r p r e t a t i o n , t r a i n i n g , s t r e a m i n g , a d h e r e n c e e v a l u a t i o n , a n d t h e c o n d i t i o n s u n d e r w h i c h t h i s s e p a r a t i o n w o u l d f o l d b a c k t o w a r d e n d - t o - e n"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EvalOpt：用人类反馈演化开放式任务评估器",
+      "summary": "微软研究团队提出 EvalOpt，在固定基座模型权重的前提下，用人类反馈演化评估器，方法包括基于分歧的偏好挖掘和深度优先的评估器演化。在 19 个领域上，其 held-out decisive-pair 准确率为 69.6%，比初始 Seed 评估器和最强基线 GEPA 分别高 8.0 和 5.5 个百分点。",
+      "tags": [
+        "论文",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_94671384b0",
+          "url": "https://huggingface.co/papers/2612.02431"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02431",
+          "quote": ", Bei Liu , Kai Qiu , Qi Dai , Dong Chen , Yue Dong , Xiaoqing Zheng , Chong Luo Abstract EvalOpt evolves task evaluators from human feedback with fixed base-model weights, using disagreement-based preference mining and depth-first search to better align evaluations with human preferences on open-e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02431",
+          "quote": "We present EvalOpt, a framework that evolves evaluators for open-ended tasks from human feedback while keeping base-model weights fixed."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02431",
+          "quote": "EvalOpt combines disagreement-based preference mining with depth-first evaluator evolution ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02431",
+          "quote": "Across 19 domains, EvalOpt achieves 69.6% held-out decisive-pair accuracy , outperforming the initial Seed evaluator and GEPA , the strongest baseline, by 8.0 and 5.5 percentage points under matched feedback and search budgets."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02431",
+          "quote": "On four analysis domains, it exceeds fixed-patience continuation by 3.9 points, while preference mining improves over random sampling by 1.8 points in existing-label replay at the same feedback budget ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EnvOpt：面向 Agent 后训练的闭环环境优化",
+      "summary": "EnvOpt 框架围绕可追溯的训练目标组织环境演化，把可执行环境、任务与验证器的生成变成随目标模型变化的闭环数据改进过程。作者称其在 τ^2-Bench、BFCL-v4 和 AppWorld 上带来了目标模型性能提升，而未经该过程的 agent 基线没有一致的改进趋势。",
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_e96dfea325",
+          "url": "https://huggingface.co/papers/2611.41901"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.41901",
+          "quote": "an , Xuemei Gao , Qi Dai , Bei Liu , Kai Qiu , Dongdong Chen , Xiaoqing Zheng , Chong Luo Abstract A framework organizes environment evolution around traceable training targets to enable data-centric recursive self-improvement for tool-using agents, improving target model performance on several benc"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41901",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash Data-centric recursive self-improvement ( RSI ) seeks to improve a model by repeatedly turning its evolving behavior into new training data."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41901",
+          "quote": "For tool-using agents , sustaining this process is more difficult because the data are executable environments : each round must preserve a coherent and tight connection from observed behavior to training intent, executable realization, and realized learning outcomes."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41901",
+          "quote": "It combines a traceable behavioral map to expose recurring patterns, iterative environment construction to faithfully realize training targets as executable environments , and target-conditioned context refinement to facilitate accumulated feedback utilization."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41901",
+          "quote": "This turns environment generation from a sequence of isolated attempts into a closed-loop data improvement process that adapts as the target model changes."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41901",
+          "quote": "Extensive experiments on τ^2-Bench , BFCL-v4 , and AppWorld show that yields substantial improvements in the target model 's performance, while the vanilla agent baseline shows no consistent improvement trend."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "VideoRSI：代码到视频生成的可验证自我改进",
+      "summary": "VideoRSI 把 LLM 导演生成的 3D 场景程序放到程序层校验：执行每个程序并维护物体与相机的统一 4D 状态，在其上检查所有时空约束，再以非补偿式过滤器驱动拒绝采样微调和 harness 演化。其产出的 Qwen3.8-27B 导演模型生成的视频在场景丰富度相当的前提下明显更好，接近闭源前沿模型（GPT-6.1）。",
+      "tags": [
+        "论文",
+        "视频",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_7b22ea1eaf",
+          "url": "https://huggingface.co/papers/2611.38151"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.38151",
+          "quote": "uosheng Lin , Fayao Liu Abstract Verifying generated 3D scene programs through a unified 4D state enables reliable self-improvement of an LLM director for realistic code-to-video generation."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38151",
+          "quote": "In code-to-video generation , an LLM director writes a 3D scene program that a video model renders realistically."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38151",
+          "quote": "We observe that the generator treats the proxy as a hard 4D constraint and the prompt as a soft appearance prior: program-level 4D errors pass irreversibly into the video, yet stay invisible to VLM judges on 2D frames."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38151",
+          "quote": "We therefore verify at the program level: VideoRSI executes each program and maintains a unified 4D state of objects and camera, on which all spatiotemporal constraints are checked."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38151",
+          "quote": "As a non-compensatory filter , the verifier drives self-improvement at two levels: rejection-sampling fine-tuning on verified self-generated trajectories updates the weights, and verifier-gated harness evolution refines the workflow."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.38151",
+          "quote": "The resulting Qwen3.8-27B director yields much better videos with equally rich scenes, approaching frontier closed-source models (GPT-6.1)."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "LegoReview：从 PR 历史构建可验证的代码审查数据",
+      "summary": "LegoReview 管线从合并的 GitHub PR 中重建被审查的代码快照，用讨论与后续修改构造可验证的审查任务和训练轨迹，共得到 168k 审查任务与 60k 已验证轨迹，覆盖 8 种语言。用 60k 轨迹微调后，LegoReview-Bench 的 F1 从 5.7 提升到 56.1，联合训练还把 DeepSWE 得分从 26.5 提到 31.9、SWE-bench Pro V2 Hard 从 62.8 提到 70.6。",
+      "tags": [
+        "论文",
+        "代码",
+        "训练",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_7d5e3ffdec",
+          "url": "https://huggingface.co/papers/2612.00862"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "T h e r e f o r e , w e i n t r o d u c e L e g o R e v i e w , a p i p e l i n e t h a t r e c o n s t r u c t s r e v i e w e d c o d e s n a p s h o t s f r o m m e r g e d G i t H u b P R s a n d u s e s t h e i r d i s c u s s i o n s a n d r e v i s i o n s t o c o n s t r u c t v e r i f i a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "b l e r e v i e w t a s k s a n d v e r i f y t r a i n i n g t r a j e c t o r i e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "F r o m 5 5 6 k m e r g e d P R s , w e b u i l d 1 6 8 k r e v i e w t a s k s a n d 6 0 k v e r i f i e d t r a j e c t o r i e s , s p a n n i n g e i g h t p r o g r a m m i n g l a n g u a g e s a n d e i g h t f i n d i n g c a t e g o r i e s s u c h a s c o r r e c t n e s s , m a i n t a i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "n a b i l i t y , a n d d e s i g n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "Reliable code review closes the loop on software development, enabling stronger coding agents and higher-quality patches."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "To scale verified review data, we turn GitHub PR discussions, follow-up commits, and clean merges into a finding-level verification signal."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "Open Data & Benchmark: 168k review tasks in LegoReview-Task , 60k verified trajectories in LegoReview-Traj , and LegoReview-Bench covering both defect and clean code changes across 8 languages."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00862",
+          "quote": "Better Coding: Joint training with review trajectories lifts first-pass accuracy from 26.5% to 31.9% on DeepSWE and 62.8% to 70.6% on SWE-bench Pro V2 Hard, with self-review and revision pushing them further to 34.5% and 74.5% ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Self-Context：让长程 Agent 自管上下文",
+      "summary": "Self-Context 是一个即插即用的图结构框架，放在 LLM 与其原生 harness 之间，让模型自行接管上下文管理：一部分用可编辑的工作图记录探索与发现，另一部分用 fold/unfold 把交互历史替换为摘要笔记、需要时再还原。作者称在三项 Agent 任务上同时提升了任务表现与交互效率。",
+      "tags": [
+        "论文",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_c9683c5ffb",
+          "url": "https://huggingface.co/papers/2612.01681"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.01681",
+          "quote": "Shengping Liu , Jinsong Su Abstract Self-Context is a graph-based framework that enables an LLM to manage its own context through editable working graphs and fold/unfold history summaries, improving long-horizon agent performance and interaction efficiency."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01681",
+          "quote": "To address these challenges, we propose Self-Context , a graph-based plug-and-play framework between the LLM and its native harness ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01681",
+          "quote": "It allows the LLM to take over context management through two components: graph management for structured exploration and history management for preserving critical interaction details."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01681",
+          "quote": "Graph management records exploration attempts and their findings in an editable working graph ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01681",
+          "quote": "History management uses fold and unfold to replace interaction history with summary notes and restore the original history when needed."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01681",
+          "quote": "Extensive experiments on three agent tasks show that Self-Context improves both task performance and interaction efficiency by keeping critical findings available for later decisions and maintaining exploration coherence ."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.335 新增 harness 审计与网页 MCP",
+      "summary": "anthropics/claude-code 发布 v2.1.335，新增 claude mcp add --web，可在终端把远程 MCP 服务器添加为 claude.ai connector（付费方案），并新增 /claude-api harness-audit，用于发现为旧模型写的 agent harness 代码并给出 diff 修复建议。同时补充了参数 Tab 补全、Linux 桌面端 /desktop 与多处修复。",
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_17814b5083",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+          "quote": "Added claude mcp add --web to add a remote MCP server as a claude.ai connector from your terminal, on paid plans"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+          "quote": "Added Tab completion for /model , /effort , /mcp , /advisor , /tui and /color arguments; in these and the /plugin and /config menus, Enter runs what you typed unless you arrow to a row"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+          "quote": "Linux: Added /desktop and claude --desktop on Linux desktops"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+          "quote": "Added /claude-api harness-audit to find agent harness code written for older models (loop limits, sub-agents, context management, injected reminders, session-start code) and propose fixes as a diff"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "transformers v5.25.1 修补版发布",
+      "summary": "huggingface/transformers 发布补丁版本 v5.25.1，修复了 chat 模板中 tokenizer 配置的控制字符清理、Gemma 4 在 tensor parallelism 下的逐层输入问题，以及 activate past recording 的默认值。kernels 部分更新到 mamba-ssm v6 和 flash-attn4 v2，并调整了 kernels 兼容性。",
+      "tags": [
+        "工具",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_c75e048272",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+          "quote": "Patch release v5.25.1"
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+          "quote": "A mix of very different issues, some tokenizers, modeling, and kernels."
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+          "quote": "Honor tokenizer-configured control-token sanitization in chat templates ( #51599 ) by @younggyoseo"
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+          "quote": "Fix Gemma 4 per-layer inputs under tensor parallelism ( #51566 ) by @dacorvo"
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+          "quote": "Fix activate_past_recording default value ( #51640 ) by @Cyrilvallez"
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+          "quote": "[kernels] Use mamba-ssm v6 and flash-attn4 v2 ( #51587 ) by @kashif"
+        },
+        {
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+          "quote": "[Kernels] Adjust kernels compat ( #51621 ) by @vasqu"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "EVA-Multilingual：语音 Agent 多语言基准扩展",
+      "summary": "ServiceNow 发布 EVA-Bench 的多语言扩展 EVA-Multilingual，覆盖 9 种语言的全部 213 个企业场景，包含英语和另外 8 种语言，并给出 6 套语音 Agent 系统的结果。评测新增了语言感知的 judge 指引，用于处理字母与数字同音、性别与敬语一致、跨语言标识符转写等只在非英语场景出现的问题。",
+      "tags": [
+        "工具",
+        "语音",
+        "评测"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_1ffe85df2d",
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "quote": "Today we are releasing a multilingual extension of EVA-Bench, EVA-Multilingual, that covers all 213 enterprise scenarios in 9 languages , English and 8 others."
+        },
+        {
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "quote": "This article describes language-specific challenges for voice agents, the changes we made to EVA’s data and metrics to evaluate them, examples of the errors it surfaces, and results for six voice agent systems."
+        },
+        {
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "quote": "Our multilingual release targets three categories of these language-specific challenges:"
+        },
+        {
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "quote": "This release covers English, European French, European Spanish, Italian, German, Dutch, Japanese, Korean and Hindi , each across all three domains."
+        },
+        {
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "quote": "To evaluate the language-specific challenges described above, we extended EVA in two ways: we localized the scenario data , and we added language-aware judge guidance to our metrics."
+        },
+        {
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "quote": "We worked with trained native-speaker linguists to write language-specific guidance for EVA’s LLM judges."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Voice Code Bench 加入 Open ASR 榜单",
+      "summary": "Besimple 构建的 Voice Code Bench 进入 Hugging Face Open ASR Leaderboard 的英文短音频结果，该基准包含 300 段人工录制的英文职场语音与 1,482 个标注值，覆盖命令行参数、文件路径和电话号码。榜单同时报告 Critical Token Entity Match：Whisper large-v3 与 NVIDIA Parakeet TDT 0.6B v3 的 WER 都接近 10%，但 Entity Match 分别为 87.31% 和 78.81%，模型权重、数据集版本和评分代码均已公开。",
+      "tags": [
+        "工具",
+        "语音",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_034442edf2",
+          "url": "https://huggingface.co/blog/voice-code-bench"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "What happens when a voice agent gets your email or member ID wrong?"
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "For critical entities like email addresses, commands, account identifiers, URLs, dates, file paths, dollar amounts, product codes, and measurements, downstream systems need the exact value to act on."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "Besimple built Voice Code Bench to measure these errors."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "It’s now part of the English short-form results on Hugging Face’s Open ASR Leaderboard ."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "The benchmark contains 300 human-recorded English workplace clips with 1,482 annotated values, including command-line flags, file paths, and phone numbers."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "The leaderboard reports Critical Token Entity Match alongside word error rate (WER), so you can see how often a transcript preserves the exact values a workflow depends on."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "On Voice Code Bench, Whisper large-v3 and NVIDIA Parakeet TDT 0.6B v3 both landed near 10% WER."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "Their Entity Match scores were 87.31% and 78.81% , respectively."
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "quote": "The model weights, dataset revision, and scoring code are public , so anyone can inspect the rubric, rerun the evaluation, or suggest improvements."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI 把 dots 助手扩展到 ChatGPT Plus 全球用户",
+      "summary": "OpenAI 宣布 dots 面向 ChatGPT Plus 全球开放，并扩展到 EEA、英国和瑞士；dots 现在覆盖 Plus、Pro、Business Standard、Business Premium 方案。",
+      "tags": [
+        "产品",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_3d872d602f",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "quote": "OpenAI December 2, 2026 Product Bringing dots to more people in ChatGPT Now with ChatGPT Plus, you get a remarkably capable, proactive assistant."
+        },
+        {
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "quote": "ing businesses big and small Getting started with dots We’re bringing dots to ChatGPT Plus worldwide and expanding availability across plans to the European Economic Area (EEA), the UK, and Switzerland."
+        },
+        {
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "quote": "Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans and are enabled by default on ChatGPT Enterprise."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Interconnects 播客讨论美国开放权重模型与 Ergo",
+      "summary": "Interconnects 第 21 期播客讨论 Amazon Ergo 开放模型、收入分成式许可证与开源许可证的取舍、美国与中国开放模型的差距，以及前沿评测与 RSI 局限。",
+      "tags": [
+        "行业",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_53443d0930",
+          "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+          "quote": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions Nathan Lambert Dec 02, 2026 21 1 Share Transcript Florian Brand and Nathan Lambert are now podcasting once a month for Interconnects."
+        },
+        {
+          "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+          "quote": "We're doing quick reactions on debates on the most important issues unfolding in the AI world."
+        },
+        {
+          "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+          "quote": "Chapters / Topics: 00:00 Amazon Ergo and American open-weights 05:42 Revenue-share vs."
+        },
+        {
+          "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+          "quote": "open licenses 09:56 Jensen’s blip and the remote access loophole 13:02 Forecasting the US open-closed model gap 19:00 Should US data companies sell to China?"
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/glm-5-4/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/molmoweb2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02442"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02428"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02431"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02084"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.41901"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.38151"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/voice-code-bench"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.01681"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.00862"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/keyrings-textorca-watermark/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/LumineResearch/Lumine2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://kexue.fm/archives/12029"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-03T04:47:54+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": [
+      "19 items, more than 18 (expected about 15)",
+      "6 paper items (target 2-4)"
+    ]
+  }
+}
