@@ -1,0 +1,1272 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "mode": "full",
+  "generated_at": "2026-12-04T04:41:09+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "The Qwen team released Qwen4-35B-A3B, a natively multimodal MoE model with ~35B main parameters, ~3.8B active parameters per token, and a 1M token context window, with day-0 support in transformers, llama.cpp, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints.",
+    "Google made MedGemma 2 generally available, adding native medical tool calling and grounding on top of Gemma 4 in a 26B MoE and an E4B variant, with support across Hugging Face Transformers, vLLM, Ollama, Unsloth, llama.cpp, and MLX.",
+    "MiniMax announced MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window; the weights will be released soon."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Qwen released Qwen4-35B-A3B and added Qwen4 to Transformers",
+      "summary": "The Qwen team released Qwen4-35B-A3B, a natively multimodal Mixture-of-Experts model with ~35B main parameters, ~3.8B active parameters per token, and a 1M token context window, shipped with day-0 support in transformers, llama.cpp, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints. Transformers v5.26.0 also adds Qwen4 model classes for text, image, and video inputs, plus Qwen4 MoE support.",
+      "tags": [
+        "模型",
+        "多模态",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_707b979c64",
+          "url": "https://huggingface.co/blog/qwen4"
+        },
+        {
+          "candidate_id": "c_af9822716f",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0"
+        },
+        {
+          "candidate_id": "c_6d2ff8d8e3",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Qwen4-35B-A3B by the Alibaba Qwen Team is out on Hugging Face!"
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "It is a natively multimodal Mixture-of-Experts (MoE) model with ~35B main parameters and ~3.8B active parameters per token and ~20.5B Per-Layer N-gram Embedding (PLE) parameters (~56B total)."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "It supports native text, image, and video inputs, a 1M token context window , and is licensed under Apache-2.0 ."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Architecture: Multimodal MoE with 256 routed experts, ~35B parameters with ~3.8B active, plus ~20.5B per-layer n-gram embeddings."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Modalities & Context: Native text, image, and video inputs → text output, with a 1M token native context window."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Checkpoints: BF16, FP8, OMLX, GGUF quantized versions"
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Inference: Multi-Token Prediction (MTP) drafter for GGUF and OMLX, adjustable reasoning_effort levels (\"xhigh\", \"high\", \"low\", \"off\")."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Day-0 Ecosystem support: transformers, llama.cpp / Llama App, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Qwen4-35B-A3B ships with day-0 support in transformers, llama.cpp, vLLM, SGLang, Inference Providers, and Inference Endpoints."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "We ship 3 quantized versions to the Hub, specifically Q4_K_M 4-bit, Q6_K 6-bit and Q8_0 8-bit."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "MiniMax announced MiniMax-M4, an open-weight multimodal MoE model",
+      "summary": "MiniMax introduced MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window, introducing MiniMax Sparse Attention 2 (MSA2) alongside MFlashKV for offloading runtime KV caches to SSDs. Evaluations show competitive performance on long-horizon coding and agentic tasks, with higher throughput and lower latency than many smaller open-weight models running on GB300; weights will be released soon.",
+      "tags": [
+        "模型",
+        "多模态",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_07fbc6a988",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "We will release the weights soon."
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "Introducing MiniMax M4."
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "MiniMax-M4 Technical Report (PDF)"
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "We present MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model with"
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "2.74T total parameters, 66B active parameters per token, and a 1M-token context window."
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "introduce MiniMax Sparse Attention 2 (MSA2) alongside MFlashKV, enabling runtime KV caches to be"
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "offloaded directly to SSDs without compromising latency."
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "Evaluations show that M4 advances the intelligence frontier of open-"
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "weight models, demonstrating competitive performance on long-horizon coding and agentic tasks."
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "higher throughput and lower latency than many smaller open-weight models running on GB300."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Google released MedGemma 2 for health AI developers",
+      "summary": "Google announced the general availability of MedGemma 2, built on Gemma 4, which adds native medical tool calling and grounding in a 26B MoE and an E4B variant for servers and edge devices. Developers can deploy and fine-tune it across Hugging Face Transformers, vLLM, Ollama, Unsloth, llama.cpp, and MLX, and the E4B model runs at 16-bit precision on a single 24 GB GPU.",
+      "tags": [
+        "模型",
+        "工具",
+        "行业"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_8e07f00720",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+        },
+        {
+          "candidate_id": "c_d53e394a18",
+          "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+        },
+        {
+          "candidate_id": "c_043e451b4a",
+          "url": "https://huggingface.co/google/medgemma-2-E4B-it"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "Introducing MedGemma 2, our most capable open model for health AI developers."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "Built on Gemma 4, it adds native medical tool calling and grounding capabilities and comes in two sizes tailored for servers and edge devices."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "Today, we are thrilled to announce the general availability of MedGemma 2 , our most capable open model for health AI developers."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "Built on Gemma 4 , it moves beyond MedGemma 1 and 1.5’s simple question-answering to help developers build more complex tool-enabled workflows."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "Multimodal input and text output, offered in two sizes: 26-billion-parameter Mixture-of-Experts model activating 4B parameters per token (26B MoE) and Effective 4-billion-parameter model (E4B)."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "MedGemma 2 brings native tool calling to this problem."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "Combining chain-of-thought reasoning with structured function calling, it can be adapted into applications that identify when more information is needed, invoke the right tool, and process results across one or more turns."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "We evaluated MedGemma 2 across several representative tool-use workflows, using a lightweight harness where needed: Accessing patient records: MedGemma 2 can generate SQL and FHIR (Fast Healthcare Interoperability Resources) queries to retrieve and reason over a patient’s longitudinal history."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "On MedAgentBench , covering multi-step information retrieval, calculation and ordering tasks in a virtual FHIR EHR, MedGemma 2 improves relative accuracy over Gemma 4 by 6% for 26B MoE and 9% for E4B."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "On AgentEHR , an SQL-based EHR benchmark, MedGemma 2 improves F1 score over Gemma 4 by a relative 31% for 26B MoE and achieves over 2.5x the F1 score for E4B."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "On MedCalc-Bench , a clinical calculation benchmark (evaluated on the MedCalc-Bench-Verified subset), MedGemma 2 improves relative accuracy over Gemma 4 by 10% for 26B MoE and by 56% for E4B."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "On an internal grounded clinical question-answering benchmark, MedGemma 2 improves relative grounding accuracy over Gemma 4 by 5% for 26B MoE and by 11% for E4B."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "To cover this range, MedGemma 2 comes in two 16-bit ( bfloat16 ) base sizes: MedGemma 2 26B MoE is built for on-premises hospital servers, private cloud or VPC environments, and local hosting."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "MedGemma 2 E4B is built for mobile devices and offline workstations."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "At 16-bit precision, it runs on a single 24 GB GPU, such as an NVIDIA L4 24 GB or RTX 4090, or a 24 GB+ MacBook Pro."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "Beyond standard support for Hugging Face Transformers and vLLM , MedGemma 2 can be deployed and fine-tuned across ecosystems like Ollama , Unsloth , llama.cpp , and MLX , giving developers more flexibility and options."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Mistral previewed Crashtral, a physics foundation model for crash simulation",
+      "summary": "Mistral announced Mistral Crash Dynamics, aka Crashtral, a physics foundation model that predicts in seconds how a vehicle structure deforms in a frontal impact and generalizes crash physics across vehicles. It was pre-trained on 40,000 full-vehicle crash simulations across eight vehicles, with sizes from 29 million to 1.5 billion parameters, and will be released with open weights on Hugging Face in January 2027.",
+      "tags": [
+        "模型",
+        "行业",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4f6d0cd816",
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Thinking Summary Mistral Crash Dynamics, aka Crashtral, is a physics foundation model."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "It predicts in seconds how a vehicle structure deforms in a frontal impact and generalizes crash physics across vehicles."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Crashtral is part of Mistral’s specialized ‘Forged models’ and is available as an early preview."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Weights will be released in January 2027."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Today we're announcing Mistral Crash Dynamics, aka Crashtral , our first physics foundation model and the next model in our Forged family."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Crashtral predicts a vehicle's full crash trajectory in a frontal impact scenario and generalizes crash physics across vehicles ."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "This model preview will be released with open weights on Hugging Face in January 2027."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "In our evaluations, the model predicts structural deformation with millimeter-scale accuracy and carries what it learns from one vehicle to the next, with an architecture that scales to production-vehicle requirements."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Most importantly, it provides crash predictions in seconds , so engineers could start from one pre-trained model and explore many more designs before committing to high-fidelity simulations and physical prototypes for validation."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Pre-trained on 40,000 full-vehicle crash simulations across eight vehicles, Crashtral keeps improving with more data and larger models."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Its largest version, at 1.5 billion parameters, learns crash physics across vehicles and is the most accurate."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "For instance it took 18 times less data on a mesh finer than any in its pre-training corpus."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Crashtral predicts in seconds how a vehicle deforms in a crash, closely matching full simulations."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "How Crashtral works As an AI model trained on 40,000 of these FEA simulations , Crashtral removes this bottleneck from the vehicle development cycle."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "To test it, we generated more than 40,000 full-vehicle crash simulations across eight vehicle designs and trained Crashtral in three sizes, from 29 million to 1.5 billion parameters."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Apple researchers introduced FastFrames for interactive-latency video generation",
+      "summary": "Apple researchers presented FastFrames, a family of fast autoregressive video diffusion models that reaches interactive latency without compromising quality by replacing operations such as VAE decoding and KV cache updates. The 1.3B variant runs at 36 ms per frame on a single B200 GPU while matching the generation quality of a nearly 8× slower model, and code, model weights, and videos are released.",
+      "tags": [
+        "论文",
+        "视频",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_fd94c2f880",
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "research area Computer Vision content type paper published December 2026 FastFrames: Video Generation at Interactive Latency Authors Gene Chou†**, Guandao Yang, Fujun Luan, Lars Mescheder, Wei Dong, Stephan R."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "This paper introduces FastFrames, a family of fast autoregressive video diffusion models that achieves interactive latency without compromising quality."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "We profile the inference pipeline of state-of-the-art models and find that operations often treated as fixed implementation details, such as VAE decoding and KV cache updates, in fact account for over half of end-to-end inference latency."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "We challenge the assumption that these components are indispensable and replace them with lightweight alternatives."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "Our 1.3B variant runs at 36 ms per frame, or 28 responses per second (RPS), on a single B200 GPU while matching the generation quality of a state-of-the-art model that is nearly 8× slower."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "Our 14B variant runs at 45 ms per frame, or 22 RPS, on an 8× B200 GPU node and yields significantly better visual quality and realism."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "We show that FastFrames enables real-time interaction in applications such as camera-conditioned and physics-conditioned video generation."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "See this page for videos, code, and model weights."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "FastFrames-S (Hugging Face)"
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "FastFrames-L (Hugging Face)"
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "OpenBMB released MiniCPM5-15B-A2.5B for on-device agents",
+      "summary": "OpenBMB released MiniCPM5-15B-A2.5B, a sparse Mixture-of-Experts model in the MiniCPM5 series built for on-device agents that works with harnesses such as Codex, Claude Code, DeepSeek Harness, and WorkBuddy. It reaches a decoding speed of 52 tokens/s on an iPhone 18 Pro Max, and with about 3 GB of memory usage it reaches 30 tokens/s on the same device.",
+      "tags": [
+        "模型",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_bf9d022924",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model in the MiniCPM5 series, designed for on-device agents."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "📱 An efficient foundation model for on-device agents : Built for on-device agents, MiniCPM5-15B-A2.5B delivers efficient inference locally on phones and PCs."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "It is compatible with agent harnesses such as Codex, Claude Code, DeepSeek Harness, and WorkBuddy, and offers general-purpose work-agent and coding-agent capabilities."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "It provides reliable agent services while keeping users' private data entirely on-device."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "⚡ On-device inference speed : On an iPhone 18 Pro Max with no memory constraints, MiniCPM5-15B-A2.5B reaches a decoding speed of 52 tokens/s."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "Building on LES 1.0, MiniCPM5-15B-A2.5B further introduces native prefetch-routing training, improving expert-prefetch prediction accuracy by an average of about 11%."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "With about 3 GB of memory usage, it reaches 30 tokens/s on an iPhone 18 Pro Max."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "MiniCPM5-15B-A2.5B completes several agent tasks on its own, entirely on-device — planning, calling tools, and working step by step until each task is finished."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "MiniCPM5-15B-A2.5B · ModelScope · BF16 final release (post-trained with RL + OPD) 👈 you are here"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "MiniCPM5-15B-A2.5B-GGUF · ModelScope · GGUF for llama.cpp / Ollama / LM Studio"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "MiniCPM5-15B-A2.5B-MLX · ModelScope · MLX 4-bit for MLX-VLM on Apple Silicon"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "MiniCPM5-15B-A2.5B-GPTQ · ModelScope · GPTQ / 4bit quantized model"
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Tether AI Research released VisionPsy2-850M and VisionPsy2-490M",
+      "summary": "Tether AI Research announced VisionPsy2, a lightweight on-device multimodal model family with a flagship VisionPsy2-850M and a compressed VisionPsy2-490M built through depth pruning, MLP width pruning, and vocab surgery. Both are released under Apache 2.0 with open weights in safetensors and GGUF, and run out of the box in Transformers, vLLM, llama.cpp, and the QVAC SDK.",
+      "tags": [
+        "模型",
+        "多模态",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_6133c0663f",
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "Today, Tether AI Research is proud to announce VisionPsy2, the next generation of our lightweight, on-device multimodal model family."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "VisionPsy2 introduces two state-of-the-art models engineered specifically for edge execution: our flagship VisionPsy2-850M and our newly compressed, ultra-compact VisionPsy2-490M ."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "Built upon an extensively enhanced post-training and failure-analysis pipeline, coupled with principled geometric depth and vocabulary pruning, these models set a new standard for intelligence per parameter."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "Ultra-compact ~490M model created via 2-Sign Test depth pruning, MLP width pruning, and vocab surgery."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "#1 in sub-0.5B cohort."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "Quantized (Q4, Q8) builds for on-device deployment in llama.cpp and the QVAC SDK."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "VisionPsy2-850M punches far above its weight: Our flagship model VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks¹, the highest score of any VLM below 4B parameters we evaluated."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "It outperforms models up to 5.3× its size, including Qwen3.5-2B (2.4x), LFM3-VL-2B (2.3x), LFM2.5-VL-3B (3.7x), Ministral-3-3B (4.5x) and Gemma4-E4B (5.3×), and performs on par with InternVL3.5-4B at 5.6× fewer parameters."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "The most capable VLM you can run on a phone: VisionPsy2-850M answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+², while every model of comparable accuracy is 1.8–3.9x slower and needs 1.5–3.9x more memory."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "VisionPsy2-490M keeps 88% of its performance while answering 23% faster (2.9 s) with 36% less memory (0.8 GB)."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "Open and runs everywhere, from phone to server: Both models are released under Apache 2.0 with open weights in safetensors and GGUF for research and educational purposes."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "They run out of the box in Transformers and vLLM on servers, and in llama.cpp and the QVAC SDK on device."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EmbodiVerse benchmarks open-world embodied AI with 1,000 tasks",
+      "summary": "EmbodiVerse is a large-scale benchmark for open-world embodiments and task scenarios, comprising 1,000 tasks spanning 143 embodiments built through a real-to-sim pipeline. It evaluates adaptation to missing configuration information, sensor faults, and actuator faults, and experiments show that frontier foundation models still struggle to translate embodiment awareness into reliable, safe action.",
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_a24af0d608",
+          "url": "https://huggingface.co/papers/2612.04362"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "W e i n t r o d u c e E m b o d i V e r s e , t h e f i r s t l a r g e - s c a l e b e n c h m a r k f o c u s e d o n o p e n - w o r l d e m b o d i m e n t s a n d t a s k s c e n a r i o s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "I t c o m p r i s e s 1 , 0 0 0 t a s k s s p a n n i n g 1 4 3 e m b o d i m e n t s , d e r i v e d f r o m r e a l - w o r l d s c e n a r i o s a n d c o n s t r u c t e d t h r o u g h a c o m p r e h e n s i v e r e a l - t o - s i m p i p e l i n e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "B e y o n d i d e a l o p e r a t i n g c o n d i t i o n s , E m b o d i V e r s e i n c o r p o r a t e s d i s r u p t i o n s e n c o u n t e r e d i n p r a c t i c a l d e p l o y m e n t , e v a l u a t i n g a d a p t a t i o n t o m i s s i n g c o n f i g u r a t i o n i n f o r m a t i o"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "n , s e n s o r f a u l t s , a n d a c t u a t o r f a u l t s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "E x t e n s i v e e x p e r i m e n t s r e v e a l e m e r g i n g e m b o d i m e n t a w a r e n e s s a n d o n l i n e i d e n t i f i c a t i o n a s f r o n t i e r f o u n d a t i o n m o d e l s p e r f o r m m a n i p u l a t i o n a n d l o c o m o t i o n a c r o s s d i v e r s e m o r"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "Y e t t r a n s l a t i n g t h i s u n d e r s t a n d i n g i n t o r e l i a b l e , s a f e a c t i o n r e m a i n s c h a l l e n g i n g f o r p r e c i s e c o n t a c t c o n t r o l a n d c o n t i n u o u s d y n a m i c s t a b i l i z a t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "B y o p e n - s o u r c i n g E m b o d i V e r s e , w e p r o v i d e a s h a r e d p l a t f o r m f o r a d v a n c i n g p h y s i c a l A I i n t h e o p e n w o r l d ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "We introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "Beyond ideal operating conditions, EmbodiVerse incorporates disruptions encountered in practical deployment, evaluating adaptation to missing configuration information, sensor faults, and actuator faults."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "Extensive experiments reveal emerging embodiment awareness and online identification as frontier foundation models perform manipulation and locomotion across diverse morphologies."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "Yet translating this understanding into reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "By open-sourcing EmbodiVerse, we provide a shared platform for advancing physical AI in the open world."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Beers enables pixel-space image generation in pretrained VLMs",
+      "summary": "Beers is an end-to-end Unified Multimodal Model that keeps the native visual encoder and language backbone of a pretrained vision-language model while sharing multimodal computation across understanding, generation, and editing. It adds a Dimension Bottleneck to the gated detail-residual pathway and three Transformer blocks in the pixel prediction head, trained progressively with Masked Image Reconstruction and instruction-based editing co-training.",
+      "tags": [
+        "论文",
+        "多模态",
+        "图像"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_db3d868e73",
+          "url": "https://huggingface.co/papers/2612.03216"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.03216",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Models (UMMs) remains challenging."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03216",
+          "quote": "Rather than relying on independent diffusion backbones or auxiliary VAE representations , we introduce Beers, an end-to-end UMM that directly preserves the native visual encoder and language backbone of a pretrained VLM, fully sharing multimodal computation across understanding, generation, and edit"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03216",
+          "quote": "To address the challenges of direct RGB prediction , we introduce a Dimension Bottleneck into the gated detail-residual pathway and append three Transformer blocks in the pixel prediction head ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03216",
+          "quote": "Furthermore, we construct a progressive training paradigm by incorporating Masked Image Reconstruction during pretraining and continuously co-training on instruction-based editing , which mitigates task conflicts, enables a smooth transfer from understanding to generation, and unlocks zero-shot gene"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03216",
+          "quote": "ralization to multi-turn image editing ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03216",
+          "quote": "Extensive experiments demonstrate that Beers achieves state-of-the-art generation performance among UMMs of comparable scale while nearly fully preserving the VLM's understanding capabilities."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "WeGen2 unifies image generation and editing in pixel space",
+      "summary": "WeGen2 is a native unified foundation model for multimodal creation that generates, edits, and composes images directly in native pixel space with no VAE or separate vision encoder at inference, using an Asymmetrical Mixture-of-Transformer design and a Progressive Heterogeneous Training paradigm. With 61B total parameters and ~7B active per generation token, it reaches top-tier results across 11 generation, editing, and composition benchmarks, and code, BF16 weights, and an online demo are open-source.",
+      "tags": [
+        "论文",
+        "多模态",
+        "图像"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_e174d0c57c",
+          "url": "https://huggingface.co/papers/2612.01618"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.01618",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash We present WeGen2, a native unified foundation model for multimodal creation with text, images, and their involving context."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01618",
+          "quote": "First, we develop an Asymmetrical Mixture-of-Transformer ( A-MoT ), which unifies understanding and generation in a native pixel-space architecture ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01618",
+          "quote": "For the first time to our best knowledge, it tails attention residuals transformer into MoT , via asymmetrical attention and expert design for understanding and generation branches respectively."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01618",
+          "quote": "Second, we introduce a Progressive Heterogeneous Training ( PHT ) paradigm, which optimizes A-MoT with heterogeneous task types and progressive visual resolutions via compositional training stages of alignment and creation ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01618",
+          "quote": "With 61B total / 7B activated parameters , our WeGen2 achieves the top-tier performance on 11 generation/editing benchmarks, and shows elaborate creation capacity on various challenging commercial applications."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01618",
+          "quote": "View arXiv page View PDF Project page GitHub 13 Add to collection Community GrayShine Paper submitter about 17 hours ago Comment actions We introduce WeGen2, a unified model that generates, edits, and composes images directly in native pixel space — no VAE or separate vision encoder at inference."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01618",
+          "quote": "An Asymmetrical Mixture-of-Transformers (A-MoT) and Mixture-of-Experts (A-MoE) bring it to 61B total params (~7B active per generation token), reaching top-tier results across 11 generation, editing, and composition benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01618",
+          "quote": "Code, BF16 weights, and an online demo are open-source."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Neso trains robot-use agents with RL to 70.6% on LIBERO-Spatial",
+      "summary": "Neso is a family of open-weight robot-use agents with 4B and 27B variants that issue end-effector commands directly from task instructions, RGB observations, and robot state. Neso-27B learns in simulation without expert demonstrations and reaches 70.6% success on LIBERO-Spatial after roughly 1,000 H100-equivalent GPU-hours of post-training, while the distilled Neso-4B reaches 71.6% with lower inference token usage.",
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_6c98e3cb5c",
+          "url": "https://huggingface.co/papers/2612.02557"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "hua Zeng , Siteng Huang , Yaxi Zhao , Xu Wang , Siheng Li , Chengju Liu , Jianfei Yang , Deli Zhao , Mingxiu Chen Abstract W e i n t r o d u c e N e s o , a f a m i l y o f o p e n - w e i g h t r o b o t - u s e a g e n t ( R U A ) w i t h 4 B a n d 2 7 B v a r i a n t s f o r c l o s e d - l o o p"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "B o t h m o d e l s i s s u e e n d - e f f e c t o r c o m m a n d s d i r e c t l y f r o m t a s k i n s t r u c t i o n s , v i s u a l o b s e r v a - t i o n s , a n d r o b o t s t a t e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "W e t r a i n N e s o - 2 7 B t h r o u g h s i m u l a t e d i n t e r a c t i o n o n L I B E R O - S p a t i a l t a s k s , w i t h o u t e x p e r t d e m o n s t r a t i o n s o r e x t e r n a l a c t i o n p o l i c i e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "T o f a c i l i t a t e e f f i c i e n t r e i n f o r c e m e n t l e a r n i n g ( R L ) f o r N e s o - 2 7 B , w e d e v i s e N e s o - R L t h a t u s e s a t r e e - s t r u c t u r e d c u r r i c u l u m t o a c c e l e r a t e e x p l o r a t i o n o n f u l l t a s k s , v e r i f i a b"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "W e f u r t h e r d i s t i l l t h e s u c c e s s f u l R L r o l l o u t s o f N e s o - 2 7 B i n t o N e s o - 4 B a n d r e f i n e i t w i t h R L t o e n a b l e l o c a l d e p l o y m e n t o f R U A ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "O n L I B E R O - S p a t i a l , p o s t - t r a i n i n g r a i s e s t h e s u c c e s s r a t e o f N e s o - 2 7 B f r o m 0 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "6 % , a n d t h e 4 B m o d e l e v e n r e a c h e s 7 1 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "I n a d d i t i o n , N e s o - 2 7 B s h o w s s t r o n g r o b u s t n e s s t o v a r i o u s t a s k p e r t u r b a t i o n s , o b t a i n i n g 6 7 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "8 % a n d 6 8 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "2 % s u c c e s s r a t e s o n t h e S p a t i a l s u b s e t s o f L I B E R O - P l u s a n d L I B E R O - P R O , r e s p e c t i v e l y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "Neso is a family of 4B and 27B robot-use agents for closed-loop manipulation."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "From task instructions, RGB observations, and robot state, the models directly issue end-effector commands and use feedback to guide their next move."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "Neso-27B learns robot control in simulation with approximately 1,000 H100-equivalent GPU-hours of post-training, reaching 70.6% on LIBERO-Spatial."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02557",
+          "quote": "Distilling 18K successful rollouts and continuing with RL yields Neso-4B, reaching 71.6% on LIBERO-Spatial with lower inference token usage."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "DiffusionPOND applies online RL to few-step diffusion models",
+      "summary": "DiffusionPOND is an online reinforcement learning framework for few-step generators that relies only on distribution matching over rollouts and black-box rewards, removing the need for pretrained teachers, reward gradients, or explicit likelihoods. In text-to-video RL at NFE = 4 on Wan2.1 it outperforms multi-step and few-step baselines at 1.3B with a VBench score of 84.25, and it also reinforces autoregressive video models.",
+      "tags": [
+        "论文",
+        "训练",
+        "视频"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_27aae36889",
+          "url": "https://huggingface.co/papers/2612.03900"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.03900",
+          "quote": ", Jiaqi Wang , Tao Lin Abstract DiffusionPOND is an online reinforcement learning framework that trains few-step generative models by matching rollout distributions using black-box rewards, removing reliance on pretrained teachers, reward gradients, or explicit likelihoods."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03900",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03900",
+          "quote": "To eliminate these dependencies, we introduce DiffusionPOND, an online RL framework for few-step generators based solely on distribution matching over rollouts from the evolving policy ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03900",
+          "quote": "Using black-box rewards , DiffusionPOND ranks rollouts into positive and negative distributions and matches a mixture of the online and negative distributions to the positive target, pulling the generator toward high-reward outputs while pushing it away from low-reward ones."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03900",
+          "quote": "In text-to-image RL at four function evaluations ( NFE = 4) on SD3.5-M-Turbo , DiffusionPOND leads few-step baselines on six of seven metrics and ranks among the top two methods on five of seven metrics against 40-step RL baselines."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03900",
+          "quote": "In text-to-video RL at NFE = 4 on Wan2.1 , DiffusionPOND outperforms both multi-step and few-step baselines at 1.3B with a VBench score of 84.25, and scales to 14B to improve Gemini-judged test-set video quality by 20.1% over the four-step initialization and 10.9% over the 50-step base model."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03900",
+          "quote": "Scaling further to 33B MiniMax-H3 for joint audio-video RL at NFE = 6, DiffusionPOND effectively reinforces the Pika initialization and achieves competitive performance among open-source few-step H3 models."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03900",
+          "quote": "Beyond bidirectional generators , DiffusionPOND also directly reinforces autoregressive video models , providing a simple and scalable RL framework across few-step generative paradigms ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "FantasticML evaluates agents on 48 expert-verified ML research tasks",
+      "summary": "FantasticML is an expert-verified benchmark at the active frontier of ML research, with 48 tasks whose questions are among the most significant and active across its subfields in 2026, each re-established against the current state of the art with at least two field experts involved. Under this verification, frontier LLMs outperform the human state of the art on nearly every task, though they show breadth more than depth and every task still leaves ample headroom.",
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_a5c66dc02c",
+          "url": "https://huggingface.co/papers/2612.03329"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "I n e m p i r i c a l m a c h i n e l e a r n i n g ( M L ) , L L M s h a v e n o t y e t m a d e s u c h a b r e a k t h r o u g h , b e c a u s e t h e f i e l d l a c k s t r u s t w o r t h y v e r i f i c a t i o n o f p r o g r e s s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "W e i n t r o d u c e F a n t a s t i c M L , a n e x p e r t - v e r i f i e d b e n c h m a r k a t t h e a c t i v e f r o n t i e r o f M L r e s e a r c h , w i t h 4 8 t a s k s w h o s e q u e s t i o n s a r e a m o n g t h e m o s t s i g n i f i c a n t a n d a c t i v e a c r o s s i t s"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "s u b f i e l d s i n 2 0 2 6 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "E a c h t a s k r e - e s t a b l i s h e s t h e f r o n t i e r o f i t s f i e l d b y r e p r o d u c i n g t h e c o m p e t i n g m e t h o d s u p t o t h e c u r r e n t s t a t e o f t h e a r t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "I t s e n v i r o n m e n t t e s t s g e n e r a l i z a t i o n a n d t r a n s f e r , l e t s a n a g e n t c h a n g e a n y t h i n g t h e q u e s t i o n c o n c e r n s a n d w i t h s t a n d s r e w a r d h a c k i n g ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "A t l e a s t t w o e x p e r t s f r o m t h e r e l e v a n t f i e l d a r e d e e p l y i n v o l v e d i n e v e r y a s p e c t o f e a c h t a s k , h o l d i n g i t t o t h e f i e l d ' s o w n s t a n d a r d s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "W e a l s o p r o p o s e t h e f i r s t s c o r i n g r u l e t h a t m o d e l s h o w a r e s e a r c h f i e l d a c t u a l l y p r o g r e s s e s w i t h o u t h e u r i s t i c a n c h o r s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "O u r r e s u l t s s h o w t h a t f r o n t i e r L L M s d e v e l o p m e t h o d s t h a t o u t p e r f o r m t h e h u m a n s t a t e o f t h e a r t o n n e a r l y e v e r y t a s k ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "M o s t m e t h o d s , h o w e v e r , s h o w b r e a d t h m o r e t h a n d e p t h , e x p l o i t i n g e x i s t i n g t e c h n i q u e s w i t h o u t d i a g n o s i n g w h y e x i s t i n g m e t h o d s f a l l s h o r t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "A l l t a s k s s t i l l l e a v e a m p l e h e a d r o o m a b o v e t h e s e m e t h o d s , a n d w e w i l l m a i n t a i n F a n t a s t i c M L a s a n o p e n , l i v i n g b e n c h m a r k t h a t t r a c k s p r o g r e s s o n e a c h r e s e a r c h q u e s t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "FantasticML brings expert-verified evaluation to 48 tasks among the most significant and actively pursued questions at the frontier of ML research."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "Experienced researchers in each field built and reviewed every task, reproduced the strongest competing methods, and held each task to their field's own standards, so a higher score means a better method for the research question."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03329",
+          "quote": "Under this rigorous verification, frontier agents surpass the best published methods on nearly every task, yet they mostly show breadth more than depth, and every task leaves ample headroom."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PaddleOCR-VL-1.8 improves document parsing accuracy and speed",
+      "summary": "PaddleOCR-VL-1.8 keeps the two-stage design and 0.9B recognition model of the PaddleOCR-VL series, adding the PP-DocLayoutV4 layout model for quadrilateral boxes, page geometry estimation, and element ordering, and rebuilding recognition data around rare characters, ethnic-minority scripts, complex tables, and formulas. It scores 97.44 on OmniDocBench v1.6 and parses 4.34 pages per second on a single A100 GPU, the fastest among the systems timed.",
+      "tags": [
+        "论文",
+        "多模态",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_90df8e6d2b",
+          "url": "https://huggingface.co/papers/2612.04209"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "View arXiv page View PDF Project page GitHub 93.7k Add to collection Community ChengCui Paper author Paper submitter 1 day ago Comment actions PaddleOCR-VL-1.8 keeps the two-stage design and the 0.9B recognition model of the PaddleOCR-VL series and targets the errors that remain: layout mistakes on"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "photographed and deformed pages, and long-tail content the recognizer rarely sees."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "Its new layout model, PP-DocLayoutV4, predicts quadrilateral boxes, estimates page geometry for rectification and orders elements by jointly modeling successor and precedence relations."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "The recognition data are rebuilt around rare characters, ethnic-minority scripts, complex tables and formulas through decontaminated mining, consensus labeling, targeted synthesis and error-driven iteration."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "PaddleOCR-VL-1.8 scores 97.44 on OmniDocBench v1.6, 94.67 on Real5-OmniDocBench, 91.02 on the 17-language MDPBench and 91.18 on Wild-OmniDocBench, the highest among the specialized OCR models and general-purpose multimodal models we evaluate."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "It also ranks first on in-house tests of tables, ancient books, rare characters, text lines and text detection, reaches 0.868 (1–CER) on CMLOCRBench, eight Chinese ethnic-minority languages (strongest baseline 0.703), and parses 4.34 pages per second on a single A100 GPU, the fastest among the syste"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "zhan Huang , Changda Zhou , Yannian Fu , Qunyi Xie , Xiaolong Ma , Hongbin Zhang , Yi Yang , Lei Jia Abstract P a d d l e O C R - V L - 1 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "9 B r e c o g n i t i o n m o d e l o f t h e P a d d l e O C R - V L s e r i e s a n d t a r g e t s t h e e r r o r s t h a t r e m a i n : l a y o u t m i s t a k e s o n p h o t o g r a p h e d a n d d e f o r m e d p a g e s , a n d l o n g - t a i l c o n t e n t t h e r e c o g n i z e r r a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "I t s n e w l a y o u t m o d e l , P P - D o c L a y o u t V 4 , p r e d i c t s q u a d r i l a t e r a l b o x e s , e s t i m a t e s p a g e g e o m e t r y f o r r e c t i f i c a t i o n a n d o r d e r s e l e m e n t s b y j o i n t l y m o d e l i n g s u c c e s s o r a n d p r e c e d e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "T h e r e c o g n i t i o n d a t a a r e r e b u i l t a r o u n d r a r e c h a r a c t e r s , e t h n i c - m i n o r i t y s c r i p t s , c o m p l e x t a b l e s a n d f o r m u l a s t h r o u g h d e c o n t a m i n a t e d m i n i n g , c o n s e n s u s l a b e l i n g , t a r g e t e d"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "MemRSI learns self-improving memory agents via harness evolution",
+      "summary": "MemRSI is a framework for learning self-improving personal memory agents through recursive policy-harness evolution, combining a multimodal Memory Environment, Memory Policy Learning with SFT and State-Conditioned GRPO (SC-GRPO), and a loop where the manager diagnoses its failures and revises the harness. It raises the average judge score by 8.6 points over the strongest controlled baseline on three multimodal long-term conversational memory benchmarks, and gains hold for 4B, 9B, and 27B managers.",
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_873cf72d63",
+          "url": "https://huggingface.co/papers/2611.36706"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "T o a d d r e s s t h i s c h a l l e n g e , t h i s p a p e r i n t r o d u c e s M e m R S I , a f r a m e w o r k f o r l e a r n i n g s e l f - i m p r o v i n g p e r s o n a l m e m o r y a g e n t s t h r o u g h r e c u r s i v e p o l i c y - h a r n e s s e v o l u t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "M e m R S I b u i l d s a m u l t i m o d a l M e m o r y E n v i r o n m e n t w i t h a s t r u c t u r e d M e m o r y B a n k , v a l i d a t e d o p e r a t i o n s , s o u r c e e v i d e n c e , a n d o u t c o m e f e e d b a c k ; i n i t i a l i z e s t h e m a n a g e r t h r o u g h M e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "m o r y P o l i c y L e a r n i n g w i t h S F T a n d S t a t e - C o n d i t i o n e d G R P O ( S C - G R P O ) ; a n d a p p l i e s R e c u r s i v e P o l i c y - H a r n e s s E v o l u t i o n , i n w h i c h t h e m a n a g e r d i a g n o s e s i t s o w n f a i l u r e s , r e v i s e s"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "t h e h a r n e s s , a n d k e e p s a r e v i s i o n o n l y w h e n f u r t h e r l e a r n i n g i m p r o v e s m e m o r y u t i l i t y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "O n t h r e e m a i n m u l t i m o d a l l o n g - t e r m c o n v e r s a t i o n a l m e m o r y b e n c h m a r k s , M e m R S I r a i s e s t h e a v e r a g e j u d g e s c o r e b y 8 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "6 p o i n t s o v e r t h e s t r o n g e s t c o n t r o l l e d b a s e l i n e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "A p o l i c y t r a i n e d o n l y o n M e m - G a l l e r y a l s o i m p r o v e s o v e r i t s u n t r a i n e d m a n a g e r i n a l l s e v e n u n s e e n e v a l u a t i o n s e t t i n g s w i t h o u t a d a p t a t i o n , b y u p t o 1 1 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "3 p o i n t s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "T h e b e n e f i t s h o l d a c r o s s 4 B , 9 B , a n d 2 7 B m e m o r y m a n a g e r s a n d e x t e n d t o d i v e r s e a n s w e r m o d e l s , i n c l u d i n g p r o p r i e t a r y L L M s s u c h a s G P T a n d C l a u d e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "+8.6 judge points on average over the strongest controlled baseline on three multimodal long-term memory benchmarks"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "A policy trained only on Mem-Gallery improves on all 7 unseen settings, by up to 11.3 points"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.36706",
+          "quote": "Gains hold for 4B, 9B, and 27B managers and extend to GPT and Claude answer agents"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Gemini API adds mid-conversation system instructions and tool updates",
+      "summary": "The Gemini API now offers mid-conversation system instruction and tool changes in public preview through the Interactions API, letting agents adapt rules and tools mid-session without invalidating the prompt cache. Developers send a system_input step before user_input in the input array, and use added_tools and removed_tools to update function tools while leaving the top-level tools list unchanged; MCP server tools are not currently supported.",
+      "tags": [
+        "工具",
+        "Agent",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ff9b25d084",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "Today, mid-conversation system instruction and tool changes are available in preview in the Gemini API through the Interactions API ."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "This lets agents adapt to new rules and tools mid-session without re-reading the entire conversation or driving up costs."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "Until now, you couldn't give the model a new system instruction or update tools without invalidating the cache."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "The Interactions API now allows you to send a system_input step at any turn with system instruction or tool changes."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "It carries the same authority as your top-level system instruction and takes precedence over user messages, while earlier turns stay cached."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "How it works To send an instruction mid-conversation, pass the previous turn's ID in previous_interaction_id and place a system_input step directly before user_input in the input array."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "Each system_input appends to the conversation history as its own step and stays active for the rest of the session alongside the top-level system_instruction ."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "When a newer system_input conflicts with an earlier instruction, the model favors the most recent instruction."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "Because system_input appends at the current turn boundary, all preceding tokens remain identical from turn to turn and reuse the prompt cache."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "You can send one system_input step per turn directly before user_input , containing text content, tool updates, or both."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "How mid-conversation tool updates work Tool declarations sit at the start of the prompt, so changing the top-level tools list between turns breaks the prompt cache."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "With system_input , we recommend you leave the same top-level tools list on every turn and use added_tools and removed_tools to update which functions the model can call as the session evolves."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "Only updating function tools via added_tools and removed_tools is currently supported and not MCP server tools."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "When a single step includes both fields, the API processes removed_tools before added_tools , letting you replace a tool definition in place."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "Mid-conversation system instructions are available in public preview across all Gemini 4 models in the Interactions API (through v1beta endpoint ), in the Gemini API ."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "OpenAI Codex 0.174.0 adds Cloud chats and a workspace task list",
+      "summary": "OpenAI's Codex terminal release 0.174.0 lets users start a Cloud chat with codex --cloud or reopen one with codex resume --cloud, select an environment with --env, and browse local and connected Cloud tasks together in the Agent Command Center. It also adds /diff review beside chats, reasoning summary levels under Sessions in /config, guided sign-in for Google Cloud Vertex AI and custom gateways, and a tabbed /status report.",
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_9ea3808673",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "Start a Cloud chat with codex --cloud , or reopen one with codex resume --cloud ."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "Use --env <ENV_ID> to choose an environment for a new chat."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "The terminal also remembers the environment you select for each project."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "Browse local and connected Cloud tasks together in the Agent Command Center."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "With features.tui_workspace enabled, you can dock and resize the task list beside a full-screen conversation on wide terminals."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "Review /diff beside your chat and open file citations with the entire cited line range highlighted."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "Choose Auto, Concise, Detailed, or None for reasoning summaries in new chats under Sessions in /config ."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "OpenAI models default to Auto in the terminal."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "Terminal sign-in now offers guided setup for Google Cloud Vertex AI and custom gateways by default."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "Compatible HTTPS gateways can populate the model picker from their /models endpoint."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "/status opens a tabbed report with live usage, rate limits, and the active chat’s confirmed permissions."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "quote": "After a Cloud disconnect, the terminal can recover missed replies even in long chats, preserve your draft, and wait to send queued messages until history catches up."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/qwen4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/allenai/molmo3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.04209"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02557"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.01618"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://machinelearning.apple.com/research/fastframes-video-generation"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.04362"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.03329"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.01413"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02018"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.39516"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.36706"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.36547"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.03900"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.03216"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-04T04:41:09+00:00",
+    "checked_links": false,
+    "dropped": [
+      {
+        "title": "Ai2 released Molmo 3 open weights, data, and code",
+        "section": "model",
+        "candidates": [
+          "c_336fdff6cd",
+          "c_ceb94d212a"
+        ],
+        "reasons": [
+          "'Ai2' does not appear in the cited material"
+        ]
+      },
+      {
+        "title": "KEEP prunes MoE experts dynamically per prompt",
+        "section": "brief",
+        "candidates": [
+          "c_aaccc2f251"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      },
+      {
+        "title": "3AGameFactory-GameBench evaluates full-cycle LLM game development",
+        "section": "brief",
+        "candidates": [
+          "c_663e50656f"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      },
+      {
+        "title": "PrevisWorld benchmarks agentic video creation via 3D previsualization",
+        "section": "brief",
+        "candidates": [
+          "c_8f2f3cb223"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      },
+      {
+        "title": "GameSWE tests coding agents in live game runtimes",
+        "section": "brief",
+        "candidates": [
+          "c_b4b57f517e"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      }
+    ],
+    "warnings": [
+      "8 paper items (target 2-4)"
+    ]
+  }
+}
