@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-04T04:41:50+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Qwen4-35B-A3B ships as open weights: a natively multimodal MoE with a 1M-token context, Apache-2.0, with day-0 support in transformers, llama.cpp, vLLM and SGLang.",
+    "MiniMax publishes MiniMax-M4, a 2.74T-parameter multimodal MoE whose weights are coming soon; Google releases MedGemma 2 for health AI developers.",
+    "The Gemini API now lets you change system instructions and tools mid-conversation without breaking the prompt cache."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Qwen4-35B-A3B arrives as an Apache-2.0 open-weight model for local setups",
+      "summary": "Qwen4-35B-A3B is a natively multimodal MoE with ~35B main parameters, ~3.8B active per token and ~20.5B PLE parameters, taking text, image and video input with a 1M token context window under Apache-2.0. Hugging Face worked with the Qwen Team on day-0 support in transformers, llama.cpp, vLLM, SGLang and MLX, with BF16, FP8 and GGUF checkpoints; MTP speculative decoding raised generation speed 22% on an Apple Silicon M5 with the Q4 quant. Developers who want a mid-sized multimodal model on their own hardware can try it today.",
+      "sources": [
+        {
+          "candidate_id": "c_707b979c64",
+          "url": "https://huggingface.co/blog/qwen4"
+        },
+        {
+          "candidate_id": "c_6d2ff8d8e3",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "It is a natively multimodal Mixture-of-Experts (MoE) model with ~35B main parameters and ~3.8B active parameters per token and ~20.5B Per-Layer N-gram Embedding (PLE) parameters (~56B total)."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "It supports native text, image, and video inputs, a 1M token context window , and is licensed under Apache-2.0 ."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "We collaborated with the Qwen Team to ship day-0 support across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, and Inference Endpoints."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Checkpoints: BF16, FP8, OMLX, GGUF quantized versions"
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "We got great results using 3 draft tokens: generation speed increased 22% on an Apple Silicon M5 with the Q4 quant."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "quote": "Inference: Multi-Token Prediction (MTP) drafter for GGUF and OMLX"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "MiniMax unveils MiniMax-M4, a 2.74T-parameter multimodal MoE",
+      "summary": "MiniMax's GitHub repo describes MiniMax-M4 as an open-weight, natively multimodal MoE with 2.74T total parameters, 66B active per token and a 1M-token context window. The weights are not downloadable yet (\"We will release the weights soon\"), and running a model this size locally will be demanding, so for now the report is the thing to read.",
+      "sources": [
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "title": "MiniMax-M4 GitHub"
+        },
+        {
+          "candidate_id": "c_07fbc6a988",
+          "url": "https://news.ycombinator.com/item?id=50747624"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "We present MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window."
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "quote": "We will release the weights soon."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Google releases MedGemma 2 with medical tool calling and grounding",
+      "summary": "Built on Gemma 4, MedGemma 2 comes as a 26B MoE (4B active per token) and an E4B model, adding native medical tool calling and the ability to anchor answers in supplied references and cite passages. Google reports gains over Gemma 4 on MedAgentBench, AgentEHR and MedCalc-Bench; on AgentEHR, E4B reaches over 2.5x Gemma 4's F1 score. Teams building clinical agents get an open base model to start from.",
+      "sources": [
+        {
+          "candidate_id": "c_8e07f00720",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+        },
+        {
+          "candidate_id": "c_d53e394a18",
+          "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+        },
+        {
+          "candidate_id": "c_043e451b4a",
+          "url": "https://huggingface.co/google/medgemma-2-E4B-it"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "Built on Gemma 4, it adds native medical tool calling and grounding capabilities and comes in two sizes tailored for servers and edge devices."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "26-billion-parameter Mixture-of-Experts model activating 4B parameters per token (26B MoE) and Effective 4-billion-parameter model (E4B)."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "On AgentEHR , an SQL-based EHR benchmark, MedGemma 2 improves F1 score over Gemma 4 by a relative 31% for 26B MoE and achieves over 2.5x the F1 score for E4B."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "On MedCalc-Bench , a clinical calculation benchmark (evaluated on the MedCalc-Bench-Verified subset), MedGemma 2 improves relative accuracy over Gemma 4 by 10% for 26B MoE and by 56% for E4B."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "On MedAgentBench , covering multi-step information retrieval, calculation and ordering tasks in a virtual FHIR EHR, MedGemma 2 improves relative accuracy over Gemma 4 by 6% for 26B MoE and 9% for E4B."
+        },
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "quote": "we trained MedGemma 2 to anchor answers in supplied references, like institutional guidelines or biomedical literature, and cite passages so clinicians can verify responses against the source."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Gemini API adds mid-conversation instructions that keep the prompt cache",
+      "summary": "The Interactions API now accepts a system_input step at any turn to add system instructions or change function tools, while earlier turns stay cached; previously, rewriting the system instruction or tools invalidated the prompt cache. It is in public preview across all Gemini 4 models in the Gemini API. Long-running agents can switch rules and tools by phase without paying to reprocess the whole history.",
+      "sources": [
+        {
+          "candidate_id": "c_ff9b25d084",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "Rewriting the system instruction or changing tools invalidates the prompt cache. The model reprocesses the entire conversation history, adding cost and latency. The Interactions API now allows you to send a system_input step at any turn with system instruction or tool changes."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "quote": "Mid-conversation system instructions are available in public preview across all Gemini 4 models in the Interactions API (through v1beta endpoint ), in the Gemini API ."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "产品"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "OpenBMB releases MiniCPM5-15B-A2.5B, an on-device MoE model",
+      "summary": "MiniCPM5-15B-A2.5B has 15B total and 2.5B activated parameters, a 524,288-token context and an Apache-2.0 License, and is designed for native on-device agents. The model card says it ranks first on 22 out of 36 benchmarks among compared MoE baselines and reaches 30 tokens/s with about 3 GB of memory on an iPhone 18 Pro Max. It is a candidate for agents that must run locally on phones or PCs.",
+      "sources": [
+        {
+          "candidate_id": "c_bf9d022924",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "Context Length : 524,288 Introduction MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "2.5B activated parameters, MiniCPM5-15B-A2.5B achieves outstanding performance"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "Among all compared MoE baselines, it ranks first on 22 out of 36 benchmarks"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "With about 3 GB of memory usage, it reaches 30 tokens/s on an iPhone 18 Pro Max."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "quote": "This repository and MiniCPM model weights are released under the Apache-2.0 License."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Tether releases VisionPsy2-850M and 490M vision-language models for phones",
+      "summary": "Tether AI Research's VisionPsy2-850M averages 69.30 on its 26-benchmark suite, just above Qwen3.5-2B at 69.25, and answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+. Both models are released under Apache 2.0 in safetensors and GGUF for research and educational purposes. Useful reference points for on-device multimodal apps.",
+      "sources": [
+        {
+          "candidate_id": "c_6133c0663f",
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "lifting VisionPsy2-850M to 69.30 (outperforming Qwen3.5-2B at 69.25 with less than half the parameters) and bringing the ultra-compact VisionPsy2-490M to 60.98"
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "VisionPsy2-850M answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+"
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "Both models are released under Apache 2.0 with open weights in safetensors and GGUF for research and educational purposes."
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "quote": "averages 69.30 across 26 multimodal benchmarks"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Mistral previews Crash Dynamics, a physics model for vehicle crashes",
+      "summary": "Mistral Crash Dynamics (Crashtral) predicts in seconds how a vehicle structure deforms in a frontal impact; it was pre-trained on 40,000 full-vehicle crash simulations across eight vehicles, and its largest size is 1.5B parameters. It is an early preview, with open weights due on Hugging Face in January 2027. It shows how pre-trained models could take over part of the FEA simulation loop.",
+      "sources": [
+        {
+          "candidate_id": "c_4f6d0cd816",
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Mistral Crash Dynamics, aka Crashtral, is a physics foundation model. It predicts in seconds how a vehicle structure deforms in a frontal impact and generalizes crash physics across vehicles."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Pre-trained on 40,000 full-vehicle crash simulations across eight vehicles, Crashtral keeps improving with more data and larger models."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "Sizes 1.5B parameters"
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "quote": "This model preview will be released with open weights on Hugging Face in January 2027."
+        }
+      ],
+      "tags": [
+        "模型",
+        "行业"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PaddleOCR-VL-1.8 improves document parsing accuracy and speed",
+      "summary": "PaddleOCR-VL-1.8 keeps the series' two-stage design and adds a new layout model, while rebuilding recognition data around rare characters, ethnic-minority scripts, complex tables and formulas. It scores 97.44 on OmniDocBench v1.6 and parses 4.34 pages per second on a single A100 GPU. Worth evaluating for document parsing and RAG ingestion.",
+      "sources": [
+        {
+          "candidate_id": "c_90df8e6d2b",
+          "url": "https://huggingface.co/papers/2612.04209"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "PaddleOCR-VL-1.8 scores 97.44 on OmniDocBench v1.6"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04209",
+          "quote": "parses 4.34 pages per second on a single A100 GPU, the fastest among the systems we time"
+        }
+      ],
+      "tags": [
+        "论文",
+        "多模态",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "GameSWE tests coding agents inside live game runtimes",
+      "summary": "GameSWE has 150 repair and construction tasks built from open-source mods for 12 popular games; each submission is compiled, loaded into the real game or its server and tested there, with no mocks or LLM judges. The best agent resolves 69.0% of tasks while three models stay at or below 25.0%. Repository tests alone may overstate how well agents do inside a real host program.",
+      "sources": [
+        {
+          "candidate_id": "c_b4b57f517e",
+          "url": "https://huggingface.co/papers/2611.39516"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "KEEP prunes MoE experts per request instead of statically",
+      "summary": "KEEP runs prefill on the full model and then uses routing information to choose which experts to keep for each request, addressing the accuracy loss of static expert pruning beyond 50% sparsity. The authors report retaining 90–97% of dense accuracy at 75% sparsity with up to 3× higher decoding throughput. Relevant if you want to serve large MoE models on limited GPU memory.",
+      "sources": [
+        {
+          "candidate_id": "c_aaccc2f251",
+          "url": "https://huggingface.co/papers/2611.36547"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.36547",
+          "quote": "Introducing KEEP, a prompt-adaptive MoE pruning method that retains 90–97% of dense accuracy at 75% sparsity while achieving up to 3× higher decoding throughput."
+        }
+      ],
+      "tags": [
+        "论文",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Neso trains LLMs to control robots with reinforcement learning",
+      "summary": "Neso is a family of 4B and 27B open-weight robot-use agents that issue end-effector commands from task instructions, visual observations and robot state, without expert demonstrations. Post-training lifts Neso-27B's LIBERO-Spatial success rate from 0.2% to 70.6%, and its rollouts are distilled into a 4B model for local deployment.",
+      "sources": [
+        {
+          "candidate_id": "c_6c98e3cb5c",
+          "url": "https://huggingface.co/papers/2612.02557"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Managed Agents for Amazon Bedrock enters public preview",
+      "summary": "Bedrock customers can now build autonomous agents with Claude Managed Agents, with AWS running the service and agent tools executing in AgentCore Runtime sandboxes in the customer's own AWS account, one container per session. There's no additional charge for Managed Agents beyond existing Bedrock pricing. Teams already governing workloads on AWS can reuse their IAM and audit setup.",
+      "sources": [
+        {
+          "candidate_id": "c_bc67f9a117",
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock"
+        },
+        {
+          "candidate_id": "c_1f0f2a447a",
+          "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "Claude Managed Agents for Amazon Bedrock is now available in public preview. Bedrock customers can build autonomous agents with the infrastructure and data processing managed by AWS."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "Agent tools run in AgentCore Runtime sandboxes in your own AWS account, with one container per session."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "quote": "There's no additional charge for Claude Managed Agents. You pay existing Amazon Bedrock pricing for Claude model usage"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "产品"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Transformers v5.26.0 adds Qwen4, Qwen4 MoE and Molmo3",
+      "summary": "The release adds Qwen4, which combines Gated DeltaNet with Qwen Sparse Attention, and Qwen4 MoE, each with text and image/video model classes, plus Ai2's Molmo3 vision-language models. Upgrade to load both new model families in transformers.",
+      "sources": [
+        {
+          "candidate_id": "c_af9822716f",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "开源"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Codex CLI 0.174.0 starts Cloud chats from the terminal",
+      "summary": "codex --cloud starts a Cloud chat and codex resume --cloud reopens one, the Agent Command Center lists local and Cloud tasks together, /status becomes a tabbed report with live usage and rate limits, and terminal sign-in now guides setup for Google Cloud Vertex AI and custom gateways.",
+      "sources": [
+        {
+          "candidate_id": "c_9ea3808673",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.336 lets enterprise admins push hooks and a status line",
+      "summary": "Organizations managed in Anthropic's Enterprise Admin Console can now apply hooks and a status line and set a base URL for Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections; you can also answer an agent teammate's permission prompt from Remote Control, and /help gains search.",
+      "sources": [
+        {
+          "candidate_id": "c_8567c088c9",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Axel Labs runs the unmodified 748B DeepSeek-V4.1-Flash on one RTX 4090",
+      "summary": "Using the official FP8 + MXFP4 weights without re-quantization, one RTX 4090 plus 468.1 GiB of host RAM decoded at 78.76 tokens per second.",
+      "sources": [
+        {
+          "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "title": "Axel Labs"
+        },
+        {
+          "candidate_id": "c_27b03824e3",
+          "url": "https://news.ycombinator.com/item?id=50751970"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "quote": "Model deepseek-ai/DeepSeek-V4.1-Flash-1017 , 748B parameters. All 52 files in the pinned release manifest passed SHA-256 verification. We used the official FP8 + MXFP4 weights without re-quantization."
+        },
+        {
+          "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "quote": "The Axel Engine used 468.1 GiB of resident host RAM while serving the original FP8 + MXFP4 weights at their release precision."
+        },
+        {
+          "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "quote": "averaging 78.76 tokens per second during decode"
+        },
+        {
+          "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "quote": "with a single active 24 GB RTX 4090 and one AMD EPYC 9534 CPU socket"
+        }
+      ],
+      "tags": [
+        "推理",
+        "硬件"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "langchain-core 1.9.0 gives every message an id by default",
+      "summary": "langchain-core 1.9.0 gives every BaseMessage an id by default and exposes prompt-cache policies in model profiles.",
+      "sources": [
+        {
+          "candidate_id": "c_7564b47cfd",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/qwen4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/allenai/molmo3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/blog/claude-managed-agents-amazon-bedrock"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/how-we-measure-alignment/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.04209"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.39516"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.36547"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02557"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-04T04:42:14+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
