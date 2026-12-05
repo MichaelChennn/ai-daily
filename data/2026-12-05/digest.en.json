@@ -1,0 +1,917 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "mode": "full",
+  "generated_at": "2026-12-05T04:42:44+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "MiniMax released M4, a natively multimodal model with a 1-million-token context window, alongside the MSA2 attention mechanism and MFlashKV KV-cache system.",
+    "SGLang 1.0 consolidated the 0.5 series with a new router, an experimental Rust serving stack, and stricter handling of unsupported settings.",
+    "Ai2 released Molmo 3 4B and 8B with open weights, training data, and code, adding 3D grounding, spatial reasoning, and native segmentation to a vision-language model."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "MiniMax introduces M4 with sparse attention and 1M context",
+      "summary": "MiniMax presented M4 as a natively multimodal model with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window. All 68 attention layers use the new MSA2 sparse attention mechanism, paired with MFlashKV, which offloads most of the KV cache to SSDs and cuts per-token KV cache requirements by 4× while raising prefilling and decoding throughput by 4.48× and 8×.",
+      "tags": [
+        "模型",
+        "推理",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_34ee29f450",
+          "url": "https://www.minimax.io/blog/m4"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window, it is the most intelligent model we have ever trained."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "We're proud to introduce our new attention mechanism MSA2 and its companion system MFlashKV."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "All 68 attention layers of M4 adopt our newly proposed sparse attention mechanism, MSA2 (MiniMax Sparse Attention 2) ."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "Through KV-sharing Multi-Query Attention, fine-grained block-sparse attention, compressed multi-head indexing, and two-layer lookahead index prediction, per-token KV cache requirements are reduced by 4× compared with the previous version, while prefilling and decoding throughput increase by 4.48× an"
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "d 8×, respectively."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "We designed MFlashKV to work alongside MSA2."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "During actual decoding, we offload the vast majority of the KV cache to SSDs, keeping only hot blocks and indices in HBM."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "SGLang 1.0 adds a Rust serving stack and tighter upgrade rules",
+      "summary": "SGLang 1.0 consolidates the capabilities of the 0.5 series and starts the 1.x line with clearer compatibility rules, rejecting settings that cannot be honored instead of silently adjusting them. It introduces sgl-router 0.1.0 and an experimental Rust frontend server that covers nearly all of the HTTP API, but upgrading from 0.5 may require changes to launch commands.",
+      "tags": [
+        "工具",
+        "推理",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_c6c3e35eda",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "SGLang 1.0 consolidates the capabilities developed through the 0.5 series and begins the 1.x line with clearer rules for compatibility and upgrades."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "One router, and a Rust serving stack."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "sgl-router 0.1.0 replaces sgl-model-gateway; the experimental Rust frontend server covers nearly all of the HTTP API."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "Upgrading from 0.5 may require changes to launch commands; see Upgrading from 0.5 below."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "In the cases fixed in this release, a setting SGLang cannot honor now stops the server, or fails the request, with an error that names the setting, where 0.5 adjusted or ignored it ( #50546 , #50299 , #49756 )."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "Flags, choice values and environment variables deprecated during 0.5 are removed, and using one stops startup with an error that names its replacement, or says that the option had no effect and can be dropped ( #51074 )."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "Administrative routes require --admin-api-key , and --api-key alone no longer unlocks them."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "Rust serving stack (experimental)."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "The Rust frontend server ( sglang-server ) now covers nearly all of the Python server's HTTP API: OpenAI chat and completions, /v1/responses , the Anthropic Messages API, Ollama, score, embeddings and rerank, sessions, admin and weight-update routes, and HTTP/2."
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "quote": "It is experimental and off by default; set SGLANG_RUST_SERVER=1 to try it ( #49735 , #49744 , #49748 , #50401 )."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Ai2 scales simulated environments for deep research RL",
+      "summary": "The DR-Anything framework co-designs research tasks and simulated search environments, using a Deep Research agent to synthesize questions and verifiers grounded in a document collection. Local retrieval cuts search wait time per rollout 233-fold without per-query API fees, and DR-Tulu2-4B trained entirely in simulation sets a new state of the art among open Deep Research agents on 9 of 10 diverse benchmarks.",
+      "tags": [
+        "Agent",
+        "论文",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_dd0b722266",
+          "url": "https://huggingface.co/papers/2612.02821"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "Papers arxiv:2612.02821 Copy markdown DR Tulu 2: Scaling Simulated Environments for Deep Research Agents Published on Dec 1 · Submitted by Akari Asai on Dec 4 · Ai2 Upvote 23 +15 Authors: Zijian Chen , Gonçalo Faria , Jingming Zhuo , Rulin Shao , Shashank Gupta , Dongfu Jiang , Luke Zettlemoyer , Pa"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "I n s p i r e d b y a u t o m a t i c e n v i r o n m e n t c o n s t r u c t i o n f o r c o d i n g a g e n t s , w e i n t r o d u c e D R - A n y t h i n g , a f r a m e w o r k t h a t c o - d e s i g n s r e s e a r c h t a s k s a n d s i m u l a t e d s e a r c h e n v i r o n m e n t s f o"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "G i v e n a d o c u m e n t c o l l e c t i o n a n d a s m a l l s e t o f s e e d s , D R - A n y t h i n g u s e s a D e e p R e s e a r c h a g e n t t o s y n t h e s i z e q u e s t i o n s a n d v e r i f i e r s g r o u n d e d i n t h e c o l l e c t i o n , a n d e x p a n d s t h e l o c"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "W e u s e D R - A n y t h i n g t o c o n s t r u c t t r a i n i n g e n v i r o n m e n t s f o r g e n e r a l w e b s e a r c h , f i n a n c e , a n d s c i e n c e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "L o c a l r e t r i e v a l r e d u c e s s e a r c h w a i t t i m e p e r r o l l o u t 2 3 3 - f o l d , e n a b l i n g s u b s t a n t i a l l y h i g h e r t r a i n i n g t h r o u g h p u t w i t h o u t p e r - q u e r y A P I f e e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "W e o b s e r v e n o s i m - t o - r e a l g a p a c r o s s t h e t h r e e d o m a i n s , w i t h a g e n t s t r a i n e d i n s i m u l a t i o n m a t c h i n g t h e p e r f o r m a n c e o f t h o s e t r a i n e d u s i n g l i v e s e a r c h ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "T r a i n e d e n t i r e l y i n t h e s e s i m u l a t e d e n v i r o n m e n t s , o u r m o d e l , D R - T u l u 2 - 4 B , s e t s a n e w s t a t e o f t h e a r t a m o n g o p e n D e e p R e s e a r c h a g e n t s o n 9 o f 1 0 d i v e r s e b e n c h m a r k s , o u t p e r f o r m i n"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "g s p e c i a l i z e d a g e n t s n e a r l y 1 0 t i m e s i t s s i z e a n d o n p a r w i t h g e n e r a l m o d e l s n e a r l y 1 0 0 t i m e s i t s s i z e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "View arXiv page View PDF Project page GitHub 78 Add to collection Community akariasai Paper submitter 1 day ago Comment actions We’re releasing DR Tulu 2, a fully open 4B deep research agent trained entirely in simulation with long-horizon RL, without live web access or teacher distillation!"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "We introduce DR-Anything, a framework that automatically turns document collections into diverse research tasks and simulated search environments, enabling us to scale RL across general web, science, and finance."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Google Research proposes commitment tuning without rationales",
+      "summary": "Commitment tuning introduces a family of post-training losses whose single commitment parameter interpolates between reinforcement learning and maximum likelihood. Its resulting algorithm, GARL, trains a reasoning model in a single stage from input-output pairs alone, and on Qwen 3 0.6B only settings of q = 0.75 and above escape cold start on FinQA, HotPotQA, and MuSiQue.",
+      "tags": [
+        "论文",
+        "训练",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_76d96e5b76",
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "We introduce a family of post-training losses J Q , a family of post-training losses for reasoning models whose single commitment parameter interpolates between reinforcement learning and maximum likelihood, the objective behind supervised fine-tuning."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "By dynamically amplifying training signals on difficult examples, commitment tuning enables models to escape cold start and learn complex reasoning from input-output pairs alone, without annotated rationales, and maintains resistance to noisy labels."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "In our research , we answer all three questions with a single parameter that we call commitment , and show that setting it high enough during commitment tuning enables a model to learn to reason from question-answer pairs alone."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "The loss family is indexed by the commitment q , a scalar parameter between 0 and 1."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "At q = 0 : The loss is RLVR."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "At q = 1 : The objective is the log-likelihood of the correct answer with the reasoning trace marginalized out as a latent variable."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "The J Q loss family is a continuum between an exploitation loss (q = 0, RLVR) and a density-estimation loss (q = 1, log marginal likelihood), the two ends of the axis."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "Commitment q sets a per-example gradient amplification, the success probability raised to the power −q."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "This factor amplifies each training example's gradient inversely with the model's current success probability, upweighting the target answers that the model currently deems unlikely."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "It needs no annotated rationales, because the per-instance amplification does the cold-start work that SFT used to do."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "The resulting algorithm, GARL (Gradient-Amplified RL), trains a reasoning model in a single stage from input-output pairs alone."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "GARL samples reasoning traces from the model and amplifies the RL gradient on them by the per-example factor described above."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "At q = 1 , this amounts to SFT on the model's own sampled traces, each weighted by how likely it is to lead to the correct answer."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "In that regime (10⁻⁹, dots), q = 0.75 amplifies the gradient ~5.6 million-fold and q = 1 by one billion-fold."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "Trained cold—question-answer pairs only, no prompts, no rationales — plain RLVR with Group Relative Policy Optimization ( GRPO ) never gets off the ground on any of our three models, recording zero accuracy on FinQA , HotPotQA , and MuSiQue ."
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "On Qwen 3 0.6B, GARL at q ≤ 0.5 shares this fate, while q = 0.75 and above escapes on all three benchmarks."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ai2 releases Molmo 3 4B and 8B with open weights and data",
+      "summary": "Molmo 3 is an open vision-language model family that combines scene geometry understanding, 3D grounding, and spatial and embodied reasoning with general image and video understanding. The release includes 4B and 8B weights, the training data, and the training code, and extends MolmoPoint to support native segmentation and depth maps as input.",
+      "tags": [
+        "模型",
+        "多模态",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ceb94d212a",
+          "url": "https://allenai.org/blog/molmo3"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model December 3, 2026 Ai2 Share Tech Report Models and data Code Demo Explainer We're introducing Molmo 3 , a vision-language family of models with open weights, data, and code that brings together scene geometry understand"
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "ing, 3D grounding, and spatial and embodied reasoning while retaining Molmo 2 's general image and video understanding capabilities."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "Molmo 3 addresses these challenges by combining a broad range of spatial capabilities in a single model."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "It can estimate the distance to an object, identify the orientation of a surface, and locate the same point across different camera views, even recognizing when that point is concealed."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "It can also identify objects from natural-language descriptions using points, segmentation masks, or 3D bounding boxes."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "We're releasing Molmo 3 4B and 8B along with the data used to train them, and the training code—giving researchers the resources to study, customize, and build on these capabilities."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "Bringing pointing and segmentation together Molmo 3 builds on the attention-based pointing architecture introduced in MolmoPoint , which uses special tokens to identify locations in an image rather than generating coordinates as text."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "We extended this architecture to support native segmentation, allowing Molmo 3 to identify and outline entire objects or regions in an image without relying on a separate segmentation model."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "Molmo 3 can also accept depth maps as input, providing additional information about the distances to objects and surfaces."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "We trained Molmo 3 4B and 8B in two stages to develop these capabilities while preserving general visual understanding."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "This second stage combines Molmo 2's supervised fine-tuning data, examples from the first stage, and new grounding, geometry, and embodied data, drawing on 22.32 million unique training examples."
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "To address these gaps, we built 11 new datasets using human annotation, synthetic generation, and data curation."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "MiniMax details Forge V2.0 for cluster-scale agentic RL",
+      "summary": "Forge V2.0 describes the reinforcement learning infrastructure behind MiniMax M4, scaling to 3T parameters, a 1M context window, and a 10,000-accelerator cluster. Its predictive rollout scheduling pairs a Predictive Scheduler with Encode–Prefill–Decode disaggregation and boosts effective rollout throughput by 51%, while agent-harness integration is spun out into a separate framework called AFlow.",
+      "tags": [
+        "Agent",
+        "训练",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_8cfaba2257",
+          "url": "https://www.minimax.io/blog/forge-v2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4 2026-12-04 AI Reinforcement Learning Forge We recently released MiniMax M4, setting a new state of the art among open-weight models across coding, long-horizon agentic tasks, and multimodal reasoning."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "With Forge V2.0, we went a step further and tackled RL scaling at 3T parameters, a 1M context window, and 10,000-accelerator cluster scale, pushing the stability, throughput, and flexibility of large-scale RL to a new frontier."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "In this post, we'll walk through our end-to-end approach across RL infrastructure, training and inference systems, and RL training recipes."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "Every day during M4 development, dozens of Domain-Expert RL and Multi-Teacher On-Policy Distillation (MOPD) runs executed in parallel across a 10,000-accelerator cluster."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "At a high level, we retain our colocated rollout-and-training paradigm with Partial Rollout."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "On the rollout side, scheduling centers on a Predictive Scheduler paired with Encode–Prefill–Decode (EPD) disaggregation: instances hot-switch roles proactively ahead of load shifts, while predicted long-tail trajectories are routed in real time to our ultra-low-latency Fast MegaEngine."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "Where Forge V1.0 only isolated agent logic at the code level, V2.0 spins out agent-harness integration, wire protocols, and upper-layer task orchestration into an independent framework called AFlow—onboarding diverse agent harnesses and sandboxes non-invasively through a standard gateway."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "Finally, to keep runs resilient and data moving at memory speed, we added a unified Checkpoint Service and a cluster-wide standby node pool."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "Building on this observation, we designed our RL scheduling stack around predictive rollout scheduling ."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "On the Forge side, the global RL Scheduler runs a cluster-wide cost model over continuously updated prefill and decode profile tables, weighing projected throughput gains against the cost of P/D switching itself."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "On M4, Forge performs in-place P/D hot-switching in 5–10 seconds—adding virtually zero overhead beyond the unavoidable weight communication and resharding across differing Prefill and Decode parallelism layouts."
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "Compared with a fixed P/D split and lagging reactive switching, predictive rollout scheduling boosts effective rollout throughput (completed trajectories per unit time) by 51% and 13%, respectively."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Recurloop Transformer shares weights across depth and tokens",
+      "summary": "The Recurloop Transformer combines gated RMS-rescaled feedback, asymmetric two-stream multiplexing, and a periodic multi-pass schedule so shared weights can serve multiple computation steps. Across 113M–1.3B parameters it outperforms standard and looped baselines at every scale under matched tokens and FLOPs, delivering up to 2.39x FLOP efficiency and 1.64x–1.85x H100 wall-clock training speedups.",
+      "tags": [
+        "论文",
+        "训练",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_be7a925d5f",
+          "url": "https://huggingface.co/papers/2612.03907"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "Papers arxiv:2612.03907 Copy markdown Recurloop Transformer: Superposition Across Depth and Tokens Published on Dec 2 · Submitted by Wenjun Feng on Dec 4 #3 Paper of the day · ZGCAGI Upvote 115 +107 Authors: Wenjun Feng , Yifei Shen , Hao Liu , Jinbo Sun , Haoxiang Guan , Guang Liang , Xiaoqian Chen"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "g , Zhouchen Lin , Bin Shao , Jiyan He Abstract S c a l i n g l a r g e l a n g u a g e m o d e l s h a s r e l i e d o n g r o w i n g p a r a m e t e r s , d a t a , a n d c o m p u t e t o g e t h e r , l e a v i n g o p e n h o w f a r e f f i c i e n c y c a n b e p u s h e d a t f i x e d p a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "V e r t i c a l d e p t h l o o p s i t e r a t e s h a r e d l a y e r s w i t h i n e a c h t o k e n , w h i l e h o r i z o n t a l c r o s s - t o k e n l o o p s p a s s e a c h p o s i t i o n ' s f i n a l s t a t e t o t h e n e x t t o k e n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "G u i d e d b y a b l a t i o n s a n d m e c h a n i s t i c a n a l y s i s , w e i n t r o d u c e t h e R e c u r l o o p T r a n s f o r m e r , c o m b i n i n g g a t e d R M S - r e s c a l e d f e e d b a c k , a s y m m e t r i c t w o - s t r e a m m u l t i p l e x i n g , a n d a p e r"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "3 B p a r a m e t e r s , R e c u r l o o p o u t p e r f o r m s s t a n d a r d a n d l o o p e d b a s e l i n e s a t e v e r y s c a l e u n d e r m a t c h e d t o k e n s a n d F L O P s , d e l i v e r i n g u p t o 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "3 9 x F L O P e f f i c i e n c y ( 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "3 B , R e c u r l o o p a l s o a c h i e v e s s u b s t a n t i a l l y s t r o n g e r e n t i t y t r a c k i n g a n d s c r a t c h p a d - f r e e c o d e e x e c u t i o n w h i l e s u r p a s s i n g Q w e n 3 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "W e r e l e a s e a l l m o d e l s , d a t a , a n d c o d e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "View arXiv page View PDF GitHub 61 Add to collection Community USTCKevinF Paper author Paper submitter 1 day ago Comment actions Hi everyone!"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "1.3B (130B tokens) beats larger open base models: 55.65% 10-task mean—surpassing Qwen3.5-2B-Base (53.60%) overall and on all 4 math/code tasks, ARLoop-1.2B (52.24%) , Huginn-3.5B (36.35%) , and Qwen3-1.7B-Base (51.90%) using just 0.36% of Qwen3's tokens and 1.9% of its FLOPs."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": ">2× FLOP efficiency across 113M–1.3B: Outperforms Standard and Looped baselines at every scale under matched tokens and FLOPs, reaching 2.39× FLOP efficiency on fixed data (400M) and 2.0× with zero data repetition (113M, ~1.7–1.8× effective dense capacity)."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "Fast on H100 (training & inference): 31%–42% BF16 MFU ( 1.64×–1.85× wall-clock training speedup to matched loss)."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03907",
+          "quote": "Open-source release: Paper · Models (113M–1.3B) · 130B-Token Data · Code"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "SS-E benchmarks GUI grounding against human completion times",
+      "summary": "ScreenSpot-Efficiency (SS-E) offers 9,160 tasks from real screen recordings across 36 scenario types, with every task annotated with human expert completion times. The accompanying H-GATE metric scores accuracy and latency together against those references, and the evaluation spans 5 benchmarks, 7 GPU types, 14 model families, 38 models, and 87 inference configurations.",
+      "tags": [
+        "论文",
+        "Agent",
+        "评测"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_34b0e3d922",
+          "url": "https://huggingface.co/papers/2611.41659"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "Papers arxiv:2611.41659 Time to Ground: Can GUI Grounding Match Human Efficiency?"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "W e i n t r o d u c e S c r e e n S p o t - E f f i c i e n c y ( S S - E ) , t h e m o s t c o m p r e h e n s i v e G U I g r o u n d i n g e f f i c i e n c y b e n c h m a r k t o d a t e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "I t s 9 , 1 6 0 t a s k s f r o m r e a l s c r e e n r e c o r d i n g s s p a n 3 6 s c e n a r i o t y p e s a c r o s s d i v e r s e d e v i c e s , c o v e r i n g t h e v a s t m a j o r i t y o f e v e r y d a y w o r k a n d l i f e s c e n a r i o s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "W e a n n o t a t e e v e r y t a s k i n S S - E a n d 4 i n f l u e n t i a l g r o u n d i n g b e n c h m a r k s w i t h h u m a n e x p e r t c o m p l e t i o n t i m e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "W e p r o p o s e H u m a n - r e f e r e n c e d G r o u n d i n g A c c u r a c y - T i m e E f f i c i e n c y ( H - G A T E ) , a m e t r i c j o i n t l y e v a l u a t i n g a c c u r a c y a n d l a t e n c y a g a i n s t p e r - t a s k r e f e r e n c e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "O u r e v a l u a t i o n s p a n s 5 b e n c h m a r k s , 7 G P U t y p e s , 1 4 m o d e l f a m i l i e s , 3 8 m o d e l s , a n d 8 7 i n f e r e n c e c o n f i g u r a t i o n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "S t a t e - o f - t h e - a r t a g e n t s a p p r o a c h h u m a n e x p e r t e f f i c i e n c y o n s i m p l e t a s k s , y e t a l l e v a l u a t e d a g e n t s l a g s u b s t a n t i a l l y b e h i n d o n t a s k s i n v o l v i n g s m a l l t a r g e t s , c o m p l e x i n t e r f"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "E x t e n d e d r e a s o n i n g a n d z o o m i n g g e n e r a l l y r e d u c e e f f i c i e n c y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "9,160 tasks from real screen recordings , covering 36 scenario types on 6 platforms (Windows, macOS, Ubuntu, iOS, iPadOS, Android)."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "H-GATE scores correctness and latency together against the per-task expert time, on a 0–100 scale."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "On SS-E, the best model (Qwen3.5-397B-A17B on H200) reaches 43.0 H-GATE and 42.2% accuracy."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "Human experts reach 66.2 and 99.0%."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "Requiring the answer to fall inside the valid window lowers accuracy by 5.5–14.3 points for every configuration in our main table."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PuzzleMixEscape probes MLLM exploration with a 3D escape benchmark",
+      "summary": "PuzzleMixEscape is an interactive 3D escape-room benchmark of 94 levels spanning six core capabilities and four difficulty tiers. Models reach up to 81.8% escape rates when clues are localized but collapse to 9.1% when complex puzzles require extensive exploration, and the proposed CoordMem architecture lifts escape rate by +4.2% by selectively surfacing task-relevant context.",
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_33afde76e6",
+          "url": "https://huggingface.co/papers/2612.00725"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "Papers arxiv:2612.00725 Copy markdown PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act Published on Dec 1 · Submitted by Ran Chen on Dec 4 #2 Paper of the day Upvote 233 +225 Authors: Ran Chen , Haodong Wang , Haojian Huang Abstract PuzzleMixEscape is an interactive 3D e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "scape-room benchmark that reveals frontier multimodal large language models struggle with long-horizon exploration and multi-stage reasoning, and CoordMem, an evidence-grounded memory architecture, improves performance by selectively surfacing task-relevant context."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "We introduce PuzzleMixEscape, an interactive 3D escape-room benchmark of 94 levels spanning six core capabilities and four difficulty tiers that cross exploration scope with puzzle complexity."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "Across six frontier MLLMs , we uncover a striking knowing--doing chasm: models readily solve standalone puzzles---and reach up to 81.8% escape rates when clues are localized---yet collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, whereas human players escape every"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "Trajectory diagnostics show that models usually locate key clues and act purposefully, but struggle to perceive failed physical actions visually and to sustain multi-stage plans ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "To mitigate long-horizon state loss , we propose CoordMem , an evidence-grounded memory architecture that decouples memory curation from action selection ; selectively surfacing task-relevant context lifts escape rate by +4.2%, whereas dumping full memory yields zero gain."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "View arXiv page View PDF Project page GitHub 5 Add to collection Community r1234chen Paper author Paper submitter 1 day ago • This comment has been hidden r1234chen Paper author Paper submitter 1 day ago Comment actions PuzzleMixEscape is a 3D escape-room benchmark designed for multimodal large mode"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "ls, featuring 94 interactive levels."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "Models must explore rooms from a first-person perspective, utilizing discovered clues and items to solve puzzles and ultimately escape the room."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "NVIDIA agents search over geometric perception procedures",
+      "summary": "Agentic Geometric Perception lets an agent use test-time computation to search over the inference procedure itself, implemented with an off-the-shelf coding agent that writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, the approach outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x.",
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4a0eecc4e9",
+          "url": "https://huggingface.co/papers/2612.06322"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.06322",
+          "quote": "Papers arxiv:2612.06322 Copy markdown Agentic Geometric Perception Published on Dec 3 · Submitted by Min-Hung Chen on Dec 4 · NVIDIA Upvote 71 +63 Authors: Seokju Cho , Chan Hee Song , Abhishek Badki , Hang Su , Bowen Wen , Ryo Hachiuma , Byung-Kwan Lee , Siyi Chen , Valts Blukis , Chiao-An Yang , S"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06322",
+          "quote": "We introduce Agentic Geometric Perception , a formulation in which an agent uses test-time computation to search over the inference procedure itself."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06322",
+          "quote": "We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06322",
+          "quote": "Across 12 tasks spanning camera and object pose estimation , point tracking , and view synthesis , this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06322",
+          "quote": "Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06322",
+          "quote": "View arXiv page View PDF Project page Add to collection Community cmhungsteve Paper author Paper submitter about 22 hours ago • edited about 22 hours ago Comment actions Existing geometric perception methods rely on a fixed inference procedure designed in advance, limiting their ability to handle ch"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06322",
+          "quote": "Instead, we let an agent search over the inference procedure itself ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06322",
+          "quote": "Given a single input and existing vision models as tools, the agent writes, executes, and refines a tailored program for that input without any task-specific training."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "llama.cpp v1.1.1 adds new models and a batch API rework",
+      "summary": "llama.cpp v1.1.1 adds support for Qwen4-35B-A3B, Amazon-FMR/Ergo (1.1T MoE), clef-omni, Apertus v1.5 text support, and MiniCPM5 MoE. It also replaces the decision-model batch order fields with pool spans and attention scopes, adds background tasks for the built-in shell tool in llama-server, and updates ggml to v1.2.0.",
+      "tags": [
+        "工具",
+        "开源",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_fd0103ef23",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "llama.cpp v1.1.1 adds Qwen4-35B-A3B, Amazon-FMR/Ergo (1.1T MoE), clef-omni, Apertus v1.5 text support and MiniCPM5 MoE, reworks the decision-model batch API into pool spans and attention scopes, and brings background tasks for the built-in shell tool in llama-server together with the matching task l"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "ist in Llama Chat."
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "It also fixes a long list of core and server issues (shared SWA cell reuse, the KV cache rotation node budget, checkpoint replay at temp 0, CORS with multiple origins), extends chat/Jinja parsing and the conversion pipeline, adds Hugging Face dataset sharing and a shared image slideshow to the UI, a"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "nd updates ggml to v1.2.0."
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "llama-ext.h: rename llama_batch_ext_set_decision_order() to llama_batch_ext_set_pool_span_type() ( #33305 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "llama-ext.h: add llama_batch_ext_set_attn_scope() ( #33305 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "server: background tasks for the shell tool, with the X-Conversation-Id header and the /tools/tasks routes ( #33391 , #33367 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "server: add mcp_server to GET /tools and timings to Anthropic /v1/messages responses ( #33598 , #30244 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "Qwen4-35B-A3B: chat template, vocabulary and parser on the Qwen4-Exp graph ( #33626 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "Amazon-FMR/Ergo: 1.1T MoE with MXFP4 conversion ( #33485 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "clef-omni: Cloudflare decision model on the Qwen3-Omni-MoE backbone ( #33354 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "Apertus v1.5 8B/70B text support, including the reduced output vocabulary ( #32880 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "MiniCPM5 MoE: gated GQA, leading dense FFN layer and routed/shared experts ( #32644 )"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "quote": "decision models: pool spans and attention scopes replace the decision order/group batch fields ( #33305 )"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "USDCraft v2 self-improves physics-typed object generation",
+      "summary": "USDCraft v2 formulates everyday-object generation as self-improving physics-typed programmatic modeling, where a coding agent writes an executable part program with every part typed as a rigid body, rod, shell, or volume. Its loop retains every fix for a simulation failure in the harness system, and the accompanying DailyAct benchmark tests the stability and function of generated assets under everyday actions.",
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_da71f674ec",
+          "url": "https://huggingface.co/papers/2612.03411"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "Papers arxiv:2612.03411 USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation Published on Dec 2 · Submitted by Chuanrui Zhang on Dec 4 · NVIDIA Upvote 39 +31 Authors: Chuanrui Zhang , Duomin Wang , Zaijia Yang , Lu Shi , Daquan Zhou , Ruihua Zhang , Ziwe"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "T o a d d r e s s t h e s e l i m i t a t i o n s , w e i n t r o d u c e U S D C r a f t v 2 , w h i c h f o r m u l a t e s e v e r y d a y - o b j e c t g e n e r a t i o n a s s e l f - i m p r o v i n g p h y s i c s - t y p e d p r o g r a m m a t i c m o d e l i n g w i t h a c o d i n g a g"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "W e b u i l d a s e l f - i m p r o v i n g l o o p t h a t k e e p s e v e r y f i x f o r a s i m u l a t i o n f a i l u r e i n t h e h a r n e s s s y s t e m , w h e r e i t i m p r o v e s t h e g e n e r a t i o n o f a l l l a t e r o b j e c t s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "T h e l o o p i m p r o v e s t h r e e m o d u l e s o f t h i s s y s t e m , n a m e l y s t a b i l i t y r u l e s t h a t s e t t h e s o l v e r p a r a m e t e r s o f e a c h p a r t f r o m i t s m a t e r i a l a n d g e o m e t r y , s i m u l a t i o n - f r e e v a l i d a t i o n t h"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "T o r e p r e s e n t e v e r y d a y o b j e c t s , t h e a g e n t w r i t e s a n e x e c u t a b l e p a r t p r o g r a m i n w h i c h e v e r y p a r t i s t y p e d a s a r i g i d b o d y , r o d , s h e l l o r v o l u m e , a n d t h e p a r t s a r e j o i n e d b y c o u p l i n g s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "W e f u r t h e r b u i l d D a i l y A c t , a b e n c h m a r k t h a t t e s t s t h e s t a b i l i t y a n d f u n c t i o n o f g e n e r a t e d a s s e t s u n d e r e v e r y d a y a c t i o n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "E x p e r i m e n t s s h o w t h a t U S D C r a f t v 2 g e n e r a t e s m o r e s t a b l e a n d f u n c t i o n a l o b j e c t s t h a n p r i o r g e n e r a t o r s , a n d t h a t p o l i c i e s t r a i n e d i n s i m u l a t i o n o n o u r g e n e r a t e d d e f o r m a b l e o b j e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "c t s t r a n s f e r s u c c e s s f u l l y t o a r e a l r o b o t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "Open everyday-object library : we release USDCraft-Daily-10K , simulation-ready OpenUSD assets of everyday objects that load into Isaac Sim and simulate stably out of the box."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03411",
+          "quote": "Project Page: https://nvlabs.github.io/USDCraft/v2/ Code: https://github.com/NVlabs/USDCraft Dataset: https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K"
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Ollama v0.40.21 adds Qwen4-35B-A3B",
+      "summary": "Ollama v0.40.21 makes Alibaba's new Qwen4-35B-A3B available. The release also adds sm120 to the cuda woa preset and bumps the llama.cpp version.",
+      "tags": [
+        "工具",
+        "模型",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_8599a8ad39",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+          "quote": "Alibaba's new Qwen4-35B-A3B is now available."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.minimax.io/blog/forge-v2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/molmo3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.03907"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.05086"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.06322"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.06137"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.03411"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.05675"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.00725"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.41659"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02821"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://an.dywa.ng/ecc.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-05T04:42:44+00:00",
+    "checked_links": false,
+    "dropped": [
+      {
+        "title": "NAVER AI Lab presents Seoul World Model 2 for city simulation",
+        "section": "paper",
+        "candidates": [
+          "c_b2579b4eb2"
+        ],
+        "reasons": [
+          "number 65 does not appear in the cited material"
+        ]
+      },
+      {
+        "title": "Anthropic shares its pretraining loss curve for pacing",
+        "section": "brief",
+        "candidates": [
+          "c_cdb8de4999"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      },
+      {
+        "title": "An OpenAI matrix multiplication paper hides a harder result",
+        "section": "brief",
+        "candidates": [
+          "c_13c0ef7b91"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}
