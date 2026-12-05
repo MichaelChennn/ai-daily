@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-05T04:40:48+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "MiniMax 发布 2.74 trillion 总参数的旗舰模型 MiniMax M4，API 已上线，权重计划在安全评估后开放。",
+    "SGLang v1.0.0 发布，开启 1.x 线并收紧配置校验，升级前需检查启动命令。",
+    "Ai2 开放 Molmo 3 4B 和 8B 的权重、训练数据与代码，补上 3D 理解与定位能力。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "MiniMax 发布旗舰模型 MiniMax M4",
+      "summary": "MiniMax M4 原生多模态，2.74 trillion 总参数、每 token 激活 66 billion，上下文 1-million-token；API 定价为每百万输入 token $0.80、输出 $3.10，权重将在安全评估完成后开源，官方也承认与海外最强模型仍有明显差距。同日发布的 Forge V2.0 文章披露了背后的 agentic RL 框架，在 10,000-accelerator 集群上训练，预测式 rollout 调度使吞吐比固定 P/D 切分提升 51%。对开发者来说，这是一个价格较低、计划开放权重的超大模型选项，RL 基础设施的工程细节也值得参考。",
+      "sources": [
+        {
+          "candidate_id": "c_34ee29f450",
+          "url": "https://www.minimax.io/blog/m4"
+        },
+        {
+          "candidate_id": "c_8cfaba2257",
+          "url": "https://www.minimax.io/blog/forge-v2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window, it is the most intelligent model we have ever trained."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "API pricing is $0.80 per million input tokens, $3.10 per million output tokens, and $0.05 per million cached input tokens."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "Following the completion of internal and third-party safety evaluations, we will continue to open-source the model weights. We hope to complete this within the next few weeks."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "a substantial gap remains compared with the very best overseas models"
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "With Forge V2.0, we went a step further and tackled RL scaling at 3T parameters, a 1M context window, and 10,000-accelerator cluster scale"
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "Compared with a fixed P/D split and lagging reactive switching, predictive rollout scheduling boosts effective rollout throughput (completed trajectories per unit time) by 51% and 13%, respectively."
+        }
+      ],
+      "tags": [
+        "模型",
+        "多模态",
+        "训练"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "SGLang v1.0.0 发布，开启 1.x 版本线",
+      "summary": "SGLang 1.0 整合了 0.5 系列的能力，部分在 0.5 中只发警告的不支持配置现在会在启动时失败或返回 4xx，0.5 中废弃的选项被移除；sgl-router 0.1.0 取代 sgl-model-gateway，并新增 12 个模型，其中包括 Kimi-K3.1-Pro 和 ERNIE-5.5-Flash。官方称 DeepSeek-V4.1-Flash PD 在 GB300 上每 GPU 吞吐最多提升 59%，借助 Paged Experts 可在一张 16 GB 消费级 GPU（配合 62 GB 内存）上运行 DeepSeek-V4-Flash。自部署推理服务的团队升级前要先核对启动命令。",
+      "sources": [
+        {
+          "candidate_id": "c_c6c3e35eda",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic 的 Jared Kaplan 撰文：预训练 loss 不足以作为前沿 AI 的限速指标",
+      "summary": "Jared Kaplan 公开了 Anthropic 的预训练 loss 曲线，并分析用 loss 给前沿 AI 设定节奏的利弊：大规模 RL 带来的能力提升在 loss 上几乎看不出来，loss 只对应能力的下界。他认为只限制预训练 loss 会促使实验室把更多投入转向 RL，主张结合多种能力度量。这篇文章有助于理解行业正在讨论的前沿模型治理指标。",
+      "sources": [
+        {
+          "candidate_id": "c_cdb8de4999",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "quote": "Loss misses a lot about what makes models capable. The arrival of large-scale RL brought large gains in capability"
+        },
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "quote": "loss tends to correlate with a lower bound on model capabilities, but doesn’t provide an upper bound."
+        },
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "quote": "Limiting pretraining loss would incentivize labs to do more RL."
+        }
+      ],
+      "tags": [
+        "行业",
+        "安全",
+        "训练"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ai2 开放 Molmo 3：带 3D 理解与定位的视觉语言模型",
+      "summary": "Molmo 3 在通用图像和视频理解之外加入 3D 感知、视觉定位和空间推理，Ai2 同时开放 4B 和 8B 权重、训练数据和训练代码。Molmo 3 8B 在 SACo/Gold 上以 84.0 mIoU 领先其他开放权重视觉语言模型。需要空间理解或机器人感知的开发者可以直接在此基础上微调。",
+      "sources": [
+        {
+          "candidate_id": "c_ceb94d212a",
+          "url": "https://allenai.org/blog/molmo3"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model December 3, 2026 Ai2 Share"
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "We're releasing Molmo 3 4B and 8B along with the data used to train them, and the training code"
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "Molmo 3 8B also leads all other open-weight vision-language models on SACo/Gold (84.0 mIoU)"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Multiverse Computing 发布边缘机器人模型 Ash",
+      "summary": "Ash 是用 CompactifAI 技术压缩 π0.5 得到的紧凑 VLA 模型，Ash-Droid 只有 1.51B 参数（原版 3.62B），在 MolmoSpaces 上得分 30.8%，高于原版的 20.5%。它能装进现成的边缘计算设备，而原版会内存不足。想把机器人策略模型部署到本地设备的团队可以试试。",
+      "sources": [
+        {
+          "candidate_id": "c_185b1b9332",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "quote": "Ash, a compact VLA built by applying our CompactifAI technology to π0.5, one of the leading open-source robotic models pioneered by Physical Intelligence."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "quote": "MolmoSpaces, mean of 9 tasks: 30.8% for Ash-Droid (1.51B parameters), 20.5% for the original π0.5 DROID (3.62B)."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "quote": "it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory."
+        }
+      ],
+      "tags": [
+        "模型",
+        "硬件",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Black Forest Labs 发布语言流模型 FLUNG 8B",
+      "summary": "FLUNG 8B 把 FLUX 背后的流模型用到文本上：一次起草 128 tokens 的噪声并行精修，而不是逐 token 生成，模型为 7.9B 参数，用约 1T tokens 开源数据训练。它以 CC BY-NC 4.0 发布，不面向商用或生产部署。适合关注非自回归文本生成的研究者对照实验。",
+      "sources": [
+        {
+          "candidate_id": "c_af5efa05ec",
+          "url": "https://huggingface.co/black-forest-labs/flung-8b"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/black-forest-labs/flung-8b",
+          "quote": "It brings the flow models behind FLUX to text: instead of writing one token at a time, FLUNG drafts 128 tokens at once as noise and refines all of them in parallel"
+        },
+        {
+          "url": "https://huggingface.co/black-forest-labs/flung-8b",
+          "quote": "FLUNG 8B is a 7.9B parameter (9.0B including embeddings) language flow transformer, trained with variational flow matching on about 1T tokens of open-source data"
+        },
+        {
+          "url": "https://huggingface.co/black-forest-labs/flung-8b",
+          "quote": "research artifact under CC BY-NC 4.0 with the paper Towards Training Your Language Flow Model from Scratch (Abdessaied et al., Black Forest Labs, 2026). It is not intended for commercial use or production deployment."
+        }
+      ],
+      "tags": [
+        "模型",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "DR Tulu 2：在模拟环境中用长程 RL 训练深度研究 Agent",
+      "summary": "Ai2 等提出 DR-Anything，把文档集合自动转成研究任务和模拟搜索环境，用来训练完全开放的 4B 深度研究 Agent DR Tulu 2。作者称相比实时网页 API，训练便宜 260×、搜索快 233×，且在模拟中训练的 Agent 在真实网页上表现不输。做搜索类 Agent 的团队可以借鉴这种离线环境构建方式降低 RL 成本。",
+      "sources": [
+        {
+          "candidate_id": "c_dd0b722266",
+          "url": "https://huggingface.co/papers/2612.02821"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "We’re releasing DR Tulu 2, a fully open 4B deep research agent trained entirely in simulation with long-horizon RL, without live web access or teacher distillation!"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "Agents trained in simulation match or even outperform those trained with live search when evaluated on the live web."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "260× cheaper training and 233× faster search compared to live web APIs."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ScreenSpot-Efficiency：GUI 定位要和人比速度",
+      "summary": "新基准 SS-E 含 9,160 个来自真实屏幕录像的任务，并提出同时衡量正确率和延迟的 H-GATE 指标，参照人类专家完成时间评分。在 38 个模型的测试中，最好的 Qwen3.5-397B-A17B 在 H200 上得到 43.0 H-GATE，人类专家为 66.2；zoom-in 提高了准确率，却降低了效率。做电脑操作 Agent 的开发者在选型时不应只看准确率。",
+      "sources": [
+        {
+          "candidate_id": "c_34b0e3d922",
+          "url": "https://huggingface.co/papers/2611.41659"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "Findings from 38 models, 87 inference configurations and 7 GPU types: On SS-E, the best model (Qwen3.5-397B-A17B on H200) reaches 43.0 H-GATE and 42.2% accuracy. Human experts reach 66.2 and 99.0%."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "Zoom-in raised accuracy in all nine pairs we tested and lowered H-GATE in all nine."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Dream-Folding-Bench：编码 Agent 能自己预测蛋白质结构吗",
+      "summary": "这个基准让编码 Agent 在固定时间内、不借助辅助神经网络预测 CASP16 目标的全原子结构，测试了 12 个前沿编码 Agent。表现最好的 Fable 5.2 在开卷设置下平均 GDT_TS 为 56.9，闭卷为 24.1；在找不到模板的目标上，Agent 的得分不到 AlphaFold 3 的一半。这给“通用 Agent 做科学任务”的说法提供了一个可量化的参照。",
+      "sources": [
+        {
+          "candidate_id": "c_0f24337241",
+          "url": "https://huggingface.co/papers/2612.05675"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.05675",
+          "quote": "The best agents, Fable 5.2, achieve a mean GDT\\_TS of 56.9 in the open-book setting and 24.1 in the closed-book setting."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05675",
+          "quote": "while their mean GDT\\_TS falls below half of AlphaFold~3's on targets for which template search finds no match."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PuzzleMixEscape：多模态模型在 3D 密室逃脱中“知道却做不到”",
+      "summary": "PuzzleMixEscape 是一个含 94 个关卡的交互式 3D 密室逃脱基准，评测了六个前沿多模态大模型。线索集中时模型逃脱率最高达 81.8%，但复杂谜题叠加大范围探索时跌到 9.1%，而人类玩家每关都能逃出。对做具身或交互 Agent 的开发者来说，这说明瓶颈在多阶段执行而不是单题推理。",
+      "sources": [
+        {
+          "candidate_id": "c_33afde76e6",
+          "url": "https://huggingface.co/papers/2612.00725"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "reach up to 81.8% escape rates when clues are localized---yet collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, whereas human players escape every level."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "llama.cpp v1.1.1：加入 Amazon-FMR/Ergo 等模型，shell 工具支持后台任务",
+      "summary": "llama.cpp v1.1.1 新增 Qwen4-35B-A3B、Amazon-FMR/Ergo（1.1T MoE）、clef-omni、MiniCPM5 MoE 等模型支持，llama-server 内置 shell 工具新增后台任务，ggml 更新到 v1.2.0。用 llama-ext.h 的开发者要注意批处理 API 有重命名。",
+      "sources": [
+        {
+          "candidate_id": "c_fd0103ef23",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.337：终端里可直接 /plugin install 安装插件",
+      "summary": "新版本支持在终端输入 /plugin install 加 git@ 或 owner/repo 地址直接安装插件，在 Desktop、云端和 Remote Control 会话中可把运行中的 skill 转到后台，并修复了压缩上下文后丢失 git 分支状态等问题。常用插件和 skill 的用户可以升级。",
+      "sources": [
+        {
+          "candidate_id": "c_5e4cd78a9a",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Google 提出 commitment tuning：无需标注推理过程训练推理模型",
+      "summary": "Google 提出一族用单个 commitment 参数在强化学习与最大似然之间插值的后训练损失，可只用输入输出对训练推理模型。",
+      "sources": [
+        {
+          "candidate_id": "c_76d96e5b76",
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "a family of post-training losses for reasoning models whose single commitment parameter interpolates between reinforcement learning and maximum likelihood"
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "commitment tuning enables models to escape cold start and learn complex reasoning from input-output pairs alone, without annotated rationales"
+        }
+      ],
+      "tags": [
+        "训练",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Apple FastFrames：交互级延迟的自回归视频生成",
+      "summary": "Apple 发现 VAE 解码和 KV cache 更新占了一半以上推理延迟，替换后 1.3B 版本在单张 B200 上每帧 36 ms。",
+      "sources": [
+        {
+          "candidate_id": "c_fd94c2f880",
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "such as VAE decoding and KV cache updates, in fact account for over half of end-to-end inference latency."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "Our 1.3B variant runs at 36 ms per frame, or 28 responses per second (RPS), on a single B200 GPU"
+        }
+      ],
+      "tags": [
+        "视频",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI 发布数学预印本，称反驳了光滑四维庞加莱猜想",
+      "summary": "OpenAI 在 openai/math 仓库发布预印本，称构造出光滑同伦四球，反驳光滑四维庞加莱猜想，结论尚待数学界检验。",
+      "sources": [
+        {
+          "candidate_id": "c_9937d0fe13",
+          "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+        },
+        {
+          "candidate_id": "c_3df4dd2845",
+          "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+          "quote": "The paper constructs smooth homotopy four-spheres that disprove the smooth four-dimensional Poincaré conjecture."
+        }
+      ],
+      "tags": [
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "mattpocock/skills 登上 GitHub Trending 第一",
+      "summary": "Matt Pocock 公开自己 .agents 目录里的一套工程向 Agent skills，当日登上 GitHub Trending 第一。",
+      "sources": [
+        {
+          "candidate_id": "c_611cc6c637",
+          "url": "https://github.com/mattpocock/skills"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/mattpocock/skills",
+          "quote": "Skills for Real Engineers. Straight from my .agents directory."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "开源",
+        "代码"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.minimax.io/blog/forge-v2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/molmo3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://an.dywa.ng/ecc.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.05675"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.41659"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02821"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.00725"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://machinelearning.apple.com/research/fastframes-video-generation"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-05T04:42:24+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": []
+  }
+}

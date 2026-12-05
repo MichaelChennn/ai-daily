@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-05T04:42:27+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "MiniMax released its flagship MiniMax M4 with 2.74 trillion total parameters; the API is live and weights are planned after safety evaluations.",
+    "SGLang v1.0.0 starts the 1.x line and rejects unsupported settings, so check launch commands before upgrading.",
+    "Ai2 released Molmo 3 4B and 8B with training data and code, adding 3D understanding and grounding."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "MiniMax releases flagship model MiniMax M4",
+      "summary": "MiniMax M4 is natively multimodal, with 2.74 trillion total parameters, 66 billion active per token and a 1-million-token context window; API pricing is $0.80 per million input tokens and $3.10 per million output tokens, and MiniMax says it will open-source the weights after safety evaluations while admitting a substantial gap remains to the very best overseas models. A companion Forge V2.0 post describes the agentic RL framework behind it, run on a 10,000-accelerator cluster, where predictive rollout scheduling lifted rollout throughput by 51% over a fixed P/D split. For developers this is a low-priced very large model with weights on the way, plus a detailed look at RL infrastructure engineering.",
+      "sources": [
+        {
+          "candidate_id": "c_34ee29f450",
+          "url": "https://www.minimax.io/blog/m4"
+        },
+        {
+          "candidate_id": "c_8cfaba2257",
+          "url": "https://www.minimax.io/blog/forge-v2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window, it is the most intelligent model we have ever trained."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "API pricing is $0.80 per million input tokens, $3.10 per million output tokens, and $0.05 per million cached input tokens."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "Following the completion of internal and third-party safety evaluations, we will continue to open-source the model weights. We hope to complete this within the next few weeks."
+        },
+        {
+          "url": "https://www.minimax.io/blog/m4",
+          "quote": "a substantial gap remains compared with the very best overseas models"
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "With Forge V2.0, we went a step further and tackled RL scaling at 3T parameters, a 1M context window, and 10,000-accelerator cluster scale"
+        },
+        {
+          "url": "https://www.minimax.io/blog/forge-v2",
+          "quote": "Compared with a fixed P/D split and lagging reactive switching, predictive rollout scheduling boosts effective rollout throughput (completed trajectories per unit time) by 51% and 13%, respectively."
+        }
+      ],
+      "tags": [
+        "模型",
+        "多模态",
+        "训练"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "SGLang v1.0.0 starts the 1.x release line",
+      "summary": "SGLang 1.0 consolidates the 0.5 series: settings that 0.5 adjusted or ignored with a warning now fail at startup or with a 4xx in the fixed cases, deprecated options are removed, sgl-router 0.1.0 replaces sgl-model-gateway, and 12 new models include Kimi-K3.1-Pro and ERNIE-5.5-Flash. The release cites up to 59% more throughput per GPU for DeepSeek-V4.1-Flash PD on GB300, and DeepSeek-V4-Flash on one 16 GB consumer GPU (with 62 GB of RAM) through Paged Experts. Teams self-hosting inference should review their launch commands before upgrading.",
+      "sources": [
+        {
+          "candidate_id": "c_c6c3e35eda",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic's Jared Kaplan argues pretraining loss is a poor pacing limit",
+      "summary": "Jared Kaplan shares Anthropic's pretraining loss curve and weighs using loss to pace frontier AI: large-scale RL brought big capability gains that loss misses, and loss only tracks a lower bound on capabilities. He argues that limiting pretraining loss alone would push labs to do more RL, and favors combining several capability measures. Useful context for the governance metrics the industry is now debating.",
+      "sources": [
+        {
+          "candidate_id": "c_cdb8de4999",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "quote": "Loss misses a lot about what makes models capable. The arrival of large-scale RL brought large gains in capability"
+        },
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "quote": "loss tends to correlate with a lower bound on model capabilities, but doesn’t provide an upper bound."
+        },
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "quote": "Limiting pretraining loss would incentivize labs to do more RL."
+        }
+      ],
+      "tags": [
+        "行业",
+        "安全",
+        "训练"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ai2 releases Molmo 3, an open VLM with 3D understanding and grounding",
+      "summary": "Molmo 3 adds 3D perception, visual grounding and spatial reasoning to general image and video understanding, and Ai2 is releasing the 4B and 8B weights along with training data and training code. Molmo 3 8B leads other open-weight vision-language models on SACo/Gold at 84.0 mIoU. Developers working on spatial understanding or robot perception can fine-tune from it directly.",
+      "sources": [
+        {
+          "candidate_id": "c_ceb94d212a",
+          "url": "https://allenai.org/blog/molmo3"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model December 3, 2026 Ai2 Share"
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "We're releasing Molmo 3 4B and 8B along with the data used to train them, and the training code"
+        },
+        {
+          "url": "https://allenai.org/blog/molmo3",
+          "quote": "Molmo 3 8B also leads all other open-weight vision-language models on SACo/Gold (84.0 mIoU)"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Multiverse Computing releases Ash, a compact robot model for the edge",
+      "summary": "Ash is a compact VLA built by applying CompactifAI to π0.5; Ash-Droid has 1.51B parameters versus 3.62B for the original and scores 30.8% on MolmoSpaces versus 20.5%. It fits on an off-the-shelf edge computer, where the original runs out of memory. Worth a look for teams deploying robot policies on local hardware.",
+      "sources": [
+        {
+          "candidate_id": "c_185b1b9332",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "quote": "Ash, a compact VLA built by applying our CompactifAI technology to π0.5, one of the leading open-source robotic models pioneered by Physical Intelligence."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "quote": "MolmoSpaces, mean of 9 tasks: 30.8% for Ash-Droid (1.51B parameters), 20.5% for the original π0.5 DROID (3.62B)."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "quote": "it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory."
+        }
+      ],
+      "tags": [
+        "模型",
+        "硬件",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Black Forest Labs releases FLUNG 8B, a language flow model",
+      "summary": "FLUNG 8B brings the flow models behind FLUX to text: it drafts 128 tokens at once as noise and refines them in parallel instead of writing one token at a time, with 7.9B parameters trained on about 1T tokens of open-source data. It is released under CC BY-NC 4.0 and is not intended for commercial use or production deployment. A useful reference point for researchers exploring non-autoregressive text generation.",
+      "sources": [
+        {
+          "candidate_id": "c_af5efa05ec",
+          "url": "https://huggingface.co/black-forest-labs/flung-8b"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/black-forest-labs/flung-8b",
+          "quote": "It brings the flow models behind FLUX to text: instead of writing one token at a time, FLUNG drafts 128 tokens at once as noise and refines all of them in parallel"
+        },
+        {
+          "url": "https://huggingface.co/black-forest-labs/flung-8b",
+          "quote": "FLUNG 8B is a 7.9B parameter (9.0B including embeddings) language flow transformer, trained with variational flow matching on about 1T tokens of open-source data"
+        },
+        {
+          "url": "https://huggingface.co/black-forest-labs/flung-8b",
+          "quote": "research artifact under CC BY-NC 4.0 with the paper Towards Training Your Language Flow Model from Scratch (Abdessaied et al., Black Forest Labs, 2026). It is not intended for commercial use or production deployment."
+        }
+      ],
+      "tags": [
+        "模型",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "DR Tulu 2 trains a deep research agent entirely in simulation",
+      "summary": "The DR-Anything framework turns document collections into research tasks and simulated search environments, used to train DR Tulu 2, a fully open 4B deep research agent. The authors report 260× cheaper training and 233× faster search than live web APIs, with simulation-trained agents matching or outperforming live-search ones on the live web. Teams building search agents can borrow the offline-environment approach to cut RL costs.",
+      "sources": [
+        {
+          "candidate_id": "c_dd0b722266",
+          "url": "https://huggingface.co/papers/2612.02821"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "We’re releasing DR Tulu 2, a fully open 4B deep research agent trained entirely in simulation with long-horizon RL, without live web access or teacher distillation!"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "Agents trained in simulation match or even outperform those trained with live search when evaluated on the live web."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.02821",
+          "quote": "260× cheaper training and 233× faster search compared to live web APIs."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ScreenSpot-Efficiency benchmarks GUI grounding speed against humans",
+      "summary": "SS-E has 9,160 tasks from real screen recordings and introduces H-GATE, which scores correctness and latency against per-task human expert time. Across 38 models, the best, Qwen3.5-397B-A17B on H200, reaches 43.0 H-GATE versus 66.2 for human experts, and zoom-in raised accuracy while lowering H-GATE in every pair tested. Developers of computer-use agents should not pick models on accuracy alone.",
+      "sources": [
+        {
+          "candidate_id": "c_34b0e3d922",
+          "url": "https://huggingface.co/papers/2611.41659"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "Findings from 38 models, 87 inference configurations and 7 GPU types: On SS-E, the best model (Qwen3.5-397B-A17B on H200) reaches 43.0 H-GATE and 42.2% accuracy. Human experts reach 66.2 and 99.0%."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.41659",
+          "quote": "Zoom-in raised accuracy in all nine pairs we tested and lowered H-GATE in all nine."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Dream-Folding-Bench tests whether coding agents can fold proteins",
+      "summary": "The benchmark asks coding agents to predict all-atom structures for CASP16 targets under fixed time budgets without auxiliary neural networks, evaluating 12 frontier coding agents. The best, Fable 5.2, reaches a mean GDT_TS of 56.9 open-book and 24.1 closed-book, falling below half of AlphaFold 3's score on targets with no template match. It gives a measurable reference for claims about general agents doing science.",
+      "sources": [
+        {
+          "candidate_id": "c_0f24337241",
+          "url": "https://huggingface.co/papers/2612.05675"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.05675",
+          "quote": "The best agents, Fable 5.2, achieve a mean GDT\\_TS of 56.9 in the open-book setting and 24.1 in the closed-book setting."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05675",
+          "quote": "while their mean GDT\\_TS falls below half of AlphaFold~3's on targets for which template search finds no match."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PuzzleMixEscape finds a knowing-doing gap in 3D escape rooms",
+      "summary": "PuzzleMixEscape is an interactive 3D escape-room benchmark of 94 levels, used to evaluate six frontier multimodal LLMs. Models reach up to 81.8% escape rates when clues are localized but collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, while human players escape every level. For builders of embodied or interactive agents, the bottleneck is multi-stage execution rather than solving a single puzzle.",
+      "sources": [
+        {
+          "candidate_id": "c_33afde76e6",
+          "url": "https://huggingface.co/papers/2612.00725"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.00725",
+          "quote": "reach up to 81.8% escape rates when clues are localized---yet collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, whereas human players escape every level."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "llama.cpp v1.1.1 adds Amazon-FMR/Ergo and background shell tasks",
+      "summary": "llama.cpp v1.1.1 adds Qwen4-35B-A3B, Amazon-FMR/Ergo (1.1T MoE), clef-omni and MiniCPM5 MoE, brings background tasks for the built-in shell tool in llama-server, and updates ggml to v1.2.0. Users of llama-ext.h should note the renamed batch API.",
+      "sources": [
+        {
+          "candidate_id": "c_fd0103ef23",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.337 adds /plugin install in the terminal",
+      "summary": "You can now type /plugin install with a git@ or owner/repo address to install a plugin right away, move a running skill to the background in Desktop, cloud and Remote Control sessions, and no longer lose the git branch and status after a compaction. Worth upgrading if you rely on plugins and skills.",
+      "sources": [
+        {
+          "candidate_id": "c_5e4cd78a9a",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Google proposes commitment tuning for reasoning models without rationales",
+      "summary": "Google introduces post-training losses whose single commitment parameter interpolates between reinforcement learning and maximum likelihood, letting reasoning models learn from input-output pairs alone.",
+      "sources": [
+        {
+          "candidate_id": "c_76d96e5b76",
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "a family of post-training losses for reasoning models whose single commitment parameter interpolates between reinforcement learning and maximum likelihood"
+        },
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "quote": "commitment tuning enables models to escape cold start and learn complex reasoning from input-output pairs alone, without annotated rationales"
+        }
+      ],
+      "tags": [
+        "训练",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Apple's FastFrames brings video generation to interactive latency",
+      "summary": "Apple finds VAE decoding and KV cache updates take over half of inference latency; after replacing them, the 1.3B variant runs at 36 ms per frame on a single B200.",
+      "sources": [
+        {
+          "candidate_id": "c_fd94c2f880",
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "such as VAE decoding and KV cache updates, in fact account for over half of end-to-end inference latency."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "quote": "Our 1.3B variant runs at 36 ms per frame, or 28 responses per second (RPS), on a single B200 GPU"
+        }
+      ],
+      "tags": [
+        "视频",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "mattpocock/skills tops GitHub Trending",
+      "summary": "Matt Pocock's engineering-focused agent skills, straight from his .agents directory, hit number one on GitHub Trending.",
+      "sources": [
+        {
+          "candidate_id": "c_611cc6c637",
+          "url": "https://github.com/mattpocock/skills"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/mattpocock/skills",
+          "quote": "Skills for Real Engineers. Straight from my .agents directory."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "开源",
+        "代码"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.minimax.io/blog/forge-v2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/molmo3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://an.dywa.ng/ecc.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.05675"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.41659"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.02821"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.00725"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://machinelearning.apple.com/research/fastframes-video-generation"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-05T04:42:51+00:00",
+    "checked_links": false,
+    "dropped": [
+      {
+        "title": "OpenAI preprint claims to disprove the smooth 4D Poincaré conjecture",
+        "section": "brief",
+        "candidates": [
+          "c_9937d0fe13",
+          "c_3df4dd2845"
+        ],
+        "reasons": [
+          "'4D' does not appear in the cited material"
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}
