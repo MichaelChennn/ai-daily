@@ -2,23 +2,18 @@
   "schema_version": 1,
   "date": "2026-12-06",
   "mode": "full",
-  "generated_at": "2026-12-06T04:39:22+00:00",
-  "channel": "api",
-  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "channel": "claude",
+  "generated_at": "2026-12-06T04:42:21+00:00",
+  "model": "claude-opus-5-5",
   "highlights": [
-    "Anthropic and OpenAI say researchers from both labs separately found weaknesses in the cryptography protecting the internet while testing unreleased models; the findings do not affect NIST's post-quantum standards, and both labs are moving their own migrations to the first half of 2027.",
-    "The Recurloop Transformer unifies depth loops and cross-token state loops in a shared-weight backbone, reporting up to 2.39x FLOP efficiency across 113M-1.3B parameters and 1.64x-1.85x H100 wall-clock training speedups.",
-    "Local inference tooling is the focus of several releases: oMLX adds continuous batching and tiered SSD caching for Apple Silicon, while Unsloth ships a desktop UI to run and train LLMs and diffusion models."
+    "Anthropic and OpenAI found weaknesses in some internet cryptography while testing unreleased models; NIST's post-quantum standards are unaffected, and both are moving their own migration to the first half of 2027.",
+    "Mistral renamed Le Chat to Vibe, merging its chat assistant and coding agent; OpenAI released mcpfs to mount MCP servers as a filesystem."
   ],
   "items": [
     {
       "section": "headline",
-      "title": "Anthropic and OpenAI report cryptography weaknesses and back faster post-quantum migration",
-      "summary": "Researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet while testing unreleased models. The findings do not affect NIST's post-quantum standards and are not an immediate threat to the public, but both labs are bringing forward migration of their own systems from several years out to the first half of 2027.",
-      "tags": [
-        "安全",
-        "行业"
-      ],
+      "title": "Anthropic and OpenAI find weaknesses in some internet cryptography",
+      "summary": "While testing unreleased models, researchers at both companies separately found weaknesses in the underlying mathematics of some cryptography that protects the internet, and reported them to the US government. The statement says NIST's post-quantum standards are unaffected and there is no immediate threat to the public; both are bringing their own migration forward to the first half of 2027. For developers it is a clear signal to plan the move to post-quantum cryptography now.",
       "sources": [
         {
           "candidate_id": "c_ea90b789fa",
@@ -27,16 +22,16 @@
         {
           "candidate_id": "c_6d0965afc4",
           "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+        },
+        {
+          "candidate_id": "c_ea90b789fa",
+          "url": "https://news.ycombinator.com/item?id=50775641"
         }
       ],
       "evidence": [
         {
           "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-          "quote": "Related articles Models Jun 30, 2026 Redeploying Fable 5 View more In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet."
-        },
-        {
-          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-          "quote": "The weaknesses are in the underlying mathematics and have always existed."
+          "quote": "In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed."
         },
         {
           "url": "https://www.anthropic.com/news/joint-statement-cryptography",
@@ -44,99 +39,94 @@
         },
         {
           "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-          "quote": "We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly."
-        },
-        {
-          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-          "quote": "We strongly support the government’s call to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses."
-        },
-        {
-          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
           "quote": "Anthropic and OpenAI are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027, with critical systems finishing migration earlier."
         }
+      ],
+      "tags": [
+        "安全",
+        "行业"
       ]
     },
     {
       "section": "headline",
-      "title": "Mistral Vibe targets long-horizon coding tasks in large codebases",
-      "summary": "Vibe is described as a coding agent for chonky codebases, aimed at long-horizon tasks and fluent in a user's knowledge and tools. Downloads are listed for macOS and Windows, with iOS and Android marked as coming soon.",
-      "tags": [
-        "Agent",
-        "工具",
-        "产品"
-      ],
+      "title": "Mistral renames Le Chat to Vibe, merging chat assistant and coding agent",
+      "summary": "Mistral Vibe combines the chat assistant (formerly Le Chat) and a coding agent in one product, carrying over existing conversations, settings and plans. It adds voice input powered by Voxtral, connects to 100+ tools through connectors and MCP, and enterprise customers can deploy it on-premises or in a private cloud. Teams that need a self-hostable coding agent get another option.",
       "sources": [
         {
           "candidate_id": "c_145d633ece",
           "url": "https://mistral.ai/products/vibe/"
+        },
+        {
+          "candidate_id": "c_145d633ece",
+          "url": "https://news.ycombinator.com/item?id=50774578"
         }
       ],
       "evidence": [
         {
           "url": "https://mistral.ai/products/vibe/",
-          "quote": "Vibe The coding agent for chonky codebases."
+          "quote": "Vibe is Mistral's AI chat assistant and agent for work and code. It combines an AI chat assistant (Vibe for work, formerly Le Chat) and an AI coding agent (Vibe for code) in a single product for individuals, teams, and enterprises."
         },
         {
           "url": "https://mistral.ai/products/vibe/",
-          "quote": "Your AI agent for long-horizon tasks, fluent in your knowledge and tools."
+          "quote": "Le Chat is now Vibe. All your conversations, settings, and plans carry over."
         },
         {
           "url": "https://mistral.ai/products/vibe/",
-          "quote": "Download for macOS Download for Windows Coming soon Download for iOS Download for Android"
+          "quote": "Vibe supports voice input powered by Voxtral."
+        },
+        {
+          "url": "https://mistral.ai/products/vibe/",
+          "quote": "Vibe integrates with 100+ tools including email, calendar, Slack, GitHub, Jira, and more through connectors and full MCP compatibility."
+        },
+        {
+          "url": "https://mistral.ai/products/vibe/",
+          "quote": "Enterprise customers can deploy Vibe on-premises, in a private cloud, or on Mistral Cloud with full data residency."
         }
+      ],
+      "tags": [
+        "Agent",
+        "代码",
+        "产品"
       ]
     },
     {
       "section": "headline",
-      "title": "OpenAI's mcpfs exposes MCP servers as a read-only filesystem",
-      "summary": "mcpfs exposes one or more MCP servers as a read-only filesystem that can be mounted locally with Linux FUSE or served to a Linux guest over vhost-user virtio-fs, letting normal Unix tools open resource and skill files and run mounted tools as shell commands with named options or JSON input. The project is a developer demo, is not production ready, and should only be used with MCP servers you trust.",
-      "tags": [
-        "工具",
-        "开源",
-        "Agent"
-      ],
+      "title": "OpenAI releases mcpfs, which mounts MCP servers as a filesystem",
+      "summary": "mcpfs exposes one or more MCP servers as a read-only filesystem mounted with Linux FUSE: resources and skills are read with normal Unix tools, and each tool runs as a shell command. It is Apache License 2.0 and explicitly a developer demo that is not production ready, but it shows a way for agents to use MCP through files and shell rather than tool calls.",
       "sources": [
         {
           "candidate_id": "c_8549c3e437",
           "url": "https://github.com/openai/mcpfs"
+        },
+        {
+          "candidate_id": "c_8549c3e437",
+          "url": "https://news.ycombinator.com/item?id=50773105"
         }
       ],
       "evidence": [
         {
           "url": "https://github.com/openai/mcpfs",
-          "quote": "Expose one or more MCP servers as a read-only filesystem."
+          "quote": "Expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input."
         },
         {
           "url": "https://github.com/openai/mcpfs",
-          "quote": "Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs."
+          "quote": "mcpfs is a developer demo and is not production ready. Only use it with MCP servers you trust."
         },
         {
           "url": "https://github.com/openai/mcpfs",
-          "quote": "Open resource and skill files with normal Unix tools."
-        },
-        {
-          "url": "https://github.com/openai/mcpfs",
-          "quote": "Run each mounted tool as a shell command with named options or JSON input."
-        },
-        {
-          "url": "https://github.com/openai/mcpfs",
-          "quote": "mcpfs is a developer demo and is not production ready."
-        },
-        {
-          "url": "https://github.com/openai/mcpfs",
-          "quote": "Only use it with MCP servers you trust."
+          "quote": "mcpfs is licensed under the Apache License, Version 2.0"
         }
+      ],
+      "tags": [
+        "Agent",
+        "工具",
+        "开源"
       ]
     },
     {
-      "section": "headline",
-      "title": "Recursive releases Flint 1.1 for coding agents",
-      "summary": "Flint 1.1 is an updated release of Recursive's mixture-of-experts language model for coding agents, with 39.8 billion total parameters and approximately 2.5 billion active per token. It scores 64.5% on Terminal-Bench 2.1, 91.5% on SWE-bench Pro v2, 76.6% on SWE-bench Verified, 66.8% on MCP-Atlas (filtered), 66.6% on WideSearch, and 96.2% on IFEval, and the repository ships the BF16 checkpoint, model configuration, tokenizer, chat template, and an SGLang serving kit.",
-      "tags": [
-        "模型",
-        "开源",
-        "Agent"
-      ],
+      "section": "model",
+      "title": "Recursive releases Flint 1.1, an Apache 2.0 MoE model for coding agents",
+      "summary": "Flint 1.1 is an updated mixture-of-experts model for coding agents with 39.8 billion total parameters, about 2.5 billion active per token, and a 262,144-token context. Compared with Flint it improves agentic coding, tool use and cross-harness generalization, scoring 64.5% on Terminal-Bench 2.1 and 76.6% on SWE-bench Verified. The small active size and permissive license make it worth evaluating for self-hosted coding agents.",
       "sources": [
         {
           "candidate_id": "c_c0dc6cc329",
@@ -146,80 +136,31 @@
       "evidence": [
         {
           "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-          "quote": "Flint 1.1 is an updated release of Recursive’s mixture-of-experts language model for coding agents, with 39.8 billion total parameters and approximately 2.5 billion active per token."
+          "quote": "Flint 1.1 is an updated release of Recursive’s mixture-of-experts language model for coding agents, with 39.8 billion total parameters and approximately 2.5 billion active per token"
         },
         {
           "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-          "quote": "It is designed to investigate codebases, fix bugs, implement features, and write tests."
+          "quote": "Compared with Flint, it improves agentic coding, tool use, and cross-harness generalization—scoring 64.5% on Terminal-Bench 2.1, 91.5% on SWE-bench Pro v2, 76.6% on SWE-bench Verified"
         },
         {
           "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-          "quote": "Flint 1.1 supports text input and output, reasoning, and multi-turn tool use."
+          "quote": "Documented context configuration 262,144 tokens, including prompt and generated output"
         },
         {
           "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-          "quote": "Compared with Flint, it improves agentic coding, tool use, and cross-harness generalization—scoring 64.5% on Terminal-Bench 2.1, 91.5% on SWE-bench Pro v2, 76.6% on SWE-bench Verified, 66.8% on MCP-Atlas (filtered), 66.6% on WideSearch, and 96.2% on IFEval—while sharply reducing tool-call errors acr"
-        },
-        {
-          "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-          "quote": "oss coding-agent harnesses and preserving accuracy under 4-bit quantization."
-        },
-        {
-          "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-          "quote": "This repository contains the BF16 checkpoint, model configuration, tokenizer, chat template, and an SGLang serving kit."
-        },
-        {
-          "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-          "quote": "Quantized variants are prepared separately for NVIDIA and Apple Silicon runtimes."
+          "quote": "Flint 1.1 is released under the Apache 2.0 license"
         }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "代码"
       ]
     },
     {
       "section": "paper",
-      "title": "EmbodiVerse benchmarks open-world physical AI across 143 embodiments",
-      "summary": "EmbodiVerse is presented as the first large-scale benchmark focused on open-world embodiments and task scenarios, comprising 1,000 tasks spanning 143 embodiments and built through a real-to-sim pipeline. It evaluates adaptation to missing configuration information, sensor faults, and actuator faults, and is open-sourced as a shared platform for physical AI research.",
-      "tags": [
-        "论文",
-        "Agent"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_a24af0d608",
-          "url": "https://huggingface.co/papers/2612.04362"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://huggingface.co/papers/2612.04362",
-          "quote": "We introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.04362",
-          "quote": "It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.04362",
-          "quote": "Beyond ideal operating conditions, EmbodiVerse incorporates disruptions encountered in practical deployment, evaluating adaptation to missing configuration information, sensor faults, and actuator faults."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.04362",
-          "quote": "Extensive experiments reveal emerging embodiment awareness and online identification as frontier foundation models perform manipulation and locomotion across diverse morphologies."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.04362",
-          "quote": "By open-sourcing EmbodiVerse, we provide a shared platform for advancing physical AI in the open world."
-        }
-      ]
-    },
-    {
-      "section": "paper",
-      "title": "Recurloop Transformer unifies depth and token loops for training efficiency",
-      "summary": "The Recurloop Transformer combines gated RMS-rescaled feedback, asymmetric two-stream multiplexing, and a periodic multi-pass schedule so tokens can think deeper while passing refined state to the next token. Across 113M-1.3B parameters it reports up to 2.39x FLOP efficiency (2.0x without data repetition) and 1.64x-1.85x H100 wall-clock training speedups, with models, code, and a 130B-Token Data release open-sourced.",
-      "tags": [
-        "论文",
-        "训练",
-        "推理"
-      ],
+      "title": "Recurloop Transformer loops shared weights across both depth and tokens",
+      "summary": "The paper combines depth loops within each token and cross-token loops in one shared-weight backbone, using gated feedback and two-stream multiplexing to resolve the conflict between them. Across 113M–1.3B parameters it beats standard and looped baselines at matched tokens and FLOPs, reaching up to 2.39x FLOP efficiency, and the 1.3B model surpasses Qwen3.5-2B-Base; models, data and code are open. Useful reading for anyone squeezing more out of small models.",
       "sources": [
         {
           "candidate_id": "c_be7a925d5f",
@@ -229,59 +170,59 @@
       "evidence": [
         {
           "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "G u i d e d b y a b l a t i o n s a n d m e c h a n i s t i c a n a l y s i s , w e i n t r o d u c e t h e R e c u r l o o p T r a n s f o r m e r , c o m b i n i n g g a t e d R M S - r e s c a l e d f e e d b a c k , a s y m m e t r i c t w o - s t r e a m m u l t i p l e x i n g , a n d a p e r"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "i o d i c m u l t i - p a s s s c h e d u l e , w h e r e p r e s e r v i n g a n u n p e r t u r b e d t o k e n p a t h w a y e n a b l e s c l e a n e r i n f o r m a t i o n f u s i o n b e t w e e n c u r r e n t t o k e n s a n d c a r r i e d h i s t o r y ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "A c r o s s 1 1 3 M - 1 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "3 B p a r a m e t e r s , R e c u r l o o p o u t p e r f o r m s s t a n d a r d a n d l o o p e d b a s e l i n e s a t e v e r y s c a l e u n d e r m a t c h e d t o k e n s a n d F L O P s , d e l i v e r i n g u p t o 2 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "3 9 x F L O P e f f i c i e n c y ( 2 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "0 x w i t h o u t d a t a r e p e t i t i o n ) , h i g h e r e f f e c t i v e d e n s e c a p a c i t y , a n d 1 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "8 5 x H 1 0 0 w a l l - c l o c k t r a i n i n g s p e e d u p s ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "Recurloop unifies vertical depth loops (Looped Transformer) and horizontal cross-token state loops in one shared-weight backbone—so each token both thinks deeper and passes its refined state to the next token."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": ">2× FLOP efficiency across 113M–1.3B: Outperforms Standard and Looped baselines at every scale under matched tokens and FLOPs, reaching 2.39× FLOP efficiency on fixed data (400M) and 2.0× with zero data repetition (113M, ~1.7–1.8× effective dense capacity)."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03907",
-          "quote": "Fast on H100 (training & inference): 31%–42% BF16 MFU ( 1.64×–1.85× wall-clock training speedup to matched loss)."
+          "quote": "Outperforms Standard and Looped baselines at every scale under matched tokens and FLOPs, reaching 2.39× FLOP efficiency on fixed data (400M) and 2.0× with zero data repetition"
         },
         {
           "url": "https://huggingface.co/papers/2612.03907",
           "quote": "Open-source release: Paper · Models (113M–1.3B) · 130B-Token Data · Code"
         }
+      ],
+      "tags": [
+        "论文",
+        "训练"
       ]
     },
     {
       "section": "paper",
-      "title": "Beers turns a pretrained VLM into a unified generation and editing model",
-      "summary": "Beers is an end-to-end unified multimodal model that keeps a pretrained vision-language model's visual encoder and language backbone, sharing computation across understanding, generation, and editing instead of relying on a separate diffusion backbone or auxiliary VAE representations. It adds a Dimension Bottleneck to the gated detail-residual pathway and three Transformer blocks in the pixel prediction head, trained progressively with Masked Image Reconstruction and instruction-based editing co-training to unlock zero-shot multi-turn image editing.",
+      "title": "AgentDoG2: safety evaluation and alignment for long-horizon agent tasks",
+      "summary": "The authors update an agentic safety taxonomy with ATBench-Pro, introduce ManipulationArena and goal manipulation attacks, and train AgentDoG2 models from 0.8B to 9B for trajectory- and step-level safety evaluation, reporting almost 100x speedup over AgentDoG1.5. All models and datasets are openly released, giving agent builders small guardrail models to try.",
+      "sources": [
+        {
+          "candidate_id": "c_3804c28249",
+          "url": "https://huggingface.co/papers/2611.41434"
+        }
+      ],
       "tags": [
         "论文",
-        "多模态",
-        "图像"
+        "安全",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EmbodiVerse benchmarks physical AI across 143 embodiments",
+      "summary": "EmbodiVerse has 1,000 tasks spanning 143 embodiments, built through a real-to-sim pipeline, and adds deployment disruptions such as missing configuration information, sensor faults and actuator faults. Frontier foundation models show emerging embodiment awareness, but precise contact control and continuous dynamic stabilization remain hard; the benchmark is open-sourced.",
+      "sources": [
+        {
+          "candidate_id": "c_a24af0d608",
+          "url": "https://huggingface.co/papers/2612.04362"
+        }
       ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.04362",
+          "quote": "It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline."
+        }
+      ],
+      "tags": [
+        "论文",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Beers adds pixel-space image generation to a pretrained VLM",
+      "summary": "Beers is an end-to-end unified multimodal model that keeps a pretrained VLM's native visual encoder and language backbone and predicts RGB directly, without a separate diffusion backbone or VAE, enabling zero-shot multi-turn image editing. The authors report state-of-the-art generation among UMMs of comparable scale while nearly fully preserving understanding.",
       "sources": [
         {
           "candidate_id": "c_db3d868e73",
@@ -291,163 +232,19 @@
       "evidence": [
         {
           "url": "https://huggingface.co/papers/2612.03216",
-          "quote": ", Shijie Wang , Jiaxu Miao , Shuohuan Wang , Jun Yu , Junchi Yan Abstract Beers is an end-to-end unified multimodal model that preserves a pretrained vision-language model's visual encoder and language backbone to share computation across understanding, generation, and editing, using a dimension bo"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03216",
-          "quote": "ttleneck and progressive training to achieve strong generation while retaining understanding."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03216",
-          "quote": "Rather than relying on independent diffusion backbones or auxiliary VAE representations , we introduce Beers, an end-to-end UMM that directly preserves the native visual encoder and language backbone of a pretrained VLM, fully sharing multimodal computation across understanding, generation, and edit"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03216",
-          "quote": "To address the challenges of direct RGB prediction , we introduce a Dimension Bottleneck into the gated detail-residual pathway and append three Transformer blocks in the pixel prediction head ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03216",
-          "quote": "Furthermore, we construct a progressive training paradigm by incorporating Masked Image Reconstruction during pretraining and continuously co-training on instruction-based editing , which mitigates task conflicts, enables a smooth transfer from understanding to generation, and unlocks zero-shot gene"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03216",
-          "quote": "ralization to multi-turn image editing ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.03216",
-          "quote": "Extensive experiments demonstrate that Beers achieves state-of-the-art generation performance among UMMs of comparable scale while nearly fully preserving the VLM's understanding capabilities."
-        }
-      ]
-    },
-    {
-      "section": "paper",
-      "title": "AgentDoG2 framework targets emergent risks in long-horizon agent tasks",
-      "summary": "The authors update the agentic safety taxonomy with ATBench-Pro, develop ManipulationArena and goal manipulation attack methods, and train AgentDoG2, AgentDoG-Jev, and AgentDoG-Step (0.8B, 2B, 4B, 8B, and 9B parameters) for trajectory- and step-level safety evaluation, reporting almost 100x speedup compared to AgentDoG1.5. All models and datasets are openly released.",
-      "tags": [
-        "论文",
-        "Agent",
-        "安全"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_3804c28249",
-          "url": "https://huggingface.co/papers/2611.41434"
+          "quote": "Beers achieves state-of-the-art generation performance among UMMs of comparable scale while nearly fully preserving the VLM's understanding capabilities"
         }
       ],
-      "evidence": [
-        {
-          "url": "https://huggingface.co/papers/2611.41434",
-          "quote": "S p e c i f i c a l l y , w e u p d a t e t h e a g e n t i c s a f e t y t a x o n o m y t o a c c o m m o d a t e e m e r g e n t r i s k s f r o m l o n g - h o r i z o n e x e c u t i o n s c e n a r i o s w i t h A T B e n c h - P r o ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.41434",
-          "quote": "W e f u r t h e r d e v e l o p M a n i p u l a t i o n A r e n a a n d i n t r o d u c e g o a l m a n i p u l a t i o n a t t a c k m e t h o d s , w h i c h f r e q u e n t l y o c c u r i n l o n g - h o r i z o n a g e n t t a s k s ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.41434",
-          "quote": "T o i d e n t i f y t h e s e r i s k s m o r e e f f i c i e n t l y , w e t r a i n A g e n t D o G 2 , A g e n t D o G - J e v , a n d A g e n t D o G - S t e p ( 0 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.41434",
-          "quote": "8 B , 2 B , 4 B , 8 B , a n d 9 B p a r a m e t e r s ) f o r t r a j e c t o r y - a n d s t e p - l e v e l s a f e t y e v a l u a t i o n , o u t p e r f o r m i n g c l o s e d - s o u r c e m o d e l s ( e ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.41434",
-          "quote": "1 - S o l ) w i t h a l m o s t 1 0 0 x s p e e d u p c o m p a r e d t o A g e n t D o G 1 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.41434",
-          "quote": "F i n a l l y , w e e x p l o r e a p r e l i m i n a r y s a f e a g e n t i c r e c u r s i v e s e l f - i m p r o v e m e n t m e t h o d w i t h A g e n t D o G f o r a u t o - a l i g n m e n t ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.41434",
-          "quote": "E x t e n s i v e e x p e r i m e n t a l r e s u l t s i n d i c a t e t h a t t h e A g e n t D o G 2 f a m i l y a n d t h e p r o p o s e d a t t a c k m e t h o d a c h i e v e s t a t e - o f - t h e - a r t p e r f o r m a n c e i n d i v e r s e a n d c o m p l e x l o n g - h o r i z o n a"
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.41434",
-          "quote": "A l l m o d e l s a n d d a t a s e t s a r e o p e n l y r e l e a s e d ."
-        }
-      ]
-    },
-    {
-      "section": "paper",
-      "title": "EponaX trains world-action models for real-world driving deployment",
-      "summary": "EponaX compresses calibrated surround observations into a compact multi-view representation, jointly models them with semantically aligned structured navigation, and couples a compact trajectory latent with the full backbone hierarchy while TrajLoop updates block-local conditions as the trajectory hypothesis evolves. Trained on approximately 35K hours of real-world driving data, it reaches 91.9 PDMS on NAVSIM v1 before GRPO and 92.5 PDMS after GRPO, and sustains onboard planning at 10 Hz over approximately 240 km across four urban routes.",
       "tags": [
         "论文",
         "多模态",
-        "硬件"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_148ee31934",
-          "url": "https://huggingface.co/papers/2611.35081"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "W e i n t r o d u c e E p o n a X , w h i c h s c a l e s w o r l d - a c t i o n m o d e l i n g b y r e t h i n k i n g h o w d r i v i n g e v i d e n c e i s r e p r e s e n t e d a n d c o n v e r t e d i n t o a c t i o n ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "O u r a p p r o a c h p r e s e r v e s f i n e - g r a i n e d v i s u a l e v i d e n c e , c o m p r e s s e s c a l i b r a t e d s u r r o u n d o b s e r v a t i o n s i n t o a c o m p a c t m u l t i - v i e w r e p r e s e n t a t i o n , a n d j o i n t l y m o d e l s t h e s e v i s u a"
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "l f e a t u r e s w i t h s e m a n t i c a l l y a l i g n e d s t r u c t u r e d n a v i g a t i o n ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "P r e d i c t i n g f u t u r e a p p e a r a n c e , g e o m e t r y , a n d s e m a n t i c s d u r i n g t r a i n i n g e n c o u r a g e s t h e s h a r e d b a c k b o n e t o e n c o d e l o n g - h o r i z o n s c e n e d y n a m i c s , w h i l e d e p l o y m e n t r e t a i n s o n l y t"
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "h e t r a j e c t o r y p a t h w a y ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "F o r a c t i o n g e n e r a t i o n , E p o n a X c o u p l e s a c o m p a c t t r a j e c t o r y l a t e n t w i t h t h e c o m p l e t e b a c k b o n e h i e r a r c h y , w h i l e T r a j L o o p u p d a t e s b l o c k - l o c a l c o n d i t i o n s a s t h e t r a j e c t o r y h y p o"
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "T r a i n e d o n a p p r o x i m a t e l y 3 5 K h o u r s o f r e a l - w o r l d d r i v i n g d a t a , E p o n a X a c h i e v e s 9 1 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "9 P D M S o n N A V S I M v 1 b e f o r e G R P O a n d 9 2 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "5 P D M S a f t e r G R P O ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "O n N A V S I M v 2 , i t a c h i e v e s 9 1 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "8 E P D M S o n n a v t e s t a f t e r G R P O a n d a c o m b i n e d 4 8 ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "3 E P D M S o n n a v h a r d ."
-        },
-        {
-          "url": "https://huggingface.co/papers/2611.35081",
-          "quote": "E p o n a X s u s t a i n s o n b o a r d p l a n n i n g a t 1 0 H z o v e r a p p r o x i m a t e l y 2 4 0 k m a c r o s s f o u r u r b a n r o u t e s , a v e r a g i n g 3 - 5 s a f e t y - r e l a t e d d r i v e r i n t e r v e n t i o n s p e r 1 0 0 k m ."
-        }
+        "图像"
       ]
     },
     {
       "section": "tool",
-      "title": "Strata runs large AI models on consumer Intel, AMD, Nvidia and Apple hardware",
-      "summary": "Strata is a free, open source inference engine with one-click installers for Windows, Linux and Mac, where the app downloads the engine for the user's graphics card on first start. It supports NVIDIA GeForce RTX 20 / 30 / 40 / 50 series and Apple Silicon M1 or newer, and works with Claude Code, Codex CLI, OpenCode, Hermes Agent and OpenClaw through OpenAI- and Anthropic-compatible APIs.",
-      "tags": [
-        "工具",
-        "开源",
-        "硬件"
-      ],
+      "title": "Strata runs big models locally on consumer hardware with one-click install",
+      "summary": "Strata is an MIT-licensed local AI app for Windows, Linux and Mac covering Intel, AMD, Nvidia and Apple hardware, with quantized packs for models such as Qwen4-35B-A3B; every pack starts on a 6 GiB graphics card or a Mac with 16 GiB. Its OpenAI- and Anthropic-compatible APIs plug into Claude Code, Codex CLI and OpenCode.",
       "sources": [
         {
           "candidate_id": "c_2a80b8806c",
@@ -457,316 +254,167 @@
       "evidence": [
         {
           "url": "https://github.com/Niko1221/Strata",
-          "quote": "Strata Public Sponsor Notifications You must be signed in to change notification settings Fork 6k ( 6k ) Star 52.2k ( 52.2k ) You must be signed in to star a repository About Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac."
+          "quote": "Every pack starts on a 6 GiB graphics card or a Mac with 16 GiB, and runs faster with more memory."
         },
         {
           "url": "https://github.com/Niko1221/Strata",
-          "quote": "Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware."
+          "quote": "Tools Claude Code · Codex CLI · OpenCode · oh-my-pi · pi.dev · Hermes Agent · OpenClaw , and more through the OpenAI- and Anthropic-compatible APIs."
         },
         {
           "url": "https://github.com/Niko1221/Strata",
-          "quote": "Run powerful AI on your own computer."
+          "quote": "MIT license · Credits and model licenses"
         },
         {
           "url": "https://github.com/Niko1221/Strata",
-          "quote": "Free, open source, and yours to run."
-        },
-        {
-          "url": "https://github.com/Niko1221/Strata",
-          "quote": "Download Strata for Windows, Linux or Mac →"
-        },
-        {
-          "url": "https://github.com/Niko1221/Strata",
-          "quote": "There is one installer for each system."
-        },
-        {
-          "url": "https://github.com/Niko1221/Strata",
-          "quote": "On first start the app"
-        },
-        {
-          "url": "https://github.com/Niko1221/Strata",
-          "quote": "downloads the engine for your graphics card."
-        },
-        {
-          "url": "https://github.com/Niko1221/Strata",
-          "quote": "NVIDIA GeForce RTX 20 / 30 / 40 / 50 series"
-        },
-        {
-          "url": "https://github.com/Niko1221/Strata",
-          "quote": "Apple Silicon · M1 or newer"
-        },
-        {
-          "url": "https://github.com/Niko1221/Strata",
-          "quote": "Claude Code · Codex CLI · OpenCode · oh-my-pi · pi.dev · Hermes Agent · OpenClaw , and more through the OpenAI- and Anthropic-compatible APIs."
-        },
-        {
-          "url": "https://github.com/Niko1221/Strata",
-          "quote": "Run strata connect to see setup instructions for your tool."
-        }
-      ]
-    },
-    {
-      "section": "tool",
-      "title": "Unsloth ships a desktop UI to run and train LLMs and diffusion models",
-      "summary": "Unsloth offers a local UI for running and training LLMs and diffusion models, supporting GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more across Windows, Linux, WSL and macOS. It exposes an OpenAI compatible API, works with Claude Code, Codex and MCP for tool calling and code execution, and supports fine-tuning with 2× faster training and 70% less VRAM, while its models can be used through Unsloth Desktop, Unsloth Studio or Unsloth Core.",
-      "tags": [
-        "工具",
-        "开源",
-        "训练"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_8f1be69c23",
-          "url": "https://github.com/unslothai/unsloth"
+          "quote": "Qwen4-35B-A3B Pack Size Made for Strata Compact 11.49 GB 12 GiB graphics card"
         }
       ],
-      "evidence": [
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "unsloth Public Sponsor Notifications You must be signed in to change notification settings Fork 7.7k ( 7.7k ) Star 81.3k ( 81.3k ) You must be signed in to star a repository About Local UI to run and train LLMs and diffusion models."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Unsloth is the first desktop app to run and train models."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Unsloth works on Windows, Linux, WSL and macOS ."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "We support Multi GPU setups, NVIDIA, AMD, Intel GPUs, CPUs and the Vulkan backend."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Run and train LLMs, MLX, GGUF, NVFP4, FP8, diffusion, decision, embedding, audio models: Qwen4 , Qwen3.8 , GLM-5.3-Flash , Kimi K3 , Qwen-Image-2.1 , MiniMax-H3, DeepSeek-V4 , Gemma 4 ."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Agents & Tools: Use local models with Claude Code , Codex , and MCP , including tool calling and code execution."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "API: Serve models through an OpenAI compatible API ."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Fine-tuning: Train LLMs, diffusion, decision, TTS, and embedding models 2× faster with 70% less VRAM with no accuracy loss"
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Complete support: Supports reinforcement learning , LoRA, QLoRA, full fine tuning, pretraining, RL, GRPO, DPO, and FP8."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Export & Deploy: Export or Deploy models including GGUF , NVFP4, FP8 and more formats."
-        },
-        {
-          "url": "https://github.com/unslothai/unsloth",
-          "quote": "Unsloth can be used in three ways: Unsloth Desktop , the desktop app; Unsloth Studio , the web UI; or Unsloth Core , the code based version."
-        }
-      ]
-    },
-    {
-      "section": "tool",
-      "title": "chrome-devtools-mcp lets coding agents inspect a live Chrome browser",
-      "summary": "chrome-devtools-mcp lets coding agents such as Antigravity, Claude, Cursor or Copilot control and inspect a live Chrome browser, and it can be used as a Model-Context-Protocol (MCP) server or as a CLI. It provides performance traces, network request analysis, screenshots, console messages with source-mapped stack traces and reliable automation, and it officially supports Google Chrome and Chrome for Testing only.",
-      "tags": [
-        "工具",
-        "Agent",
-        "代码"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_1dd761cb69",
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "y More items Chrome DevTools for agents"
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "Chrome DevTools for agents ( chrome-devtools-mcp ) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot)"
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "control and inspect a live Chrome browser."
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "Model-Context-Protocol (MCP) server and as a CLI ."
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "Both give your AI"
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "automation, in-depth debugging, and performance analysis."
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "Get performance insights : Uses Chrome"
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "DevTools to record"
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "traces and extract actionable performance insights."
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "Advanced browser debugging : Analyze network requests, take screenshots and"
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "check browser console messages (with source-mapped stack traces)."
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "Reliable automation ."
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "Chrome and automatically wait for action results."
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "chrome-devtools-mcp officially supports Google Chrome and Chrome for Testing only."
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "The package includes skills that teach your agent how to use Chrome DevTools:"
-        },
-        {
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "quote": "chrome-devtools"
-        }
-      ]
-    },
-    {
-      "section": "tool",
-      "title": "llama.cpp runs LLM and MLLM inference in C/C++",
-      "summary": "llama.cpp aims to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware, locally and in the cloud, and is built on top of the ggml library. It can be installed with a shell script or Docker, then used to download and run a model directly from Hugging Face or launch an OpenAI-compatible API server.",
       "tags": [
         "工具",
         "开源",
         "推理"
-      ],
-      "sources": [
-        {
-          "candidate_id": "c_de71191f9f",
-          "url": "https://github.com/ggml-org/llama.cpp"
-        }
-      ],
-      "evidence": [
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "LLM inference in C/C++"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "The main goal of llama.cpp is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware - locally and in the cloud."
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "The llama.cpp project is built on top of the ggml library."
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "A few options to get llama.cpp installed on your machine:"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "curl -LsSf https://llama.app/install.sh | sh"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "Run with Docker - see our Docker documentation"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "Once installed:"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "# Download and run a model directly from Hugging Face"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "# Launch OpenAI-compatible API server"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp",
-          "quote": "llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF"
-        }
       ]
     },
     {
       "section": "tool",
-      "title": "Infisical manages secrets and AI agent access in one open-source platform",
-      "summary": "Infisical centralizes application secrets and configuration with versioning, rotation and leak prevention, alongside certificates, privileged access management and AI agent access. Its Agent Vault lets agents send requests through a proxy that attaches real credentials at the network boundary, so a prompt-injected agent has no secret to leak, and it works with Claude Code, Codex, OpenCode and self-built agents.",
-      "tags": [
-        "工具",
-        "安全",
-        "Agent"
-      ],
+      "title": "oMLX: Apple Silicon inference server with SSD-tiered KV cache",
+      "summary": "oMLX serves LLMs on Apple Silicon with continuous batching and a RAM plus SSD KV cache, so matching prefixes are restored from disk instead of recomputed, and it is managed from the macOS menu bar. As a drop-in replacement for OpenAI and Anthropic APIs, it suits running long-context local models for coding agents on a Mac.",
       "sources": [
         {
-          "candidate_id": "c_7aa1007df3",
-          "url": "https://github.com/Infisical/infisical"
+          "candidate_id": "c_da8bc3914a",
+          "url": "https://github.com/jundot/omlx"
         }
       ],
       "evidence": [
         {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "infisical Public Notifications You must be signed in to change notification settings Fork 2.7k ( 2.7k ) Star 32.1k ( 32.1k ) You must be signed in to star a repository About Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents."
+          "url": "https://github.com/jundot/omlx",
+          "quote": "Cold tier (SSD) : When the hot cache fills up, blocks are offloaded to SSD in safetensors format. On the next request with a matching prefix, they're restored from disk instead of recomputed from scratch"
         },
         {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "The open-source security infrastructure platform : Manage secrets, certificates, keys, privileged access, and AI agent access in one platform."
-        },
-        {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "Infisical is the open source security infrastructure platform that teams use for secrets, certificates, privileged access management, and AI agent access."
-        },
-        {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "Secrets Management"
-        },
-        {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "Centralize your application secrets and configuration across every environment, with versioning, rotation, and leak prevention built in."
-        },
-        {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "Give AI agents access to the APIs they call, like LLM providers, GitHub, and Slack, without ever handing them a real credential."
-        },
-        {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "Agent Vault : Agents send requests through a proxy that attaches the real credential at the network boundary, so a prompt-injected agent has no secret to leak."
-        },
-        {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "Works with any agent, including Claude Code , Codex , OpenCode , and agents you build yourself ."
-        },
-        {
-          "url": "https://github.com/Infisical/infisical",
-          "quote": "Access Bundles : Group the services an agent can call, each with its host, authentication method, and credential."
+          "url": "https://github.com/jundot/omlx",
+          "quote": "Drop-in replacement for OpenAI and Anthropic APIs."
         }
+      ],
+      "tags": [
+        "工具",
+        "推理",
+        "开源"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "awesome-design-md collects brand DESIGN.md files for coding agents",
+      "summary": "The repo gathers DESIGN.md files analyzed from popular brand design systems. DESIGN.md is a plain-text design system document that AI agents read to generate consistent UI, with no Figma exports or special tooling needed.",
+      "sources": [
+        {
+          "candidate_id": "c_4a433a7089",
+          "url": "https://github.com/VoltAgent/awesome-design-md"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "quote": "DESIGN.md is a plain-text design system document that AI agents read to generate consistent UI. It's just a markdown file. No Figma exports, no JSON schemas, no special tooling."
+        }
+      ],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "MiniMax launches Finance Last Exam benchmark for finance agents",
+      "summary": "MiniMax's Finance Last Exam v1.0 applies senior-review red-line gates, and none of eight frontier models reaches 40/100; Opus 5.5 leads at 38.3.",
+      "sources": [
+        {
+          "candidate_id": "c_644be590a9",
+          "url": "https://www.minimax.io/blog/finance-last-exam"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.minimax.io/blog/finance-last-exam",
+          "quote": "Today we introduce Finance Last Exam (FLE) v1.0 , a practitioner-built benchmark evaluating whether frontier AI agents can deliver senior-review-ready institutional financial work."
+        },
+        {
+          "url": "https://www.minimax.io/blog/finance-last-exam",
+          "quote": "dropping the 8-model mean to 27.6 with 0/8 models reaching 40/100 (Opus 5.5 leads at 38.3 )"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Apple's CoRe jointly learns understanding and generation from scratch",
+      "summary": "Apple's CoRe uses 383M parameters with no pretrained language model, text encoder or VAE at inference and reaches COCO-30K FID 10.10.",
+      "sources": [
+        {
+          "candidate_id": "c_7c526dbcf3",
+          "url": "https://machinelearning.apple.com/research/core-contextual-representations"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://machinelearning.apple.com/research/core-contextual-representations",
+          "quote": "With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10"
+        }
+      ],
+      "tags": [
+        "多模态",
+        "论文"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Hatchery: for agent memory, search the raw event log",
+      "summary": "Hatchery argues that letting an agent run SQL and search over its own event log beats or matches specialised memory systems and scales with model intelligence.",
+      "sources": [
+        {
+          "candidate_id": "c_cb7ca2e392",
+          "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+        },
+        {
+          "candidate_id": "c_cb7ca2e392",
+          "url": "https://news.ycombinator.com/item?id=50779419"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+          "quote": "Allowing an agent to run SQL queries and search over its own event log beats or matches specialised memory systems in all major memory benchmarks and scales with model intelligence."
+        }
+      ],
+      "tags": [
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Free online book on reinforcement learning from verifiable rewards",
+      "summary": "A reference book on RLVR covers training models with checkable reward signals from math, code, proofs, tools and agent environments.",
+      "sources": [
+        {
+          "candidate_id": "c_e527351cb6",
+          "url": "https://rlvrbook.com/"
+        },
+        {
+          "candidate_id": "c_e527351cb6",
+          "url": "https://news.ycombinator.com/item?id=50773827"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://rlvrbook.com/",
+          "quote": "A reference book on RLVR, or reinforcement learning from verifiable rewards: training models with checkable reward signals from math, code, proofs, tools, and agent environments."
+        }
+      ],
+      "tags": [
+        "训练"
       ]
     }
   ],
@@ -777,11 +425,11 @@
     },
     {
       "via": "webfetch",
-      "url": "https://github.com/openai/mcpfs"
+      "url": "https://mistral.ai/products/vibe/"
     },
     {
       "via": "webfetch",
-      "url": "https://mistral.ai/products/vibe/"
+      "url": "https://github.com/openai/mcpfs"
     },
     {
       "via": "webfetch",
@@ -789,23 +437,7 @@
     },
     {
       "via": "webfetch",
-      "url": "https://huggingface.co/papers/2612.04362"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://huggingface.co/papers/2612.03907"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://huggingface.co/papers/2612.03216"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://huggingface.co/papers/2611.41434"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://huggingface.co/papers/2611.35081"
+      "url": "https://www.minimax.io/blog/finance-last-exam"
     },
     {
       "via": "webfetch",
@@ -817,31 +449,15 @@
     },
     {
       "via": "webfetch",
-      "url": "https://www.minimax.io/blog/finance-last-exam"
+      "url": "https://arxiv.org/abs/2612.03907"
     },
     {
       "via": "webfetch",
-      "url": "https://github.com/unslothai/unsloth"
+      "url": "https://arxiv.org/abs/2611.41434"
     },
     {
       "via": "webfetch",
-      "url": "https://github.com/ggml-org/llama.cpp"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://huggingface.co/RecursiveSI/flint-v1.1"
-    },
-    {
-      "via": "webfetch",
-      "url": "https://github.com/Infisical/infisical"
+      "url": "https://arxiv.org/abs/2612.04362"
     },
     {
       "via": "webfetch",
@@ -849,55 +465,49 @@
     },
     {
       "via": "webfetch",
-      "url": "https://oleksgorpynich.com/blog/claude-drone"
+      "url": "https://huggingface.co/PramaLLC/BEN3"
     },
     {
       "via": "webfetch",
-      "url": "https://kidger.site/thoughts/just-know-stuff/"
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
     },
     {
       "via": "webfetch",
-      "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
+      "url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/VoltAgent/awesome-design-md"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    },
+    {
+      "via": "websearch",
+      "query": "Baidu ERNIE release December 2026"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines Lab announcement December 2026"
     }
   ],
   "lang": "en",
   "validation": {
-    "validated_at": "2026-12-06T04:39:22+00:00",
+    "validated_at": "2026-12-06T04:42:22+00:00",
     "checked_links": false,
     "dropped": [
       {
-        "title": "oMLX serves LLMs on Apple Silicon with continuous batching and SSD caching",
-        "section": "tool",
+        "title": "BEN3: DINOv3-based background removal for images and video, MIT licensed",
+        "section": "model",
         "candidates": [
-          "c_da8bc3914a"
+          "c_cc1686ff21"
         ],
         "reasons": [
-          "title / summary must not contain URLs (links go in sources)"
-        ]
-      },
-      {
-        "title": "A reference book explains reinforcement learning from verifiable rewards",
-        "section": "brief",
-        "candidates": [
-          "c_e527351cb6"
-        ],
-        "reasons": [
-          "summary longer than 250 characters"
-        ]
-      },
-      {
-        "title": "A developer wired Claude to a $100 drone with a custom harness",
-        "section": "brief",
-        "candidates": [
-          "c_467b8b7b96"
-        ],
-        "reasons": [
-          "summary longer than 250 characters"
+          "'DINOv3-based' does not appear in the cited material"
         ]
       }
     ],
-    "warnings": [
-      "5 paper items (target 2-4)"
-    ]
+    "warnings": []
   }
 }

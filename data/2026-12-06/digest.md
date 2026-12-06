@@ -2,107 +2,92 @@
 
 ## 今日要点
 
-- Anthropic 与 OpenAI 联合披露：两家在测试未发布模型时分别发现了互联网所用部分密码学算法的弱点，相关问题不影响 NIST 的后量子标准，两家公司正把自身系统迁移提前到 2027 年上半年。
-- Mistral 推出面向大型代码库的编码 Agent Vibe，可用于长周期任务，并支持 macOS 与 Windows 客户端。
-- OpenAI 发布 mcpfs，把一个或多个 MCP 服务器以只读文件系统方式挂载，开发者可用普通 Unix 工具读写资源、调用工具。
+- Anthropic 与 OpenAI 联合声明：测试未发布模型时发现部分互联网密码学存在弱点，不影响 NIST 的后量子标准，两家把自身迁移提前到 2027 年上半年。
+- Mistral 把 Le Chat 改名 Vibe，合并聊天助手与编码 Agent；OpenAI 开源 mcpfs，把 MCP 服务器挂载成文件系统。
 
 ## 🔥 头条
 
-### Anthropic 与 OpenAI 联合披露密码学弱点
+### Anthropic 与 OpenAI 联合声明：模型测试中发现部分加密算法存在弱点
 
-Anthropic 与 OpenAI 表示，两家研究人员在测试未发布模型时分别发现了保护互联网的部分密码学算法中的弱点，并已上报美国政府。这些弱点存在于底层数学中，一直存在，但不影响 NIST 的后量子标准，也不构成对公众的即时威胁。两家公司正把自身系统迁移到后量子密码学的进度从数年之后提前到 2027 年上半年。
+两家公司在测试未发布模型时，分别发现保护互联网的部分密码学在底层数学上存在弱点，已报告美国政府；声明称这不影响 NIST 的后量子标准，也不构成对公众的即时威胁。两家正把自身系统的迁移提前到 2027 年上半年。对开发者而言，这是尽快评估并推进后量子密码迁移的明确信号。
 
-来源：[Anthropic News](https://www.anthropic.com/news/joint-statement-cryptography) · [OpenAI News](https://openai.com/index/joint-statement-recent-advances-cryptography)　`安全` `行业`
+来源：[Anthropic News](https://www.anthropic.com/news/joint-statement-cryptography) · [OpenAI News](https://openai.com/index/joint-statement-recent-advances-cryptography) · [HN 讨论](https://news.ycombinator.com/item?id=50775641)　`安全` `行业`
 
-### Mistral 发布编码 Agent Vibe
+### Mistral 把 Le Chat 改名 Vibe，合并聊天助手与编码 Agent
 
-Mistral 上线 Vibe，定位为面向大型代码库的编码 Agent，面向长周期任务，可结合开发者自己的知识和工具工作。客户端已提供 macOS 和 Windows 版本，iOS 和 Android 版本标注为 Coming soon。
+Mistral Vibe 把聊天助手（原 Le Chat）和编码 Agent 合并为一个产品，原有对话、设置和订阅直接迁移；支持基于 Voxtral 的语音输入，通过连接器和 MCP 接入 100+ 工具，企业版可本地或私有云部署。需要可私有化部署的编码 Agent 的团队多了一个选项。
 
-来源：[mistral.ai](https://mistral.ai/products/vibe/)　`Agent` `工具` `产品`
+来源：[mistral.ai](https://mistral.ai/products/vibe/) · [HN 讨论](https://news.ycombinator.com/item?id=50774578)　`Agent` `代码` `产品`
 
-### OpenAI 开源 mcpfs，把 MCP 服务器挂成只读文件系统
+### OpenAI 开源 mcpfs：把 MCP 服务器挂载成文件系统
 
-OpenAI 的 mcpfs 可把一个或多个 MCP 服务器暴露为只读文件系统，在 Linux 上通过 FUSE 本地挂载，或用 vhost-user virtio-fs 提供给 Linux 虚拟机，开发者可以用普通 Unix 工具打开资源与 skill 文件、并把工具当作带命名参数或 JSON 输入的 shell 命令运行。仓库明确说明它是开发者 demo，尚未达到生产可用，只应挂载可信的 MCP 服务器。
+mcpfs 把一个或多个 MCP 服务器暴露为只读文件系统，可用 Linux FUSE 本地挂载，资源和 skill 用普通 Unix 工具读取，每个工具变成可直接执行的 shell 命令，Apache License 2.0。官方说明这是开发者演示、尚不能用于生产，但它展示了让 Agent 用文件和 shell 而不是工具调用来使用 MCP 的思路。
 
-来源：[GitHub](https://github.com/openai/mcpfs)　`工具` `开源` `Agent`
+来源：[GitHub](https://github.com/openai/mcpfs) · [HN 讨论](https://news.ycombinator.com/item?id=50773105)　`Agent` `工具` `开源`
 
-### Recursive 开源 Flint 1.1 编码 Agent 模型
+## 🧠 模型
 
-Recursive 发布 Flint 1.1，这是其面向编码 Agent 的混合专家模型更新版，总参数 39.8 billion、每 token 激活约 2.5 billion，支持推理与多轮工具调用。官方称其在 Terminal-Bench 2.1 上得分 64.5%，在 SWE-bench Pro v2 上为 91.5%，并降低了跨编码 Agent 框架的工具调用错误。仓库提供 BF16 检查点与 SGLang 部署套件，量化版本单独准备。
+### Recursive 发布 Flint 1.1：面向编码 Agent 的 MoE 模型，Apache 2.0
 
-来源：[Hugging Face Trending Models](https://huggingface.co/RecursiveSI/flint-v1.1)　`模型` `开源` `Agent`
+Flint 1.1 是 Recursive 面向编码 Agent 的 MoE 模型更新版，总参数 39.8B、每 token 约 2.5B 激活，上下文 262,144 tokens；相比 Flint 改进了 agentic 编码、工具调用和跨 harness 泛化，报告 Terminal-Bench 2.1 64.5%、SWE-bench Verified 76.6%。激活参数小、许可宽松，适合自托管编码 Agent 的团队评估。
+
+来源：[Hugging Face Trending Models](https://huggingface.co/RecursiveSI/flint-v1.1)　`模型` `开源` `代码`
+
+### BEN3：基于 DINOv3 的图像与视频抠图模型，MIT 许可
+
+Prama LLC 发布背景去除模型 BEN3，用 DINOv3 ViT-B/16 编码器和 DPT 式解码器生成多个候选 mask，再由辅助打分头挑选最优，支持图像和视频。实现以 MIT License 发布，做抠图、视频合成的开发者可以直接拿来替换现有分割模型。
+
+来源：[Hugging Face Trending Models](https://huggingface.co/PramaLLC/BEN3)　`模型` `图像` `开源`
 
 ## 📄 论文
 
-### EmbodiVerse 开放世界具身智能基准
+### Recurloop Transformer：同时在深度和 token 两个方向循环复用权重
 
-EmbodiVerse 是面向开放世界具身形态与任务场景的大规模基准，包含 1,000 个任务、覆盖 143 种具身形态，由真实场景经 real-to-sim 流程构建。它除理想条件外还引入配置信息缺失、传感器故障和执行器故障等部署扰动，用于评估前沿基础模型在多样形态下的操作与移动能力。
+论文把层内的深度循环和跨 token 的循环统一到一个共享权重的主干里，并用门控反馈、双流复用等设计解决两者冲突。在 113M–1.3B 规模上，相同 token 和 FLOPs 下优于标准和 Looped 基线，FLOP 效率最高 2.39x，1.3B 模型超过 Qwen3.5-2B-Base；模型、数据和代码已开源。固定参数量下榨取更多能力，对端侧小模型有参考价值。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.04362)　`论文` `Agent`
+来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.03907)　`论文` `训练`
 
-### Recurloop Transformer 在深度与 token 两个维度复用权重
+### AgentDoG2：针对长程 Agent 任务的安全评估与对齐框架
 
-Recurloop Transformer 把纵向深度循环与横向跨 token 循环统一在共享权重的骨干中，用门控 RMS 重缩放反馈、非对称双流复用和周期性多遍调度缓解 token 身份与历史信息的表征冲突。作者报告其在 113M-1.3B 参数规模上均优于标准和循环基线，最高 2.39x FLOP 效率，H100 上训练墙钟加速 1.64x-1.85x。论文同时开源了模型与代码。
+论文更新了 Agent 安全分类（ATBench-Pro），提出 ManipulationArena 和目标操纵攻击，并训练 0.8B 到 9B 的 AgentDoG2 系列做轨迹级和步骤级安全评估，报告超过闭源模型、速度比 AgentDoG1.5 快近 100x。模型和数据集全部开放，做 Agent 护栏的开发者可以直接试用这些小型安全评估模型。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.03907)　`论文` `训练` `推理`
+来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2611.41434)　`论文` `安全` `Agent`
 
-### Beers 让预训练视觉语言模型直接生成像素
+### EmbodiVerse：覆盖 143 种形态的开放世界具身智能基准
 
-Beers 是端到端的统一多模态模型，保留预训练视觉语言模型的视觉编码器和语言主干，在理解、生成与编辑之间共享计算，不再依赖独立扩散骨干或额外 VAE 表征。作者在门控细节残差通路中加入 Dimension Bottleneck，并在像素预测头追加三个 Transformer 块，配合掩码图像重建与指令编辑的渐进训练流程，实现零样本多轮图像编辑并几乎完整保留原模型的理解能力。
+EmbodiVerse 包含 1,000 个任务、143 种机器人形态，通过 real-to-sim 流程构建，并加入配置信息缺失、传感器和执行器故障等部署扰动。实验发现前沿基础模型出现了形态感知，但精细接触控制和持续动态稳定仍是难点；基准已开源，可用来评估跨形态的机器人模型。
+
+来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.04362)　`论文` `多模态`
+
+### Beers：直接在预训练 VLM 上做像素空间图像生成
+
+Beers 是端到端统一多模态模型，保留预训练 VLM 的视觉编码器和语言主干，不依赖独立扩散主干或 VAE，直接预测 RGB，并通过渐进式训练实现零样本多轮图像编辑。论文称在同等规模统一模型中生成效果达到 SOTA，同时几乎完整保留理解能力。
 
 来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.03216)　`论文` `多模态` `图像`
 
-### AgentDoG2 框架面向长周期 Agent 涌现风险
-
-AgentDoG2 提出一套刻画、评估并缓解长周期 Agent 任务涌现风险的框架，用 ATBench-Pro 更新 Agent 安全分类体系，并提出 ManipulationArena 与目标操纵攻击方法。作者训练了 0.8B、2B、4B、8B、9B 多个规模的 AgentDoG2、AgentDoG-Jev 和 AgentDoG-Step 用于轨迹级与步骤级安全评估，称其表现超过闭源模型且相比 AgentDoG1.5 提速近 100x，所有模型与数据集均已开源。
-
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2611.41434)　`论文` `Agent` `安全`
-
-### EponaX 把世界动作模型部署到真实车辆
-
-EponaX 面向自动驾驶的世界动作模型，把多摄像头标定观测压缩为紧凑多视角表征，并与语义对齐的结构化导航联合建模，训练时预测未来的外观、几何与语义，部署时只保留轨迹通路。作者报告其用约 35K 小时真实驾驶数据训练，在 NAVSIM v1 上 GRPO 后达到 92.5 PDMS，在 NAVSIM v2 navtest 达到 91.8 EPDMS，并能在四条城市场线约 240 km 上以 10 Hz 进行车载规划。
-
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2611.35081)　`论文` `多模态` `硬件`
-
 ## 🛠 开源与工具
 
-### oMLX 为 Apple Silicon 提供菜单栏管理的推理服务
+### Strata：一键在消费级硬件上本地运行大模型
 
-oMLX 是面向 Apple Silicon 的 LLM 推理服务器，提供连续批处理与分层 KV 缓存，KV 缓存在内存热层和 SSD 冷层之间持久化，服务器重启后仍可复用。它以 macOS 应用或 Homebrew 服务运行，暴露 OpenAI 兼容接口，可被发现 LLM、VLM、嵌入与重排模型。GLM-5.2、MiniMax M3 和 Qwen3.5 需要原生自定义内核，缺少时回退到更慢的通用路径。
+Strata 是 MIT 许可的本地 AI 应用，支持 Windows / Linux / Mac 一键安装，覆盖 NVIDIA、AMD、Intel 和 Apple 硬件，提供 Qwen4-35B-A3B 等模型的量化包，官方称每个包从 6 GiB 显卡或 16 GiB 内存的 Mac 起步。它提供 OpenAI 和 Anthropic 兼容 API，可接 Claude Code、Codex CLI、OpenCode 等工具。
 
-来源：[GitHub Trending](https://github.com/jundot/omlx)　`工具` `开源` `硬件`
+来源：[GitHub Trending](https://github.com/Niko1221/Strata)　`工具` `开源` `推理`
 
-### Strata 面向消费级硬件的本地 AI 推理
+### oMLX：带 SSD 分层 KV 缓存的 Apple Silicon 推理服务器
 
-Strata 是开源的本地 AI 推理工具，可在 Windows、Linux 和 Mac 上一键安装，推理引擎支持 Intel、AMD、Nvidia 和 Apple 硬件。它可自动发现并下载对应显卡的引擎，用一个安装程序完成设置，并支持文本与视觉语言模型、OCR、嵌入和重排。用户可通过 OpenAI 与 Anthropic 兼容 API 接入 Claude Code、Codex CLI 等编码工具。
+oMLX 是 Apple Silicon 上的 LLM 推理服务器，支持连续批处理和 RAM + SSD 两级 KV 缓存，缓存块溢出到 SSD 后可在重启后恢复、不必重算前缀，可从 macOS 菜单栏管理。它兼容 OpenAI 和 Anthropic API，适合在 Mac 上给编码 Agent 跑长上下文本地模型。
 
-来源：[GitHub Trending](https://github.com/Niko1221/Strata)　`工具` `开源` `硬件`
+来源：[GitHub Trending](https://github.com/jundot/omlx)　`工具` `推理` `开源`
 
-### Unsloth 桌面应用可本地运行与训练模型
+### awesome-design-md：收集各品牌的 DESIGN.md，供编码 Agent 生成一致 UI
 
-Unsloth 提供桌面应用、网页 UI 和代码版本三种形态，可运行与训练 LLM、MLX、GGUF、NVFP4、FP8、扩散模型以及决策、嵌入和音频模型。支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等模型，并提供 reinforcement learning、LoRA、QLoRA、全量微调等训练支持，还可通过 OpenAI 兼容 API 对外提供服务。
+这个仓库收集了从知名品牌网站分析出的 DESIGN.md 文件。DESIGN.md 是给 AI Agent 读的纯文本设计系统文档，放进项目里就能让编码 Agent 生成风格一致的界面，不需要 Figma 导出或专门工具。
 
-来源：[GitHub Trending](https://github.com/unslothai/unsloth)　`工具` `开源` `训练`
-
-### chrome-devtools-mcp 让编码 Agent 操控 Chrome
-
-chrome-devtools-mcp 以 MCP 服务器和 CLI 两种形式提供，让编码 Agent 控制并检查运行中的 Chrome，用于自动化、调试和性能分析。它能记录 trace 并提取性能洞察、分析网络请求、截图并检查浏览器控制台消息，同时提供相关 skills 教 Agent 使用 DevTools。官方仅正式支持 Google Chrome 和 Chrome for Testing。
-
-来源：[GitHub Trending](https://github.com/ChromeDevTools/chrome-devtools-mcp)　`工具` `Agent` `代码`
-
-### llama.cpp 以 C/C++ 实现 LLM 推理
-
-llama.cpp 是基于 ggml 的 C/C++ LLM 推理项目，目标是让 LLM 与 MLLM 能在本地和云端的多种硬件上以最少配置运行。安装方式包括安装脚本、Docker、预编译二进制和源码构建，可直接用 llama cli 或 llama serve 从 Hugging Face 加载模型，后者提供 OpenAI 兼容的 API 服务。
-
-来源：[GitHub Trending](https://github.com/ggml-org/llama.cpp)　`工具` `开源` `推理`
-
-### Infisical 为 AI Agent 提供无凭证访问
-
-Infisical 是开源的安全基础设施平台，覆盖 secrets、证书、特权访问和 AI agent 访问。它的 Agent Vault 让 Agent 通过代理发起请求，由代理在网络边界附加真实凭证，使被 prompt 注入的 Agent 手上没有可泄露的密钥，并可用 Access Bundles 组合 Agent 可调用的服务。
-
-来源：[GitHub Trending](https://github.com/Infisical/infisical)　`工具` `安全` `Agent`
+来源：[GitHub Trending](https://github.com/VoltAgent/awesome-design-md)　`工具` `代码` `Agent`
 
 ## ⚡ 快讯
 
-- **RLVR 参考书发布 v1** 《Reinforcement Learning from Verifiable Rewards》是关于可验证奖励强化学习的参考书，讲解哪些奖励可被验证、这些奖励训练什么、范式在哪里成功又在哪里失效。 [rlvrbook.com](https://rlvrbook.com/)
-- **Claude 控制百元无人机的实验** 作者让 Claude 通过工具调用控制一架 $100 无人机完成居中画面中目标的任务，安全判断由外部 harness 负责，Claude 不直接发送指令。实测从取帧到决策约 6 s、一步约 9 s，作者认为延迟是首先要解决的问题。 [oleksgorpynich.com](https://oleksgorpynich.com/blog/claude-drone)
+- **MiniMax 发布金融 Agent 基准 Finance Last Exam** MiniMax 发布金融 Agent 基准 Finance Last Exam，加入红线门槛后无模型达到 40/100，最高为 Claude Opus 5.5 的 38.3。 [MiniMax Blog](https://www.minimax.io/blog/finance-last-exam)
+- **Apple 提出 CoRe：从零联合学习理解与生成** Apple 提出 CoRe：383M 参数模型从零联合学习理解与生成，推理时不用预训练语言模型或 VAE，COCO-30K FID 10.10。 [Apple Machine Learning Research](https://machinelearning.apple.com/research/core-contextual-representations)
+- **Hatchery：Agent 记忆直接搜原始日志就够了** Hatchery 撰文认为让 Agent 用 SQL 和搜索直接查原始事件日志，效果持平或超过专门的记忆系统，并随模型能力提升。 [hatchery.build](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) · [HN 讨论](https://news.ycombinator.com/item?id=50779419)
+- **在线书籍讲解 RLVR** 在线书籍《Reinforcement Learning from Verifiable Rewards》系统讲解 RLVR：用数学、代码、证明和 Agent 环境中可检验的奖励训练模型。 [rlvrbook.com](https://rlvrbook.com/) · [HN 讨论](https://news.ycombinator.com/item?id=50773827)
