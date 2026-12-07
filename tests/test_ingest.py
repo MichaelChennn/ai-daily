@@ -26,6 +26,10 @@ def _put(path, data):
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
     """main with today's candidates; the editor's branch starts from it."""
+    # Under a pre-commit hook git exports GIT_INDEX_FILE and friends; without
+    # this the temp repo's `git add` would write into the real repo's index.
+    for key in ("GIT_INDEX_FILE", "GIT_DIR", "GIT_WORK_TREE", "GIT_PREFIX"):
+        monkeypatch.delenv(key, raising=False)
     for key in ("AUTHOR", "COMMITTER"):
         monkeypatch.setenv(f"GIT_{key}_NAME", "test")
         monkeypatch.setenv(f"GIT_{key}_EMAIL", "test@example.com")
