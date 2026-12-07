@@ -1,0 +1,43 @@
+name: skill-release
+
+# The ai-daily-digest skill (issue #75) as a GitHub Release: when main gets a SKILL.md whose
+# `version` has no release yet, build the zip and release it as tag skill-v<version>. Nobody tags
+# by hand; bumping the version is the release (CLAUDE.md). The zip is what goes up to Agensi.
+
+on:
+  push:
+    branches: [main]
+    paths: ["skill/ai-daily-digest/SKILL.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version: *//p' skill/ai-daily-digest/SKILL.md | head -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "skill-v$version" >/dev/null 2>&1; then
+            echo "skill-v$version is already released"
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          zip="dist/ai-daily-digest-$VERSION.zip"
+          uv run python skill/build.py --zip "$zip"
+          gh release create "skill-v$VERSION" "$zip" --target "$GITHUB_SHA" \
+            --title "ai-daily-digest $VERSION" \
+            --notes "The ai-daily-digest skill, built by skill/build.py from $GITHUB_SHA. Upload the zip to Agensi as is."

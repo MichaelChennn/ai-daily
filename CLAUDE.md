@@ -10,3 +10,10 @@
 CLI 的命令与参数、`data/` 下的文件格式由 workflow、daily-editor skill 和网站共用。改动前先跟用户确认。
 
 提交前跑一次 `pre-commit install`，之后每次提交都会跑 ruff 和 pytest，与 CI 一致。
+
+## ai-daily-digest skill（#75）
+
+`skill/build.py` 把 `skill/ai-daily-digest/`、它用到的 `daily/` 模块、`sources.yaml` 和网站的 press.css/脚本打成独立 skill（命令见 [docs/cli.md](docs/cli.md)）。
+改了这些会进 zip 的东西，同一个 PR 里把 `skill/ai-daily-digest/SKILL.md` 的 `version` 升一级（只能用数字和点，Agensi 不接受重复或更小的版本）。
+合并到 main 后 `skill-release` workflow 自动打 tag `skill-v<version>`、发 GitHub Release 附上 zip，不用手动打 tag。用户再把 zip 上传到 Agensi。
+
