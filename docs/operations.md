@@ -12,6 +12,7 @@
 | 推送后 | Actions `ingest.yml` | `daily ingest --ref`：用 main 上的候选重新校验，按规则并入 main，启动 `pages.yml` |
 | 06:30 | Actions `fallback.yml` | 当天没有合格的 digest 就发布降级版，提交并启动 `pages.yml` |
 | 之后 | Actions `pages.yml` | `web/` 构建（含 `daily export`）→ GitHub Pages |
+| 合并到 main 时 | Actions `skill-release.yml` | 只在 `skill/ai-daily-digest/SKILL.md` 改了时运行：它的 `version` 还没有 Release 就打包 ai-daily-digest skill，发布 tag `skill-v<version>`（#75，见 [cli.md](cli.md)） |
 
 **为什么抓取放在 Actions**：Claude cloud session 访问不了其他仓库的 GitHub API，Reddit 也会拒绝它的请求；Actions 自带 `GITHUB_TOKEN`，网络不受限制。05:30 的 Claude 编辑任务直接从仓库读取候选。`fetch.yml` 也可以在 Actions 页面手动触发，指定期号日期补抓。
 

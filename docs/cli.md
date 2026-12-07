@@ -37,3 +37,15 @@ Claude 通道的编辑环节在 Claude Code 里运行 skill：`/daily-editor 202
 ## 退出码
 
 `fetch`：`0` 成功（个别信源失败只记录在输出里）；`1` 所有信源都没有拿到内容；`2` 参数错误。
+
+## 独立 skill：ai-daily-digest（#75）
+
+`skill/ai-daily-digest/` 是可以脱离本仓库运行的精简版：在任意文件夹里抓取、编辑、校验，输出 `digest.md` 和三种单文件 HTML（日报、生成过程、信息源，样式和脚本来自网站），没有定时任务、API 通道和网站。
+它用的 `daily` 模块和 `sources.yaml` 不另存一份，由 `skill/build.py` 复制进去：
+
+```bash
+uv run python skill/build.py                                  # → dist/ai-daily-digest/（已忽略）
+uv run python skill/build.py --zip dist/ai-daily-digest.zip   # 另打一个 zip（上架 Agensi 等用）
+```
+
+改了 `daily/` 里被复制的模块、`sources.yaml`、`web/src/` 的 press.css 和页面脚本或 `skill/ai-daily-digest/` 之后要重新 build，并升 SKILL.md 的 `version`：合并到 main 后 `skill-release` workflow 自动发 GitHub Release（tag `skill-v<version>`，附 zip）。
