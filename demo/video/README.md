@@ -1,6 +1,6 @@
 # Demo video (#75)
 
-The 35-second demo for the ai-daily-digest listing on Agensi, made with [Remotion](https://www.remotion.dev).
+The 37-second demo for the ai-daily-digest listing on Agensi, made with [Remotion](https://www.remotion.dev).
 Everything on screen comes from a real test run of the skill on 2026-12-07:
 `src/data.json` (fetch output, the MAI Transcribe item and its quotes, the Decepticon precheck failure) and the screenshots in `public/`.
 

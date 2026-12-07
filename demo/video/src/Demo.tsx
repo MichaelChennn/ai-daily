@@ -20,10 +20,10 @@ const S = {
   funnel: [270, 180],
   evidence: [450, 190],
   precheck: [640, 160],
-  result: [800, 150],
-  outro: [950, 100],
+  result: [800, 210],
+  outro: [1010, 100],
 } as const;
-export const DURATION = 1050;
+export const DURATION = 1110;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -105,23 +105,26 @@ const Intro = () => {
   );
 };
 
-// 2. Terminal: the real fetch output of the 2026-12-07 test run ---------------------------------
+// 2. Agent session: the real fetch output of the 2026-12-07 test run ----------------------------
 
 const Terminal = () => {
   const f = useCurrentFrame();
   const cmd = "/ai-daily-digest";
   const typed = cmd.slice(0, Math.max(0, Math.floor((f - 12) / 1.5)));
   const lines: string[] = data.fetch;
-  const shown = Math.floor(interpolate(f, [44, 140], [0, lines.length], clamp));
-  const visible = lines.slice(0, shown).slice(-17);
+  const shown = Math.floor(interpolate(f, [62, 140], [0, lines.length], clamp));
+  const visible = lines.slice(0, shown).slice(-11);
   const win = useIn(0, 16);
+  const sent = f >= 40;
+  const said = (at: number) => ({ opacity: interpolate(f, [at, at + 8], [0, 1], clamp) });
+  const dot = (color: string) => <span style={{ color, marginRight: 14 }}>●</span>;
   return (
     <Scene len={S.terminal[1]}>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
         <div
           style={{
             width: 1500,
-            height: 860,
+            height: 880,
             borderRadius: 20,
             background: dark.paper,
             boxShadow: "0 40px 80px rgba(22,26,21,.25)",
@@ -129,37 +132,92 @@ const Terminal = () => {
             opacity: win,
             overflow: "hidden",
             fontFamily: fonts.mono,
+            position: "relative",
           }}
         >
-          <div style={{ display: "flex", gap: 10, padding: "22px 26px", borderBottom: `1px solid ${dark.line}` }}>
-            {[0, 1, 2].map((i) => (
-              <div key={i} style={{ width: 14, height: 14, borderRadius: 7, background: "#3A3C41" }} />
-            ))}
-          </div>
-          <div style={{ padding: "30px 44px", fontSize: 25, lineHeight: 1.55, color: dark.ink }}>
-            <div style={{ fontSize: 32, marginBottom: 18 }}>
-              <span style={{ color: dark.muted }}>› </span>
-              {typed}
-              <span style={{ opacity: f < 44 && Math.floor(f / 8) % 2 === 0 ? 1 : 0 }}>▍</span>
+          <div style={{ display: "flex", alignItems: "center", padding: "20px 26px", borderBottom: `1px solid ${dark.line}` }}>
+            <div style={{ display: "flex", gap: 10 }}>
+              {[0, 1, 2].map((i) => (
+                <div key={i} style={{ width: 14, height: 14, borderRadius: 7, background: "#3A3C41" }} />
+              ))}
             </div>
-            {visible.map((l, i) => {
-              const err = l.includes("ERROR");
-              const last = l.startsWith("raw ");
-              const text = err ? l.replace(/ERROR (.{0,34}).*?(\(\d.*\))$/, "ERROR $1…  $2") : l;
-              return (
-                <div
-                  key={l + i}
-                  style={{
-                    whiteSpace: "pre",
-                    color: err ? "#E0806F" : last ? dark.ink : l.startsWith("issue") ? dark.muted : "#B9B6AF",
-                    fontWeight: last ? 600 : 400,
-                  }}
-                >
-                  {text}
-                </div>
-              );
-            })}
+            <div style={{ flex: 1, textAlign: "center", fontFamily: fonts.body, fontSize: 22, color: dark.muted, marginRight: 62 }}>
+              Claude Code
+            </div>
           </div>
+          <div style={{ padding: "28px 44px", fontSize: 24, lineHeight: 1.55, color: dark.ink }}>
+            {sent && (
+              <div style={{ fontSize: 28, marginBottom: 22, color: dark.muted }}>
+                <span>&gt; </span>
+                <span style={{ color: dark.ink }}>{cmd}</span>
+              </div>
+            )}
+            {sent && (
+              <div style={{ ...said(44), fontFamily: fonts.body, fontSize: 27, marginBottom: 14 }}>
+                {dot(dark.ink)}I'll write today's issue. First, the last day of posts from the 43 sources.
+              </div>
+            )}
+            {sent && (
+              <div style={{ ...said(54) }}>
+                {dot(pass)}
+                <span style={{ fontWeight: 600 }}>Bash</span>
+                <span style={{ color: dark.muted }}>(uv run .claude/skills/ai-daily-digest/scripts/ai_daily.py fetch)</span>
+              </div>
+            )}
+            <div style={{ marginLeft: 34, height: 11 * 37, overflow: "hidden" }}>
+              {visible.map((l, i) => {
+                const err = l.includes("ERROR");
+                const last = l.startsWith("raw ");
+                const text = err ? l.replace(/ERROR (.{0,34}).*?(\(\d.*\))$/, "ERROR $1…  $2") : l;
+                return (
+                  <div
+                    key={l + i}
+                    style={{
+                      whiteSpace: "pre",
+                      fontSize: 22,
+                      color: err ? "#E0806F" : last ? dark.ink : "#9C9992",
+                      fontWeight: last ? 600 : 400,
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: "inline-block",
+                        width: 16,
+                        height: 14,
+                        marginRight: 20,
+                        verticalAlign: "0.3em",
+                        borderLeft: l.startsWith("issue") ? `2px solid ${dark.muted}` : "none",
+                        borderBottom: l.startsWith("issue") ? `2px solid ${dark.muted}` : "none",
+                      }}
+                    />
+                    {text}
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ ...said(146), fontFamily: fonts.body, fontSize: 27, marginTop: 16 }}>
+              {dot(dark.ink)}31 new candidates. Scoring each on importance, usefulness and novelty.
+            </div>
+          </div>
+          {!sent && (
+            <div
+              style={{
+                position: "absolute",
+                left: 44,
+                right: 44,
+                bottom: 40,
+                border: `1px solid ${dark.line}`,
+                borderRadius: 12,
+                padding: "18px 24px",
+                fontSize: 30,
+                color: dark.ink,
+              }}
+            >
+              <span style={{ color: dark.muted }}>&gt; </span>
+              {typed}
+              <span style={{ opacity: Math.floor(f / 8) % 2 === 0 ? 1 : 0 }}>▍</span>
+            </div>
+          )}
         </div>
       </AbsoluteFill>
     </Scene>
@@ -393,7 +451,8 @@ const Precheck = () => {
 const shots = [
   { src: "screenshot-1-digest-light.png", label: "digest.html", from: 0 },
   { src: "screenshot-4-digest-dark.png", label: "digest.html · dark mode", from: 50 },
-  { src: "screenshot-2-process.png", label: "process.html · how this issue was made", from: 95 },
+  { src: "screenshot-2-process.png", label: "process.html · scores and every check", from: 95 },
+  { src: "screenshot-3-sources.png", label: "sources.html · all 43 sources and how often each was used", from: 145 },
 ];
 
 const Result = () => {
@@ -402,7 +461,7 @@ const Result = () => {
   const current = [...shots].reverse().find((s) => f >= s.from)!;
   return (
     <Scene len={S.result[1]}>
-      <Heading>Markdown, plus pages you can share</Heading>
+      <Heading>Markdown, plus three pages you can share</Heading>
       <div
         style={{
           position: "absolute",
