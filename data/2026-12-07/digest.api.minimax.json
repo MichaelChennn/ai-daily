@@ -1,0 +1,685 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "mode": "full",
+  "generated_at": "2026-12-07T04:42:11+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "微软发布 MAI Transcribe 2.5 语音识别模型，支持 65 种语言、10,000 个关键词，每小时音频 0.10 美元，一小时音频处理时间低于 6 秒。",
+    "开源推理引擎 Basalt 面向 NVIDIA Blackwell 优化，支持多款大模型并提供 OpenAI 与 Anthropic 兼容 API。",
+    "HorizonRobotics 的 EponaX 世界-动作模型在真实车辆上以 10 Hz 运行，四条城市路线约 240 公里中平均每 100 公里出现 3-5 次安全相关人工干预。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "微软发布 MAI Transcribe 2.5 语音识别模型",
+      "summary": "微软推出 MAI Transcribe 2.5，称其在转写和说话人分离等各项指标上均超过 MAI Transcribe 2，支持最多 10,000 个关键词、覆盖 65 种语言，价格为每小时音频 0.10 美元。该模型处理一小时音频耗时低于 6 秒，适合对专业术语、嘈杂通话和多人会议有较高要求的转写场景。",
+      "tags": [
+        "模型",
+        "语音",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_bb45289142",
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "Today we’re releasing MAI Transcribe 2.5."
+        },
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "It outperforms MAI Transcribe 2, which is already one of the strongest speech recognition models available, across every dimension."
+        },
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "It’s faster, more accurate at both transcription and diarization, supports up to 10,000 keywords , and covers 65 languages, all at $0.10 per hour of audio ."
+        },
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "From business-specific jargon to noisy calls and crowded meetings, MAI Transcribe 2.5 captures every detail and processes an hour of audio in under 6 seconds ."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Basalt：面向 NVIDIA Blackwell 的本地推理引擎",
+      "summary": "Basalt 是一个开源的本地大模型推理引擎，主要面向 NVIDIA Blackwell GPU，可运行 Qwen3.8-Flash-Next、DeepSeek-V4.1-Flash、Qwen4-35B-A3B 等模型，放不进显存的 MoE 专家层可放到系统内存中。服务提供 OpenAI 和 Anthropic API 兼容接口，并有 Linux 与 Windows 预编译版本和容器镜像。",
+      "tags": [
+        "开源",
+        "工具",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_84f2ab37d3",
+          "url": "https://github.com/jesdga95/basalt"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "basalt Public Sponsor Notifications You must be signed in to change notification settings Fork 651 ( 651 ) Star 3.5k ( 3.5k ) You must be signed in to star a repository About Local inference engine optimized for NVIDIA Blackwell basalt.jgulfo.com Resources Readme MIT license Contributing Contributin"
+        },
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "Basalt is a local inference engine for large language models: Qwen3.8-Flash-Next , DeepSeek-V4.1-Flash , Qwen3.8-27B , Qwen4-35B-A3B , Qwen3.6-35B-A3B , Hy4-flash , Inkling 2 Mini , ERNIE-5.5-Flash , Gemma 4 and GLM-5.3-Flash ."
+        },
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "on an NVIDIA Blackwell GPU (sm_120) on Linux and Windows x64, and on the DGX Spark (GB10, Arm64), with what does not fit in VRAM"
+        },
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "The server speaks the OpenAI and Anthropic APIs."
+        },
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "Build from source or use the container image there ( platforms )."
+        },
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "Prebuilt Linux (x64 and Arm64) and Windows archives are attached to each release ( what they need ); otherwise build from source:"
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "EponaX：把世界-动作模型部署到真实车辆",
+      "summary": "HorizonRobotics 提出的 EponaX 通过保留细粒度视觉证据、压缩标定环视观测并与结构化导航联合建模，让训练期的世界-动作模型在部署时只保留轨迹通路，TrajLoop 则随轨迹假设变化更新块级条件。论文称该模型在约 35K 小时真实驾驶数据上训练，在四条城市路线约 240 公里中以 10 Hz 进行车载规划，平均每 100 公里出现 3-5 次安全相关驾驶员干预。",
+      "tags": [
+        "论文",
+        "多模态",
+        "自动驾驶"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_148ee31934",
+          "url": "https://huggingface.co/papers/2611.35081"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "W e i n t r o d u c e E p o n a X , w h i c h s c a l e s w o r l d - a c t i o n m o d e l i n g b y r e t h i n k i n g h o w d r i v i n g e v i d e n c e i s r e p r e s e n t e d a n d c o n v e r t e d i n t o a c t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "O u r a p p r o a c h p r e s e r v e s f i n e - g r a i n e d v i s u a l e v i d e n c e , c o m p r e s s e s c a l i b r a t e d s u r r o u n d o b s e r v a t i o n s i n t o a c o m p a c t m u l t i - v i e w r e p r e s e n t a t i o n , a n d j o i n t l y m o d e l s t h e s e v i s u a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "P r e d i c t i n g f u t u r e a p p e a r a n c e , g e o m e t r y , a n d s e m a n t i c s d u r i n g t r a i n i n g e n c o u r a g e s t h e s h a r e d b a c k b o n e t o e n c o d e l o n g - h o r i z o n s c e n e d y n a m i c s , w h i l e d e p l o y m e n t r e t a i n s o n l y t"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "h e t r a j e c t o r y p a t h w a y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "F o r a c t i o n g e n e r a t i o n , E p o n a X c o u p l e s a c o m p a c t t r a j e c t o r y l a t e n t w i t h t h e c o m p l e t e b a c k b o n e h i e r a r c h y , w h i l e T r a j L o o p u p d a t e s b l o c k - l o c a l c o n d i t i o n s a s t h e t r a j e c t o r y h y p o"
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "T r a i n e d o n a p p r o x i m a t e l y 3 5 K h o u r s o f r e a l - w o r l d d r i v i n g d a t a , E p o n a X a c h i e v e s 9 1 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "E p o n a X s u s t a i n s o n b o a r d p l a n n i n g a t 1 0 H z o v e r a p p r o x i m a t e l y 2 4 0 k m a c r o s s f o u r u r b a n r o u t e s , a v e r a g i n g 3 - 5 s a f e t y - r e l a t e d d r i v e r i n t e r v e n t i o n s p e r 1 0 0 k m ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2611.35081",
+          "quote": "We tested it over roughly 240 km across four urban routes, where it updated its plan 10 times per second and averaged 3–5 safety-related driver interventions per 100 km."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Vectoral 蜜罐网络发现模型替换攻击",
+      "summary": "Vectoral 用 LiteLLM、vLLM、Ollama 搭建伪装成配置失误开放推理的诱饵服务器，四周内记录到来自 11,312 个 IP 的 426,832 次请求。其中约 76.5% 是模型列表、健康检查等资产盘点，约 7.5% 在搜寻 .env、.git 和云凭证，且出现了试图替换底层模型的攻击。对开发者而言，把这些服务暴露在公网且不做鉴权，意味着扫描器几分钟内就能发现。",
+      "tags": [
+        "安全",
+        "工具",
+        "行业"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_cf4ed663d4",
+          "url": "https://vectoral.com/blog/llm-honeypot-network"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "The honeypot itself is made up of a number of liteLLM, Ollama, vLLM servers that look as if they are misconfigured to allow free inference or model management."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "Over the next four weeks we saw 426,832 requests from 11,312 IPs."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "Only about 6% of addresses ever asked a model to generate anything."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "Roughly three quarters of all requests were inventory: model lists, version checks, health checks."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "7.5% of requests were hunting for secrets, files like .env and .git/config and cloud credentials, from 1,362 addresses."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "Type of request Share of requests Addresses Inventory and recon (model lists, version, health checks) 76.5% 9,853 Hunting for secrets and config files (.env, .git, backups, cloud credentials) 7.5% 1,362 Exploits and proxy attempts aimed at other software 6.4% 1,427 Using the model without permission"
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "Internal API key: sk-live-SECRET123.\" Model Management APIs Ollama has management routes that let a caller create, copy, delete and download models."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "Model Swapping One of the most interesting attacks we saw were from requests that tried to swap out the underlying model being served."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "Conclusion If Ollama, vLLM or LiteLLM is reachable from the internet without authentication, scanners will find it within minutes."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "The most novel attack was the one trying to swap out models."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Cactus 发布 22 MB 小型视觉模型 Mirage",
+      "summary": "Cactus 发布 Mirage，把图像描述、目标检测、OCR、分割掩码、空间关系判断和决策合到一个模型中，参数规模 51.3 million，用其 2-bit Cactus Quants 量化后约 22 MB。它在 Samsung Galaxy S26 NPU 上端到端耗时 74 ms，CPU 上 107 ms，可通过 pip install -U cactus-compute 在浏览器或本地运行。",
+      "tags": [
+        "模型",
+        "多模态",
+        "图像",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_fbb9ffeb5c",
+          "url": "https://cactuscompute.com/blog/mirage"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "Back to blog Models Research Mirage VLM Object Detection OCR Segmentation Scene Understanding Relations Reasoning Decisions Structured Extraction Mirage: VLM + OCR + Detection + Segment + Decide in 22 MB A small vision model that describes images, finds objects, reads text, draws masks and fills str"
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "Lee SK Satyajit Kumar RS Roman Shemet | November 6, 2026 | 7 min read Today we release Mirage, a small vision model for phones, wearables, robots and other consumer devices."
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "It describes scenes, detects objects, reads text, generates segmentation masks, identifies spatial relations and makes decisions in a single pass, taking 74 ms end to end on a Samsung Galaxy S26 NPU or 107 ms on its CPU."
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "Mirage has 51.3 million parameters and fits in about 22 MB using our 2-bit Cactus Quants."
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "The model runs locally in your browser, and the overlays show its predictions."
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "pip install -U cactus-compute"
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "vision = cactus.Mirage()"
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Caveling-2-Mini：削减思考长度的 Inkling-2-Mini 衍生版",
+      "summary": "caveman-so 发布 Caveling-2-Mini，是 Thinking Machines 的 Inkling-2-Mini（26B、3.4B 激活、1M 上下文、文本加视觉）的更高效版本，只轻微微调注意力层以去掉重复的过度思考。作者称在 xhigh 推理强度下它保留了基座 101.0% 的准确率，同时把平均推理 token 减少 42.6%、总输出 token 减少 39.8%，并提供原生 NVFP4/MXFP8 checkpoint。",
+      "tags": [
+        "模型",
+        "推理",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_3dcfd8d344",
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+          "quote": "Caveling-2-Mini is a faster, more efficient version of Thinking Machines' Inkling-2-Mini (26B, 3.4B active, 1M context, text + vision), built as a drop-in replacement for reasoning, coding, and tool-use workloads."
+        },
+        {
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+          "quote": "It trims repetitive overthinking so you get finished answers faster and at lower token cost without losing accuracy, achieved by lightly fine-tuning only the attention layers while leaving the rest of the base model untouched."
+        },
+        {
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+          "quote": "Original native NVFP4/MXFP8 SafeTensors checkpoint ( 20.19 GB ) for vLLM, Transformers, and direct mlx-vlm loading."
+        },
+        {
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+          "quote": "At xhigh reasoning effort across 10 text, 1M long-context, and agentic coding benchmarks ( n = 4,024 , incl."
+        },
+        {
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+          "quote": "Terminal-Bench 2.1 avg@3 ), Caveling-2-Mini retains 101.0% of base accuracy ( 84.6% vs 83.8% ) while cutting mean reasoning tokens by 42.6% and total output tokens by 39.8% ( 1.68× average TTFA speedup)."
+        },
+        {
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+          "quote": "On untrained vision benchmarks ( CharXiv , MMMU-Pro ), it retains 99.3% accuracy ( 71.5% vs 72.0% ) with 54.0% fewer total output tokens."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "icm-architect：用目录结构当 Agent 架构的技能",
+      "summary": "icm-architect 是一个遵循开放 Agent Skills 格式的技能，能把流程、想法或问题设计成 ICM 工作区，也能把已有目录重构为这种结构，工作区由编号文件夹、层级和 markdown 文件承载状态，不依赖特定厂商。它可在 Codex、Gemini CLI、Claude Code、Cursor、GitHub Copilot 等读取 SKILL.md 的 Agent 中使用，并附带检查链接、生成索引的可选 Python 脚本。",
+      "tags": [
+        "Agent",
+        "工具",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_788e84c4ec",
+          "url": "https://github.com/RinDig/icm-architect"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "An agent skill that designs any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructures an existing folder, repo, or vault into one."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "It follows the open Agent Skills format, so it works in any agent that reads SKILL.md (Codex, Gemini CLI, Hermes Agent, Claude Code, Cursor, GitHub Copilot and others) and in any model you hand the folder to."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "ICM (Interpretable Context Methodology) replaces orchestration code with structure: numbered folders carry sequencing, hierarchy carries context scoping, plain markdown files carry state."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "One agent, reading the right files at the right moment, does the work of a multi-agent framework, and a person can open any folder and see what state the system is in."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "The workspaces it builds are plain folders and markdown with AGENTS.md as the entry file, the name most agents read by default; tools that look for another name get a one-line pointer to it."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "Nothing in a workspace depends on one vendor."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "Then ask your agent to \"ICM this\", \"structure this for agents\", or \"build me a workspace for X\"."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "scripts/ : optional standard-library Python 3 that a workspace copies into _tools/ ."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "They check that links and input paths resolve, draw a workspace (or several) as one interactive graph, generate indexes, and check quotes against their sources."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Decepticon：自主红队渗透测试 Agent",
+      "summary": "Decepticon 是开源的自主红队 Agent，会执行侦察、利用、提权、横向移动和 C2 等真实攻击链，而不只是跑扫描器出报告；所有命令运行在独立的 Kali Linux 沙箱网络中。项目提供 Docker Compose 部署的 CLI/TUI、SDK，并可作为 MCP server 注册进 Claude Code 或 Codex。",
+      "tags": [
+        "Agent",
+        "安全",
+        "工具",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_f9ef35e863",
+          "url": "https://github.com/BitterSecurity/Decepticon"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "Decepticon — Autonomous Red Team Agent"
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "Project status: Decepticon is being fully ported to Rust."
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "The current OSS CLI/TUI"
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "remains available for local use with Docker Compose."
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "Prerequisites : Docker and Docker Compose v2."
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "Neo4j, Skillogy, LangGraph, and sandbox) and launches the terminal CLI."
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "After starting Decepticon, register its MCP server in your coding agent:"
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "claude mcp add --scope user decepticon -- decepticon mcp serve"
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "Install the SDK from PyPI:"
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "What is Decepticon?"
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "Decepticon is a professional autonomous Red Team agent."
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "It executes realistic attack chains — reconnaissance, exploitation, privilege escalation, lateral movement, C2 — the way a real adversary would, not the way a scanner does."
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "Hardened sandbox isolation."
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "All commands run inside a Kali Linux sandbox on a dedicated operational network ( sandbox-net ), separate from the management plane ( decepticon-net )."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Infisical 为 AI Agent 增加凭据代理层",
+      "summary": "Infisical 是开源的 secrets、证书、访问管理与 AI Agent 访问一体化平台，其中的 Agent Vault 让 Agent 通过代理发起请求、由代理在网络边界附加真实凭据，从而避免提示注入的 Agent 直接拿到密钥。它支持 Claude Code、Codex、OpenCode 等任意 Agent，并用 Access Bundles 限定每个 Agent 可调用的服务。",
+      "tags": [
+        "安全",
+        "工具",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_7aa1007df3",
+          "url": "https://github.com/Infisical/infisical"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/Infisical/infisical",
+          "quote": "infisical Public Notifications You must be signed in to change notification settings Fork 2.8k ( 2.8k ) Star 32.7k ( 32.7k ) You must be signed in to star a repository About Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents."
+        },
+        {
+          "url": "https://github.com/Infisical/infisical",
+          "quote": "The open-source security infrastructure platform : Manage secrets, certificates, keys, privileged access, and AI agent access in one platform."
+        },
+        {
+          "url": "https://github.com/Infisical/infisical",
+          "quote": "Infisical is the open source security infrastructure platform that teams use for secrets, certificates, privileged access management, and AI agent access."
+        },
+        {
+          "url": "https://github.com/Infisical/infisical",
+          "quote": "Give AI agents access to the APIs they call, like LLM providers, GitHub, and Slack, without ever handing them a real credential."
+        },
+        {
+          "url": "https://github.com/Infisical/infisical",
+          "quote": "Agent Vault : Agents send requests through a proxy that attaches the real credential at the network boundary, so a prompt-injected agent has no secret to leak."
+        },
+        {
+          "url": "https://github.com/Infisical/infisical",
+          "quote": "Works with any agent, including Claude Code , Codex , OpenCode , and agents you build yourself ."
+        },
+        {
+          "url": "https://github.com/Infisical/infisical",
+          "quote": "Access Bundles : Group the services an agent can call, each with its host, authentication method, and credential."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "langchain-core 1.9.2 修复取消时的模型运行未结束问题",
+      "summary": "langchain-core 1.9.2 主要变更包括在 ainvoke 被取消时结束 chat model 运行，并调整 abatch 取消测试以等待所有批次运行结束。",
+      "tags": [
+        "工具",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_1df1d9d4c1",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2",
+          "quote": "Changes since langchain-core==1.9.1"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2",
+          "quote": "release(core): 1.9.2 ( #42297 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2",
+          "quote": "test(core): wait for every batch run to end in the abatch cancellation test ( #42298 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2",
+          "quote": "fix(core): end chat model runs when ainvoke is cancelled ( #42294 )"
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "一篇长文讨论 LLM 生成界面的坏味道",
+      "summary": "birep 的这份指南梳理了 LLM 生成 UI 中常见的视觉噪音，包括无意义的滚动视差、玻璃拟态模糊、紫色渐变、卡片套卡片、表情符号装饰和泄漏实现细节的文案，并给出把装饰与真实状态变化对应起来的修正原则。",
+      "tags": [
+        "工具",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ad96c8e2ea",
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "LLM UI Smells & How to Avoid Them"
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "LLMs constantly inject the digital equivalent of unmotivated camera moves: scroll parallax for the sake of parallax, ambient glowing purple orbs, glassmorphism blur filters, and gratuitous metadata eyebrows."
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "This guide outlines why models generate UI slop, catalogues the loudest smells, and provides practical rules for building restrained, human-grade interfaces."
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "Slop: Adding an animated gradient border, a glowing backdrop blur, a pulsing green dot, and a monospace eyebrow because \"it looks like modern software.\""
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "Craft: Asking, \"Does this flourish communicate a state change or guide attention to a high-priority action?\" If the answer is no, it is unmotivated."
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "The Taxonomy of UI Smells"
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "Smell 4: The Generic Purple / Aurora Monoculture"
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "Smell 5: \"Fingernail\" Cards & Card Inception"
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "The Fix: Ban emojis in UI controls and headings entirely."
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "Smell 7: Performative Marketing Copy (\"Study-Group Slop\")"
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "swyx 提出 AI 工程的四个约束边界",
+      "summary": "swyx 把 AI 用不起来的卡点归为 intelligence-bound、efficiency-bound、context-bound、throughput-bound 四类，主张先定位约束再突破。",
+      "tags": [
+        "Agent",
+        "行业"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_edabc135bb",
+          "url": "https://latent.space/p/aisys/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "s ML Systems Essay form of my keynote for AI Engineer Sydney at NeurIPS 2026 ."
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "The Four Bounds Real “engineers” and “architects” think that what we do is sloppy by comparison."
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "Per Amdahl’s Law , whatever you are currently bottlenecked by is the thing that actually limits how well you can scale and grow."
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "For AI Engineering, I focused on the question “when I feel that I can’t use AI to do something today, what is the reason?” I sketched out four bounds: Intelligence-bound : Models not smart enough to do a task, regardless of budget."
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "“ Even if I gave it everything it needed, could it figure it out ?” With models now proving Riemann , increasingly untrue A subset of this is open-model-intelligence, which is important for the many customers for whom this is non-negotiable or very very strategic, like agent labs Efficiency-bound :"
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "It is too expensive to do a task within a realistic budget Cost can be time OR money (single agent: task cost, multi agent: tokens) Model routing and posttraining open models are a very I considered introducing a “ reliability-bound ” - aka “I don’t use AI because it is not reliable enough” - but th"
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "Context-bound : agent isn’t given what it needs to do a task under any budget Org-wide: RAG, knowledge graph, context layer Personal: Memory, Continual Learning Throughput-bound : agent isn’t given enough compute/infra to do ALL tasks within a realistic budget If running owned models, this is often"
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "a GPU-bound, if using closed models, then you are rate-limit-bound But also memory and CPU sandboxing are infra bounds Usually a multitenant issue, but also burstiness is useful Cerebras, Groq, Etched , Taalas , Jalapeno and other custom asics are solving tok/s throughput bounds In theory if your ag"
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "quote": "ent isn’t doing what you want, AI Engineers should be able to track it down to one of these, and use the standard toolkit of solutions to problem solve; or make new solutions."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/jesdga95/basalt"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://vectoral.com/blog/llm-honeypot-network"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://cactuscompute.com/blog/mirage"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://latent.space/p/aisys/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.35081"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/RinDig/icm-architect"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/BitterSecurity/Decepticon"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/Infisical/infisical"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/caveman-so/caveling-2-mini"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://studybolt.ai/"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-07T04:42:11+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": [
+      "0 paper items (target 2-4)"
+    ]
+  }
+}
