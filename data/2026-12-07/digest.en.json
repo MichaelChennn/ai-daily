@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-07T04:41:25+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Microsoft released MAI Transcribe 2.5, a speech recognition model with an average word error rate of 4.5% on FLEURS across 64 languages at $0.10 per hour of audio.",
+    "A Vectoral honeypot study warns that Ollama, vLLM or LiteLLM servers reachable from the internet without authentication get found by scanners within minutes."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Microsoft releases MAI Transcribe 2.5 speech recognition model",
+      "summary": "MAI Transcribe 2.5 covers 65 languages, cuts word error rate by 23% relative to MAI Transcribe 2 on the previously supported 60 languages, and ranks first on FLEURS across 64 languages with an average WER of 4.5%, ahead of Scribe v3, Gemini 3.5 Transcribe and GPT-Transcribe. It supports up to 10,000 keywords, processes an hour of audio in under 6 seconds, costs $0.10 per hour of audio, and is available through Microsoft Foundry, OpenRouter, Microsoft Labs and Vercel. Teams building meeting transcription, call analytics or captioning have a new option to benchmark against.",
+      "sources": [
+        {
+          "candidate_id": "c_bb45289142",
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+        },
+        {
+          "candidate_id": "c_bb45289142",
+          "url": "https://news.ycombinator.com/item?id=50780836"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "It’s faster, more accurate at both transcription and diarization, supports up to 10,000 keywords , and covers 65 languages, all at $0.10 per hour of audio ."
+        },
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "MAI Transcribe 2.5 captures every detail and processes an hour of audio in under 6 seconds ."
+        },
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "MAI Transcribe 2.5 ranks first on FLEURS across 64 languages 1 , with an average word error rate of 4.5%, ahead of Scribe v3, Gemini 3.5 Transcribe, and GPT-Transcribe."
+        },
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "MAI Transcribe 2.5 reduces the word error rate by 23% relative to MAI Transcribe 2 on the set of previously supported 60 languages."
+        },
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "quote": "MAI Transcribe 2.5 is available now through Microsoft Foundry , OpenRouter , Microsoft Labs , and Vercel ."
+        }
+      ],
+      "tags": [
+        "语音",
+        "模型",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Basalt: a local inference engine optimized for NVIDIA Blackwell",
+      "summary": "Basalt is a local LLM inference engine for NVIDIA Blackwell GPUs and the DGX Spark, supporting models such as Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, Qwen4-35B-A3B, Inkling 2 Mini and Gemma 4; MoE experts that do not fit in VRAM go to system RAM, optionally across more GPUs. Its server speaks the OpenAI and Anthropic APIs and it requires CUDA 13, making it worth a try for developers with Blackwell hardware who want to run MoE models locally.",
+      "sources": [
+        {
+          "candidate_id": "c_84f2ab37d3",
+          "url": "https://github.com/jesdga95/basalt"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "Basalt is a local inference engine for large language models: Qwen3.8-Flash-Next , DeepSeek-V4.1-Flash , Qwen3.8-27B , Qwen4-35B-A3B , Qwen3.6-35B-A3B , Hy4-flash , Inkling 2 Mini , ERNIE-5.5-Flash , Gemma 4 and GLM-5.3-Flash ."
+        },
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "It runs on an NVIDIA Blackwell GPU (sm_120) on Linux and Windows x64, and on the DGX Spark (GB10, Arm64), with what does not fit in VRAM (the experts of a mixture-of-experts model) in system RAM, and optionally on more GPUs. The server speaks the OpenAI and Anthropic APIs."
+        },
+        {
+          "url": "https://github.com/jesdga95/basalt",
+          "quote": "CUDA 13. CMake 3.24+ and Ninja, GCC 13+ (Linux), Python 3.12+"
+        }
+      ],
+      "tags": [
+        "开源",
+        "推理",
+        "硬件"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "LLM honeypot study: exposed inference servers get scanned within minutes",
+      "summary": "Vectoral ran decoy LiteLLM, Ollama and vLLM servers that looked misconfigured and saw 426,832 requests from 11,312 IPs over four weeks, with the first malicious request arriving within 5 hours. Only about 6% of addresses ever asked a model to generate anything, while 7.5% of requests hunted for secrets. The takeaway for anyone self-hosting inference: put authentication in front of it, because unauthenticated Ollama, vLLM or LiteLLM endpoints are found within minutes.",
+      "sources": [
+        {
+          "candidate_id": "c_cf4ed663d4",
+          "url": "https://vectoral.com/blog/llm-honeypot-network"
+        },
+        {
+          "candidate_id": "c_cf4ed663d4",
+          "url": "https://news.ycombinator.com/item?id=50787125"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "r of liteLLM, Ollama, vLLM servers that look as if they are misconfigured to allow free inference or model management."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "Over the next four weeks we saw 426,832 requests from 11,312 IPs."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "The first malicious request arrived within 5 hours. Within a week we saw between 700 and 1,000 different IPs per day. Only about 6% of addresses ever asked a model to generate anything."
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "7.5% of requests were hunting for secrets,"
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "quote": "If Ollama, vLLM or LiteLLM is reachable from the internet without authentication, scanners will find it within minutes."
+        }
+      ],
+      "tags": [
+        "安全",
+        "推理"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Cactus releases Mirage, a 22 MB on-device vision model",
+      "summary": "Cactus Compute's Mirage is a small vision model with 51.3 million parameters that fits in about 22 MB with 2-bit Cactus Quants, and describes scenes, detects objects, reads text, generates segmentation masks and identifies spatial relations in a single pass, taking 74 ms end to end on a Samsung Galaxy S26 NPU. It reads Latin script only, but gives developers targeting phones, wearables and robots an offline vision option.",
+      "sources": [
+        {
+          "candidate_id": "c_fbb9ffeb5c",
+          "url": "https://cactuscompute.com/blog/mirage"
+        },
+        {
+          "candidate_id": "c_fbb9ffeb5c",
+          "url": "https://news.ycombinator.com/item?id=50785139"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "release Mirage, a small vision model for phones, wearables, robots and other consumer devices."
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "It describes scenes, detects objects, reads text, generates segmentation masks, identifies spatial relations and makes decisions in a single pass, taking 74 ms end to end on a Samsung Galaxy S26 NPU or 107 ms on its CPU."
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "Mirage has 51.3 million parameters and fits in about 22 MB using our 2-bit Cactus Quants."
+        },
+        {
+          "url": "https://cactuscompute.com/blog/mirage",
+          "quote": "It reads Latin script only."
+        }
+      ],
+      "tags": [
+        "模型",
+        "多模态",
+        "图像"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EponaX: recipes for training and deploying world-action driving models",
+      "summary": "EponaX compresses calibrated surround-camera observations into a compact multi-view representation modeled jointly with structured navigation, predicts future appearance, geometry and semantics during training, and keeps only the trajectory pathway at deployment. Trained on approximately 35K hours of real-world driving data, it reaches 92.5 PDMS on NAVSIM v1 after GRPO and sustains onboard planning at 10 Hz over approximately 240 km of urban routes, offering end-to-end driving teams a full path from training to vehicle.",
+      "sources": [
+        {
+          "candidate_id": "c_148ee31934",
+          "url": "https://huggingface.co/papers/2611.35081"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "多模态"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Decepticon: an open-source autonomous red team agent",
+      "summary": "BitterSecurity's Decepticon is an Apache-2.0 autonomous red team agent that runs every command inside a Kali Linux sandbox on a dedicated network and drives interactive tools through persistent tmux sessions; its README reports 102 / 104 on all levels of the XBOW validation-benchmarks. Teams doing authorized penetration testing or security evaluation can borrow its sandbox isolation design.",
+      "sources": [
+        {
+          "candidate_id": "c_f9ef35e863",
+          "url": "https://github.com/BitterSecurity/Decepticon"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "XBOW validation-benchmarks All levels 102 / 104 (98.08 %)"
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "Decepticon runs every command inside persistent tmux sessions with automatic prompt detection"
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "All commands run inside a Kali Linux sandbox on a dedicated operational network ( sandbox-net ), separate from the management plane ( decepticon-net )."
+        },
+        {
+          "url": "https://github.com/BitterSecurity/Decepticon",
+          "quote": "License Apache-2.0 Acknowledgements"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "安全",
+        "开源"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "icm-architect: an agent skill that replaces orchestration code with folders",
+      "summary": "icm-architect is an agent skill that designs a process, idea or problem into an ICM workspace, where numbered folders carry sequencing, hierarchy carries context scoping and plain markdown files carry state. It follows the open Agent Skills format, so it works in Codex, Gemini CLI, Claude Code, Cursor and GitHub Copilot, and suits developers who want one agent plus folder structure instead of a multi-agent framework.",
+      "sources": [
+        {
+          "candidate_id": "c_788e84c4ec",
+          "url": "https://github.com/RinDig/icm-architect"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "It follows the open Agent Skills format, so it works in any agent that reads SKILL.md (Codex, Gemini CLI, Hermes Agent, Claude Code, Cursor, GitHub Copilot and others) and in any model you hand the folder to."
+        },
+        {
+          "url": "https://github.com/RinDig/icm-architect",
+          "quote": "ICM (Interpretable Context Methodology) replaces orchestration code with structure: numbered folders carry sequencing, hierarchy carries context scoping, plain markdown files carry state."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "工具",
+        "开源"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "LLM UI smells: a guide to spotting AI-generated interface tics",
+      "summary": "A GitHub gist catalogs common smells in AI-generated interfaces, such as pulsing badges with fake telemetry and the generic purple aurora look, with advice on avoiding them.",
+      "sources": [
+        {
+          "candidate_id": "c_ad96c8e2ea",
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+        },
+        {
+          "candidate_id": "c_ad96c8e2ea",
+          "url": "https://news.ycombinator.com/item?id=50783703"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "Smell 3: Pulsing Badges & Fake Telemetry"
+        },
+        {
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "quote": "Smell 4: The Generic Purple / Aurora Monoculture"
+        }
+      ],
+      "tags": [
+        "代码",
+        "工具"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Infisical trends on GitHub as an open-source secrets and AI agent access platform",
+      "summary": "Infisical, the open-source platform for securing secrets, certificates, access and AI Agents, gained 702 stars in a day on GitHub Trending.",
+      "sources": [
+        {
+          "candidate_id": "c_7aa1007df3",
+          "url": "https://github.com/Infisical/infisical"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "安全",
+        "开源",
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/jesdga95/basalt"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://cactuscompute.com/blog/mirage"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2611.35081"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://vectoral.com/blog/llm-honeypot-network"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/BitterSecurity/Decepticon"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/RinDig/icm-architect"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines Lab announcement December 2026"
+    },
+    {
+      "via": "websearch",
+      "query": "Baidu ERNIE release December 2026"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-07T04:41:42+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": [
+      "1 paper items (target 2-4)"
+    ]
+  }
+}
