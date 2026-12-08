@@ -57,7 +57,13 @@ https://github.com/user-attachments/assets/33279cd2-5a56-48a9-ad16-ce98af8ff131
 
 `ai-daily-digest` is a standalone Claude Code skill built from this repo. Type `/ai-daily-digest` in any folder: it fetches the last day of posts from the same sources, writes today's issue in English, Chinese or both, and checks every number against a quote from its source. You get `digest.md` plus single-file HTML pages for the digest, the editing process and the sources. No API key, no schedule, no website.
 
-Install it from [Agensi](https://www.agensi.io/skills/ai-daily-digest) (free), or download the zip from the [latest `skill-v*` release](https://github.com/MichaelChennn/ai-daily/releases). How it is built: [docs/cli.md](docs/cli.md) (in Chinese).
+Install it with one command (it needs [uv](https://docs.astral.sh/uv/) to run):
+
+```bash
+npx skills add MichaelChennn/ai-daily --skill ai-daily-digest
+```
+
+Add `-g` to install it for all your projects. It is also on [Agensi](https://www.agensi.io/skills/ai-daily-digest) (free), and each [`skill-v*` release](https://github.com/MichaelChennn/ai-daily/releases) has it as a zip. How it is built: [docs/cli.md](docs/cli.md) (in Chinese).
 
 ## 05 Project structure
 
@@ -77,6 +83,7 @@ web/                Astro website
 data/YYYY-MM-DD/    each issue's candidates and digests (Chinese, English, Beta)
 sources.yaml        the source list
 .claude/skills/daily-editor/   editing rules (shared by both routes)
+skills/ai-daily-digest/        the ai-daily-digest skill (build.py copies in daily/ and the site's CSS)
 .github/workflows/  fetch, edit, ingest, fallback, deploy
 docs/               developer docs, ADRs, research
 ```

@@ -7,7 +7,7 @@ name: skill-release
 on:
   push:
     branches: [main]
-    paths: ["skill/ai-daily-digest/SKILL.md"]
+    paths: ["skills/ai-daily-digest/SKILL.md"]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(sed -n 's/^version: *//p' skill/ai-daily-digest/SKILL.md | head -1)
+          version=$(sed -n 's/^version: *//p' skills/ai-daily-digest/SKILL.md | head -1)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if gh release view "skill-v$version" >/dev/null 2>&1; then
             echo "skill-v$version is already released"
@@ -37,7 +37,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           zip="dist/ai-daily-digest-$VERSION.zip"
-          uv run python skill/build.py --zip "$zip"
+          uv run python skills/build.py --zip "$zip"
           gh release create "skill-v$VERSION" "$zip" --target "$GITHUB_SHA" \
             --title "ai-daily-digest $VERSION" \
-            --notes "The ai-daily-digest skill, built by skill/build.py from $GITHUB_SHA. Upload the zip to Agensi as is."
+            --notes "The ai-daily-digest skill, built by skills/build.py from $GITHUB_SHA. Upload the zip to Agensi as is."

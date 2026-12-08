@@ -3,7 +3,7 @@
 
 The page is web/src/components/IssuePage.astro and the press components it uses, written out here
 in Python; its styles and scripts are the website's own (press.css, controls.js, press.js), which
-skill/build.py copies into assets/web/ and this inlines. Fonts, publisher logos and favicons load
+skills/build.py copies into assets/web/ and this inlines. Fonts, publisher logos and favicons load
 from the network; offline the page falls back to system fonts and monograms.
 
 Labels follow the digest's "lang": zh for a Chinese issue, en otherwise.

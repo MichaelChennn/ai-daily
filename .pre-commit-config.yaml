@@ -19,3 +19,10 @@ repos:
         language: system
         types: [python]
         pass_filenames: false
+      # skills/ai-daily-digest/ is installed by npx skills add as committed (#79): refresh what it copies
+      - id: skill-build
+        name: refresh skills/ai-daily-digest
+        entry: uv run python skills/build.py
+        language: system
+        pass_filenames: false
+        files: ^(skills/|daily/|sources\.yaml$|LICENSE$|web/src/styles/press\.css$|web/src/scripts/)

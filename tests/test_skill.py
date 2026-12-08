@@ -1,4 +1,4 @@
-"""skill/build.py: the standalone ai-daily-digest skill runs on the modules it copies."""
+"""skills/build.py: the standalone ai-daily-digest skill runs on the modules it copies."""
 
 import json
 import re
@@ -7,8 +7,9 @@ import sys
 import zipfile
 
 import pytest
+import yaml
 
-sys.path.insert(0, "skill")
+sys.path.insert(0, "skills")
 import build  # noqa: E402
 
 
@@ -68,8 +69,32 @@ def test_render_writes_markdown_and_a_page_like_the_website(skill, tmp_path):
 
 def test_skill_md_has_a_version_agensi_accepts():
     # skill-release reads it for the tag; Agensi takes numbers and dots only
-    text = (build.SKILL_SRC / "SKILL.md").read_text(encoding="utf-8")
+    text = (build.SKILL / "SKILL.md").read_text(encoding="utf-8")
     assert re.search(r"^version: \d+(\.\d+)+$", text.split("---")[1], re.M)
+
+
+def test_committed_copy_is_up_to_date():
+    # npx skills add copies skills/ai-daily-digest/ out of the repo as it is (#79)
+    assert build.stale() == [], "skills/ai-daily-digest/ is out of date: run uv run python skills/build.py"
+
+
+EDITOR = build.ROOT / ".claude" / "skills" / "daily-editor" / "SKILL.md"
+
+
+def frontmatter(path):
+    return yaml.safe_load(path.read_text(encoding="utf-8").split("---")[1])
+
+
+@pytest.mark.parametrize("path", [build.SKILL / "SKILL.md", EDITOR])
+def test_frontmatter_is_strict_yaml(path):
+    # npx skills skips a SKILL.md whose frontmatter a strict parser rejects, e.g. an unquoted ": "
+    meta = frontmatter(path)
+    assert isinstance(meta["name"], str) and isinstance(meta["description"], str)
+
+
+def test_only_ai_daily_digest_is_public():
+    # daily-editor runs only in this repo: internal hides it from npx skills
+    assert frontmatter(EDITOR)["metadata"]["internal"] is True
 
 
 def test_build_refuses_to_replace_another_folder(tmp_path):
