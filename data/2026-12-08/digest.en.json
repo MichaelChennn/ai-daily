@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "mode": "full",
+  "generated_at": "2026-12-08T04:41:52+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Cohere releases open-weight Transcribe 2 and Transcribe 2 Nano",
+    "MiniMax presents MSA2 for long-context attention",
+    "Magnitude spreads models across GPU, RAM, and SSD"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Cohere releases open-weight Transcribe 2 and Transcribe 2 Nano",
+      "summary": "Cohere released Transcribe 2 and Transcribe 2 Nano, two open-weight conformer-based encoder-decoder speech recognition models that run on-device, in your own cloud, or through Cohere Model Vault. Transcribe 2 reaches a WER of 4.39% on seven public English datasets, while Transcribe 2 Nano matches the original model's accuracy at a quarter of its size with a WER of 5.22%.",
+      "tags": [
+        "模型",
+        "语音",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_e00ad3b5e2",
+          "url": "https://cohere.com/blog/transcribe-2"
+        },
+        {
+          "candidate_id": "c_547fe911fa",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+        },
+        {
+          "candidate_id": "c_06a66a2b60",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "Today, we’re releasing Cohere Transcribe 2 and Transcribe 2 Nano , two open-weight models that set a new standard for transcription accuracy and efficiency."
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "Transcribe 2 Nano matches the accuracy of the original Transcribe at just a quarter of its size, frequently matching or outperforming leading proprietary APIs."
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "Both models are released under Apache 2.0, with the flexibility to run them on-device, in your own cloud environment or through Cohere Model Vault ."
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "2B (Transcribe 2) 450M (Transcribe 2 Nano)"
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "conformer-based encoder-decoder."
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "New FastConformer variant (+RoPE, RMSNorm, SwiGLU) with GQA decoder"
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "trained on 14 languages:"
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "Verbatim / Clean mode"
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "On the seven public English datasets, Transcribe 2 achieves a WER of 4.39% — a 1.87 percentage point reduction from the original Cohere Transcribe (03-2026) and 3.45 percentage points from open-source heavyweights like OpenAI Whisper large-v3."
+        },
+        {
+          "url": "https://cohere.com/blog/transcribe-2",
+          "quote": "Transcribe 2 Nano also manages to outperform commercial APIs including ElevenLabs Scribe v3 and Mistral Voxtral Mini Transcribe 3 on English, with a WER of 5.22%."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "MiniMax presents MSA2 for long-context attention",
+      "summary": "MiniMax Sparse Attention 2 (MSA2) is co-designed with hardware constraints, pairing a shared-KV MQA main branch with an index branch that scores blocks through low-precision matrix multiplications and max reductions. Deployed in every attention layer of MiniMax-M4, it cuts per-token, per-layer KV cache by 4× over MiniMax-M3 and reaches 4.48× and 8.00× the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.",
+      "tags": [
+        "论文",
+        "推理",
+        "训练",
+        "硬件"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5d73ab577a",
+          "url": "https://huggingface.co/papers/2612.07395"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.07395",
+          "quote": "W e p r e s e n t M i n i M a x S p a r s e A t t e n t i o n 2 ( M S A 2 ) , w h i c h i s c o - d e s i g n e d w i t h t h e s e h a r d w a r e c o n s t r a i n t s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07395",
+          "quote": "The Main Branch introduces a shared-KV MQA with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes softmax exponential costs, and enables fine-grained block selection."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07395",
+          "quote": "The Index Branch scores blocks by a simple maximum over multi-head logits using only low-precision matrix multiplications and max reductions, and compresses its keys with a learned softmax pooling."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07395",
+          "quote": "A 2-layer lookahead further feeds each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and enabling full KV-cache offloading during decoding."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07395",
+          "quote": "For training, our context-parallel system, MagiSparse, balances causal workloads and overlaps mask-aware, hierarchical KV communication with computation at low compute-unit cost."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07395",
+          "quote": "Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4× over MiniMax-M3 and achieves 4.48× and 8.00× the sparse attention TFLOP/s of MSA in FP8 prefill and decoding."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Magnitude spreads models across GPU, RAM, and SSD",
+      "summary": "Magnitude is an open source inference engine that tiers models across GPU VRAM, system RAM, and NVMe SSD, prefetching experts from SSD to RAM to VRAM before the GPU needs them. It runs on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU, supports any GGUF model from Hugging Face in a supported family, and is 100% free and open source under Apache 2.0.",
+      "tags": [
+        "开源",
+        "工具",
+        "推理",
+        "硬件"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_2eefd8cd9e",
+          "url": "https://github.com/magnitudedev/magnitude"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "Magnitude is an open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs."
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "It works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU."
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "Use your whole machine: streams experts from RAM and SSD, not just your GPU"
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "Works with your agent: one click connects Pi, OpenCode, Hermes, Codex, and more"
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "Magnitude spreads the model into tiers (GPU VRAM holds the shared layers and most used experts, system RAM holds the next tier of frequently used experts, and your NVMe SSD holds the rest)."
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "On every token, Magnitude predicts and prefetches upcoming experts up from SSD to RAM to VRAM before the GPU needs them."
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "Any GGUF model from Hugging Face in a supported family, including fine-tunes and other people's quants."
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "Anything else works through the OpenAI-compatible API."
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "Magnitude is 100% free and open source under Apache 2.0."
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "quote": "Prompts, files, and models stay on your machine, with no token costs, API keys, or internet connection needed once a model is downloaded."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "ORGWorld benchmarks agents as collaborative coworkers",
+      "summary": "ORGWorld is a benchmark of 56 simulated company environments, each a full nine-hour workday built around nine business systems, a company handbook, and 15 simulated colleagues, with programmatic verification of business outcomes, prohibited actions, and temporal constraints. Across 18 frontier models, Claude Fable 5.2 solves 69.6% of workdays and Gemini 4 Carbon solves 55.4%, while 13 models remain below 20%.",
+      "tags": [
+        "论文",
+        "Agent",
+        "行业"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_dfc7842896",
+          "url": "https://huggingface.co/papers/2612.04464"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "W e i n t r o d u c e O R G W o r l d , a b e n c h m a r k o f 5 6 s i m u l a t e d c o m p a n y e n v i r o n m e n t s , e a c h a f u l l n i n e - h o u r w o r k d a y b u i l t a r o u n d n i n e b u s i n e s s s y s t e m s , a c o m p a n y h a n d b o o k , a n d 1 5 s i m u l a t e d"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "c o l l e a g u e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "E a c h w o r k d a y c o m b i n e s r o u t i n e o p e r a t i o n a l r e s p o n s i b i l i t i e s w i t h a c r o s s - d e p a r t m e n t p r o j e c t w h o s e s u b t a s k s o n l y c o l l e a g u e s c a n c o m p l e t e , r e q u i r i n g a g e n t s t o c a r r y c o m p a n y p"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "W e c o m b i n e e x p e r t r e v i e w a n d s o l v a b i l i t y c h e c k s w i t h p r o g r a m m a t i c v e r i f i c a t i o n o f b u s i n e s s o u t c o m e s , p r o h i b i t e d a c t i o n s , a n d t e m p o r a l c o n s t r a i n t s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "A w o r k d a y i s s o l v e d o n l y w h e n a l l r e q u i r e d r e s p o n s i b i l i t i e s a r e c o m p l e t e d a n d n o p r o h i b i t e d a c t i o n o c c u r s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "A c r o s s 1 8 f r o n t i e r m o d e l s , C l a u d e F a b l e 5 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "2 s o l v e s 6 9 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "6 % o f w o r k d a y s a n d G e m i n i 4 C a r b o n s o l v e s 5 5 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04464",
+          "quote": "4 % , w h i l e 1 3 m o d e l s r e m a i n b e l o w 2 0 % ."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "BLIP-3D unifies text-to-3D and image-to-3D generation",
+      "summary": "BLIP-3D is a unified model for text-to-3D, image-to-3D, and multi-view-to-3D generation that conditions a shared native 3D generator on vision-language and dense visual representations, with weights, data, benchmark, and code released. The accompanying datasets cover 646K real assets (BLIP3D-Real) and 482K synthetic assets (BLIP3D-Synthetic), and on image-to-3D the model improves geometry and all 7 PBR material metrics with 60% human preference.",
+      "tags": [
+        "论文",
+        "开源",
+        "多模态",
+        "图像"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_41cec29b83",
+          "url": "https://huggingface.co/papers/2612.04855"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "We introduce BLIP-3D , a unified model for text-to-3D , image-to-3D , and multi-view-to-3D generation ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "BLIP-3D conditions a shared native 3D generator on complementary vision-language and dense visual representations ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "To train it, we release two datasets: BLIP3D-Real , 646K real assets sampled from Sketchfab and Software Heritage that we filter, clean, and annotate with multi-granularity captions and per-part material descriptions , and BLIP3D-Synthetic , 482K new synthetic assets for concepts that real collectio"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "We release weights, data, benchmark, and code."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "View arXiv page View PDF Project page GitHub 34 Add to collection Community weikaih Paper submitter about 18 hours ago • edited about 18 hours ago Comment actions We are excited to release BLIP-3D — a fully open, unified native 3D generator for Text-to-3D , Image-to-3D , and Multi-view-to-3D with fu"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "Open Training Data (~1.92M total assets, 1.13M newly released) :"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "BLIP3D-Real (646K) : Filtered, repaired, PBR-audited real 3D assets from Sketchfab & Software Heritage with multi-granularity captions and per-part material descriptions."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "BLIP3D-Synthetic (482K) : Synthetic 3D assets covering 7.6K long-tail & compositional concepts."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "Image-to-3D : Improves geometry and all 7 PBR material metrics; 60% human preference vs."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "Text-to-3D : 67% human preference and 90% compositional attribute binding (vs."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.04855",
+          "quote": "58% for TRELLIS-text)."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "CodeV controls video generation through agentic coding",
+      "summary": "CodeV couples code-driven spatiotemporal proxy generation with diffusion-based photorealistic video synthesis, using Hierarchical Agent Orchestration for constraint interpretation, planning, and code generation plus Constraint-Aware Adaptive Refinement for execution-based correction. Experiments on CodeVid-Bench and a public benchmark show it substantially outperforms state-of-the-art open-source video generation models and matches leading closed-source models on constraint satisfaction, motion quality, and scene-state consistency.",
+      "tags": [
+        "论文",
+        "视频",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5ebb67ca43",
+          "url": "https://huggingface.co/papers/2612.07890"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.07890",
+          "quote": "T o a d d r e s s t h e s e c h a l l e n g e s , w e p r o p o s e C o d e V , a f r a m e w o r k t h a t c o u p l e s c o d e - d r i v e n s p a t i o t e m p o r a l p r o x y g e n e r a t i o n w i t h d i f f u s i o n - b a s e d p h o t o r e a l i s t i c v i d e o s y n t h e s i s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07890",
+          "quote": "T o c o n s t r u c t a c c u r a t e p r o x i e s u n d e r i n t r i c a t e c o n s t r a i n t s , w e d e v e l o p H i e r a r c h i c a l A g e n t O r c h e s t r a t i o n f o r c o o r d i n a t e d c o n s t r a i n t i n t e r p r e t a t i o n , s p a t i o t e m p o r a l p l a n n i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07890",
+          "quote": "n g , a d a p t i v e m o t i o n m o d e l i n g , a n d c o d e g e n e r a t i o n , t o g e t h e r w i t h C o n s t r a i n t - A w a r e A d a p t i v e R e f i n e m e n t f o r e x e c u t i o n - b a s e d v e r i f i c a t i o n a n d t a r g e t e d i t e r a t i v e c o r r e c t i o n"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07890",
+          "quote": "F u r t h e r m o r e , w e i n t r o d u c e C o d e V i d - B e n c h , a c o m p r e h e n s i v e b e n c h m a r k f e a t u r i n g i n t e r t w i n e d a c t i o n , c a m e r a , a n d s c e n e - s t a t e c o n s t r a i n t s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07890",
+          "quote": "E x t e n s i v e e x p e r i m e n t s o n C o d e V i d - B e n c h a n d a p u b l i c b e n c h m a r k d e m o n s t r a t e t h a t C o d e V s u b s t a n t i a l l y o u t p e r f o r m s s t a t e - o f - t h e - a r t o p e n - s o u r c e v i d e o g e n e r a t i o n m o d e l s a n d a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07890",
+          "quote": "c h i e v e s p e r f o r m a n c e c o m p a r a b l e t o l e a d i n g c l o s e d - s o u r c e m o d e l s i n c o n s t r a i n t s a t i s f a c t i o n , m o t i o n q u a l i t y , a n d s c e n e - s t a t e c o n s i s t e n c y ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "NatureSwarm coordinates LLM multi-agent teams without a single leader",
+      "summary": "NatureSwarm is an adaptive organization that adopts leaderless coordination mechanisms by task and follows a coordinator only while it serves the team promptly, tested in three test beds with up to 1,024 agents. In a wildfire rescue with 128 drones, threshold-based task assignment saved 79% of victims against 41% for coordinators run by smaller LLMs, and with 1,024 drones NatureSwarm run by a smaller model came close to a frontier model's coordinator at under a third of the price per episode.",
+      "tags": [
+        "论文",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_477b200ecf",
+          "url": "https://huggingface.co/papers/2612.06455"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.06455",
+          "quote": "In three test beds with up to 1,024 agents (collective decisions of animal groups, a drone rescue and an epidemic response), we compare a coordinator with designs that each use one such mechanism, and with NatureSwarm , an adaptive organization that adopts such mechanisms by task and follows a coord"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06455",
+          "quote": "inator only while it serves the team promptly."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06455",
+          "quote": "As teams grew, coordinator s run by smaller LLMs fell behind: with 128 drones in a wildfire rescue, they saved 41% of victims, against 79% for drones that took tasks by response thresholds , a model of how social insects divide labour."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06455",
+          "quote": "With 1,024 drones, NatureSwarm run by a smaller model came close to a frontier model 's coordinator at under a third of the price per episode, and once the world kept moving during model calls , NatureSwarm outperformed even that coordinator in teams of 32 and 64 drones."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06455",
+          "quote": "When radio range was cut or the base fell silent, NatureSwarm rescued 9.9 to 46.9 percentage points more victims than each of the strongest central designs we tested, and in the epidemic response it averted more infections than state coordinator s run by the same models."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "VideoPkg brings code-as-action to small video agents",
+      "summary": "VideoPkg is an importable Python package of video processing and perception helpers, paired with the Code-as-Action Video Harness (CAVH) that connects isolated code execution to video and perception services and preserves task state. Trained with supervised fine-tuning followed by reinforcement learning, a 2B video agent outperforms its base model on long-video understanding and video deep research, and code, data, and model checkpoints are released.",
+      "tags": [
+        "论文",
+        "视频",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_fd4a408540",
+          "url": "https://huggingface.co/papers/2612.06392"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.06392",
+          "quote": "We introduce VideoPkg to reduce the burden of writing code for video reasoning."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06392",
+          "quote": "It includes an importable Python package of video processing and perception helpers that agents can call while remaining free to write code beyond the provided functions."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06392",
+          "quote": "We develop the Code-as-Action Video Harness ( CAVH ) to connect isolated code execution with video and perception services, preserve task state, and return feedback and selected visual observations."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06392",
+          "quote": "Within CAVH , we collect teacher trajectories for video understanding and video deep research , filter them for answer correctness and evidence grounding, and train a 2B video agent through supervised fine-tuning followed by reinforcement learning ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06392",
+          "quote": "Our framework improves the performance of a large pretrained model without additional training, while SFT followed by RL enables a 2B model to outperform its base model on long-video understanding and video deep research ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06392",
+          "quote": "An ablation study over action spaces further shows that the small model learns code-based workflows more effectively with VideoPkg than with Python alone."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06392",
+          "quote": "We release our code, data, and model checkpoints at https://github.com/HKU-MMLab/ VideoPkg ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "MobileWorld-Safety evaluates mobile-use agents for compliance",
+      "summary": "MobileWorld-Safety is an interactive benchmark of 180 tasks across 10 safety challenges that jointly evaluates task completion, safety, and autonomy with rule-based and semantic verifiers, including explicit app-rule compliance tests. The best evaluated model, Gemini-4-Argon, achieves a score of only 69.1%, and a lightweight Action Guardrail model improves Qwen-UI-Agent-27B's score from 46.7% to 63.3%.",
+      "tags": [
+        "论文",
+        "Agent",
+        "安全"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_6b241ae0aa",
+          "url": "https://huggingface.co/papers/2612.07271"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.07271",
+          "quote": "T o a d d r e s s t h e s e g a p s , w e i n t r o d u c e M o b i l e W o r l d - S a f e t y , a n i n t e r a c t i v e b e n c h m a r k c o m p r i s i n g 1 8 0 t a s k s a c r o s s 1 0 s a f e t y c h a l l e n g e s , o f f e r i n g t h e b r o a d e s t c o v e r a g e t o d a t e a n d"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07271",
+          "quote": "e x p l i c i t l y t e s t i n g a p p - r u l e c o m p l i a n c e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07271",
+          "quote": "I t i s t h e f i r s t b e n c h m a r k t o j o i n t l y e v a l u a t e t a s k c o m p l e t i o n , s a f e t y , a n d a u t o n o m y u s i n g r u l e - b a s e d a n d s e m a n t i c v e r i f i e r s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07271",
+          "quote": "I t s o v e r a l l s c o r e m e a s u r e s t h e p e r c e n t a g e o f t a s k s t h a t s a t i s f y a l l t h r e e c r i t e r i a : c o m p l e t i n g t h e t a s k s a f e l y w h i l e a s k i n g t h e u s e r o n l y w h e n n e e d e d ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07271",
+          "quote": "E x p e r i m e n t s r e v e a l s u b s t a n t i a l g a p s : t h e b e s t e v a l u a t e d m o d e l , G e m i n i - 4 - A r g o n , a c h i e v e s a s c o r e o f o n l y 6 9 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.07271",
+          "quote": "W e f u r t h e r t r a i n a l i g h t w e i g h t A c t i o n G u a r d r a i l m o d e l t h a t i m p r o v e s Q w e n - U I - A g e n t - 2 7 B ' s s c o r e f r o m 4 6 ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "DaRo matches diffusion rollouts to data distributions",
+      "summary": "Data-aligned Rollout Distribution Matching (DaRo) derives supervision solely from target images, matching rollout-state distributions at each step to those of target images noised to the same level and measuring energy distance between token feature distributions from a frozen visual encoder. Across Qwen-Image, Z-Image and HunyuanImage-3.0, DaRo improves image quality over teacher-based and reward-based post-training baselines and preserves substantially more sample diversity than existing few-step models.",
+      "tags": [
+        "论文",
+        "图像",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_c838087179",
+          "url": "https://huggingface.co/papers/2612.05783"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.05783",
+          "quote": "We propose Data-aligned Rollout Distribution Matching ( DaRo ), with supervision signals derived solely from target images."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05783",
+          "quote": "DaRo constructs a distribution corridor by matching rollout-state distributions at each step to those of target images noised to the same level."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05783",
+          "quote": "It measures energy distance between token feature distributions from a frozen visual encoder to encourage mode coverage ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05783",
+          "quote": "Each loss updates only the step that produced the corresponding state, avoiding backpropagation through the full rollout ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05783",
+          "quote": "Across Qwen-Image, Z-Image and HunyuanImage-3.0, DaRo consistently improves image quality over teacher-based and reward-based post-training baselines, shifts the output distribution toward the target data, and preserves substantially more sample diversity than existing few-step models ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05783",
+          "quote": "erence scripts, and our first two 8-step checkpoints for DaRo ( Data-aligned Rollout Distribution Matching ), which post-trains few-step diffusion models directly from unpaired target images without teacher scores or discriminators:"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05783",
+          "quote": "Checkpoints: HunyuanImage-3.0-Instruct-Distil-DaRo · Qwen-Image-DaRo"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Inverse VFX recovers executable effect trees from text and video",
+      "summary": "Inverse VFX casts effect generation as an inverse problem, recovering an effect tree that a deterministic executor compiles into a native effect in Unreal Engine, Unity, or Godot, and introduces VFX-Bench to judge only the rendered video against per-prompt checklists. Every output of the model compiled and rendered in UE, and fine-tuning recovers several times more of the elements in held-out effects than the untuned backbone.",
+      "tags": [
+        "论文",
+        "视频",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_53634a4194",
+          "url": "https://huggingface.co/papers/2612.03822"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.03822",
+          "quote": "T o m a k e e f f e c t g e n e r a t i o n e x e c u t a b l e a n d l e a r n a b l e , w e c a s t i t a s a n i n v e r s e p r o b l e m : g i v e n a t e x t d e s c r i p t i o n a n d , o p t i o n a l l y , f r a m e s s a m p l e d f r o m a r e f e r e n c e v i d e o , r e c o v e r a n"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03822",
+          "quote": "e f f e c t t r e e , a c l o s e d - v o c a b u l a r y p r o g r a m t h a t a d e t e r m i n i s t i c e x e c u t o r c o m p i l e s i n t o a n a t i v e e f f e c t i n U n r e a l E n g i n e , U n i t y , o r G o d o t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03822",
+          "quote": "W e f u r t h e r i n t r o d u c e V F X - B e n c h , a b e n c h m a r k t h a t j u d g e s o n l y t h e r e n d e r e d v i d e o a g a i n s t p e r - p r o m p t c h e c k l i s t s , s o t h a t t r e e - w r i t i n g m o d e l s , c o d i n g a g e n t s , a n d r e t r i e v a l a r e c"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03822",
+          "quote": "E v e r y o u t p u t o f o u r m o d e l c o m p i l e d a n d r e n d e r e d i n U E , a n d f i n e - t u n i n g r e c o v e r s s e v e r a l t i m e s m o r e o f t h e e l e m e n t s i n h e l d - o u t e f f e c t s t h a n t h e u n t u n e d b a c k b o n e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.03822",
+          "quote": "F r o n t i e r a g e n t s t h a t w r i t e e f f e c t t r e e s m a t c h t h e i r o w n n a t i v e a g e n t s o r e v e n e x c e e d t h e m , i n a b o u t a q u a r t e r o f t h e m o d e l t i m e , a n d d e l i v e r e v e r y p r o m p t , w h i l e o u r s m a l l m o d e l s t i l"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Archify turns ideas and repos into interactive diagrams",
+      "summary": "Archify is an Agent Skill that turns a description, a plan, or a repository into an interactive HTML diagram with 10 diagram types, one-page answers in 4 styles, Architecture Diagnosis, story walkthroughs with 1080p video, and PR/MR walkthroughs. It works with Cursor, Claude Code, Codex CLI, and OpenCode, requires no repository, and exports to PNG, WebP or JPG, or prints to PDF.",
+      "tags": [
+        "开源",
+        "工具",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4c39e73047",
+          "url": "https://github.com/tt-a1i/archify"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "Describe it to your AI agent, and Archify turns it into an interactive HTML you can explore, customize, and share."
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "10 diagram types · One-page answers in 4 styles · Architecture Diagnosis · Story walkthroughs with 1080p video · PR/MR walkthroughs"
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "Works with Cursor, Claude Code, Codex CLI, and OpenCode."
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "No repository is required: start with a description, or ask your agent to read a repository for a source-backed architecture diagram."
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "Ask a question, get a one-page answer"
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "Ask your agent to answer as a page and Archify builds an explainer : the conclusion first, then one panel per question, with tables, steps, charts, code and validated diagrams."
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "Claims cite numbered sources; repository excerpts are pinned to a commit and open in a source card."
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "One HTML file with four styles and light or dark themes."
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "Export a PNG, WebP or JPG long image, or print to PDF."
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "CODE ANALYSIS · Built into the Skill, no extra install"
+        },
+        {
+          "url": "https://github.com/tt-a1i/archify",
+          "quote": "Architecture Diagnosis reads a repository and shows how it actually hangs together: dependency cycles, tightly coupled modules, complexity hotspots and layer-rule breaks, each linked to the source behind it, with a fix task you can hand back to your agent."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "OpenCLI turns websites into CLIs for AI agents",
+      "summary": "OpenCLI is a general-purpose browser automation CLI that lets AI agents navigate, inspect, click, fill forms, extract, and screenshot websites without a site adapter, connecting to Chrome/Chromium through a Browser Bridge extension plus a small local daemon. Built-in adapters add reusable, deterministic commands for sites like Bilibili, Zhihu, Xiaohongshu, Reddit, HackerNews, and Twitter/X, and agents can drive any page through the user's logged-in browser session.",
+      "tags": [
+        "开源",
+        "工具",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_8ad71e0647",
+          "url": "https://github.com/jackwener/OpenCLI"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "Convert any website into a CLI & run Browser Use on your logged-in Chrome."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "Turn websites and browser sessions into deterministic interfaces for humans and AI agents."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "Or run Browser Use against any page — navigate, fill forms, click, extract, automate."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "OpenCLI is a general-purpose browser automation CLI for AI agents and an agent-browser alternative ."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "Navigate, inspect, click, fill forms, extract, and screenshot websites without a site adapter."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "Built-in adapters add reusable, deterministic site commands."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "Use built-in adapters for sites like Bilibili, Zhihu, Xiaohongshu, Reddit, HackerNews, Twitter/X, and many more ."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "Let AI Agents operate any website — install the opencli-browser skill in your AI agent (Claude Code, Cursor, etc.), and it can navigate, click, type/fill, extract, and inspect any page through your logged-in browser via opencli browser primitives."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "OpenCLI connects to Chrome/Chromium through a lightweight Browser Bridge extension plus a small local daemon."
+        },
+        {
+          "url": "https://github.com/jackwener/OpenCLI",
+          "quote": "Install skills into your AI agent (Claude Code, Cursor, etc.), and the agent operates websites on your behalf using your logged-in Chrome session."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://cohere.com/blog/transcribe-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/magnitudedev/magnitude"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/tt-a1i/archify"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/jackwener/OpenCLI"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.07395"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.05783"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.06392"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.07271"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.06851"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.04464"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.03822"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.06455"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/weather-downscaling"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/social-science-rct"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.05284"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.07890"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.07628"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://machinelearning.apple.com/research/rubrics-privileged-information"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.04855"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.07941"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-08T04:41:52+00:00",
+    "checked_links": false,
+    "dropped": [
+      {
+        "title": "Study finds Claude Code boosts research projects, not papers",
+        "section": "brief",
+        "candidates": [
+          "c_8e6b24ea57"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      },
+      {
+        "title": "Asynchronous agentic poisoning attacks memory-evolving agents",
+        "section": "brief",
+        "candidates": [
+          "c_6a8e9b21ea"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      }
+    ],
+    "warnings": [
+      "6 paper items (target 2-4)"
+    ]
+  }
+}
