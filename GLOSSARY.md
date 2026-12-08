@@ -51,3 +51,16 @@ _Avoid_: 翻译版
 **生成记录**：
 一个编辑通道产出一期日报的逐步记录：打分、挑选、自检和每一轮 validate 删掉了什么、在哪一步失败、adopt 是否采用。每个通道一份 `trace.<通道>.json`，网站上的「生成过程」页依据它显示。
 _Avoid_: 日志、log
+
+## 命名（#79）
+
+**AI 晨报 / AI Daily**：
+产品：每天自动发布的日报网站，repo 是 `ai-daily`。用在 repo、网站和 README 标题。
+_Avoid_: 用 `ai-daily-digest` 指网站
+
+**ai-daily-digest**：
+对外发布的 skill：让用户在自己的文件夹里生成一份日报。在 `skills/ai-daily-digest/`；`/ai-daily-digest`、Agensi、`npx skills add`、video-kit 里的视频文件夹都用这个名字。要发 npm 包也用它（npm 上 `ai-daily` 已被占用）。
+_Avoid_: AI 晨报 skill、daily-digest
+
+对外发布的 skill 一律叫 `ai-daily-<做什么>`，例如 Pro 版的 `ai-daily-digest-pro`（#78）。
+只在本 repo 内部用的 skill 不加前缀（如 `daily-editor`），并在 frontmatter 里写 `metadata.internal: true`，不让 `npx skills` 列出。

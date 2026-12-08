@@ -1,6 +1,8 @@
 ---
 name: daily-editor
 description: 担任 AI 晨报的编辑：读取 data/YYYY-MM-DD/candidates.json，打分筛选、打开原文、写中文日报 digest.json，再依据同一份材料写英文版 digest.en.json，通过 uv run python -m daily validate 后渲染并提交。每天的定时任务调用它；也可以手动运行 /daily-editor [YYYY-MM-DD]。
+metadata:
+  internal: true  # repo-only: hidden from npx skills (#79)
 ---
 
 # daily-editor：AI 晨报编辑

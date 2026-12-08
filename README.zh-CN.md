@@ -59,7 +59,13 @@ https://github.com/user-attachments/assets/33279cd2-5a56-48a9-ad16-ce98af8ff131
 
 `ai-daily-digest` 是从本仓库打包出来的独立 Claude Code skill。在任意文件夹里输入 `/ai-daily-digest`，它会抓取同一批信源过去一天的内容，写出今天这一期（英文、中文或两种都写），并逐个核对每个数字都出现在原文引文里。输出 `digest.md`，以及日报、生成过程、信息源三个单文件 HTML。不需要 API key，没有定时任务和网站。
 
-可以在 [Agensi](https://www.agensi.io/skills/ai-daily-digest) 免费安装，也可以从 [最新的 `skill-v*` Release](https://github.com/MichaelChennn/ai-daily/releases) 下载 zip。打包方式见 [docs/cli.md](docs/cli.md)。
+一条命令安装（运行时需要 [uv](https://docs.astral.sh/uv/)）：
+
+```bash
+npx skills add MichaelChennn/ai-daily --skill ai-daily-digest
+```
+
+加 `-g` 装到所有项目。也可以在 [Agensi](https://www.agensi.io/skills/ai-daily-digest) 免费安装，或从各个 [`skill-v*` Release](https://github.com/MichaelChennn/ai-daily/releases) 下载 zip。打包方式见 [docs/cli.md](docs/cli.md)。
 
 ## 05 项目结构
 
@@ -79,6 +85,7 @@ web/                Astro 网站
 data/YYYY-MM-DD/    每期的候选、日报（中文、英文、Beta 版）
 sources.yaml        信源白名单
 .claude/skills/daily-editor/   编辑规则（两条通道共用）
+skills/ai-daily-digest/        ai-daily-digest skill（build.py 把 daily/ 和网站样式复制进来）
 .github/workflows/  抓取、编辑、并入、兜底、部署
 docs/               开发文档、ADR、调研
 ```
