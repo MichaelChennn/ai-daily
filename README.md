@@ -9,6 +9,7 @@
 [![website](https://img.shields.io/badge/website-AI%20Daily-2563EB?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8%2BPHBhdGggZD0iTTEyIDJhMTQuNSAxNC41IDAgMCAwIDAgMjAgMTQuNSAxNC41IDAgMCAwIDAtMjAiLz48cGF0aCBkPSJNMiAxMmgyMCIvPjwvc3ZnPg%3D%3D)](https://michaelchennn.github.io/ai-daily/en/)
 [![RSS](https://img.shields.io/badge/RSS-feed-F26522?style=flat&logo=rss&logoColor=white)](https://michaelchennn.github.io/ai-daily/feed.en.xml)
 [![edited by Claude](https://img.shields.io/badge/edited%20by-Claude-D97757?style=flat&logo=claude&logoColor=white)](https://github.com/MichaelChennn/ai-daily/tree/main/.claude/skills/daily-editor)
+[![skill on Agensi](https://img.shields.io/badge/skill-on%20Agensi-5763EC?style=flat)](https://www.agensi.io/skills/ai-daily-digest)
 [![code: MIT](https://img.shields.io/badge/code-MIT-16A34A?style=flat)](LICENSE)
 [![content: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-EF9421?style=flat&logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by-nc/4.0/)
 
@@ -50,7 +51,15 @@ cd web && npm ci && npm run dev                    # local site: http://localhos
 
 The Claude route runs as `/daily-editor 2026-10-30` in Claude Code. Every command, environment variable and the API route are in [docs/cli.md](docs/cli.md) (in Chinese).
 
-## 04 Project structure
+## 04 Use it as a skill
+
+https://github.com/user-attachments/assets/33279cd2-5a56-48a9-ad16-ce98af8ff131
+
+`ai-daily-digest` is a standalone Claude Code skill built from this repo. Type `/ai-daily-digest` in any folder: it fetches the last day of posts from the same sources, writes today's issue in English, Chinese or both, and checks every number against a quote from its source. You get `digest.md` plus single-file HTML pages for the digest, the editing process and the sources. No API key, no schedule, no website.
+
+Install it from [Agensi](https://www.agensi.io/skills/ai-daily-digest) (free), or download the zip from the [latest `skill-v*` release](https://github.com/MichaelChennn/ai-daily/releases). How it is built: [docs/cli.md](docs/cli.md) (in Chinese).
+
+## 05 Project structure
 
 <details>
 <summary>Show the tree</summary>
@@ -76,7 +85,7 @@ docs/               developer docs, ADRs, research
 
 Terms are defined in [GLOSSARY.md](GLOSSARY.md); the project charter is [docs/charter/00_Project_Charter.md](docs/charter/00_Project_Charter.md) (both in Chinese).
 
-## 05 Sources
+## 06 Sources
 
 Listed in [`sources.yaml`](sources.yaml). The website's [sources page](https://michaelchennn.github.io/ai-daily/en/sources/) shows each source's fetch stats over the last 30 issues.
 
@@ -93,7 +102,7 @@ Listed in [`sources.yaml`](sources.yaml). The website's [sources page](https://m
 
 </details>
 
-## 06 License
+## 07 License
 
 - Code: [MIT](LICENSE)
 - Digest content (the issues under `data/` and the text on the website): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit and link to the original when you republish; no commercial use.

@@ -11,6 +11,7 @@
 [![edited by Claude](https://img.shields.io/badge/edited%20by-Claude-D97757?style=flat&logo=claude&logoColor=white)](https://github.com/MichaelChennn/ai-daily/tree/main/.claude/skills/daily-editor)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)](pyproject.toml)
 [![built with Astro](https://img.shields.io/badge/built%20with-Astro-BC52EE?style=flat&logo=astro&logoColor=white)](web/)
+[![skill on Agensi](https://img.shields.io/badge/skill-on%20Agensi-5763EC?style=flat)](https://www.agensi.io/skills/ai-daily-digest)
 [![code: MIT](https://img.shields.io/badge/code-MIT-16A34A?style=flat)](LICENSE)
 [![content: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-EF9421?style=flat&logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)
 
@@ -52,7 +53,15 @@ cd web && npm ci && npm run dev                    # 本地网站：http://local
 
 Claude 通道在 Claude Code 里运行 `/daily-editor 2026-10-30`。全部命令、环境变量和 API 通道的用法见 [docs/cli.md](docs/cli.md)。
 
-## 04 项目结构
+## 04 作为 skill 使用
+
+https://github.com/user-attachments/assets/33279cd2-5a56-48a9-ad16-ce98af8ff131
+
+`ai-daily-digest` 是从本仓库打包出来的独立 Claude Code skill。在任意文件夹里输入 `/ai-daily-digest`，它会抓取同一批信源过去一天的内容，写出今天这一期（英文、中文或两种都写），并逐个核对每个数字都出现在原文引文里。输出 `digest.md`，以及日报、生成过程、信息源三个单文件 HTML。不需要 API key，没有定时任务和网站。
+
+可以在 [Agensi](https://www.agensi.io/skills/ai-daily-digest) 免费安装，也可以从 [最新的 `skill-v*` Release](https://github.com/MichaelChennn/ai-daily/releases) 下载 zip。打包方式见 [docs/cli.md](docs/cli.md)。
+
+## 05 项目结构
 
 <details>
 <summary>展开目录</summary>
@@ -78,7 +87,7 @@ docs/               开发文档、ADR、调研
 
 术语表见 [GLOSSARY.md](GLOSSARY.md)，立项书见 [docs/charter/00_Project_Charter.md](docs/charter/00_Project_Charter.md)。
 
-## 05 信源
+## 06 信源
 
 在 [`sources.yaml`](sources.yaml) 里登记，网站的[信息源页](https://michaelchennn.github.io/ai-daily/sources/)有每个信源最近 30 期的抓取统计。
 
@@ -95,7 +104,7 @@ docs/               开发文档、ADR、调研
 
 </details>
 
-## 06 许可
+## 07 许可
 
 - 代码：[MIT](LICENSE)
 - 日报内容（`data/` 下的各期日报和网站上的文字）：[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。转载请署名并链接原文，不得用于商业用途。
