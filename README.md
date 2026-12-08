@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/33279cd2-5a56-48a9-ad16-ce98af8ff131
 
 `ai-daily-digest` is a standalone Claude Code skill built from this repo. Type `/ai-daily-digest` in any folder: it fetches the last day of posts from the same sources, writes today's issue in English, Chinese or both, and checks every number against a quote from its source. You get `digest.md` plus single-file HTML pages for the digest, the editing process and the sources. No API key, no schedule, no website.
 
-Install it from [Agensi](https://www.agensi.io/skills/ai-daily-digest) (free). How it is built: [docs/cli.md](docs/cli.md) (in Chinese).
+Install it from [Agensi](https://www.agensi.io/skills/ai-daily-digest) (free), or download the zip from the [latest `skill-v*` release](https://github.com/MichaelChennn/ai-daily/releases). How it is built: [docs/cli.md](docs/cli.md) (in Chinese).
 
 ## 05 Project structure
 
