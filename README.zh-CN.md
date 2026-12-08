@@ -11,7 +11,7 @@
 [![edited by Claude](https://img.shields.io/badge/edited%20by-Claude-D97757?style=flat&logo=claude&logoColor=white)](https://github.com/MichaelChennn/ai-daily/tree/main/.claude/skills/daily-editor)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)](pyproject.toml)
 [![built with Astro](https://img.shields.io/badge/built%20with-Astro-BC52EE?style=flat&logo=astro&logoColor=white)](web/)
-[![skill on Agensi](https://img.shields.io/badge/skill-on%20Agensi-161A15?style=flat)](https://www.agensi.io/skills/ai-daily-digest)
+[![skill on Agensi](https://img.shields.io/badge/skill-on%20Agensi-5763EC?style=flat)](https://www.agensi.io/skills/ai-daily-digest)
 [![code: MIT](https://img.shields.io/badge/code-MIT-16A34A?style=flat)](LICENSE)
 [![content: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-EF9421?style=flat&logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)
 
