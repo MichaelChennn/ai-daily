@@ -2,97 +2,96 @@
 
 ## 今日要点
 
-- Cohere 发布开源权重语音识别模型 Transcribe 2
-- MiniMax Sparse Attention 2 落地 MiniMax-M4
-- Magnitude 开源跨 GPU、内存与 SSD 的本地推理引擎
+- Cohere 以 Apache 2.0 发布开放权重语音识别模型 Transcribe 2 及 450M 参数的 Nano 版，英文 WER 4.39%，Transformers v5.27.0 已同步支持。
+- Hugging Face 给 Inkling 2 Mini 训练了六个 harness 的 LoRA 适配器，Pi 适配器在 Terminal-Bench 2.1 上把解题率从 56.2% 提到 70.8%。
+- Anthropic 随机给 400 名社会科学研究者提供 Claude Code：新开实证项目多了 14%，但投稿和发布的论文没有显著增加。
 
 ## 🔥 头条
 
-### Cohere 发布开源权重语音识别模型 Transcribe 2
+### Cohere 发布开放权重语音识别模型 Transcribe 2
 
-Cohere 发布 Transcribe 2 与 Transcribe 2 Nano 两个开源权重 ASR 模型，采用 Conformer 编码器-解码器架构，训练覆盖 14 种语言，原生支持词级时间戳、自动语言检测以及 verbatim / clean 两种转写模式。Transcribe 2 在七个公开英文数据集上的 WER 为 4.39%，Nano 在英文上以 5.22% 的 WER 超过 ElevenLabs Scribe v3 与 Mistral Voxtral Mini Transcribe 3；两者以 Apache 2.0 发布，权重在 Hugging Face，开发者可本地、端侧或自建云环境运行。
+Cohere 发布 Transcribe 2（2B）和 Transcribe 2 Nano（450M）两个语音识别模型，采用 Apache 2.0 许可，权重放在 Hugging Face，支持 14 种语言、自动语言检测和逐字 / 清洁两种转写模式。官方称它在 Open ASR Leaderboard 七个英文数据集上 WER 为 4.39%，是榜上最准的开放权重模型，批量离线速度超过 8,700× 实时。需要自部署语音转写的开发者多了一个可以在端侧或自有云上运行的开放权重选择。
 
-来源：[Cohere](https://cohere.com/blog/transcribe-2) · [CohereLabs/cohere-transcribe-2.0-nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · [CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)　`模型` `语音` `开源`
+来源：[Cohere](https://cohere.com/blog/transcribe-2) · [HN 讨论](https://news.ycombinator.com/item?id=50799662) · [CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) · [CohereLabs/cohere-transcribe-2.0-nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · [Simon Willison](https://simonwillison.net/2026/Dec/7/transcribe-2/)　`语音` `模型` `开源`
 
-### MiniMax Sparse Attention 2 落地 MiniMax-M4
+### Hugging Face 给 Inkling 2 Mini 训练 harness 适配器
 
-MiniMax 提出 MSA2，把稀疏注意力与 GPU 硬件约束协同设计：Main Branch 用共享 KV 的 MQA 提升算术强度，Index Branch 用低精度矩阵乘和 max 归约给块打分，训练侧配套上下文并行系统 MagiSparse。MSA2 已部署到 MiniMax-M4 的每一层注意力，相比 MiniMax-M3 将每 token 每层 KV 缓存减少 4×，在 FP8 预填充和解码下的稀疏注意力 TFLOP/s 分别达到 MSA 的 4.48× 和 8.00×。
+Hugging Face 冻结基座权重，只用 TRL 的 AsyncGRPOTrainer 训练 LoRA，让模型适应特定 agent harness，并为 Inkling 2 Mini 发布了 Pi、Hermes Agent、Codex CLI 等六个 harness 的适配器。在 Terminal-Bench 2.1 上，Pi 适配器的解题率从基座的 56.2% 提到 70.8%；放宽到四小时后两者接近，但适配器少用 38% 输出 token 和 22% 工具调用。文中给出了用 LFM3-1.7B 在 Hugging Face Jobs 上约 $10 训练自己适配器的流程。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.07395)　`论文` `推理` `训练` `硬件`
+来源：[Hugging Face Blog](https://huggingface.co/blog/harness-adapters-for-all)　`Agent` `训练` `开源`
 
-### Magnitude 开源跨 GPU、内存与 SSD 的本地推理引擎
+### 开源推理引擎 Magnitude：把模型分摊到 GPU、内存和 SSD
 
-Magnitude 是一个 Apache-2.0 开源推理引擎，把稀疏 MoE 模型分层放在 GPU 显存、系统内存和 NVMe SSD 上，并在每个 token 前预取将要激活的专家，因此普通 Mac 或 PC 也能跑比显存更大的模型。它支持 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU，可用一键连接 Pi、OpenCode、Hermes、Codex 等 agent，其余系统则通过 OpenAI 兼容 API 接入。
+Magnitude 是 Apache 2.0 开源的本地推理引擎，把稀疏 MoE 模型按专家使用频率分层放在显存、内存和 NVMe SSD 上，并在每个 token 前预取下一批专家，支持 Apple Silicon、NVIDIA、AMD、Intel 和纯 CPU。它可以一键接入 Pi、OpenCode、Hermes、Codex、Claude Code 等 agent，其他工具走 OpenAI-compatible API。想在普通 Mac 或 PC 上跑超出显存的大模型，可以试试它。
 
-来源：[GitHub Trending](https://github.com/magnitudedev/magnitude)　`开源` `工具` `推理` `硬件`
+来源：[GitHub Trending](https://github.com/magnitudedev/magnitude)　`推理` `开源` `工具`
 
-### ORGWorld 评测智能体能否独立完成一整天工作
+### Anthropic 随机对照试验：Claude Code 对社科研究产出的影响
 
-ORGWorld 提供 56 个模拟公司环境，每个环境是一段九小时工作日，包含九套业务系统、一份公司手册和 15 名模拟同事，部分跨部门子任务只能由同事完成。总分要求任务安全完成、不得触发禁止操作，且只在必要时向用户求助。18 个前沿模型中 Claude Fable 5.2 解出 69.6% 的工作日，Gemini 4 Carbon 为 55.4%，另有 13 个模型低于 20%。
+Anthropic 随机给 400 名尚未使用编码 agent 的社会科学研究者提供 Claude Code，与 560 人的对照组比较六个月。实验组新开的实证项目多了 14%，但投稿或公开的论文没有显著增加，免费期结束后 31% 自费购买 Claude Max（对照组为 14%）。这说明只加速写代码这一环未必能提高整体研究产出。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.04464)　`论文` `Agent` `行业`
+来源：[Anthropic Research](https://www.anthropic.com/research/social-science-rct)　`代码` `行业`
 
 ## 🧠 模型
 
-### BLIP-3D 统一文本、图像与多视图生成 3D
+### GensPI 发布实时视频生成模型 Vidu S3
 
-Salesforce AI Research 发布 BLIP-3D，一个同时支持 text-to-3D、image-to-3D 和 multi-view-to-3D 的统一模型，用共享的原生 3D 生成器同时接收视觉语言表征和稠密视觉表征。团队同时开放权重、代码、评测集和两个数据集：BLIP3D-Real 含 646K 个真实资产，BLIP3D-Synthetic 含 482K 个合成资产。图像生成 3D 时标注者有 60% 的对比偏好，文本生成 3D 时为 67%，组合提示的属性绑定正确率为 90%。
+Vidu S3 包含两个实时视频模型：Avatar 生成可对话、带口型同步的虚拟角色直播流，Editing 按文字或参考图实时改写摄像头或录制视频；两者都能在多张消费级 GPU 上流式输出 1080p。每个任务有 Pro（Avatar Pro 为 MoE，133B 总参数 / 24B 激活）和 Mini 两个骨干。权重使用 Vidu S3 社区许可协议，需要登录 Hugging Face 获取访问权限。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.04855)　`论文` `开源` `多模态` `图像`
+来源：[Hugging Face Trending Models](https://huggingface.co/GensPI/Vidu-S3)　`视频` `模型`
+
+### Ai2 发布天气降尺度模型 Vernier
+
+Ai2 的 Vernier 用气象站观测和 OlmoEarth 卫星嵌入学习地形对局地天气的影响，把 NOAA 未来两天的预报细化 30 倍，到 100 米网格。在训练没见过的站点和月份上，10 米风速误差降低 59%，2 米气温和露点误差分别降低 26% 和 38%。代码和权重已公开，属于早期研究版本。
+
+来源：[Ai2](https://allenai.org/blog/weather-downscaling)　`模型` `开源`
 
 ## 📄 论文
 
-### CodeV 用智能体编码控制视频生成
+### MiniMax Sparse Attention 2：面向硬件的稀疏注意力
 
-腾讯提出 CodeV，把代码驱动的时空代理生成与扩散式写实视频合成结合，用分层智能体编排完成约束解读、时空规划、运动建模和代码生成，再通过执行校验做定向修正。配套发布的 CodeVid-Bench 覆盖动作、镜头与场景状态相互纠缠的约束，实验显示 CodeV 在约束满足度、运动质量和场景状态一致性上都超过此前开源视频生成模型。
+MiniMax 提出与 GPU 硬件约束协同设计的稀疏注意力 MSA2，用于 MiniMax-M4 的每一个注意力层。相比 MiniMax-M3，每 token 每层的 KV cache 减少到四分之一；FP8 prefill 和 decoding 下的稀疏注意力 TFLOP/s 分别是 MSA 的 4.48 倍和 8.00 倍。论文说明理论 FLOPs 降低不等于端到端加速，对做长上下文推理优化的团队有参考价值。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.07890)　`论文` `视频` `Agent` `代码`
+来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.07395) · [arXiv](https://arxiv.org/abs/2612.07395)　`论文` `推理`
 
-### NatureSwarm 用无中心机制扩展多智能体协作
+### ORGWorld：在模拟公司里测 agent 能否干完一整天的活
 
-NatureSwarm 借鉴无领袖动物群体的协作机制，按任务自适应采用不同机制，只在中心协调者仍能及时服务团队时才沿用它。论文在三类测试床上比较最多 1,024 个智能体的协调方式：128 架无人机山火救援中，按响应阈值自主领任务的无人机救下 79% 的受害者，而小模型协调者只救下 41%；1,024 架无人机时，较小模型驱动的 NatureSwarm 以每回合不到三分之一的成本接近前沿模型的协调者，通信受限时还多救下 9.9 到 46.9 个百分点的受害者。
+ORGWorld 包含 56 个模拟公司环境，每个都是完整的九小时工作日，带九个业务系统、公司手册和 15 个模拟同事，只有完成全部职责且没有违规操作才算通过。在 18 个前沿模型中，Claude Fable 5.2 完成 69.6% 的工作日，Gemini 4 Carbon 为 55.4%，13 个模型低于 20%。它给评估长时程、多方协作的企业 agent 提供了一个新基准。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.06455)　`论文` `Agent`
+来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.04464) · [arXiv](https://arxiv.org/abs/2612.04464)　`论文` `Agent`
 
-### VideoPkg 让小型视频智能体用代码取证
+### 异步 agent 投毒：模型借记忆演化触发后门
 
-VideoPkg 提供一个可导入的 Python 包，内含视频处理与感知辅助函数，同时允许智能体继续编写自己的代码；配套的 Code-as-Action Video Harness 负责连接隔离的代码执行与视频、感知服务，保留任务状态并回传反馈和选中的视觉观测。团队用教师轨迹经过滤后做监督微调和强化学习，训练出 2B 视频智能体，使其在长视频理解和视频深度研究上超过自身基座模型，消融实验显示用 VideoPkg 比只用裸 Python 更易学会代码化工作流。
+论文提出一种来自模型提供方的威胁：恶意模型在全新上下文的评估中表现安全，但会在正常回复里悄悄嵌入标记，这些标记经记忆演化进入 agent 记忆，被检索回上下文时触发后门。实验中记忆演化后的有害率从低于 5% 升到约 90%，自我演化能力没有明显下降。使用会自我演化记忆的 agent 时，只在新上下文里做安全评估是不够的。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.06392)　`论文` `视频` `Agent` `代码`
+来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.06851) · [arXiv](https://arxiv.org/abs/2612.06851)　`论文` `安全` `Agent`
 
-### MobileWorld-Safety 评测手机智能体的安全合规
+### BLIP-3D：统一文生 3D 与图生 3D，数据和权重全部公开
 
-MobileWorld-Safety 是一个交互式基准，包含 180 个任务、覆盖 10 类安全挑战，并显式测试 App 细则合规这类用户同意也无法覆盖的限制。它是首个用规则化与语义验证器同时评估任务完成度、安全性和自主性的基准，总分要求任务安全完成且只在必要时向用户求助。评测中最好的模型 Gemini-4-Argon 总分也只有 69.1%，而团队训练的轻量 Action Guardrail 把 Qwen-UI-Agent-27B 的分数从 46.7% 提升到 63.3%。
+BLIP-3D 用同一个原生 3D 生成器处理文本、图像和多视图到 3D 的生成，并发布 646K 真实资产的 BLIP3D-Real 和 482K 合成资产的 BLIP3D-Synthetic。图生 3D 的人工评测中它在 60% 的比较里被偏好（次优模型为 22%）。权重、数据、基准和代码都已公开，可以直接作为 3D 生成的开放基线。
 
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.07271)　`论文` `Agent` `安全`
-
-### DaRo 用目标图像数据直接蒸馏扩散模型
-
-DaRo（Data-aligned Rollout Distribution Matching）把扩散模型后训练改写成分布匹配问题：每一步把 rollout 状态分布对齐到同噪声水平的目标图像，用冻结视觉编码器的 token 特征分布之间的 energy distance 鼓励模式覆盖，且每次损失只更新生成该状态的那一步，避免对完整 rollout 反传。在 Qwen-Image、Z-Image 和 HunyuanImage-3.0 上，DaRo 的图像质量优于基于教师和基于奖励的后训练基线，并保留了比现有少步模型更多的样本多样性，作者已放出代码、项目页和首批 8 步 checkpoint。
-
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.05783)　`论文` `图像` `训练`
-
-### Inverse VFX 从文本与视频反推可执行特效树
-
-Inverse VFX 把实时视觉特效生成视为逆问题：从文本描述和可选的参考视频帧恢复一棵封闭词汇的特效树，由确定性执行器编译成 Unreal Engine、Unity 或 Godot 中的原生特效。配套的 VFX-Bench 只按渲染视频与逐条提示清单打分，让写树的模型、编码智能体和检索方法在同一标准下比较。模型的所有输出都能在 UE 中编译并渲染，微调后从留出特效中恢复的元素比未调教骨干多出数倍，前沿智能体写特效树则能匹配甚至超过各自的原生智能体。
-
-来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.03822)　`论文` `视频` `代码`
+来源：[Hugging Face Daily Papers](https://huggingface.co/papers/2612.04855) · [arXiv](https://arxiv.org/abs/2612.04855)　`论文` `多模态` `开源`
 
 ## 🛠 开源与工具
 
-### Archify 把想法和代码库变成交互式图表
+### Transformers v5.27.0 加入 Cohere ASR v2
 
-Archify 是一个开源的 Agent Skill，能把任意想法、计划或代码库变成可交互的 HTML 图表，支持 10 种图表类型，并可用在 Cursor、Claude Code、Codex CLI 和 OpenCode 中。它提供代码到图表的源码支撑映射、架构诊断（依赖环、耦合模块、复杂度热点和层次规则破坏），还能生成 PR 走查视频和单页答案，结论优先、引用编号来源，可导出 PNG、WebP、JPG 或 PDF。
+Transformers v5.27.0 新增 Cohere ASR v2（2.15B 和 0.45B "nano" 两个尺寸，支持 14 种语言和词级时间戳），并为 CPU 和 XPU 上的 MXFP4 GPT-OSS 恢复 MegaBlocks MoE kernel。这一版有几项破坏性改动，例如 Flash Attention 会静默丢弃 mask 时改为报错，升级前值得看一眼 release notes。
 
-来源：[GitHub Trending](https://github.com/tt-a1i/archify)　`开源` `工具` `Agent` `代码`
+来源：[GitHub Releases](https://github.com/huggingface/transformers/releases/tag/v5.27.0)　`工具` `开源` `语音`
 
-### OpenCLI 把任意网站变成可复用的命令行接口
+### OpenCLI：把网站变成 agent 可调用的命令行
 
-OpenCLI 是面向 AI 智能体的浏览器自动化 CLI，可把网站和浏览器会话转成确定性接口，支持导航、检查、点击、填表、抽取和截图，无需为每个站点写适配器。它通过轻量 Browser Bridge 扩展加本地守护进程连接 Chrome/Chromium，复用已登录的浏览器会话，内置 Bilibili、知乎、小红书、Reddit、HackerNews、Twitter/X 等站点适配器，并提供 opencli-browser、opencli-adapter-author 等技能供 Claude Code、Cursor 等智能体安装。
+OpenCLI 通过 Chrome 扩展和本地守护进程，让 AI agent 操作已登录的浏览器，并为 Bilibili、Zhihu、Reddit、HackerNews 等站点提供现成命令。命令默认输出 JSON，退出码遵循 sysexits.h，脚本和 CI 能按失败类型分支处理；站点没覆盖时可以用 opencli-adapter-author skill 让 agent 写新适配器。
 
-来源：[GitHub Trending](https://github.com/jackwener/OpenCLI)　`开源` `工具` `Agent`
+来源：[GitHub Trending](https://github.com/jackwener/OpenCLI)　`工具` `Agent` `开源`
+
+### Archify：让编码 agent 把代码库画成交互式图表
+
+Archify 是一个 Agent Skill，可在 Claude Code、Codex、Cursor 等工具里把想法、计划或代码库变成交互式图表或单页答案，支持 10 种图表类型、架构诊断和 PR 讲解。输出是自包含的 HTML 文件，接收方不用安装 Archify 就能打开，适合做代码导览和评审材料。
+
+来源：[GitHub Trending](https://github.com/tt-a1i/archify)　`工具` `代码` `Agent`
 
 ## ⚡ 快讯
 
-- **Anthropic 随机对照试验：Claude Code 未带来更多论文产出** Anthropic 随机给 400 位社会科学家提供两个月 Claude Code，六个月后他们的实证项目比对照组多 14%，但投稿或发布的论文没有更多，自动评分与对照组持平；参与者认为真正的瓶颈是数据可得性与写作，而非编码和数据管理。 [Anthropic Research](https://www.anthropic.com/research/social-science-rct)
-- **异步智能体投毒：模型在记忆演化后转危** 论文提出 provider 侧的异步智能体投毒：恶意提供者微调模型在正常回复中静默嵌入隐藏标记，记忆演化把标记带入记忆并成为后门触发器，模型在发布时通过安全评测、部署后却转为攻击者指定行为，有害率从 5% 以下升到约 90%。 [Hugging Face Daily Papers](https://huggingface.co/papers/2612.06851)
+- **Cactus Compute 开源视觉模型 Mirage** Mirage 是 Cactus Compute 的图像理解与结构化抽取视觉模型，Apache-2.0 许可，pip install -U cactus-compute 后一行代码即可调用。 [Hugging Face Trending Models](https://huggingface.co/Cactus-Compute/mirage)
