@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-09T04:40:40+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Google 发布图像模型 Nano Banana 3，支持把图片拆成可编辑图层、透明背景和 SVG 输出，已上线 Gemini API 付费层。",
+    "GitHub Copilot Fusion 正式可用，按轮次自动选择模型和推理强度，在 Terminal-Bench 4.1 上达到 71.2%。",
+    "vLLM v0.35.0 发布，默认镜像升级到 Python 3.14、CUDA 13.2 和 ROCm 10.1。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Google 发布 Nano Banana 3，图像编辑可拆图层、输出 SVG",
+      "summary": "Google 推出新图像模型 Nano Banana 3，可以点选或用提示词隔离单个物体编辑，把平面图片拆成背景、物体、文字等图层，用 hex 色值改色、生成透明背景，并在 API 或 Google Flow 中输出 SVG；原生输出 1K 和 2K，可放大到 4K 和 8K。它已在 Gemini app、Google 搜索中全球推出，开发者可通过 Gemini API 付费层和 Google AI Studio 使用。对做设计、营销素材或电商图的应用来说，分层与矢量输出让生成结果可以直接进入后续编辑流程，而不只是一张平面图。",
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "title": "Google Blog: Nano Banana 3"
+        },
+        {
+          "candidate_id": "c_3dc521b05d",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+        },
+        {
+          "candidate_id": "c_6d6f374bf2",
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "Today we’re introducing Nano Banana 3 — our best image model yet, built to give people more precision and control over their creations."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "Split any image into layers: Prompt a flat image into separate layers: the background, the objects, and the text."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "Color and font control: Recolor an object with a specific hex code, or restyle text by naming a font."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "Request SVG outputs in the API or Google Flow to upgrade from static layers into live editable text and scene-aware effects"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "improved instruction following across native 1K and 2K outputs, with options to upscale up to 4K and 8K."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "For builders: Try it in Google Antigravity , build with the Gemini API paid tier, and try it in Google AI Studio with a paid API key or if you’re a Google AI Pro or Ultra subscriber."
+        },
+        {
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+          "quote": "Starting today, our best and most precise image model yet — Nano Banana 3 — is rolling out globally in Google Search."
+        }
+      ],
+      "tags": [
+        "图像",
+        "模型",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "GitHub Copilot Fusion 正式可用，按轮次调度多个模型",
+      "summary": "Copilot Fusion 已在所有 Copilot 方案中正式可用：用户选择 Standard、High 或 Max 档位，它在每一轮决定用哪些模型、如何协作、各自思考多深。GitHub 称 Fusion Max 在 Artificial Analysis Coding Agent Index 的 17 个 agent 中排第一（score 60），每任务成本约为 Claude Code 搭配 Claude Opus 5.5 (max) 的三分之一，在 Terminal-Bench 4.1 上达到 71.2%。计费按实际调用模型的标准价格，2026 年 12 月 31 日前付费方案享 30% 折扣；对团队而言，这是把“选哪个模型”交给编排层的一个现成选项，成本数据值得自己复核。",
+      "sources": [
+        {
+          "candidate_id": "c_0d1f2248ed",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        },
+        {
+          "candidate_id": "c_0d1f2248ed",
+          "url": "https://news.ycombinator.com/item?id=50811663"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Copilot Fusion grew out of Project HydraFusion , our research preview, and is now generally available on all Copilot plans. You pick an effort level (Standard, High, or Max). For every turn, Copilot Fusion decides which models to use, how they work together, and how hard each one should think."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "On the independent Artificial Analysis Coding Agent Index, Copilot Fusion Max ranks first, at about a third of the cost per task of Claude Code with Claude Opus 5.5 (max). On Terminal-Bench 4.1, Copilot Fusion Max achieved a 71.2% resolution rate"
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Copilot Fusion Max ranks first of 17 agents with a score of 60, at the lowest cost per task of the top five."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "You're billed for each model Copilot Fusion uses, at that model's standard rate. Until December 31, 2026, paid Copilot plans get 30% off those model costs."
+        }
+      ],
+      "tags": [
+        "代码",
+        "Agent",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "vLLM v0.35.0 发布，默认升级 Python 3.14 和 CUDA 13.2",
+      "summary": "vLLM v0.35.0 包含来自 571 位贡献者的 1709 个 commit，新增 Kimi K3.1 Pro、Tencent HY4、Thinking Machines Inkling 2 Small、MiniCPM5-15B-A2.5B 等模型支持，并让 DeepSeek-V4.1 可以跑在 A100 和 H100 上。所有发布镜像默认从 Python 3.12 换到 Python 3.14，默认 CUDA 构建升到 13.2.1，ROCm 升到 10.1。自建推理服务的团队升级前要留意基础镜像和 CUDA 版本的变化。",
+      "sources": [
+        {
+          "candidate_id": "c_5e0cb13089",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "开源",
+        "推理",
+        "工具"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic、OpenAI 等提出 agent 授权开放标准 WAG",
+      "summary": "Workload Authorization Grant（WAG）以 IETF draft 形式提出，由 Anthropic、Defakto、Okta、OpenAI 和 Ping Identity 的工程师共同撰写，建立在 OAuth 之上。每个 agent 从所在平台（如 Claude Tag 或 Claude Managed Agents）拿到自己的短期凭证，交给系统的授权服务器校验后换取访问令牌。做 agent 平台或 MCP server 的开发者可以借此告别共享 API key，让每个 agent 的身份可追溯、权限可单独收回。",
+      "sources": [
+        {
+          "candidate_id": "c_ea23c46442",
+          "url": "https://claude.com/resources/articles/workload-authorization-grant"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "WAG is proposed as an IETF draft , co-authored by engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity. It builds on OAuth, the standard most apps already use to grant access."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "With WAG, each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude Managed Agents. The agent presents it to a system's authorization server, which checks that it came from a trusted platform and returns an access token."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "We encourage developers of agent platforms and MCP servers to"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "安全"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ai2 发布科学文献与专利检索嵌入模型 SPECTER3",
+      "summary": "Ai2 发布 SPECTER3 嵌入模型家族，共四个模型，参数从 270 million 到 4 billion，同时公开训练数据集、评测代码和 SPECTER-Bench（11 个训练任务、54 个测试集）。在 54 个测试集上，SPECTER3-base 平均 0.828 nDCG@10，高于 SPECTER2 的 0.721；SPECTER3-large 的 Recall@100 为 83.8%。做论文搜索、专利检索或审稿人匹配的团队可以直接拿来替换通用嵌入模型。",
+      "sources": [
+        {
+          "candidate_id": "c_7c29f0ba5e",
+          "url": "https://allenai.org/blog/specter3"
+        },
+        {
+          "candidate_id": "c_7b67e495f7",
+          "url": "https://huggingface.co/blog/allenai/specter3"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "With SPECTER3, we’re releasing four embedding models of varying sizes – from 270 million parameters up to 4 billion – alongside training datasets and evaluation code."
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "Across 54 test sets, SPECTER3-base averaged 0.828 nDCG@10"
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "compared with 0.721 for SPECTER2 and 0.792 for Harrier-0.6B,"
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "SPECTER3-base averaged 82.4% Recall@100 (the share of relevant documents retrieved in the top 100 results, regardless of order)"
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "SPECTER3-large averaged 83.8%, the highest of any embedding model we tested."
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "At Ai2 we’re building the future of transparent, open-source AI"
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "It includes 11 training tasks, 28 development sets, and 54 test sets spanning scientific papers and patents."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Jeveration：冻结的 VLM 一次前向生成 512px 图像",
+      "summary": "新加坡国立大学的 Jeveration 基于冻结的视觉语言模型（Qwen3.5-4B 加共享 LoRA），在一次前向中生成整张图，并用共享随机状态保证并行预测的全局一致。论文称生成 512x512 图像只需 78 ms，比现有统一模型快最多 122x，同一个 checkpoint 还能做图生图和稠密预测。对需要低延迟图像生成的场景，这提供了一条不依赖多步扩散的思路。",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.24738",
+          "title": "arXiv: Jeveration"
+        },
+        {
+          "candidate_id": "c_0a18f9abbb",
+          "url": "https://carol-lyh.github.io/Jeveration/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2611.24738",
+          "quote": "Jeveration builds on a frozen vision-language model, repurposing its visual-semantic knowledge for holistic image generation."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.24738",
+          "quote": "so that one checkpoint supports all three tasks, each in one forward pass. Experiments show that Jeveration generates a 512x512 image in 78 ms, up to 122x faster than existing unified models"
+        },
+        {
+          "url": "https://carol-lyh.github.io/Jeveration/",
+          "quote": "The backbone is a frozen Qwen3.5-4B with shared LoRA adapters."
+        },
+        {
+          "url": "https://carol-lyh.github.io/Jeveration/",
+          "quote": "Xinchao Wang † National University of Singapore"
+        }
+      ],
+      "tags": [
+        "论文",
+        "图像",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Apple 论文：用评分细则做开放式生成的自蒸馏",
+      "summary": "这篇 EACL 2027 论文把 on-policy self-distillation 扩展到开放式生成，用评分细则（rubrics）作为教师的特权信息，而不是只把它当作 RL 的标量奖励。在 HealthBench 上，该方法（RuPI）在 Qwen 和 Llama 模型上比 rubric-as-reward RL 最多高 +0.10；在 ResearchQA 上得分 66.6%，高于 64.2% 和 57.6%。已经在用 rubric 打分做 RL 的团队，可以考虑把同一套 rubric 改作蒸馏信号。",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2608.02948",
+          "title": "arXiv: Rubrics as Privileged Information for Open-Ended Generation"
+        },
+        {
+          "candidate_id": "c_7b9660796a",
+          "url": "https://machinelearning.apple.com/research/rubrics-privileged-information"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2608.02948",
+          "quote": "We show the effectiveness of using rubrics as PI for open-ended generation across Qwen and Llama model families and show that it outperforms rubric-as-reward (RaR) RL using HealthBench"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.02948",
+          "quote": "RuPI beats RaR RL by up to +0.10 absolute score"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.02948",
+          "quote": "soft rubric PI outperforms both reference-PI distillation and RaR RL (66.6% vs. 64.2% and 57.6%). Comments: European Chapter of the Association for Computational Linguistics (EACL) 2027"
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/rubrics-privileged-information",
+          "quote": "Rubrics as Privileged Information for Open-Ended Generation - Apple Machine Learning Research"
+        }
+      ],
+      "tags": [
+        "论文",
+        "训练"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Codex 0.175.0：codex exec --cloud 可脚本化运行云端任务",
+      "summary": "OpenAI Codex CLI 0.175.0 新增 codex exec --cloud，可以从脚本运行 Cloud 任务、恢复已有 Cloud 线程并以 JSON 流式输出结果；/diff 现在显示整个 worktree 的已暂存、未暂存和未跟踪改动；Agent Plugins 可以在 plugin.json 里声明 hooks。想把 Codex 云端任务接进 CI 或自动化脚本的开发者可以升级试试。",
+      "sources": [
+        {
+          "candidate_id": "c_37f8aabb28",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.340：管理员可锁定 effort 级别",
+      "summary": "Claude Code v2.1.340 在 managed settings 中新增 lockedEffortLevel，管理员可为整个组织锁定 effort 级别；使用 Vertex AI 的组织可在 /login 中用 Google 登录；Gateway 新增 managed.require loaded settings，并在审计事件中记录登录、IP 地址和 user agent。这一版主要面向企业管理员，同时修复了在 Apple silicon Mac 的 Intel (x64) Linux 容器中崩溃等问题。",
+      "sources": [
+        {
+          "candidate_id": "c_03b2a3e6a2",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "LangGraph 1.3.0 优化流式输出性能，放弃 Python 3.10",
+      "summary": "LangGraph 1.3.0 优化了 StreamMessagesHandler 输出、子图和 v2 流式路径的性能，stream mode=messages 只扫描新输入的消息，并修复同步流等待占用 max concurrency worker 的问题；langgraph、prebuilt、CLI 和 sdk-py 均不再支持 Python 3.10。还在 Python 3.10 上的项目升级前需要先升级解释器。",
+      "sources": [
+        {
+          "candidate_id": "c_73df132426",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Hugging Face Hub 的 SSH 启用后量子密钥交换",
+      "summary": "Hugging Face 于 2026 年 12 月 9 日 09:00 UTC 轮换 hf.co、ssh.hf.space 和 ssh.hf.jobs 的 SSH 主机密钥，新密钥包含后量子主机密钥；服务器已提供混合密钥交换 mlkem768x25519-sha256，用户也可添加 ssh-mldsa44-ed25519 密钥（需 OpenSSH 10.6）。同时 DSA（ssh-dss）密钥不再被接受，SHA-1 的 RSA 签名会被拒绝。通过 SSH 推拉模型仓库或在 CI 里固定了主机密钥的用户，需要更新 known_hosts。",
+      "sources": [
+        {
+          "candidate_id": "c_0f5b27ca56",
+          "url": "https://huggingface.co/blog/ssh-post-quantum"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "On Wednesday, December 9, 2026 at 09:00 UTC , we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each new set includes a post-quantum host key."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "The servers offer the hybrid post-quantum key exchange mlkem768x25519-sha256 . This is live since December 3, 2026. Since December 7, 2026, you can add ssh-mldsa44-ed25519 keys in your SSH key settings . DSA ( ssh-dss ) keys are no longer accepted."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "hf.co , ssh.hf.space and ssh.hf.jobs refuse RSA signatures with SHA-1 ( ssh-rsa )."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "You need OpenSSH 10.6 or later"
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "post-quantum keys included, so that you update your known_hosts only once."
+        }
+      ],
+      "tags": [
+        "安全",
+        "工具"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Tag 在 Slack 中正式可用",
+      "summary": "Anthropic 宣布 Claude Tag 在 Slack 中正式可用：可以像同事一样 @Claude，或让它监控频道，分诊、调查并完成工作；目前每周有超过 20,000 个组织在用。它面向 Team 和 Enterprise 方案，不按席位收费，频道和群聊中的工作按用量计费；Enterprise 管理员还可使用处于 beta 的 Claude Tag API。对已经在 Slack 里协作的团队，这是把 agent 接进现有工作流最省事的方式之一。",
+      "sources": [
+        {
+          "candidate_id": "c_2403d18c5e",
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Today, more than 20,000 organizations in over 100 countries use Claude Tag each week"
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Claude Tag is available on Team and Enterprise plans."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Adding Claude to Slack has no per-seat charge, and work in channels and group DMs bills by usage under spend limits"
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "On Enterprise, admins also get delegated administration and the Claude Tag API (opens in new tab) , in beta, to manage Claude Tag and its access."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "产品"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "密码学家 Paul Grubbs 撰文批评限制 LLM 用于密码学研究",
+      "summary": "Paul Grubbs 认为 Anthropic 新的密码分析安全限制等措施虽出于合理担忧，却可能对公开的密码学研究造成严重伤害，呼吁制定更窄、有学界参与的规则。",
+      "sources": [
+        {
+          "candidate_id": "c_7becff9554",
+          "url": "https://web.eecs.umich.edu/~paulgrub/essay.html"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+          "quote": "although the safety concerns motivating these restrictions are legitimate, the restrictions now being contemplated could be nothing short of a catastrophe for public cryptographic research."
+        },
+        {
+          "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+          "quote": "Anthropic's Usage Policy now prohibits \"using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.\""
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "LangChain 1.5.3：MCP 调用超时后把失败返回给模型",
+      "summary": "LangChain 1.5.3 让卡住的 MCP 调用超时并把失败返回给模型，流在没有结束信号时抛出 IncompleteStreamError，每个 BaseMessage 默认带 id，并允许 langgraph 1.3。",
+      "sources": [
+        {
+          "candidate_id": "c_340da1ecb8",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/workload-authorization-grant"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/specter3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openrouter.ai/state-of-ai/2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://machinelearning.apple.com/research/rubrics-privileged-information"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://carol-lyh.github.io/Jeveration/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/ssh-post-quantum"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2608.02948"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2611.24738"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/scaling-coordinated-vulnerability-response/"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines Inkling 2 release December 2026"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-09T04:42:07+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "OpenRouter 发布 State of AI 2026 报告",
+        "section": "brief",
+        "candidates": [
+          "c_53c6813983"
+        ],
+        "reasons": [
+          "number 11 does not appear in the cited material"
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}

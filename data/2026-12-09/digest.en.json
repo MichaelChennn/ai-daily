@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-09T04:42:32+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Google released the Nano Banana 3 image model, which can split images into editable layers, make transparent backgrounds and output SVG; it is available on the Gemini API paid tier.",
+    "GitHub Copilot Fusion is generally available: it picks models and reasoning effort per turn and reached 71.2% on Terminal-Bench 4.1.",
+    "vLLM v0.35.0 moves its release images to Python 3.14, CUDA 13.2 and ROCm 10.1 by default."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Google launches Nano Banana 3 with layer splitting and SVG output",
+      "summary": "Nano Banana 3 is Google's new image model: you can isolate a single object with a tap, doodle or prompt, split a flat image into background, object and text layers, recolor with a hex code, make backgrounds transparent, and request SVG outputs in the API or Google Flow. It produces native 1K and 2K outputs with upscaling up to 4K and 8K, is rolling out globally in Google Search, and builders can use it via the Gemini API paid tier and Google AI Studio. Layered and vector output means generated assets can go straight into an editing pipeline instead of ending up as flat images.",
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "title": "Google Blog: Nano Banana 3"
+        },
+        {
+          "candidate_id": "c_3dc521b05d",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+        },
+        {
+          "candidate_id": "c_6d6f374bf2",
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "Today we’re introducing Nano Banana 3 — our best image model yet, built to give people more precision and control over their creations."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "Split any image into layers: Prompt a flat image into separate layers: the background, the objects, and the text."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "Color and font control: Recolor an object with a specific hex code, or restyle text by naming a font."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "Request SVG outputs in the API or Google Flow to upgrade from static layers into live editable text and scene-aware effects"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "improved instruction following across native 1K and 2K outputs, with options to upscale up to 4K and 8K."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "quote": "For builders: Try it in Google Antigravity , build with the Gemini API paid tier, and try it in Google AI Studio with a paid API key or if you’re a Google AI Pro or Ultra subscriber."
+        },
+        {
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+          "quote": "Starting today, our best and most precise image model yet — Nano Banana 3 — is rolling out globally in Google Search."
+        }
+      ],
+      "tags": [
+        "图像",
+        "模型",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "GitHub makes Copilot Fusion generally available",
+      "summary": "Copilot Fusion is now generally available on all Copilot plans: you pick an effort level (Standard, High or Max), and for every turn it decides which models to use, how they work together and how hard each one thinks. GitHub says Fusion Max ranks first of 17 agents on the Artificial Analysis Coding Agent Index with a score of 60, at about a third of the cost per task of Claude Code with Claude Opus 5.5 (max), and reaches 71.2% on Terminal-Bench 4.1. Billing is per model used at standard rates, with 30% off for paid plans until December 31, 2026; it is a ready-made way to hand model selection to an orchestrator, though the vendor's cost figures are worth checking yourself.",
+      "sources": [
+        {
+          "candidate_id": "c_0d1f2248ed",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        },
+        {
+          "candidate_id": "c_0d1f2248ed",
+          "url": "https://news.ycombinator.com/item?id=50811663"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Copilot Fusion grew out of Project HydraFusion , our research preview, and is now generally available on all Copilot plans. You pick an effort level (Standard, High, or Max). For every turn, Copilot Fusion decides which models to use, how they work together, and how hard each one should think."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "On the independent Artificial Analysis Coding Agent Index, Copilot Fusion Max ranks first, at about a third of the cost per task of Claude Code with Claude Opus 5.5 (max). On Terminal-Bench 4.1, Copilot Fusion Max achieved a 71.2% resolution rate"
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Copilot Fusion Max ranks first of 17 agents with a score of 60, at the lowest cost per task of the top five."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "You're billed for each model Copilot Fusion uses, at that model's standard rate. Until December 31, 2026, paid Copilot plans get 30% off those model costs."
+        }
+      ],
+      "tags": [
+        "代码",
+        "Agent",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "vLLM v0.35.0 moves to Python 3.14 and CUDA 13.2 by default",
+      "summary": "vLLM v0.35.0 brings 1709 commits from 571 contributors and adds support for models including Kimi K3.1 Pro, Tencent HY4, Thinking Machines Inkling 2 Small and MiniCPM5-15B-A2.5B, plus DeepSeek-V4.1 on A100 and H100. All release Docker images move from Python 3.12 to Python 3.14, the default CUDA build moves to CUDA 13.2.1, and ROCm images move to ROCm 10.1. Teams running their own inference servers should check base image and CUDA changes before upgrading.",
+      "sources": [
+        {
+          "candidate_id": "c_5e0cb13089",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "开源",
+        "推理",
+        "工具"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic, OpenAI and others propose WAG, an open standard for agent access",
+      "summary": "Workload Authorization Grant (WAG) is proposed as an IETF draft co-authored by engineers from Anthropic, Defakto, Okta, OpenAI and Ping Identity, and builds on OAuth. Each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude Managed Agents, and exchanges it at a system's authorization server for an access token. Developers of agent platforms and MCP servers get a path away from shared API keys toward per-agent identity and access.",
+      "sources": [
+        {
+          "candidate_id": "c_ea23c46442",
+          "url": "https://claude.com/resources/articles/workload-authorization-grant"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "WAG is proposed as an IETF draft , co-authored by engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity. It builds on OAuth, the standard most apps already use to grant access."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "With WAG, each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude Managed Agents. The agent presents it to a system's authorization server, which checks that it came from a trusted platform and returns an access token."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "We encourage developers of agent platforms and MCP servers to"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "安全"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ai2 releases SPECTER3 embeddings for scientific and patent search",
+      "summary": "Ai2 released SPECTER3, four embedding models from 270 million parameters up to 4 billion, alongside training datasets, evaluation code and SPECTER-Bench (11 training tasks, 54 test sets). Across 54 test sets SPECTER3-base averaged 0.828 nDCG@10 versus 0.721 for SPECTER2, and SPECTER3-large averaged 83.8% Recall@100. Teams building literature search, patent retrieval or reviewer matching can try it in place of general-purpose embeddings.",
+      "sources": [
+        {
+          "candidate_id": "c_7c29f0ba5e",
+          "url": "https://allenai.org/blog/specter3"
+        },
+        {
+          "candidate_id": "c_7b67e495f7",
+          "url": "https://huggingface.co/blog/allenai/specter3"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "With SPECTER3, we’re releasing four embedding models of varying sizes – from 270 million parameters up to 4 billion – alongside training datasets and evaluation code."
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "Across 54 test sets, SPECTER3-base averaged 0.828 nDCG@10"
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "compared with 0.721 for SPECTER2 and 0.792 for Harrier-0.6B,"
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "SPECTER3-base averaged 82.4% Recall@100 (the share of relevant documents retrieved in the top 100 results, regardless of order)"
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "SPECTER3-large averaged 83.8%, the highest of any embedding model we tested."
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "At Ai2 we’re building the future of transparent, open-source AI"
+        },
+        {
+          "url": "https://allenai.org/blog/specter3",
+          "quote": "It includes 11 training tasks, 28 development sets, and 54 test sets spanning scientific papers and patents."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Jeveration: a frozen VLM generates a 512px image in one forward pass",
+      "summary": "Jeveration, from the National University of Singapore, builds on a frozen vision-language model (Qwen3.5-4B with shared LoRA adapters) to produce a whole image in a single forward pass. The paper reports a 512x512 image in 78 ms, up to 122x faster than existing unified models, and one checkpoint also handles image-to-image generation and dense prediction. It points to a low-latency alternative to multi-step image generation.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.24738",
+          "title": "arXiv: Jeveration"
+        },
+        {
+          "candidate_id": "c_0a18f9abbb",
+          "url": "https://carol-lyh.github.io/Jeveration/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2611.24738",
+          "quote": "Jeveration builds on a frozen vision-language model, repurposing its visual-semantic knowledge for holistic image generation."
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.24738",
+          "quote": "so that one checkpoint supports all three tasks, each in one forward pass. Experiments show that Jeveration generates a 512x512 image in 78 ms, up to 122x faster than existing unified models"
+        },
+        {
+          "url": "https://carol-lyh.github.io/Jeveration/",
+          "quote": "The backbone is a frozen Qwen3.5-4B with shared LoRA adapters."
+        },
+        {
+          "url": "https://carol-lyh.github.io/Jeveration/",
+          "quote": "Xinchao Wang † National University of Singapore"
+        }
+      ],
+      "tags": [
+        "论文",
+        "图像",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Apple paper uses rubrics as privileged information for self-distillation",
+      "summary": "This EACL 2027 paper extends on-policy self-distillation to open-ended generation by giving the teacher rubrics as privileged information, rather than using rubrics only as scalar RL rewards. On HealthBench across Qwen and Llama models, the method (RuPI) beats rubric-as-reward RL by up to +0.10 absolute score, and on ResearchQA it scores 66.6% versus 64.2% and 57.6%. Teams already grading with rubrics for RL could reuse them as a distillation signal.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2608.02948",
+          "title": "arXiv: Rubrics as Privileged Information for Open-Ended Generation"
+        },
+        {
+          "candidate_id": "c_7b9660796a",
+          "url": "https://machinelearning.apple.com/research/rubrics-privileged-information"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2608.02948",
+          "quote": "We show the effectiveness of using rubrics as PI for open-ended generation across Qwen and Llama model families and show that it outperforms rubric-as-reward (RaR) RL using HealthBench"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.02948",
+          "quote": "RuPI beats RaR RL by up to +0.10 absolute score"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.02948",
+          "quote": "soft rubric PI outperforms both reference-PI distillation and RaR RL (66.6% vs. 64.2% and 57.6%). Comments: European Chapter of the Association for Computational Linguistics (EACL) 2027"
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/rubrics-privileged-information",
+          "quote": "Rubrics as Privileged Information for Open-Ended Generation - Apple Machine Learning Research"
+        }
+      ],
+      "tags": [
+        "论文",
+        "训练"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Codex 0.175.0 adds scriptable cloud tasks with codex exec --cloud",
+      "summary": "Codex CLI 0.175.0 adds codex exec --cloud to run Cloud tasks from scripts, resume existing Cloud threads and stream results as JSON; /diff now shows staged, unstaged and untracked changes across the whole worktree; and Agent Plugins can declare hooks in plugin.json. Useful if you want to drive Codex cloud tasks from CI or automation.",
+      "sources": [
+        {
+          "candidate_id": "c_37f8aabb28",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.340 lets admins lock the effort level",
+      "summary": "Claude Code v2.1.340 adds lockedEffortLevel to managed settings so admins can lock the effort level for their organization, Google sign-in in /login for organizations using Vertex AI, and a Gateway managed.require loaded settings option plus sign-ins, IP address and user agent in audit events. It is mostly an admin release, and also fixes crashes in Intel (x64) Linux containers on Macs with Apple silicon.",
+      "sources": [
+        {
+          "candidate_id": "c_03b2a3e6a2",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "LangGraph 1.3.0 speeds up streaming and drops Python 3.10",
+      "summary": "LangGraph 1.3.0 optimizes StreamMessagesHandler output, subgraph and v2 streaming paths, scans only new input messages in stream mode=messages, and stops the sync stream waiter from taking a max concurrency worker; langgraph, prebuilt, the CLI and sdk-py drop Python 3.10 support. Projects still on Python 3.10 need to upgrade the interpreter first.",
+      "sources": [
+        {
+          "candidate_id": "c_73df132426",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Hugging Face Hub turns on post-quantum SSH",
+      "summary": "On December 9, 2026 at 09:00 UTC, Hugging Face rotates the SSH host keys of hf.co, ssh.hf.space and ssh.hf.jobs, and each new set includes a post-quantum host key; the servers offer the hybrid key exchange mlkem768x25519-sha256, and users can add ssh-mldsa44-ed25519 keys with OpenSSH 10.6 or later. DSA (ssh-dss) keys are no longer accepted and RSA signatures with SHA-1 are refused. Anyone pushing to the Hub over SSH or pinning host keys in CI needs to update known_hosts.",
+      "sources": [
+        {
+          "candidate_id": "c_0f5b27ca56",
+          "url": "https://huggingface.co/blog/ssh-post-quantum"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "On Wednesday, December 9, 2026 at 09:00 UTC , we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each new set includes a post-quantum host key."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "The servers offer the hybrid post-quantum key exchange mlkem768x25519-sha256 . This is live since December 3, 2026. Since December 7, 2026, you can add ssh-mldsa44-ed25519 keys in your SSH key settings . DSA ( ssh-dss ) keys are no longer accepted."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "hf.co , ssh.hf.space and ssh.hf.jobs refuse RSA signatures with SHA-1 ( ssh-rsa )."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "You need OpenSSH 10.6 or later"
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "post-quantum keys included, so that you update your known_hosts only once."
+        }
+      ],
+      "tags": [
+        "安全",
+        "工具"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Tag is generally available in Slack",
+      "summary": "Anthropic made Claude Tag generally available in Slack: you can tag @Claude like a teammate or have it monitor a channel to triage, investigate and finish work, and more than 20,000 organizations use it each week. It is available on Team and Enterprise plans with no per-seat charge, channel and group DM work bills by usage, and Enterprise admins get the Claude Tag API in beta. For teams already working in Slack, it brings an agent into the existing workflow.",
+      "sources": [
+        {
+          "candidate_id": "c_2403d18c5e",
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Today, more than 20,000 organizations in over 100 countries use Claude Tag each week"
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Claude Tag is available on Team and Enterprise plans."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Adding Claude to Slack has no per-seat charge, and work in channels and group DMs bills by usage under spend limits"
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "On Enterprise, admins also get delegated administration and the Claude Tag API (opens in new tab) , in beta, to manage Claude Tag and its access."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "产品"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "LangChain 1.5.3 times out stalled MCP calls",
+      "summary": "LangChain 1.5.3 times out stalled MCP calls and returns failures to the model, raises IncompleteStreamError when a stream ends without a finish signal, gives every BaseMessage an id by default, and allows langgraph 1.3.",
+      "sources": [
+        {
+          "candidate_id": "c_340da1ecb8",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/workload-authorization-grant"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/specter3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openrouter.ai/state-of-ai/2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://machinelearning.apple.com/research/rubrics-privileged-information"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://carol-lyh.github.io/Jeveration/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/ssh-post-quantum"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2608.02948"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2611.24738"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/scaling-coordinated-vulnerability-response/"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines Inkling 2 release December 2026"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-09T04:42:32+00:00",
+    "checked_links": false,
+    "dropped": [
+      {
+        "title": "Paul Grubbs argues restricting LLMs for cryptography research is harmful",
+        "section": "brief",
+        "candidates": [
+          "c_7becff9554"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}
