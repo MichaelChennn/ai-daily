@@ -1,0 +1,821 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "mode": "full",
+  "generated_at": "2026-12-09T04:46:56+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Google 发布图像模型 Nano Banana 3，主打对象分离、分层编辑与多轮一致性，并已进入 Gemini API 与 Google AI Studio。",
+    "vLLM 发布 v0.35.0，新增多模型支持，默认镜像升级到 Python 3.14、CUDA 13.2 与 ROCm 10.1，并带来多项 NVIDIA 与 AMD 推理性能优化。",
+    "GitHub Copilot Fusion 正式可用，按每一轮任务自动选择模型、工作流与推理强度，官方称在 Artificial Analysis Coding Agent Index 上排名第一。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Google 发布图像模型 Nano Banana 3",
+      "summary": "Google DeepMind 推出 Nano Banana 3，主打精细可控的图像编辑：可分离单个对象、把图像拆成背景/物体/文字等可编辑图层，并支持透明背景、精确 hex 颜色和按字体名称改写文字。模型在多轮提示下保持角色与场景一致，原生输出 1K 和 2K，可放大到 4K 和 8K，API 还支持输出 SVG。开发者可立即在 Gemini API、Google AI Studio、Google Antigravity 中试用，集成正陆续进入 Adobe、Figma Weave、Comfy 和 Unreal Engine；每张生成或编辑的图像都带有 SynthID 水印与 C2PA Content Credentials。",
+      "tags": [
+        "图像",
+        "多模态",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_3dc521b05d",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+        },
+        {
+          "candidate_id": "c_6d6f374bf2",
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "We’re introducing Nano Banana 3, our newest image model designed to give you precise control over your visual creations."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "We're introducing Nano Banana 3, our most capable image model built for precise creative control and editing."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "You can now isolate objects, split images into editable layers, adjust colors, and create transparent backgrounds."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "The model delivers better subject consistency across multi-turn prompts and supports image upscaling up to 8K."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "You can try Nano Banana 3 today in the Gemini app, Google Flow, and the Gemini API."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Swap a poster headline without breaking the layout, move a product while the lighting adjusts automatically, recolor an asset with exact hex codes, or export clean logos on transparent backgrounds."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Isolate anything with a tap or prompt: Nano Banana 3 uses spatial understanding to identify and isolate the pixel boundaries of objects from a simple tap, doodle, or prompt description."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Split any image into layers: Prompt a flat image into separate layers: the background, the objects, and the text."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Color and font control: Recolor an object with a specific hex code, or restyle text by naming a font."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Make any background transparent: Create stickers, icons, and assets on transparent backgrounds, or pull subjects out of existing images."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Live editable text and scene-aware effects: Request SVG outputs in the API or Google Flow to upgrade from static layers into live editable text and scene-aware effects, giving you layered, customizable files instead of flat images."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Multi-turn consistency: Refine your scene step by step."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "The model follows evolving requests more closely while the rest of the composition stays the same."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Subject consistency: Keep characters and products recognizable from scene to scene."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Visual quality and upscaling: Experience richer lighting, finer textures, and improved instruction following across native 1K and 2K outputs, with options to upscale up to 4K and 8K."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "We’re starting with integrations rolling out in platforms like Adobe, Figma Weave, Comfy, and Unreal Engine, so users can explore even more freely within their existing workflows."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "Every image generated or edited with Nano Banana 3 carries our imperceptible SynthID watermark and C2PA Content Credentials , making it possible to see a visual’s origin and edit history."
+        },
+        {
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "quote": "For builders: Try it in Google Antigravity , build with the Gemini API paid tier, and try it in Google AI Studio with a paid API key or if you’re a Google AI Pro or Ultra subscriber."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "vLLM v0.35.0 发布：默认切到 Python 3.14 与 CUDA 13.2",
+      "summary": "vLLM v0.35.0 带来 1709 次提交，新增 Kimi K3.1 Pro、Tencent HY4 与 HY4 Flash、Thinking Machines Inkling 2 系列、DeepSeek-V4.1 等模型支持。所有发布镜像默认从 Python 3.12 升级到 Python 3.14，默认 CUDA 构建从 CUDA 13.0 升到 CUDA 13.2.1，ROCm 镜像升级到 ROCm 10.1。性能方面包含 GLM-5.3-Flash 在 GB300 上默认启用延迟专用解码、Qwen4Exp Blackwell FP8 QSA 加速，以及 DeepSeek-V4.1-Flash 在 8x MI300X 上的 AMD 单核解码优化；本版还带来 24 个安全相关 PR，并移除了若干旧命令与模型支持。",
+      "tags": [
+        "工具",
+        "推理",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5e0cb13089",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "This release features 1709 commits from 571 contributors (193 new)!"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "New models : Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts ( #66037 , #66532 , #65685 , #66027 , #68701 ); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "X enablement ( #68296 , #68875 , #68839 , #70300 ); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin ( #67325 , #67880 , #69028 , #69165 , #70185 ); NVIDIA Nemotron Shortcut (text, MTP, vision-language) ( #68198 ) a"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "nd Nemotron Labs Diffusion 3B/8B ( #58387 ); Liquid AI LFM3-Omni ( #65829 ); MiniCPM5-15B-A2.5B ( #69127 ); IBM Granite Docling ( #66581 ); ShieldGemma 2 for /classify ( #68447 ); Base Labs mammoth-1 and elephant-1 ( #63114 ); OmniASR ( #69683 ) and Youtu-LLM ( #69689 ) via the Transformers backend;"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "plus DeepSeek-V4.1 support on A100 (SM80) and H100 (SM90) ( #66497 )."
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "Python 3.14, CUDA 13.2, and ROCm 10.1 : all release Docker images (CUDA, ROCm, XPU, CPU) move from Python 3.12 to Python 3.14 by default ( #68457 ); the default CUDA build moves from CUDA 13.0 to CUDA 13.2.1 with FlashInfer 0.7.6.post1 ( #55387 , #70075 , #71868 ); and ROCm release images and wheels"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "upgrade to ROCm 10.1 with AITER v0.1.30.post2 and MORI v1.2.4 ( #62536 , #69442 )."
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "Major NVIDIA decode and prefill speedups : GLM-5.3-Flash enables latency_specialized by default on GB300 (+27.0% E2E throughput, #63102 , #67099 ), skips unused MTP post-attention rows (+4.2% E2E throughput, #67104 ), and enables fused all-reduce + mHC + RMSNorm on Hopper (+8.7% E2E throughput, #690"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "01 ); MiniMax-M3.1-Flash CuTe DSL specialized decode on GB300 (32-33% faster decode step at concurrency 1, #66324 ); Hopper SM90 MegaMoE for MXFP4 and block-FP8 via DeepGEMM and FlashInfer MoE-EP ( #64061 , #62603 , #64289 , #66812 ); Qwen4Exp Blackwell FP8 QSA (2.63x decode/verify, 1.37-1.42x prefi"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "ll, -4.4% median TPOT, #66512 , #70187 , #69735 ) and tcgen05 / CuTe DSL hyperconnection kernels ( #70160 , #70329 , #70750 ); copy-engine PP transport on by default over NVLink ( #65896 , #66677 ); and flashinfer_nvlink_one_sided all2all on by default on Blackwell and Rubin (+10.5% on Qwen3.5 397B"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "AMD ROCm : ROCm 10.1 + AITER v0.1.30.post2 + MORI v1.2.4 ( #62536 , #69442 ); DeepSeek-V4.1-Flash TP8 --monokernel on gfx942 (2.16x faster decode step at c=1, 1.71x at c=4 on 8x MI300X, #67540 ), fused K2+K1 TP8 launches on MI355X ( #65461 ), AITER MegaMoE with dynamic EPLB (+5.2-6.4% p90 interactiv"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "Security hardening : 24 security PRs covering int64 pointer widening in CUDA kernels ( #53131 ), auth middleware --root-path bypass fix ( #52794 ), PyNvVideoCodec >= 2.2.4 FFmpeg CVE fixes ( #68991 ), pre-decode checks for embedding zip archives and video frames ( #67316 , #67314 ), per-prompt media"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "Breaking changes and removals : Mamba1 models and kernels removed ( #68177 ); lm-format-enforcer structured-outputs backend removed ( #69564 ); --mamba-cache-mode ( #63830 ), --log-config-file / indexer_tp_shard_min_rows ( #67679 ), and --disable-cascade-attn ( #68789 ) removed; DBRX ( #70133 ), Tel"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "quote": "eChat2/3 ( #67035 ), TeleFLM ( #69929 ), OpenPangu-VL ( #67632 ), and JinaEmbeddingsV5Model ( #70800 ) removed; embedding/lm_head LoRA is now opt-in ( #69354 ); legacy grpc_server , api_server , run_batch ( #66688 ) and the TorchAO quantization backend ( #69066 ) are deprecated for removal in v0.37."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "GitHub Copilot Fusion 正式可用，自动编排编码 Agent",
+      "summary": "GitHub Copilot Fusion 在所有 Copilot 套餐上正式可用，它会针对每一轮任务决定使用哪些模型、如何协作以及推理强度，并提供 Single、Cascade、Critique 三类工作流，以及 Standard、High、Max 三档强度。官方称 Fusion Max 在 Artificial Analysis Coding Agent Index 上以 60 分排名第一、每任务成本 $4.13，在 Terminal-Bench 4.1 上达到 71.2% 解决率，比 Opus 5.5 和 Fable 5.2 高 5.4 个百分点。实现上它尽量保持主模型不变以维持提示缓存命中率，并通过健康检查在模型异常时回退到单一健康模型。",
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_0d1f2248ed",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Home AI & ML Copilot Fusion: #1 among coding agents, at one-third the cost Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "On the independent Artificial Analysis Coding Agent Index, Copilot Fusion Max ranks first, at about a third of the cost per task of Claude Code with Claude Opus 5.5 (max)."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "On Terminal-Bench 4.1, Copilot Fusion Max achieved a 71.2% resolution rate, 5.4 percentage points ahead of leading frontier models Opus 5.5 and Fable 5.2, while costing 88% less than Fable 5.2 and 57% less than Opus 5.5."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Copilot Fusion grew out of Project HydraFusion , our research preview, and is now generally available on all Copilot plans."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "You pick an effort level (Standard, High, or Max)."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "For every turn, Copilot Fusion decides which models to use, how they work together, and how hard each one should think."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Which level should you choose?"
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Single: one model handles the turn."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Cascade: an efficient model attempts the task, then a read-only judge scores the result from 1 to 5."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Critique: one model drafts, up to three critics from a different model family review the draft, and the original model revises."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Each level is a cost weight plus a set of allowed plans: Fusion Standard allows a handful of efficient plans, Fusion High is a good middle ground, while Fusion Max opens up more than 150, including the strongest models at their highest reasoning effort."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Our early telemetry showed that only about one in 10 same-model turns for one model family started with a full cache hit, against nearly nine in 10 when that model ran on its own."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "In an online experiment, keeping the root by default cut root-model changes from 52% to 37% of turns."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Copilot Fusion Max's 95% cache hit rate on the Artificial Analysis index ties the best among the top five agents, even though it moves work between models."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Before a plan is issued, every model in it is checked against the user's access, endpoint availability, and live health signals such as error rate and capacity."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "If a model in a cascade or critique plan is unhealthy, the request falls back to a single healthy model chosen by a fine-tuned ranker that weighs what the task needs against each model's strengths and cost, instead of failing."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Copilot Fusion Max ranks first of 17 agents with a score of 60, at the lowest cost per task of the top five."
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "quote": "Agent Index Cost per task Tokens per task Time per task GitHub Copilot Fusion Max 60 $4.13 7.7M 30 min Antigravity CLI, Gemini 4 Neon (xhigh) 59 $6.86 13.8M 31 min Claude Code, Claude Fable 5.2 (xhigh) 58 $15.47 9.8M 53 min Devin Fusion, Claude Opus 5.5 (max) + GPT-6 Luna (high) 58 $8.75 12.4M 55 mi"
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic 提出 Agent 授权开放标准 WAG",
+      "summary": "Anthropic 联合 Defakto、Okta、OpenAI、Ping Identity 的工程师提出 Workload Authorization Grant（WAG），这是一个建立在 OAuth 之上的开放标准草案。Agent 从平台获取属于自己的短期凭证，再交给目标系统的授权服务器换取访问令牌，从而避免共享 API key，可跨系统追踪身份并单独撤销某个 Agent 的访问。WAG 现已在 Claude Tag 中公测、在 Claude Managed Agents 中私测，Datadog、PostHog 的 MCP 服务器已支持，Defakto 支持接入、Okta 正在开发中，MCP 服务器可通过协议扩展接受 WAG。",
+      "tags": [
+        "安全",
+        "Agent",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ea23c46442",
+          "url": "https://claude.com/resources/articles/workload-authorization-grant"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "servers, and identity providers add support Built as an open standard Getting started Today we're introducing support for Workload Authorization Grant (WAG), an open standard built on OAuth that lets agents access tools and systems with a traceable identity and scoped access."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "WAG is co-authored by Anthropic and is supported in Claude Tag and Claude Managed Agents in beta."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "When credentials aren't tied to a single agent: Systems can't tell which agent is calling Agents often get more access than they need Cutting off one agent means replacing the key for all of them With WAG, each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude"
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "Managed Agents."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "The agent presents it to a system's authorization server, which checks that it came from a trusted platform and returns an access token."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "There are no shared keys, and access is scoped to the agent's permissions."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "This approach gives enterprises more visibility and control."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "With no shared key, access can easily be revoked without affecting other deployments."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "Agent platforms, MCP servers, and identity providers add support WAG is an open standard, so any agent platform, MCP server or identity provider can adopt it: Agent platforms issue WAGs so agents can operate across an organization with access their security team can see and control."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "MCP servers accept WAGs so agents can take actions in them, with every request tied to a specific agent."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "Datadog and PostHog support WAG in their MCP servers."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "Defakto, an agentic IdP, supports WAG today, and Okta is building support."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "Built as an open standard WAG is proposed as an IETF draft , co-authored by engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "Getting started WAG is available today as a public beta in Claude Tag and a private beta in Claude Managed Agents for hosted and self-hosted deployments."
+        },
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "quote": "If you're building an MCP server, you can learn how to accept WAGs from Claude Managed Agents, or add support for any agent platform using the protocol extension ."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Claude Tag 在 Slack 全面开放",
+      "summary": "Anthropic 的 Claude Tag 在 Slack 正式可用，团队成员可以直接 @Claude 分派任务，或让它监控频道自主分诊、排查和推进工作。官方称目前每周有超过 20,000 家组织使用 Claude Tag，Enterprise 管理员还可使用委托管理和用于管理访问的 Claude Tag API（测试中）。接入 GitHub 后可由 Claude 起草 pull request，接入 Snowflake 后可用自然语言得到查询和图表；Channel 可设置为仅在被 @ 时响应，企业可控制连接器、通道范围与审批策略。",
+      "tags": [
+        "Agent",
+        "产品",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_2403d18c5e",
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Claude Tag is now generally available in Slack Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "When you invite Claude to a channel, it can understand conversations and threads, so it can jump in or take on work without needing anyone to explain the larger context."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Today, more than 20,000 organizations in over 100 countries use Claude Tag each week, and they have new capabilities and admin controls we've added since its initial beta (opens in new tab) release in June."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Admins can now turn Claude Tag on in Slack Connect channels (opens in new tab) ."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "On Enterprise, admins also get delegated administration and the Claude Tag API (opens in new tab) , in beta, to manage Claude Tag and its access."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "What teams get done in a thread Claude decides when to step in based on the channel's recent messages, its memory, and the instructions your team gives it."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "To turn that off, set the channel to Only when @-mentioned."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "An engineering team with GitHub connected can report a bug and get a draft pull request back (opens in new tab) ."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "With a warehouse like Snowflake connected, anyone in the channel can ask a data question in plain language and get a query and a chart (opens in new tab) , the way our own teams do."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Many teams have set up Claude to be their first responders for triaging and investigating on-call alerts, bug reports, and support requests."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Once you set it up to watch your alerts (opens in new tab) , Claude can investigate with the tools you’ve connected, and when it picks up an alert it typically replies in under a minute."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Roll it out with control and visibility Claude starts with no access of its own to your external systems, and admins choose which channels share each connector they add."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "A permission checker in channels can also flag or stop an action Claude is about to take."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "quote": "Getting started Claude Tag is available on Team and Enterprise plans."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Claude 在公开档案中发现矮行星候选体",
+      "summary": "多伦多大学天体物理学博士生 Nolan Koblischke 用 Claude 在公开望远镜档案中发现了新的明亮矮行星候选体，与 MIT 团队的独立搜索结果相互印证。使用 Claude Fable 5.2 后，模型在接近五小时内自行编写 shift and stack 软件，对每片天空最多尝试 25,000 条可能路径，并先后在 TESS、Zwicky Transient Facility、Pan-STARRS 以及 Subaru 望远镜图像中重复定位到该天体。该候选体按估计尺寸在已知矮行星与候选体中约排第 20，并非所寻找的 Planet 9。",
+      "tags": [
+        "Agent",
+        "模型",
+        "行业"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_9743cd4e5e",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "It was found in parallel by a team of scientists at MIT and by Nolan Koblischke, a PhD student in astrophysics at the University of Toronto who studies galaxies."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "7 A team at MIT led by Te Han then found it in older images from TESS, a small NASA space telescope built to find exoplanets ( Han et al., 2026a )."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "When Claude Fable 5.2 came out in early November, I did what I usually do with a new model and gave it several challenging problems in astrophysics."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "At the very least, on your journey, you could find a new candidate dwarf planet with H_V < 4.5 mag: absolute magnitude of brighter than 4.5 in the Johnson V band that can be entered into the table in https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates 8 This"
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "see https://arxiv.org/abs/2610.40106 In just under five hours, Claude found an exceptionally bright new dwarf planet candidate."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "It was not Planet 9, but it ranks around 20th by estimated size among known dwarf planets and candidates."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "How Claude searched After I gave it the initial prompt, Claude began by writing its own shift and stack software."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "From there, Claude chose where to look, directing its sights at fields in the northern part of the Milky Way’s band, since that was one of the least-searched places where a dwarf planet could still be hiding."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "For each patch of sky, it tried up to 25,000 possible paths."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "Claude found it again in TESS images from 2022 and 2023, then in the ground-based Zwicky Transient Facility survey."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "Claude then found the object at its predicted positions in Pan-STARRS images from 2010 to 2014."
+        },
+        {
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "quote": "In an image from the Japanese Subaru telescope in Hawaii, the object sat exactly where predicted."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Codex 0.175.0 支持脚本化运行 Cloud 任务",
+      "summary": "openai/codex 0.175.0 新增 codex exec --cloud，可从脚本运行 Cloud 任务、恢复已有 Cloud 线程并以 JSON 流式输出结果，原有的 codex cloud 与 codex apply 命令被移除。/diff 现在会显示整个 worktree 的 staged、unstaged 和 untracked 变更，即使从子目录执行也同样生效。Agent Plugins 可以在 plugin.json 中声明 hooks 并复用现有审批流程，/status 也能显示自定义模型提供商上报的速率限制。",
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_37f8aabb28",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "quote": "Run Cloud tasks from scripts with codex exec --cloud , resume existing Cloud threads, and stream results as JSON."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "quote": "/diff now shows staged, unstaged, and untracked changes across the entire worktree, even from a subdirectory."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "quote": "View rate limits reported by custom model providers in /status ."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "quote": "Agent Plugins can now declare hooks in plugin.json using the existing hook approval flow."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "quote": "Removed the legacy codex cloud and codex apply commands."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "quote": "Use codex exec --cloud for non-interactive Cloud runs."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "quote": "( #65173 , #65586 )"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "LangChain 1.5.3 为 MCP 调用加超时与错误回传",
+      "summary": "LangChain 1.5.3 在 core 中新增 IncompleteStreamError，当流在没有结束信号时终止会抛出该错误。框架现在会为卡住的 MCP 调用设置超时，并把失败回传给模型，便于 Agent 自行处理。同时该版本允许使用 langgraph 1.3，要求 langgraph 1.2.16 或更新版本，并为每条 BaseMessage 默认生成 id，OpenAI Responses 工具在 strict 未设置时也会发送 strict: false。",
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_340da1ecb8",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3"
+        },
+        {
+          "candidate_id": "c_8a9bdd3aeb",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+          "quote": "release(langchain): 1.5.3 ( #42354 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+          "quote": "chore(langchain): allow langgraph 1.3 ( #42353 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+          "quote": "feat(core): raise IncompleteStreamError when a stream ends without a finish signal ( #42321 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+          "quote": "feat(langchain): time out stalled MCP calls and return failures to the model ( #42249 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+          "quote": "fix(openai): send strict: false on Responses tools when strict is unset ( #42311 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+          "quote": "feat(core): give every BaseMessage an id by default ( #42073 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+          "quote": "chore(langchain): require langgraph 1.2.16 or newer ( #41959 )"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "LangGraph 1.3.0 优化流式路径并停止支持 Python 3.10",
+      "summary": "LangGraph 1.3.0 优化了 StreamMessagesHandler 输出、子图与 v2 流式路径的性能，在 stream mode=messages 下只扫描新的输入消息，减少重复处理。同时该版本修复了 v3 run stream 中取消消息未透传的问题，并让同步流式等待器不再占用 max concurrency worker。1.3.0 移除了 Python 3.10 的兼容路径，langgraph、SDK、prebuilt 与 CLI 均不再支持 Python 3.10。",
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_73df132426",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "Changes since 1.2.25"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "release(langgraph): 1.3.0 ( #9994 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "perf(langgraph): optimize StreamMessagesHandler output, subgraph, and v2 streaming paths ( #10072 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "perf(langgraph): scan only new input messages in stream_mode=messages ( #10070 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "fix(langgraph): forward cancel message through v3 run stream ( #9727 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "fix(langgraph): stop sync stream waiter from taking a max_concurrency worker ( #10018 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "chore: remove obsolete Python 3.10 compatibility paths ( #9985 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "chore(sdk-py): drop Python 3.10 support ( #9979 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "chore(prebuilt): drop Python 3.10 support ( #9978 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "chore(langgraph): drop Python 3.10 support ( #9977 )"
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "quote": "chore(cli): drop Python 3.10 support ( #9976 )"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Hugging Face 轮换 SSH 主机密钥并支持后量子密钥",
+      "summary": "Hugging Face 将于 2026 年 12 月 9 日 09:00 UTC 轮换 hf.co、ssh.hf.space 和 ssh.hf.jobs 的 SSH 主机密钥，新密钥集中包含后量子主机密钥，三台服务器均提供混合后量子密钥交换 mlkem768x25519-sha256。轮换后服务器将拒绝使用 SHA-1 的 RSA 签名（ssh-rsa），DSA（ssh-dss）密钥也不再被接受；每台 OpenSSH 7.2（2016）之后的客户端仍可用 SHA-2 签名继续使用 RSA。CI 中若固定了主机密钥，需要提前把新的 known_hosts 行加在旧行旁边，轮换完成后再删除旧行。",
+      "tags": [
+        "安全",
+        "工具",
+        "行业"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_0f5b27ca56",
+          "url": "https://huggingface.co/blog/ssh-post-quantum"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "On Wednesday, December 9, 2026 at 09:00 UTC , we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs)."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "Each new set includes a post-quantum host key."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "On December 9, 2026 at 09:00 UTC:"
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "the host keys of hf.co , ssh.hf.space and ssh.hf.jobs change;"
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "hf.co , ssh.hf.space and ssh.hf.jobs refuse RSA signatures with SHA-1 ( ssh-rsa )."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "RSA keys of any size keep working: every OpenSSH client since 7.2 (2016) signs them with SHA-2 ( rsa-sha2-256 or rsa-sha2-512 )."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "Only older clients, or libraries that always sign with SHA-1, are affected."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "The servers offer the hybrid post-quantum key exchange mlkem768x25519-sha256 ."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "This is live since December 3, 2026."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "DSA ( ssh-dss ) keys are no longer accepted."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "In CI and automation"
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "Before the rotation, add the new known_hosts lines next to the old ones."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "After the rotation, remove the old lines."
+        },
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "quote": "Our servers do not support OpenSSH's UpdateHostKeys extension, so clients do not pick up the new keys on their own."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/allenai/specter3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/workload-authorization-grant"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/ssh-post-quantum"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://carol-lyh.github.io/Jeveration/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://machinelearning.apple.com/research/rubrics-privileged-information"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://latent.space/p/time-travel/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/ruvnet/ruflo"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://latent.space/p/apify/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-09T04:46:56+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": [
+      "0 paper items (target 2-4)"
+    ]
+  }
+}
