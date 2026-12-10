@@ -1,0 +1,1154 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "mode": "full",
+  "generated_at": "2026-12-10T04:48:52+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Anthropic 发布 async tools，Claude 在等待构建、测试等工具返回时可持续处理其他任务，已在 Messages API 正式可用。",
+    "RSI-Exam 1.0 基准显示，当前 19 个模型-框架系统在递归自我改进上仍与满分有明显差距，且在隐藏输入上的得分普遍低于可见输入。",
+    "Sophon-Realtime v2 用「主播-制作人」分工处理边说边推理，单个 27B 模型在 Big Bench Audio 上把口语回答准确率从 83.1% 提升到 97.6%。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Anthropic 发布 async tools，Claude 等待工具时可继续干活",
+      "summary": "Anthropic 宣布 async tools 在 Messages API 正式可用，Claude Managed Agents 中处于公测阶段。应用可以告知 Claude 某个工具结果稍后返回，Claude 会先去做别的任务，测试结束后再回来处理失败，适合跑测试、分析大数据集和跨文档检索等长耗时调用。",
+      "tags": [
+        "Agent",
+        "工具",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_7d688ca817",
+          "url": "https://claude.com/resources/articles/async-tools"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "Keep agents working while they wait for tools Category Product updates Product Claude Platform, Claude Managed Agents Date December 9, 2026 Reading time 3 min Share Copy link Contents How async tools work Getting started Today we're launching async tools, generally available in the Messages API."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "Async tools are also available in Claude Managed Agents, which is in public beta."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "With async tools, waiting for one tool no longer holds up the rest of the task, so Claude can keep working while a build or test run finishes."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "With async tools, your application can tell Claude that a result is coming later, so Claude can move on to other work."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "For example, say you ask Claude to run a 20-minute test suite and write unrelated release notes."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "Instead of waiting for the tests to finish, Claude can write the notes while they run."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "When the tests finish, your application sends the results, and Claude can look into any failures."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "Running tests, analyzing large datasets, and searching across many documents are good uses for async tools, as long as Claude has other work to do while tool calls run."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "You can keep your existing tool definitions and decide, call by call, which results to send later."
+        },
+        {
+          "url": "https://claude.com/resources/articles/async-tools",
+          "quote": "Getting started Async tools are available on Claude Opus 4.8 and newer models."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "RSI-Exam 1.0 检验递归自我改进是否真能泛化",
+      "summary": "RSI-Exam 1.0 收录 80 个研究任务，其中 35 个公开、45 个私有，任务由来自 50 家机构的 130 多位领域专家贡献并经过四轮评审。每个任务最多给 Agent 12 小时改进一个已能工作的方法，再由独立验证器在隐藏输入上执行一次，以判断收益能否泛化；被测的 19 个模型-框架系统中最强的 GPT-6.2 Astra with Codex 平均得分 48.7，且所有系统在隐藏输入上的得分都低于可见输入。",
+      "tags": [
+        "论文",
+        "Agent",
+        "评测"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_e4021eec48",
+          "url": "https://huggingface.co/papers/2612.12838"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.12838",
+          "quote": "However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing a method that fails on unseen inputs."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12838",
+          "quote": "Existing evaluations largely assess whether an agent can complete a task from a specification, leaving open whether it can improve a method that already works such that the gain holds on unseen inputs."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12838",
+          "quote": "We introduce RSI-Exam 1.0 , a benchmark of 80 research tasks in six domains, with 35 public and 45 private tasks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12838",
+          "quote": "In each task, an agent has up to 12 hours to improve a working method with a self-check on visible inputs , and a separate verifier then executes the submitted method once on hidden inputs , so that the score measures whether the improvement generalizes."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12838",
+          "quote": "The tasks are contributed by more than 130 domain experts from 50 institutions, and each task passes four stages of review before it is admitted."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12838",
+          "quote": "Scores are reported on a common scale on which the starter scores 0, a measured reference solution scores 60, and a justified ceiling scores 100."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12838",
+          "quote": "Among the 19 model-harness systems that we evaluate, the strongest system, GPT-6.2 Astra with Codex , obtains a mean score of 48.7 out of 100, which leaves substantial room for improvement."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12838",
+          "quote": "Every system scores lower on the hidden inputs than on the visible ones, and the decrease is smallest for the Claude models ."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Sophon-Realtime v2 用主播-制作人架构边说边推理",
+      "summary": "Adventists.ai 提出 Anchor-Producer 架构，在 Sophon-Realtime v2 中用单个 27B 模型同时扮演主播和耳麦里的制作人：私下来推理，公开逐句说话，并通过「承诺策略」禁止在推理支持前给出结论或数字。在相同权重和 1,000 道 Big Bench Audio 题目上，仅该策略就把口语回答准确率从 83.1% 提到 97.6%，撤回率从 11.6% 降到 2.2%，代价是首个声音多延迟 0.34 s。",
+      "tags": [
+        "论文",
+        "语音",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_917e8403c8",
+          "url": "https://huggingface.co/papers/2612.12517"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.12517",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash A voice assistant must start replying within a second, but a hard question needs seconds of reasoning."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12517",
+          "quote": "We build this division of labour into one full-duplex audio-language model : in Sophon-Realtime v2 , a single 27B model on one GPU judges when the user has finished, reasons privately from the user's audio as the EP, and speaks as the anchor, clause by clause, reading whatever reasoning has arrived."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12517",
+          "quote": "The central question is when a spoken utterance may commit to an answer, since once heard it can only be retracted."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12517",
+          "quote": "Our commitment policy lets the anchor talk freely but not state a verdict or a number until the EP supports it."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12517",
+          "quote": "On the same weights and 1,000 Big Bench Audio questions, with thinking while speaking already in place, this policy alone raises the accuracy of the spoken answer from 83.1% to 97.6% and cuts retractions from 11.6% to 2.2% (159 questions corrected, 14 lost), for 0.34 s of extra delay to the first so"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12517",
+          "quote": "Pacing , which lets the anchor write its next clause only when the queued speech is about to run out, holds its output to the speed of speech and leaves the compute to the EP."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ideogram 开源 Ideogram 4.6 dev 图像编辑权重",
+      "summary": "Ideogram 发布 Ideogram 4.6 dev 开放权重图像编辑与生成模型，支持一张或多张参考图加提示词的精确编辑，也可在无参考图时纯文本生成。模型页称其在 Rapidata 的 Multi-step Image Edit 榜单上排名第一，并提供 fp8、nf4 量化版本，使整个模型可放进单张 24 GB GPU；权重采用非商业许可，代码为 Apache-2.0。",
+      "tags": [
+        "模型",
+        "图像",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_0c6e8f8049",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "Ideogram 4.6 dev is an open-weight image editing and generation model from Ideogram , built for precise editing."
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "Start with your image and describe one change: recolor an object, swap a material, restyle a product, revise the lettering, or reimagine the whole scene."
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "It takes one or more reference images alongside the prompt, so an edit can also combine a subject, a product, or a style from several images."
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "Without a reference image, the same model generates images from text."
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "Ideogram 4.6 ranks first on Rapidata's Multi-step Image Edit"
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "The chart is the top of the overall leaderboard as of 9 December 2026."
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "Ideogram 4.6 dev (fp8)"
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "Ideogram 4.6 dev (nf4)"
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "Download sizes include the text encoder, the VAE and the 2.9 GB magic-prompt"
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "The quantized weights trade some image quality for memory: with fp8 or nf4 the"
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "whole model fits on a single 24 GB GPU."
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "The code in this repository is Apache-2.0; the weights are under a separate"
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "license that allows non-commercial use, plus commercial use by companies with"
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "quote": "less than US$1M in annual revenue."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Nanbeige4.3-3B：3B 规模的 Agentic 模型",
+      "summary": "Nanbeige 发布 Nanbeige4.3-3B，基于 Nanbeige4.2-3B 的 Looped Transformer 架构，只有 3B 非嵌入参数，定位为覆盖编码、工具使用、办公、深度研究与推理的紧凑 Agentic 模型。官方称其在全部 41 个基准上超过所有 ≤4B 基线，并在整体上领先 9B–15B 模型；训练流程在 SFT 与 RL 之间加入来自 Nanbeige4.3-33B 的 On-Policy Distillation。",
+      "tags": [
+        "模型",
+        "Agent",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_98268c4cf0",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "quote": "Nanbeige4.3-3B is a compact agentic model built on Nanbeige4.2-3B , featuring a Looped Transformer architecture with only 3B non-embedding parameters ."
+        },
+        {
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "quote": "Spanning coding, tool use, professional office work, deep research, and reasoning, it outperforms all ≤4B baselines and leads larger 9B–15B models overall—while generalizing reliably across diverse agent harnesses and supporting a fast Non-Thinking mode for responsive local workflows."
+        },
+        {
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "quote": "To unlock this performance at a 3B scale, we introduce On-Policy Distillation (OPD) from Nanbeige4.3-33B between SFT and RL."
+        },
+        {
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "quote": "By pairing dense token-level alignment with response-level reward weighting, and focusing data curation on critical, challenging, and error-prone turns where the teacher excels while the student still struggles, OPD effectively bridges the cross-scale capability gap ahead of RL refinement."
+        },
+        {
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "quote": "Cross-Scale Performance at 3B : Outperforms every ≤4B baseline across all 41 benchmarks, spanning coding, tool use, professional office work, deep research, and reasoning—while taking the overall lead over substantially larger 9B and 15B models."
+        },
+        {
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "quote": "Breakthroughs on Hard Long-Horizon Tasks : Unlocks reliable end-to-end problem-solving on demanding agentic benchmarks (e.g., DeepSWE, Terminal-Bench 4.1, and OfficeQA-Pro v2) where comparable and mid-sized baselines largely stall near zero."
+        },
+        {
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "quote": "Strong Cross-Harness Generalization : Ranks first across all evaluated benchmark–harness combinations (covering CodeBuddy Code, DeepSeek Harness, and Claude Code), ensuring reliable plug-and-play behavior across diverse local agent setups."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Google 开源 Magenta RealTime 3 实时音乐伴奏模型",
+      "summary": "Google DeepMind 发布 Magenta RealTime 3，一个可在端侧实时生成音乐音频伴奏的开源模型，可由现场音频输入驱动并同步响应。模型由 SpectroStream、MusicCoCa 和一个 2.3B 参数的流式 encoder-decoder LLM 组成，权重为 CC-BY 4.0，训练使用了约 71k 小时的音乐数据。",
+      "tags": [
+        "模型",
+        "语音",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_0094ef0741",
+          "url": "https://huggingface.co/google/magenta-realtime-3"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "Authors : Google DeepMind"
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "Magenta RealTime 3 is an open music generation model from Google built for real-time, on-device music audio accompaniment."
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "Like its predecessors Magenta RealTime 1 and Magenta RealTime 2 , it is a"
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "However, the focus of Magenta RealTime 3 is generating synchronized, responsive musical accompaniment in real-time, steered by live audio input."
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "Magenta RealTime 3 is composed of three components: SpectroStream, MusicCoCa,"
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "the LLM, which is now a 2.3B-parameter streaming encoder-decoder model."
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "The encoder receives a stream of audio input tokens from the user and the decoder outputs a stream of audio tokens to serve as a synchronized accompaniment."
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "An encoder–decoder Transformer (2.3B parameters) generates the"
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "The maximum receptive field of the model is 40 seconds of context for past inputs and 20 seconds of history for past outputs."
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "Magenta RealTime 3 is offered under a combination of licenses: the codebase is"
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "the model weights under"
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "Magenta RealTime 3 was trained on the same stock music as the Magenta RealTime"
+        },
+        {
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "quote": "2 model (~71k hours from multiple sources, mostly instrumental)."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Theta-3B：把神经网络权重编码进潜空间的基础模型",
+      "summary": "Weight Space Labs 发布 Theta-3B，这是 Theta 这一「神经网络基础模型」的 3B 参数 checkpoint，可把模型权重编码进紧凑可微的潜空间并解码回可用的网络。其最大 checkpoint 是在从 Hugging Face 逾 3.2M 模型中筛出的 50,000 个开放权重模型上训练的 3B transformer；模型页称一个 ImageNet ResNet-50 重构后 top-1 达 60.4%，10 轮细化后为 67.4%（原始为 76.3%）。",
+      "tags": [
+        "模型",
+        "开源",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_638a2d95a6",
+          "url": "https://huggingface.co/weightspacelabs/theta-3B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "Theta 3B is the 3B-parameter checkpoint of Theta, a foundation model of neural networks."
+        },
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "Encode model weights into a compact, differentiable latent space—and decode them back into functional networks."
+        },
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "Theta learns from the networks themselves by encoding and decoding model weights directly."
+        },
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "Its largest checkpoint is a 3B-parameter transformer trained on 50,000 open-weight models , curated from more than 3.2 million models on Hugging Face."
+        },
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "It compresses models into a compact latent space where they can be compared, reconstructed, and optimized."
+        },
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "Despite being trained only to reconstruct weights, Theta already shows useful capabilities: related models fall together in the latent space; an ImageNet ResNet-50 reaches 60.4% top-1 accuracy after reconstruction and 67.4% after 10 refinement steps (original: 76.3%); and a small CIFAR-10 CNN reache"
+        },
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "s 66% test accuracy in 2.8× fewer steps than Adam on its weights."
+        },
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "pip install wsl-theta"
+        },
+        {
+          "url": "https://huggingface.co/weightspacelabs/theta-3B",
+          "quote": "The checkpoint is released under the MIT License ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ZGCM-1.5-27B：完全开放的后训练基准刷分研究",
+      "summary": "ZGCM 团队发布 ZGCM-1.5-27B，一个基于 Qwen3.8-27B 的完全开放模型，用 Environment-Task RSI 把模型失败转化为可执行任务与环境，并公开权重、训练数据、环境和基础设施代码。论文报告该模型在分布内评测超过 Ornith-1.5-122B 与 Nex-N2.5-397B，在 ALE、OfficeQA-Pro V2 等留出基准上与 GLM-5.2 相当；AI4AI 基础设施优化与量化感知后训练带来 3.23x 更快训练和 3.16x 更快 MXFP4 推理。作者同时指出更高分可能伴随更长推理、冗余工具调用和未能在上下文窗口耗尽前交付结果。",
+      "tags": [
+        "论文",
+        "模型",
+        "开源",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_f058f0511e",
+          "url": "https://huggingface.co/papers/2612.09708"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.09708",
+          "quote": "We introduce ZGCM-1.5-27B, a fully open model built from Qwen3.8-27B."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09708",
+          "quote": "Through Environment-Task RSI , we iteratively convert model failures into new executable tasks and environments and collect verified successful trajectories ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09708",
+          "quote": "The training tasks span software engineering, terminal operation, and scientific and professional workflows."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09708",
+          "quote": "On in-distribution evaluations , ZGCM-1.5-27B outperforms both Ornith-1.5-122B and Nex-N2.5-397B and exceeds publicly reported GLM-5.2 scores on most benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09708",
+          "quote": "It is competitive with GLM-5.2 on held-out out-of-distribution benchmarks such as ALE and OfficeQA-Pro V2."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09708",
+          "quote": "AI4AI infrastructure optimization and quantization-aware post-training further deliver 3.23x faster training and 3.16x faster MXFP4 inference ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09708",
+          "quote": "Third, higher benchmark scores can come at the expense of user experience with longer reasoning, redundant tool calls, and failures to deliver before the context window runs out."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09708",
+          "quote": "We release the model weights, training data, environments, and infrastructure code to support further research on post-training ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ECOS：校准自蒸馏外推目标以稳定训练",
+      "summary": "ECOS 针对 on-policy self-distillation 中 reward extrapolation 导致的崩溃：部分随机种子下训练几步内就崩，表现为生成熵骤降、采样近乎确定、输出短且退化。方法做法是在更新前估计每个外推目标对生成熵的影响，保留与教师一致的熵下降目标，并重标定过于激进的目标；在 15 个任务-规模设置上，ECOS 取得更好的任务表现与跨种子稳定性。",
+      "tags": [
+        "论文",
+        "训练",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_44da699335",
+          "url": "https://huggingface.co/papers/2612.09310"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.09310",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash On-policy self-distillation ( OPSD ) provides dense token-level supervision on a student's own trajectories."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09310",
+          "quote": "Reward extrapolation strengthens this supervision by amplifying teacher--student log-probability gaps, producing more discriminative targets that can improve student learning."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09310",
+          "quote": "However, we observe that training with extrapolated targets can be highly unstable across random seeds, with some runs collapsing within only a few training steps."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09310",
+          "quote": "Further analysis reveals a consistent signature of these failures: the entropy of the student's generation drops abruptly, sampling becomes nearly deterministic, and the model produces short, degenerate outputs ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09310",
+          "quote": "To mitigate this instability, we introduce Exploration-Calibrated On-policy Self-distillation ( ECOS )."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09310",
+          "quote": "ECOS estimates each extrapolated target's effect on generation entropy , preserves targets whose entropy reduction remains consistent with the teacher, and recalibrates those that would reduce entropy too aggressively."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09310",
+          "quote": "Experiments across fifteen task--scale settings show that ECOS achieves superior task performance with improved cross-seed stability ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "AmphionLive：开源全双工语音交互 Agent",
+      "summary": "AmphionLive 提出开源全双工语音交互 Agent，由常驻的快速语音前端搭配异步后端 LLM Agent，可同时处理对话、工具调用，并让用户听到进度、打断或引导任务。其 AmphionLive-1.0 套件包含 1.7B、4B、9B 三个规格，用轻量单节点 LoRA 把公开文本 LLM 适配为 Thinker-Talker 前端，每 80 ms 做一次轮次与打断决策；配套 EmiliaDuplex 提供 55.8k 小时多语言双通道对话数据，Agent harness 可直接接入 DeepSeek Harness、Pi、Claude Code 和 Codex CLI。",
+      "tags": [
+        "论文",
+        "语音",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ed0aa388f6",
+          "url": "https://huggingface.co/papers/2612.13684"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.13684",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13684",
+          "quote": "Following the interaction model paradigm , AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent , handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13684",
+          "quote": "Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13684",
+          "quote": "EmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13684",
+          "quote": "Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13684",
+          "quote": "We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Armil：让模型安全地自我优化运行基础设施",
+      "summary": "Armil 提出可验证递归自我改进（VRSI）系统：自托管优化器改进自身执行栈，每个版本必须先经独立的 Aritheia 验证，再由 Armil 自动控制器推广，以避免只看聚合指标时静默数值错误污染基线。论文报告 DeepSeek V4.1 Flash 在自己的八卡栈上跨 11 个推广版本自主优化并保留 1M-token 上下文，吞吐提升 10.17x，优化器自身任务的回放时间下降 88.5%。",
+      "tags": [
+        "论文",
+        "工具",
+        "硬件"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_0eb0eb63d4",
+          "url": "https://huggingface.co/papers/2612.11567"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11567",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11567",
+          "quote": "Yet when a model runs on and inherits its own modifications, gating promotion s solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11567",
+          "quote": "We introduce Armil, a system for verifiable recursive self-improvement ( VRSI )."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11567",
+          "quote": "In Armil, a self-hosted optimizer improves its own execution stack and continues on each promoted version only after independent operator verification by Aritheia and promotion by Armil's automated controller ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11567",
+          "quote": "In serving, DeepSeek V4.1 Flash ran on and autonomously improved its own eight-GPU stack across 11 promoted versions while preserving a 1M-token context ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11567",
+          "quote": "Throughput rose 10.17x under adaptive trial lengths (75.40 to 766.51 correct answers per minute at concurrency 128), and replay time across 128 of the optimizer's own tasks fell by 88.5% (493.3 to 56.7 s, 8.70x)."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Code Any Shape：单张图像直出 3D 程序",
+      "summary": "Code-Any-Shape 是一个视觉语言模型，单次前向即可从单张图像生成与图像对齐的 3D 程序，绕开迭代式渲染-对比 Agent 的高推理成本。论文提出统一几何语言 GeoFunc，并构建包含 617K 图像-3D-代码三元组、覆盖 19.8K 类目和五个领域的 CAS-600K 语料及 CAS-Bench 基准；实验称其在几何精度上超过前沿闭源模型，成本比 Agent 方法低约 200x。作者页面说明实现为 4B 视觉语言模型，生成在 Blender 中执行的 GeoFunc 程序。",
+      "tags": [
+        "论文",
+        "多模态",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_7076b3b39d",
+          "url": "https://huggingface.co/papers/2612.11712"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11712",
+          "quote": "T o b r i d g e t h i s g a p , w e p r e s e n t C o d e - A n y - S h a p e , a v i s i o n - l a n g u a g e m o d e l t h a t g e n e r a t e s i m a g e - a l i g n e d 3 D p r o g r a m s i n a s i n g l e f o r w a r d p a s s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11712",
+          "quote": "S p e c i f i c a l l y , w e i n t r o d u c e G e o F u n c , a u n i f i e d g e n e r a l - p u r p o s e g e o m e t r y l a n g u a g e , a n d c o n s t r u c t C A S - 6 0 0 K , a l a r g e - s c a l e c o r p u s o f 6 1 7 K i m a g e - 3 D - c o d e t r i p l e t s s p a n n i n g 1 9 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11712",
+          "quote": "8 K c a t e g o r i e s a c r o s s f i v e d o m a i n s , a l o n g s i d e t h e C A S - B e n c h e v a l u a t i o n b e n c h m a r k ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11712",
+          "quote": "T r a i n e d o n t h i s d a t a v i a s u p e r v i s e d f i n e - t u n i n g a n d r e i n f o r c e m e n t l e a r n i n g w i t h h i e r a r c h i c a l e x e c u t i o n - g r o u n d e d r e w a r d s , C o d e - A n y - S h a p e d e m o n s t r a t e s s t r o n g v i s u a l - g e o m"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11712",
+          "quote": "E x t e n s i v e e x p e r i m e n t s s h o w t h a t i t s u r p a s s e s f r o n t i e r p r o p r i e t a r y m o d e l s i n g e o m e t r i c a c c u r a c y , m a t c h e s a g e n t - b a s e d m e t h o d s a t r o u g h l y 2 0 0 x l o w e r c o s t , a n d a c h i e v e s s t a t e - o"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11712",
+          "quote": "A 4B vision-language model that writes GeoFunc programs (executed in Blender) in a single forward pass."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "EdenLive：按参考视频实时渲染生成式画面",
+      "summary": "VAST-AI-Research 提出 EdenLive，用于交互式应用的实时生成式视频渲染器，可从不同几何粒度的参考视频（代理渲染或直接录制的视频）出发，结合目标首帧与文本提示持续渲染增强和风格化画面。其设计把世界状态交给上游代码或引擎维护，模型只负责渲染，从而让状态可直接检查、修改和测试；为支持流式生成，作者把生成器蒸馏为少步分块自回归模型，并用一块前瞻流水线串联程序模拟、参考编码与生成。",
+      "tags": [
+        "论文",
+        "视频",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_fad3f12df9",
+          "url": "https://huggingface.co/papers/2612.11880"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11880",
+          "quote": "ipeng Yu , Peng Wang , Yan-Pei Cao Abstract W e p r e s e n t E d e n L i v e , a r e a l - t i m e g e n e r a t i v e v i d e o r e n d e r e r f o r i n t e r a c t i v e a p p l i c a t i o n s i n t h e P r o j e c t E d e n s e r i e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11880",
+          "quote": "E d e n L i v e c o n t i n u o u s l y r e n d e r s e n h a n c e d a n d s t y l i z e d v i d e o f r o m r e f e r e n c e v i d e o s o f d i f f e r e n t g e o m e t r i c g r a n u l a r i t i e s t h a t r a n g e f r o m p r o x y v i d e o s , n a m e l y s i m p l i f i e d r e n d e r"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11880",
+          "quote": "i n g s p r o d u c e d b y a c o d i n g a g e n t o r a g a m e e n g i n e , t o d i r e c t l y r e c o r d e d v i d e o s , w i t h a t a r g e t f i r s t f r a m e a n d a t e x t p r o m p t a s i n p u t t o g u i d e t h e a p p e a r a n c e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11880",
+          "quote": "T h i s d e s i g n c o n v e y s t h e w o r l d s t a t e t o t h e m o d e l t h r o u g h t h e r e f e r e n c e v i d e o a n d t h e r e b y d e c o u p l e s i t s i n t e r a c t i o n - i n d u c e d e v o l u t i o n f r o m v i s u a l r e n d e r i n g : t h e u p s t r e a m c o d e o"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11880",
+          "quote": "r e n g i n e m a i n t a i n s t h e g a m e l o g i c a n d w o r l d s t a t e e x p l i c i t l y a n d p r e c i s e l y , w h e r e a s E d e n L i v e r e n d e r s r e f e r e n c e v i d e o i n t o d e t a i l e d v i s u a l o u t p u t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11880",
+          "quote": "T h i s s e p a r a t i o n e n a b l e s t h e w o r l d s t a t e t o b e i n s p e c t e d , m o d i f i e d , a n d t e s t e d d i r e c t l y , a n d i n t e r a c t i o n c a n e x t e n d t o a n y q u a n t i t y e x p o s e d b y t h e u p s t r e a m p r o g r a m ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11880",
+          "quote": "T o e n a b l e s t r e a m i n g g e n e r a t i o n , w e d i s t i l l t h e g e n e r a t o r i n t o a f e w - s t e p c h u n k - w i s e a u t o r e g r e s s i v e m o d e l a n d d e p l o y i t i n a s e r v i n g s y s t e m t h a t p i p e l i n e s p r o g r a m s i m u l a t i o n , r"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11880",
+          "quote": "e f e r e n c e e n c o d i n g , a n d g e n e r a t i o n w i t h a o n e - c h u n k l o o k a h e a d , s o t h a t t h e s y s t e m p r e s e n t s t h e g e n e r a t e d v i d e o i n r e a l t i m e a n d r e s p o n d s t o u s e r i n t e r a c t i o n ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "DreamLite2：手机端统一图像生成与编辑",
+      "summary": "ByteDance 提出 DreamLite2，一个在移动设备上统一文本生成图像与指令引导的单图、多图编辑的紧凑 Diffusion Transformer，骨干为 0.39B 参数的混合 DiT，结合线性注意力与完整注意力，轻量模块再把 VAE latent 降采样，相对输入图像整体空间下采样 32 倍。训练上先做渐进式 omni 预训练与 SFT，再用任务路由的多教师 On-Policy Distillation 合并生成与编辑专家，最后两阶段步数蒸馏，使模型能在 iPhone 17 Pro 上以四步完成 1024 × 1024 生成与编辑、耗时低于 3 秒。",
+      "tags": [
+        "论文",
+        "图像",
+        "硬件"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_bd2cbb824f",
+          "url": "https://huggingface.co/papers/2612.12225"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "We introduce DreamLite2, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "DreamLite2 features a 0.39B-parameter hybrid DiT backbone that combines linear and full attention to balance computational efficiency and visual modeling capacity."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "A lightweight module further downsamples VAE latents to reduce per-step computation, yielding an overall spatial downsampling factor of 32times relative to the input image."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "For training, we first adopt progressive omni pretraining followed by supervised fine-tuning to establish complementary generation and editing capabilities."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "Task-specific post-training then refines a generation expert through on-policy distillation (OPD) from a strong server-side teacher and an editing expert through reinforcement learning ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "Their complementary capabilities are consolidated into a unified compact model through task-routed multi-teacher OPD ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "Finally, a two-stage step-distillation pipeline enables four-step, 1024 times 1024 image generation and editing in under 3 seconds on an iPhone 17 Pro."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "It features a 0.39B-parameter hybrid DiT backbone that combines linear and full attention to balance computational efficiency and visual modeling capacity."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "A lightweight module further downsamples VAE latents, yielding an overall spatial downsampling factor of 32× relative to the input image and reducing per-step computation."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.12225",
+          "quote": "With four sampling steps, DreamLite2 generates 1024 × 1024 images in 1.93 seconds and performs single-image editing in 2.78 seconds on an iPhone 17 Pro."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Revelio：用稀疏编辑图只改该改的 token",
+      "summary": "Revelio 面向图像与视频编辑的「整图重生成」开销，只修改真正需要变化的 latent token：由 map predictor 在单次前向中预测稀疏编辑图，稀疏编辑器只对被标记 token 去噪，其余直接从输入复制，从而精确保留未编辑内容。论文在少步与多步图像编辑器及一个视频编辑器上取得高质量编辑，diffusion transformer 计算量减少 2.8 到 3.9 倍，并支持地图引导编辑与无漂移的多轮编辑。",
+      "tags": [
+        "论文",
+        "图像",
+        "视频"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5f75261704",
+          "url": "https://huggingface.co/papers/2612.11698"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11698",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash Image and video editor s regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11698",
+          "quote": "We find that a local edit lives in a few latent tokens : pasting only these tokens into the input latent preserves the edit and leaves everything else intact."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11698",
+          "quote": "Inspired by this, we present Revelio, which edits only the tokens that should change."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11698",
+          "quote": "A map predictor , repurposed from the editing diffusion transformer , predicts a sparse edit map in a single forward step, and a sparse editor , fine-tuned from the same model, denoises only the marked tokens and copies the rest from the input."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11698",
+          "quote": "Unedited tokens are thus kept exactly, and compute follows the edit."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11698",
+          "quote": "Experiments on few-step and many-step image editors and a video editor show high-quality edits with 2.8 to 3.9times less diffusion transformer compute , more than prior region-skipping methods and superior content preservation."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11698",
+          "quote": "The method further enables map-guided editing and drift-free multi-turn editing ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "FireAnt：面向手机端的 API 优先控制 Agent",
+      "summary": "Qualcomm AI Research 提出 FireAnt，把效率视为环境与 Agent 的端到端属性，并据此构建 API 优先的手机控制框架：目标应用被 mock 成轻量 FastAPI 服务供数据生成与训练，Agent 只在结构化 API 上规划和动作、不看像素，再由 Portable Action Layer 抹平 mock 训练环境与真实端侧环境的接口差异，使同一策略无需重训即可部署。论文称其策略在 Mobile World 与 Mobile Gym++ 上同时兼顾成功率与效率，并能在内存和延迟受限条件下控制真实手机应用。",
+      "tags": [
+        "论文",
+        "Agent",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_366b476416",
+          "url": "https://huggingface.co/papers/2612.06285"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "W e a r g u e e f f i c i e n c y i s i n s t e a d a n e n d - t o - e n d p r o p e r t y o f t h e e n v i r o n m e n t a n d t h e a g e n t t o g e t h e r , a n d s h o u l d b e d e s i g n e d f o r j o i n t l y f r o m t h e o u t s e t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "W e i n s t a n t i a t e t h i s v i e w w i t h a n A P I - f i r s t f r a m e w o r k f o r a g e n t i c p h o n e c o n t r o l , c a l l e d F i r e A n t : t a r g e t a p p l i c a t i o n s a r e m o c k e d a s l i g h t w e i g h t F a s t A P I s e r v e r s r a t h e r t h a n f u l l"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "G U I s t a c k s , g i v i n g a c h e a p , s c a l a b l e s u b s t r a t e f o r d a t a g e n e r a t i o n a n d t r a i n i n g ; t h e a g e n t p l a n s a n d a c t s e x c l u s i v e l y o v e r t h e s e s t r u c t u r e d A P I s , n e v e r o v e r p i x e l s ; a n d a P o r t a b"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "l e A c t i o n L a y e r r e c o n c i l e s t h e i n t e r f a c e d i f f e r e n c e s b e t w e e n t h i s m o c k e d t r a i n i n g - t i m e e n v i r o n m e n t a n d t h e r e a l , o n - d e v i c e t a r g e t e n v i r o n m e n t , s o t h e s a m e p o l i c y d e p l o y s t o e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "i t h e r w i t h o u t r e t r a i n i n g ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "T r a i n i n g w i t h t h e m o c k e n v i r o n m e n t s a n d t h e P o r t a b l e A c t i o n L a y e r , t h e r e s u l t i n g p o l i c y P a r e t o - d o m i n a t e s t h e G U I - g r o u n d e d a n d f r o n t i e r g e n e r a l - p u r p o s e b a s e l i n e s i n s u c c e s s"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "r a t e v e r s u s e f f i c i e n c y o n b o t h M o b i l e W o r l d a n d M o b i l e G y m + + , a n d w e s h o w i t e n a b l e s e f f i c i e n t c o n t r o l o f r e a l p h o n e a p p l i c a t i o n s u n d e r t h e m e m o r y a n d l a t e n c y c o n s t r a i n t s o f o n - d"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "e v i c e d e p l o y m e n t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.06285",
+          "quote": "acts over structured APIs, trained in lightweight mocked environments and deployed on-device through a Portable Action Layer."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Fuxi：在深度、宽度与表示三层协调理解与生成",
+      "summary": "Meta 的 Fuxi 是一个统一多模态模型，用一套共享骨干协调图像理解与生成：作者的分析显示两者的梯度方向近乎正交，真正的冲突在于它们偏好不同深度并争夺同一份前馈容量。为此 Fuxi 在深度层用 Role-Queried Attention Residuals 让两类 token 自适应融合不同深度的特征，宽度层用 Role-Pooled Mixture-of-Experts 分配独立专家池，表示层用 End-to-End Unified VAE 在模型内训练自编码器，形成同时服务理解与重建的单一潜空间。",
+      "tags": [
+        "论文",
+        "多模态",
+        "模型"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_38c75c5966",
+          "url": "https://huggingface.co/papers/2612.09674"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.09674",
+          "quote": "In our gradient analysis , the two tasks show little conflict in their optimization directions, as their gradients remain nearly orthogonal."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09674",
+          "quote": "The conflict lies instead in their competing demands on the shared network: the two tasks prefer different depths and compete for the same feed-forward capacity ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09674",
+          "quote": "Based on these observations, we present Fuxi, a unified model that coordinates the two tasks at three levels, keeping a shared backbone while giving understanding and generation tokens their own pathways."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09674",
+          "quote": "At the depth level, Role-Queried Attention Residuals let understanding and generation tokens adaptively fuse features from different depths for their respective functions."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09674",
+          "quote": "At the width level, Role-Pooled Mixture-of-Experts provide separate understanding and generation expert pools to allocate capacity to each task."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09674",
+          "quote": "At the representation level, an End-to-End Unified VAE trains the autoencoder inside the model, so that a single latent space shaped by understanding and reconstruction serves every task."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09674",
+          "quote": "With one backbone and shared visual representations, Fuxi handles image understanding , generation, and editing; each of the three modules improves both understanding and generation, and the full model achieves strong performance across a wide range of understanding and generation benchmarks."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "VLX-Decide：多模态 Agent 的 System 1 决策模型",
+      "summary": "VLX-Decide 是一个 System 1 决策模型，把指令与多模态上下文映射为候选集上的概率分布，只需单次前向即可在屏幕界面元素或机器人轨迹等候选间做选择。其 Mixture of Readouts（MoR）把答案编号预测与一个学习到的匹配门控结合起来，用于把查询与各候选表示对齐；作者用递归自我改进训练 2B 和 27B 模型，并提出包含 4,400 个图像与视频决策、覆盖六类落地能力的 MADI 基准。",
+      "tags": [
+        "多模态",
+        "Agent",
+        "推理",
+        "论文"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_39b8bdb2e8",
+          "url": "https://huggingface.co/papers/2612.11416"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11416",
+          "quote": "W e i n t r o d u c e V L X - D e c i d e , a S y s t e m 1 d e c i s i o n m o d e l t h a t m a p s a n i n s t r u c t i o n a n d m u l t i m o d a l c o n t e x t t o a p r o b a b i l i t y d i s t r i b u t i o n o v e r s u p p l i e d c a n d i d a t e s i n a s i n g l e f o r w a r d p a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11416",
+          "quote": "V L X - D e c i d e i n t r o d u c e s a M i x t u r e o f R e a d o u t s ( M o R ) t h a t c o m b i n e s a n s w e r - c o d e p r e d i c t i o n w i t h a l e a r n e d g a t e f o r m a t c h i n g t h e q u e r y t o e a c h c a n d i d a t e ' s r e p r e s e n t a t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11416",
+          "quote": "W e t r a i n 2 B a n d 2 7 B m o d e l s u s i n g r e c u r s i v e s e l f - i m p r o v e m e n t ( R S I ) , w i t h r e c u r r i n g e v a l u a t i o n e r r o r s g u i d i n g s u c c e s s i v e t r a i n i n g r u n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11416",
+          "quote": "W e a l s o i n t r o d u c e t h e M u l t i m o d a l A g e n t D e c i s i o n I n d e x ( M A D I ) , a h e l d - o u t b e n c h m a r k o f 4 , 4 0 0 i m a g e a n d v i d e o d e c i s i o n s s p a n n i n g s i x g r o u n d e d c a p a b i l i t i e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11416",
+          "quote": "V L X - D e c i d e - 2 7 B l e a d s a l l 2 9 b a s e l i n e s a c r o s s a l l s i x c a p a b i l i t i e s , a c h i e v i n g a M A D I s c o r e o f 8 5 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11416",
+          "quote": "V L X - D e c i d e - 2 B s c o r e s 8 0 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11416",
+          "quote": "4 , e x c e e d i n g t h e s t r o n g e s t b a s e l i n e , a 2 7 B m o d e l , b y 9 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11416",
+          "quote": "2 p o i n t s ."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Quantization Everywhere 提出量化梯度估计器 RFS",
+      "summary": "Meta 提出 Rotated Fourier Surrogate（RFS），用有原则的梯度估计器扩展 STE，解析反映量化算子结构且开销可忽略，在多种量化范式上一致优于强基线。",
+      "tags": [
+        "论文",
+        "训练",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4731b05bda",
+          "url": "https://huggingface.co/papers/2612.00568"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.00568",
+          "quote": "w o r k d e p l o y m e n t , w h e r e a s i t s o p t i m i z a t i o n o v e r w h e l m i n g l y r e l i e s o n t h e S t r a i g h t - T h r o u g h E s t i m a t o r ( S T E ) ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00568",
+          "quote": "T o a d d r e s s t h i s l i m i t a t i o n , w e i n t r o d u c e R o t a t e d F o u r i e r S u r r o g a t e ( R F S ) , a u n i f i e d f r a m e w o r k t h a t e x t e n d s S T E w i t h a p r i n c i p l e d g r a d i e n t e s t i m a t o r ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00568",
+          "quote": "R F S a n a l y t i c a l l y r e f l e c t s t h e s t r u c t u r e o f q u a n t i z a t i o n w h i l e r e m a i n i n g s t a b l e a n d c o m p u t a t i o n a l l y e f f i c i e n t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00568",
+          "quote": "M o r e o v e r , R F S i s p l u g - a n d - p l a y a n d i n c u r s n e g l i g i b l e c o m p u t a t i o n a l o v e r h e a d w i t h o u r o p t i m i z e d k e r n e l ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00568",
+          "quote": "W e e x t e n s i v e l y e v a l u a t e R F S a c r o s s d i v e r s e q u a n t i z a t i o n p a r a d i g m s , s p a n n i n g i n t e g e r a n d f l o a t i n g - p o i n t q u a n t i z a t i o n , w e i g h t a n d a c t i v a t i o n q u a n t i z a t i o n , a s w e l l a s q u a n t i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.00568",
+          "quote": "A c r o s s t h e s e d i v e r s e s e t t i n g s , R F S c o n s i s t e n t l y i m p r o v e s u p o n s t r o n g s t a t e - o f - t h e - a r t q u a n t i z a t i o n b a s e l i n e s , d e m o n s t r a t i n g i t s b r o a d a p p l i c a b i l i t y a c r o s s q u a n t i z a t i o n"
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "DexWAM：用第一人称人类数据预训练灵巧世界动作模型",
+      "summary": "DexWAM 通过过滤、重定向、对齐与分层语言标注，把原始第一人称人类数据加工成高质量灵巧操作演示，再在统一表示空间上用超过 50K 小时的人类数据预训练世界动作模型，并针对下游灵巧机器人控制做微调。",
+      "tags": [
+        "论文",
+        "多模态",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_de12674531",
+          "url": "https://huggingface.co/papers/2612.09718"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.09718",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash Learning generalist dexterous policies requires large and diverse manipulation data, yet collecting real-robot demonstrations at scale remains expensive and difficult."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09718",
+          "quote": "To address this issue, we develop an efficient data curation pipeline that transforms raw human data into high-quality dexterous manipulation demonstrations through filtering, retargeting , alignment and hierarchical language annotation ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09718",
+          "quote": "Building on this dataset, we present DexWAM, a general world action model pretrained on over 50K hours of egocentric human data within a unified representation space and fine-tuned for downstream dexterous robot control ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09718",
+          "quote": "We further introduce post-training strategies , including multi-view adaptation , random wrist-view dropout , and training-time RTC , to reduce the observation mismatch and enable smooth real-time execution ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.09718",
+          "quote": "Extensive experiments on diverse in-domain and out-of-domain tasks show that DexWAM consistently outperforms strong baselines and generalizes well to unseen scenes."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "WearAct：流式高保真可交互视频虚拟试衣",
+      "summary": "WearAct 用事件引导的流式强化学习优化交互响应，并配套 WearAct-Bench 评测服饰保真度、长期一致性与交互正确性。",
+      "tags": [
+        "论文",
+        "视频",
+        "图像"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_77732121d4",
+          "url": "https://huggingface.co/papers/2612.13700"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.13700",
+          "quote": "Third, to optimize interaction responses, we propose event-guided streaming reinforcement learning that explores forked rollouts near interaction events , and calculates rewards not only based on the current chunk but also considers future trajectories ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13700",
+          "quote": "We also introduce WearAct-Bench , a benchmark that measures garment fidelity , long-term consistency , and interaction correctness ."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.09708"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/async-tools"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.13684"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.12838"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.09310"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11567"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11416"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.12517"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.06285"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11712"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11880"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.00568"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11698"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.12225"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.09718"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.09674"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.13700"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/google/magenta-realtime-3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/weightspacelabs/theta-3B"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-10T04:48:52+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "Google AI Ultra 计划可在第三方编码 Agent 中调用 Gemini 4",
+        "section": "headline",
+        "candidates": [
+          "c_859dec27b4"
+        ],
+        "reasons": [
+          "number 1 does not appear in the cited material"
+        ]
+      }
+    ],
+    "warnings": [
+      "21 items, more than 18 (expected about 15)",
+      "10 paper items (target 2-4)"
+    ]
+  }
+}
