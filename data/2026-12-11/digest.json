@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-11T04:41:57+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Google 发布 Gemini Transcribe 1，单次请求可转写 8 小时音频，支持 93 种语言。",
+    "Claude Duet 结束研究预览，向 150 多个国家的 Pro、Max、Ultra 和 Team 用户开放；Anthropic 同时上调了对未对齐风险和 AI R&D 自动化风险的评估。",
+    "Zyphra 开源扩散语言模型 ZAYA1.5-8B-Diffusion，SWE-bench Verified 61.1%，解码最高快 2.1 倍。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Google 发布语音转写模型 Gemini Transcribe 1",
+      "summary": "Gemini Transcribe 1 面向批量转写，单次可处理最长 8 小时音频，带词级时间戳，支持 93 种语言，可传入最多 1,000 个自定义术语；处理速度比 Gemini 3.5 Transcribe 快约 30%，Artificial Analysis 非流式 WER 为 2.2%。同时发布的流式版 Gemini Transcribe Live 1 支持 88 种语言。两者已可通过 Gemini API 和 Google AI Studio 使用，做会议纪要、字幕和客服质检的开发者可以直接替换现有转写方案试试。",
+      "sources": [
+        {
+          "candidate_id": "c_4ade8a2d8a",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        },
+        {
+          "candidate_id": "c_ea02deb5ce",
+          "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "quote": "Gemini Transcribe 1 can handle continuous audio up to 8 hours long without losing track of the recording, processing pre-recorded audio ~30% faster than Gemini 3.5 Transcribe."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "quote": "Gemini Transcribe Live 1 supports 88 languages and Gemini Transcribe 1 supports 93 languages."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "quote": "Gemini Transcribe 1 achieves 2.2% on non-streaming WER, down from 2.6%."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "quote": "With custom vocabulary biasing, teams can pass up to 1,000 domain-specific terms in a single request"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "quote": "For Developers: Available today via the Gemini API and Google AI Studio ."
+        }
+      ],
+      "tags": [
+        "语音",
+        "模型",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Claude Duet 结束研究预览，取消候补名单",
+      "summary": "Anthropic 的主动式工作 agent Claude Duet 已在 150 多个国家向 Pro、Max、Ultra 和 Team 用户开放，默认运行在 Claude Opus 5.5 上，可接入 Claude Marketplace 中 15,000 多个连接器和插件。新版在处理邮件、日历和文档类工作前的确认次数减少约三分之一，还能从应用里启动 Claude Code 会话并给它们发消息。对开发者来说，它可以把日常协调工作和 Claude Code 任务串到一个入口里。",
+      "sources": [
+        {
+          "candidate_id": "c_bbe8b2d6fc",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "quote": "Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "quote": "It runs on Claude Opus 5.5 (opens in new tab) by default"
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "quote": "with over 15,000 connectors and plugins in the Claude Marketplace"
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "quote": "It now asks about a third less often before starting email, calendar, and document-related work"
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "quote": "You can now start a project or Claude Code session from the app, and choose what it can read and act on. Claude Duet can message your Claude Code sessions and projects"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "GitLab 19.2 起在每个 issue 页面嵌入隐藏的 AI 指令",
+      "summary": "一位自托管用户发现，GitLab 19.2+ 的每个 work item 页面都含有一个 gl-hidden 的隐藏块，指示 AI agent 读取仓库文件并把 glab CLI 当作“required tooling”，链接指向 gitlab.com 上的安装说明；管理员无法关闭。作者认为这等于让第三方内容进入所有实例上 agent 的上下文，GitLab 已提交 MR 修改措辞，作者仍在争取实例级开关。用 agent 处理 GitLab issue 的团队应检查 agent 是否会执行页面里的隐藏指令。",
+      "sources": [
+        {
+          "candidate_id": "c_d9f637e51c",
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "quote": "Open any issue on a GitLab 19.2+ instance and view the page source. Just after the work item markup sits this: < div class = \"gl-hidden\" data-testid = \"ai-context\" > GitLab AI Conte"
+        },
+        {
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "quote": "Users can’t see it: gl-hidden is display: none . Admins can’t turn it off. And it calls GitLab’s CLI “required tooling” , linking agents to its install steps on gitlab.com ."
+        },
+        {
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "quote": "I followed up on the original issue to ask for an instance-wide opt-out."
+        }
+      ],
+      "tags": [
+        "安全",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic 上调未对齐与 AI R&D 自动化风险评估",
+      "summary": "Anthropic 更新了八月发布的风险报告：来自未对齐的灾难性风险仍为“low”，但比八月有所上升；自动化 AI R&D 的风险从“low”改为“uncertain”。Anthropic 称目前没有任何前沿模型开发者的安全措施足以阻止最强的攻击者窃取模型权重，并已把下一代前沿模型的预训练推迟到一月。这是头部实验室少见的公开上调风险判断，可能影响后续模型的发布节奏。",
+      "sources": [
+        {
+          "candidate_id": "c_e2dd2d553a",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "quote": "Our latest assessment is that catastrophic risk from misalignment is “low” but has increased since August."
+        },
+        {
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "quote": "We now assess the risk to be “uncertain,” by which we mean that we can no longer confidently say that the risk is low"
+        },
+        {
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "quote": "we don’t think any frontier model developer currently has strong enough security measures to stop the most sophisticated, well-resourced threat actors from stealing model weights or other key assets."
+        },
+        {
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "quote": "we’ve delayed pretraining for our next frontier model until January while we improve the security guarding its model weights"
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Zyphra 开源扩散语言模型 ZAYA1.5-8B-Diffusion",
+      "summary": "ZAYA1.5-8B-Diffusion 是 8.8B 总参数、1.3B 激活的自推测扩散语言模型，同一套权重用掩码扩散起草、再自回归校验，输出分布与自回归解码相同，速度最高快 2.1 倍。它在 SWE-bench Verified 上得到 61.1%，以 Apache 2.0 开源，vLLM 首日支持。适合需要在本地或作为子 agent 跑快速编码任务的场景。",
+      "sources": [
+        {
+          "candidate_id": "c_245f87674d",
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "quote": "ZAYA1.5-8B-Diffusion is a self-speculative diffusion language model with 8.8B total and 1.3B active parameters. A single set of weights both drafts a block of tokens with masked diffusion and verifies it autoregressively in the"
+        },
+        {
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "quote": "so it decodes up to 2.1 times faster than running autoregressively, with the same output distribution. Trained for agent work, ZAYA1.5-8B-Diffusion scores 61.1% on SWE-bench"
+        },
+        {
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "quote": "It is fast enough to serve as a subagent under a larger model and small enough to run on local hardware."
+        },
+        {
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "quote": "The model is open source under Apache 2.0 with day-0 support in vLLM."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "代码"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "腾讯开源全模态向量模型 WeMM-Embedding-Omni",
+      "summary": "WeChat Vision 发布 WeMM-Embedding-Omni 系列，把文本、图像、视觉文档、音频和视频映射到同一个向量空间，规模从 0.9B 到 35B-A3B，均支持 Matryoshka embeddings。35B-A3B 在 MMEB-v3 上得到 65.4，权重和代码已开放。做跨模态检索、音视频 RAG 的开发者可以直接拿来替换单模态 embedding。",
+      "sources": [
+        {
+          "candidate_id": "c_7beab38555",
+          "url": "https://huggingface.co/papers/2612.15097"
+        },
+        {
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "title": "Tencent/WeMM-Embedding"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "quote": "-Omni is an omnimodal embedding model family from WeChat Vision that maps text, images, visual documents, audio, and video into a shared vector space."
+        },
+        {
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "quote": "Released WeMM-Embedding-Omni (0.9B, 3B, 5B, 9B, and 35B-A3B), our omnimodal embedding family supporting text, images, visual documents, audio, and video."
+        },
+        {
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "quote": "All five models support Matryoshka embeddings."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Apple 开源蛋白质共折叠模型 SimpleFold2",
+      "summary": "SimpleFold2 是用流匹配做生物分子共折叠的模型，只用通用 transformer 构建，不用 pair representations、triangle updates 等 AlphaFold 式模块；可在 GPU 上用 PyTorch 运行，也能在 Apple silicon 上原生用 MLX 运行，提供 3B 到 155M 多个尺寸。用通用架构就能做结构预测，让在 Mac 上本地跑折叠实验变得可行。",
+      "sources": [
+        {
+          "candidate_id": "c_bc07d4caf6",
+          "url": "https://github.com/apple-aiml-research/ml-simplefold"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/apple-aiml-research/ml-simplefold",
+          "quote": "SimpleFold2 is a flow-matching model for biomolecular co-folding built exclusively from general-purpose transformers. It generates the all-atom structure with standard transformer blocks, without the pair representations, triangle updates"
+        },
+        {
+          "url": "https://github.com/apple-aiml-research/ml-simplefold",
+          "quote": "It runs with PyTorch on GPUs and natively with MLX on Apple silicon."
+        },
+        {
+          "url": "https://github.com/apple-aiml-research/ml-simplefold",
+          "quote": "SimpleFold2-155M simplefold2_155m 155M as 3B"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "DeepMind 发布 AlphaFold Kinome，预测细胞内激酶信号",
+      "summary": "AlphaFold Kinome 基于 AlphaFold 3，预测哪些激酶会给蛋白质的特定位点加磷酸；在测试位点上，已知激酶通常排在前 12 名，湿实验肽筛选为前 33 名。DeepMind 与 EMBL-EBI 在 AlphaFold Database 中发布了覆盖六个物种、超过 150 million 条预测。对做生物信息和药物研发的团队，这是可直接查询的新数据源。",
+      "sources": [
+        {
+          "candidate_id": "c_060a6a1da5",
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "quote": "Built on AlphaFold 3 , AlphaFold Kinome predicts how a cell’s signaling enzymes — called kinases, and collectively known as the kinome — flip the mole"
+        },
+        {
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "quote": "a known kinase typically appears in the top 12 predictions for tested sites, compared to the top 33 for wet-lab peptide screens."
+        },
+        {
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "quote": "we are releasing more than 150 million kinase signaling predictions across six species — humans and five model organisms — in the AlphaFold Database"
+        }
+      ],
+      "tags": [
+        "模型",
+        "行业"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Phonon TTS 扩展到 15 种语言，每个模型约 40M 参数",
+      "summary": "Phonon TTS 新增十种语言，合计 15 种；每种语言一个约 40M 参数的模型，可在手机、笔记本或浏览器里用 CPU 运行，采用 CC BY-NC 4.0 许可。需要离线、端侧语音合成的非商业项目可以直接试用。",
+      "sources": [
+        {
+          "candidate_id": "c_6ae34340c6",
+          "url": "https://huggingface.co/blog/phonon-15-languages"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/phonon-15-languages",
+          "quote": "Together with English, French, German, Spanish and Portuguese, that makes 15 in total."
+        },
+        {
+          "url": "https://huggingface.co/blog/phonon-15-languages",
+          "quote": "Each language has its own model of about 40M parameters, so like the first release it runs on a phone, a laptop or in a browser tab on CPU."
+        },
+        {
+          "url": "https://huggingface.co/blog/phonon-15-languages",
+          "quote": "All ten models are released under the CC BY-NC 4.0 licence, like Phonon 40M: free for research and non-commercial use."
+        }
+      ],
+      "tags": [
+        "语音",
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ai2 披露下一代 Olmo：用 Cloud TPU 训练的混合专家模型",
+      "summary": "Ai2 与 Google Cloud 合作，用 3,072 块 Cloud TPU v4 训练下一版 Olmo：72.6 billion 总参数、每 token 激活 4.1 billion 的混合专家模型。初步评测与 Olmo 3 32B 持平或更好，训练算力少约 70%，计划 2027 年初发布。完全开放的模型线又多一个高效 MoE 选项，值得关注后续权重和训练配方。",
+      "sources": [
+        {
+          "candidate_id": "c_20c0e97814",
+          "url": "https://allenai.org/blog/google-cloud-neurips"
+        },
+        {
+          "candidate_id": "c_2c8bd187cd",
+          "url": "https://huggingface.co/blog/allenai/google-cloud-neurips"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://allenai.org/blog/google-cloud-neurips",
+          "quote": "the next version of Olmo, a mixture-of-experts model with 72.6 billion total parameters and 4.1 billion active per token. Using a single slice of 3,072 Cloud TPU v4 chips"
+        },
+        {
+          "url": "https://allenai.org/blog/google-cloud-neurips",
+          "quote": "In preliminary evaluations, it performed on par with or better than Olmo 3 32B while using roughly 70% less training compute."
+        },
+        {
+          "url": "https://allenai.org/blog/google-cloud-neurips",
+          "quote": "We’re targeting an early 2027 release for this next version of Olmo."
+        },
+        {
+          "url": "https://allenai.org/blog/google-cloud-neurips",
+          "quote": "Ai2 designed the model architecture, built the Dolma training data, and developed the training recipe"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "训练"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "MiniMax 开源编码 agent harness MiniMax Code",
+      "summary": "MiniMax Code 是 MIT 许可的开源编码 agent harness 和本地运行时，可用 MiniMax 账号或自带 OpenAI、Anthropic、Google Gemini 协议的 API key。配套技术报告称，它以少 57% 的 token 达到 Claude Code 的前沿质量。想压低 agent 编码成本的团队可以拿自己的任务对比一下。",
+      "sources": [
+        {
+          "candidate_id": "c_b020d411e4",
+          "url": "https://github.com/MiniMax-AI/minimax-code"
+        },
+        {
+          "candidate_id": "c_497cd9c336",
+          "url": "https://huggingface.co/papers/2612.13801"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/MiniMax-AI/minimax-code",
+          "quote": "matching Claude Code's frontier quality using 57% fewer tokens (less than half the token cost per task), with no harness scoring higher on fewer tokens—and is open-sourced under the MIT license."
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/minimax-code",
+          "quote": "Use it with a MiniMax account / Token Plan or bring your own API key across OpenAI, Anthropic, and Google Gemini protocols"
+        }
+      ],
+      "tags": [
+        "工具",
+        "开源",
+        "代码"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.345：可恢复中断的 workflow",
+      "summary": "新版可以在 /workflows 里按 p 恢复失败或被停止的 workflow，已完成的 agent 不会重跑；新增托管设置 permissions.webFetchAllowRulesSkipAsk，让允许的网站免确认抓取；OpenTelemetry 增加了每次请求的成本和 context window 大小。长任务中断后不必从头再来。",
+      "sources": [
+        {
+          "candidate_id": "c_00d38490aa",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "LangChain 1.6.0 加入原生工具搜索",
+      "summary": "langchain 1.6.0 新增原生 tool search 模式和客户端 tool search middleware，支持 embedding 检索、按用户添加可搜索工具，ModelFallbackMiddleware 也加了 fallback on 选项。工具很多的 agent 可以按需检索工具，而不是把全部定义塞进上下文。",
+      "sources": [
+        {
+          "candidate_id": "c_a14d68ae41",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "KlingAI 提出 CausalViT：百万 token 级因果视觉编码器",
+      "summary": "CausalViT 用帧内双向、跨帧严格因果的混合骨干，在固定大小的历史状态下扩展到数百万视觉 token；配套的 PatchSelector 可去掉 60%-75% 的视觉 token，在 256K 上下文下带来 2.23x 的 LLM prefill 加速。对做长视频理解和实时视频流 agent 的开发者，是可直接替换的视觉骨干方向。",
+      "sources": [
+        {
+          "candidate_id": "c_7f1b1c81c7",
+          "url": "https://huggingface.co/papers/2612.11463"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11463",
+          "quote": "KlingAI Research"
+        }
+      ],
+      "tags": [
+        "论文",
+        "多模态",
+        "视频"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Spec2Repo：从行为规格从零生成整个仓库的编码 agent 评测",
+      "summary": "Spec2Repo 给编码 agent 一份行为规格和空工作区，在五种编程语言的 150 个任务上评测，用 16,597 个测试用例只通过公开接口检查正确性。最好的模型通过了 73.2% 的 capability，但只完整解决了 8.7% 的问题，失误多集中在组件之间的交接处。说明“从零写项目”仍是 agent 的明显短板。",
+      "sources": [
+        {
+          "candidate_id": "c_1f827687dc",
+          "url": "https://huggingface.co/papers/2612.13254"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "NVIDIA 汇总 Nemotron 训练数据：72 个数据集公开",
+      "summary": "NVIDIA 称 Nemotron 3 和 3.5 的七个模型所用训练数据中，有 72 个 Hugging Face 数据集公开，但只是全部训练数据的一个子集。",
+      "sources": [
+        {
+          "candidate_id": "c_c194c22515",
+          "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+          "quote": "Across the seven Nemotron 3 and 3.5 models covered in this post, 72 Hugging Face datasets used in training are publicly available."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+          "quote": "The datasets we release represent a subset of the data used to train Nemotron models."
+        }
+      ],
+      "tags": [
+        "开源",
+        "训练"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI 推出冷冻电镜评测 CryoAnalysisBench",
+      "summary": "OpenAI 与 Ligo Biosciences 构建了含 100 个任务的 CryoAnalysisBench，GPT-6.2 Astra 不依赖 RELION 或 Coot 等专用软件，在部分较简单的分子结构上达到专家水平。",
+      "sources": [
+        {
+          "candidate_id": "c_c628b2119d",
+          "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+          "quote": "we built CryoAnalysisBench with Ligo Biosciences: a benchmark of 100 tasks that span map reconstruction, atomic model building, and local resolution improvement."
+        },
+        {
+          "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+          "quote": "Astra did not rely on specialized tools such as RELION or Coot to succeed on CryoAnalysisBench."
+        }
+      ],
+      "tags": [
+        "模型",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Qwen-SVG：用 SVG 代码统一生成图像、文字和音频",
+      "summary": "Qwen 团队的 Qwen-SVG 把视觉、语言和音频都表示为代码来生成，图像和动画用 SVG 元素绘制，音频编码后由 JavaScript 解码器还原。",
+      "sources": [
+        {
+          "candidate_id": "c_a6771015b7",
+          "url": "https://github.com/QwenLM/Qwen-SVG"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/QwenLM/Qwen-SVG",
+          "quote": "Qwen-SVG generates vision, language, and audio using a shared representation written entirely in code."
+        },
+        {
+          "url": "https://github.com/QwenLM/Qwen-SVG",
+          "quote": "A JavaScript decoder uses both to reconstruct speech, sound effects, and music."
+        }
+      ],
+      "tags": [
+        "多模态",
+        "代码"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/QwenLM/Qwen-SVG"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.10001"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11463"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/Tencent/WeMM-Embedding"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.13254"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/MiniMax-AI/minimax-code"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://allenai.org/blog/google-cloud-neurips"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/apple-aiml-research/ml-simplefold"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/phonon-15-languages"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-11T04:42:32+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": []
+  }
+}
