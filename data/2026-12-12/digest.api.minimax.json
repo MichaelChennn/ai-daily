@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "mode": "full",
+  "generated_at": "2026-12-12T04:42:49+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "OpenAI 发布旗舰模型 GPT‑6.3 Astra，首次能直接感知声音与运动，并在 Terminal-Bench 4.1 上以每任务成本十分之一达到对比模型更高的成绩。",
+    "Codex 0.177.3 把 GPT‑6.3 Astra 设为捆绑目录的默认模型，并已支持 Amazon Bedrock 与 Google Vertex AI。",
+    "研究侧两条主线并行：用可执行代码统一视觉、语言、音频生成（Qwen-SVG），以及用代码作为共享表示实现实时机器人操作（PyRUA-Coder 1.0）。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "OpenAI 发布旗舰模型 GPT‑6.3 Astra",
+      "summary": "OpenAI 推出 GPT‑6.3 Astra，定位为处理最难工作的新旗舰模型，覆盖编码、视觉设计与专业工作。在 Terminal-Bench 4.1 上其得分高于 Gemini 4 Neon 与 Claude Fable 5.2，每任务成本为 Fable 的十分之一；Astra 首次可直接感知声音与运动，并把声音作为 token 处理。",
+      "tags": [
+        "模型",
+        "多模态",
+        "语音"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_794fe3a924",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "And for the first time, Astra can perceive motion and sound directly."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "This allows it to understand how speech, audio, and action fit together, picking up on details that a transcript or still frames would miss."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "GPT‑6.3 Astra can process sound directly as tokens, much as it does text and images, allowing it to pick up on changes in a speaker’s tone and background sounds a transcript might miss."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Codex 0.177.3 默认启用 GPT‑6.3 Astra",
+      "summary": "openai/codex 0.177.3 把 GPT‑6.3 Astra 设为捆绑目录中的默认模型，并可在 Amazon Bedrock 与 Google Vertex AI 上使用。该版本同时修复了在 Bedrock 与 Vertex AI 上仍显示不受支持的持久推理选项和 Fast 模式的问题。",
+      "tags": [
+        "工具",
+        "Agent",
+        "模型"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_d312a0d46b",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "section": "headline",
+      "title": "Qwen 团队用代码统一视觉、语言与音频生成",
+      "summary": "Qwen-SVG 把可执行代码作为视觉、语言和音频生成的共享表示：CodeLanguage 排版文字，CodeImage 用路径与渐变描述物体，CodeVideo 描述运动，CodeAudio 基于 modified discrete cosine transform 表示声音。论文在九项任务上验证了这一统一代码生成方案，配套 GitHub 仓库已获 2.67k star。",
+      "tags": [
+        "论文",
+        "多模态",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_f06695a360",
+          "url": "https://huggingface.co/papers/2612.15631"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.15631",
+          "quote": "B u i l d i n g o n t h i s i n s i g h t , w e i n t r o d u c e Q w e n - S V G , w h i c h u n i f i e s v i s i o n , l a n g u a g e , a n d a u d i o g e n e r a t i o n i n a s i n g l e c o d e g e n e r a t i o n p r o b l e m ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15631",
+          "quote": "C o d e L a n g u a g e r e p r e s e n t s m u l t i l i n g u a l t e x t a s t y p e s e t c h a r a c t e r s o r c a l l i g r a p h i c o u t l i n e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15631",
+          "quote": "C o d e I m a g e d e s c r i b e s o b j e c t s w i t h p a t h s a n d g r a d i e n t s , a n d C o d e V i d e o s p e c i f i e s h o w t h o s e o b j e c t s m o v e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15631",
+          "quote": "T o b r i n g s p e e c h , s o u n d e f f e c t s , a n d m u s i c i n t o t h e s a m e c o d e d o c u m e n t , w e i n t r o d u c e C o d e A u d i o , a c o m p a c t r e p r e s e n t a t i o n b a s e d o n t h e m o d i f i e d d i s c r e t e c o s i n e t r a n s f o r m ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15631",
+          "quote": "A c r o s s n i n e t a s k s , w e d e m o n s t r a t e h o w a c o m m o n c o d e - g e n e r a t i o n f o r m u l a t i o n s u p p o r t s u n i f i e d m u l t i m o d a l g e n e r a t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15631",
+          "quote": "c o m / Q w e n L M / Q w e n - S V G View arXiv page View PDF Project page GitHub 2.67k Add to collection Community Yanran21 Paper author Paper submitter 1 day ago Comment actions A central challenge in multimodal intelligence is semantic alignment across modalities."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Cloudflare 开源多阶段安全审计技能",
+      "summary": "Cloudflare 的 security-audit-skill 把编码 agent 变成安全审计器：既可审计整个代码库，也可在 CI 中逐次变更审查，还可用六阶段隔离 agent 工作流在沙箱中复现问题。输出报告为每条缺陷给出攻击路径、影响、修复方案和第二次独立核查结论，中等规模仓库的完整审计约需 1-2.5 小时、17-51 美元。",
+      "tags": [
+        "开源",
+        "安全",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_57e1609901",
+          "url": "https://github.com/cloudflare/security-audit-skill"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "A coding-agent skill that turns your agent into a security auditor."
+        },
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper with a six-phase workflow of isolated agents that reproduces findings in a sandbox."
+        },
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "What you get: a report of security defects, each with the attack path through the code, the impact, a fix, and the verdict of a second, independent check."
+        },
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "A full audit of a medium repository takes about 1-2.5 hours and $17-51 at effort medium ; a small one 20-40 minutes."
+        },
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "Needs: a coding agent with sub-agents (OpenCode, Claude Code, Codex, or Pi / oh-my-pi; see the table under Install), Node.js 18 or later, and git."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Hindsight 开源可学习的 Agent 记忆系统",
+      "summary": "Hindsight 定位为让 agent 持续学习的记忆系统，区别于只回溯对话历史的方案，项目保持 MIT 许可，并提供 Docker、pip、Helm 与托管等部署方式。它在 LongMemEval 上取得领先表现，基准数据由 Virginia Tech Sanghani Center 与 The Washington Post 的研究者独立复现，支持 25+ LLM 提供方。",
+      "tags": [
+        "开源",
+        "Agent",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_7dd965c987",
+          "url": "https://github.com/hindsightai/hindsight"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/hindsightai/hindsight",
+          "quote": "Hindsight™ is an agent memory system built to create smarter agents that learn over time."
+        },
+        {
+          "url": "https://github.com/hindsightai/hindsight",
+          "quote": "Hindsight is focused on making agents that learn, not just remember."
+        },
+        {
+          "url": "https://github.com/hindsightai/hindsight",
+          "quote": "The project stays MIT licensed, now at github.com/hindsightai ."
+        },
+        {
+          "url": "https://github.com/hindsightai/hindsight",
+          "quote": "It has achieved state-of-the-art performance on the LongMemEval benchmark, widely used to assess memory system performance across a variety of conversational AI scenarios."
+        },
+        {
+          "url": "https://github.com/hindsightai/hindsight",
+          "quote": "The benchmark performance data for Hindsight has been independently reproduced by research collaborators at the Virginia Tech Sanghani Center for Artificial Intelligence and Data Analytics and The Washington Post."
+        },
+        {
+          "url": "https://github.com/hindsightai/hindsight",
+          "quote": "Hindsight works with 25+ LLM providers via HINDSIGHT_API_LLM_PROVIDER — hosted ( openai , anthropic , gemini , groq , bedrock , vertexai , minimax , deepseek , atlas , meta , …), fully local ( ollama , lmstudio , llamacpp ), any OpenAI-compatible endpoint, and gateways ( litellm , litellmrouter ) th"
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Claude Code v2.1.346 增加沙箱建仓与 OTEL 系统提示日志",
+      "summary": "anthropics/claude-code v2.1.346 为 macOS 沙箱加入 sandbox.allowNewRepositories，允许沙箱命令在项目内克隆或创建 git 仓库。新增的 OTEL_LOG_SYSTEM_PROMPTS（默认关闭）可把自定义与追加的系统提示记录到 OpenTelemetry trace span，失败轮次也会标记为 error 状态。",
+      "tags": [
+        "工具",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ac15a93ce7",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+          "quote": "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+          "quote": "Added OTEL_LOG_SYSTEM_PROMPTS , which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+          "quote": "Added error.type , request settings and tool names to OpenTelemetry spans."
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+          "quote": "Failed turns now have the status error, so check dashboards and alerts that count it"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "KTransformers-FineTune 用 CPU-GPU 协同计算微调 MoE",
+      "summary": "KT-FT 把 GPU-CPU offload 换成 co-compute，让主机 CPU 主动参与 MoE 执行，配合布局感知的内存引擎与抗偏斜调度。论文报告其在多个前沿 MoE 模型上达到此前 offload 系统 4.0 至 16.1 倍的微调吞吐，并支持 128K 上下文不 OOM；671B 参数的 DeepSeek 模型可用 2K 上下文、BF16 精度在仅 10 GB 显存加主机 CPU 下微调。",
+      "tags": [
+        "论文",
+        "训练",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_83c6293348",
+          "url": "https://huggingface.co/papers/2612.13730"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.13730",
+          "quote": "W e p r e s e n t K T r a n s f o r m e r s - F i n e T u n e ( K T - F T ) , a h e t e r o g e n e o u s f i n e - t u n i n g s y s t e m t h a t r e p l a c e s o f f l o a d i n g w i t h c o - c o m p u t e , t u r n i n g t h e h o s t C P U i n t o a n a c t i v e p a r t i c i p a n t i n M"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13730",
+          "quote": "K T - F T c o m b i n e s a l a y o u t - a w a r e m e m o r y e n g i n e w i t h s k e w - t o l e r a n t s c h e d u l i n g t o e l i m i n a t e r e p a c k i n g o v e r h e a d s , s u s t a i n e f f i c i e n t C P U e x e c u t i o n , a n d a v o i d o u t - o f - m e m o r y f a i l u"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13730",
+          "quote": "1 t i m e s t h e f i n e - t u n i n g t h r o u g h p u t o f p r i o r o f f l o a d i n g s y s t e m s a n d s c a l e s t o 1 2 8 K - t o k e n c o n t e x t s w i t h o u t O O M s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13730",
+          "quote": "I t a l s o e n a b l e s t h e f i n e - t u n i n g o f t h e 6 7 1 B - p a r a m e t e r D e e p S e e k m o d e l w i t h a 2 K - t o k e n c o n t e x t i n B F 1 6 p r e c i s i o n u s i n g m e r e l y 1 0 G B o f G P U V R A M a l o n g s i d e t h e h o s t C P U ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.13730",
+          "quote": "4.0x–16.1x fine-tuning throughput over prior offloading systems across frontier MoE models, enabling BF16 fine-tuning of the 671B-parameter DeepSeek model (2K context) with just 10 GB of GPU VRAM alongside the host CPU."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "3D Coding 综述统一三维可执行程序表示",
+      "summary": "这篇综述把 3D coding 放到统一框架下，覆盖草图、参数化 CAD、程序化几何、着色器、铰接物理、交互场景、动画脚本与世界状态转移。论文梳理了 50 个数据集与 71 个基准，指出执行过滤、额外目标线索、共享程序模板和几何归一化这四个因素让分数难以横向比较，并提出反事实编辑协议。",
+      "tags": [
+        "论文",
+        "代码",
+        "三维"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_b0e487317e",
+          "url": "https://huggingface.co/papers/2612.17181"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD , procedural geometry , shaders , articulated physics , interactive scenes , animation scripts , and world-state transitions ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "For generation, reconstruction, editing, and library learning , we relate code pretraining , supervised fine-tuning , execution-guided reinforcement learning , and differentiable or symbolic search to multi-turn coding agents and Code World Models ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare ( execution filtering , extra target cues , shared procedural templates , and geometric normalization ), and propose a counterfactual protocol that tests whether generated programs keep their de"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "sign intent after edits."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PyRUA-Coder 1.0 用代码表示实现实时机器人操作",
+      "summary": "PyRUA-Coder 1.0 是一个开放的 27B 机器人使用 agent，仅在仿真中通过 Residual Context Distillation 与强化学习训练，用 Residual Contextual Reasoning 取代独立的显式推理链。在五个仿真基准上它以 18-45 倍更低的 token 消耗超过同等规模的推理型 agent，每轮推理约 1 秒；在 RoboTwin 2.0 上成功率达 57.1%。",
+      "tags": [
+        "论文",
+        "Agent",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5178f7ea28",
+          "url": "https://huggingface.co/papers/2612.17172"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Object Anchor 用实例锚点提升生成式视频一致性",
+      "summary": "Object Anchor 为每个物体在世界坐标中定义固定锚点，其核心 InstRoPE 在旋转位置编码上加入实例标识与 6-DoF 的相机到锚点变换，使注意力在一致的物体中心参考系中推理。配套 HyperScene 数据集包含真实艺术家建模的室内场景及完整实例级网格与标注，含 5-15 秒与 1-2 分钟两档渲染视频；论文在 MiniMax-H3 与 Wan2.1-I2V-14B 上验证了该设计。",
+      "tags": [
+        "论文",
+        "视频",
+        "三维"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_1b0fc6005b",
+          "url": "https://huggingface.co/papers/2612.14777"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "B a s e d o n t h i s i n s i g h t , w e i n t r o d u c e O b j e c t A n c h o r , a n i n s t a n c e - c e n t r i c f r a m e w o r k f o r g e n e r a t i v e r e n d e r i n g ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "A t i t s c o r e , I n s t R o P E e x t e n d s c o n v e n t i o n a l r o t a r y p o s i t i o n e m b e d d i n g s w i t h i n s t a n c e i d e n t i t y a n d t h e 6 - D o F c a m e r a - t o - a n c h o r t r a n s f o r m ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "B y d e f i n i n g a f i x e d a n c h o r f o r e a c h o b j e c t i n w o r l d c o o r d i n a t e s , I n s t R o P E e n a b l e s a t t e n t i o n t o r e a s o n a b o u t o b s e r v a t i o n s i n c o n s i s t e n t o b j e c t - c e n t r i c r e f e r e n c e c o o r d i n a t e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "I t i n c l u d e s s h o r t ( 5 - - 1 5 s ) a n d l o n g ( 1 - - 2 m i n ) r e n d e r e d v i d e o s f e a t u r i n g s t a t i c a n d d y n a m i c o b j e c t s , w i t h p h y s i c a l l y s i m u l a t e d o b j e c t m o t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "W e v e r i f y o u r d e s i g n o n M i n i M a x - H 3 a n d W a n 2 ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Code as Pixels 用语言模型程序引导图像扩散",
+      "summary": "Code as Pixels 是免训练框架：在扩散中间步解码一步干净潜变量估计，交由 coding agent 检查并编辑像素，再重新编码并只对被修改区域去噪。论文报告单轮文生图在七个基准中的六个上达到开源最佳；叠加测试时计算扩展后，冻结的 MiniMax-H3-Image 超过专有的 Nano-Banana-3。",
+      "tags": [
+        "论文",
+        "图像",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_275ab1c450",
+          "url": "https://huggingface.co/papers/2612.17346"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.17346",
+          "quote": "We argue that precise control belongs instead in explicit pixel space , and introduce Code as Pixels , a training-free framework that guides image diffusion with language model programs ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17346",
+          "quote": "At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17346",
+          "quote": "In single-round text-to-image generation , Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17346",
+          "quote": "Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "SearchEvo 递归自进化搜索 Agent 的 Harness",
+      "summary": "SearchEvo 把搜索 agent 的 harness 拆成七个层次，其中沙箱、zero-cache gateway 与 judge 属于锁定的评估层，检索工具、证据记忆、循环控制与研究规划属于可进化的执行层。论文在 DRACO、ResearchRubrics、BrowseComp 与 WideSearch 上评测，报告 DRACO 分数最高提升 10.1 分、工具调用最多减少 6.9 倍、端到端成本最多降低 57%。",
+      "tags": [
+        "论文",
+        "Agent",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5e6e1f30e6",
+          "url": "https://huggingface.co/papers/2612.15230"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.15230",
+          "quote": "W e i n t r o d u c e S e a r c h E v o , c o m p r i s i n g t w o c o m p o n e n t s : ( 1 ) a s e v e n - l a y e r d e c o m p o s i t i o n t h a t s e p a r a t e s t h r e e L o c k e d E v a l u a t i o n L a y e r s ( s a n d b o x , z e r o - c a c h e g a t e w a y , a n d j u d g e ) f"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15230",
+          "quote": "r o m f o u r c a u s a l l y o r d e r e d E v o l v a b l e E x e c u t i o n L a y e r s ( r e t r i e v a l t o o l s , e v i d e n c e m e m o r y , l o o p c o n t r o l , a n d r e s e a r c h p l a n n i n g ) ; a n d ( 2 ) a n e v o l u t i o n l o o p r e s t r i c t e d t o p r a c t i c"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15230",
+          "quote": "S e a r c h E v o o u t p e r f o r m s s i x e x t e r n a l h a r n e s s e s a c r o s s m o d e l s c a l e s , i m p r o v i n g D R A C O s c o r e s b y u p t o 1 0 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15230",
+          "quote": "1 p o i n t s o v e r t h e s t r o n g e s t e x t e r n a l b a s e l i n e , r e d u c i n g t o o l c a l l s b y a f a c t o r o f u p t o 6 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15230",
+          "quote": "9 , a n d l o w e r i n g e n d - t o - e n d c o s t b y u p t o 5 7 % ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "SLICE 让图像编辑器只计算被改动的 token",
+      "summary": "SLICE（Sparse Localized Inference for Context-Aware Editing）只对选中编辑的 token 及其上下文运行预训练图像编辑器，不重训也不改变去噪步数，并通过偶尔的稠密评估测量并校正漂移。论文报告在 Qwen-Image-Edit 与 FLUX.1 Kontext 的局部编辑上取得 2.24 倍与 2.35 倍的 H100 加速，与时间缓存结合可达 4.37 倍。",
+      "tags": [
+        "论文",
+        "图像",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_c20bcaa7b7",
+          "url": "https://huggingface.co/papers/2612.16694"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.16694",
+          "quote": "We present SLICE ( Sparse Localized Inference for Context-Aware Editing ), which runs the editor only on the tokens selected for an edit and their context, without retraining the editor or changing the number of steps."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16694",
+          "quote": "Since running the editor only on these tokens makes the predictions drift from those of the full editor, SLICE inserts occasional dense evaluations of all image tokens and treats each of them as a measurement of this drift."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16694",
+          "quote": "On local edits, SLICE achieves 2.24times and 2.35times H100 speedups on Qwen-Image-Edit and FLUX.1 Kontext with competitive editing quality."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16694",
+          "quote": "The spatial savings of SLICE complement temporal caching , and combining the two reaches 4.37times on these edits."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "SC-dLLM 低数据把自回归 LLM 转成扩散模型",
+      "summary": "SC-dLLM 是首种低数据量的转换方法，把预训练自回归 LLM 转为分块连续状态生成，联合端点重建与内部去噪让同一预测器适配 MASK 输入、连续状态与干净 token 上下文。7B 转换仅需约 1.1B 额外训练 token，约为 ELF 的 OpenWebText 训练预算的 1/41；1.5B 与 7B 模型在七个基准上总分分别为 46.8 与 63.89。",
+      "tags": [
+        "论文",
+        "推理",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_081b6bc046",
+          "url": "https://huggingface.co/papers/2612.16310"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.16310",
+          "quote": "We present Semi-Continuous Diffusion Language Model (SC-dLLM) , the first low-data conversion of pretrained autoregressive (AR) LLMs to blockwise continuous-state generation ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16310",
+          "quote": "Joint endpoint reconstruction and interior denoising adapt the same predictor to MASK inputs , continuous states , and clean-token context ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16310",
+          "quote": "SC-dLLM starts each block from discrete masks , refines unresolved predictions through stochastic continuous states , and commits confident predictions to discrete tokens ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16310",
+          "quote": "The 7B conversion uses approximately 1.1B additional training tokens, about 1/41 of ELF's OpenWebText training budget."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16310",
+          "quote": "Across seven benchmarks spanning code generation, mathematics, instruction following, and knowledge-intensive QA, our 1.5B and 7B models achieve overall scores of 46.8 and 63.89, outperforming their AR initializers , AR fine-tuning controls , Fast-dLLM v2 , and Fast-dLLM v2-FT ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "WM4VLA 用世界模型预测实现实时 VLA 控制",
+      "summary": "WM4VLA 针对异步动作分块中基于过时观测规划的错位问题，让世界模型先预测执行时刻的观测，VLA 再基于该预测规划下一段动作。论文提出 horizon-conditioned world model 与端到端加速方案，在单张消费级 NVIDIA RTX 4090 GPU 上把延迟从 4.18 s 降到 31.3 ms，并在 Kinetix、Meta-World 仿真和真实传送带取件任务上验证。",
+      "tags": [
+        "论文",
+        "推理",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_a31eb35166",
+          "url": "https://huggingface.co/papers/2612.17132"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.17132",
+          "quote": "We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17132",
+          "quote": "As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17132",
+          "quote": "WM4VLA addresses this coupling through two key designs, namely a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17132",
+          "quote": "from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17132",
+          "quote": "To evaluate WM4VLA, we conduct challenging experiments in simulation on Kinetix and Meta-World, and on a real-world dynamic conveyor-picking task."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "4K4World 用不到十张 4K 图快速重建 3D Gaussian 场景",
+      "summary": "4K4World 从少于 10 张前向 4K 图像重建可做 4K 新视角渲染的 3D Gaussian 场景，耗时约 2 秒。方法先用稀疏非均匀视锥体素网格融合多视角观测，再逐步加入 2K 与 4K 图像特征，最后由学习式细化器依据渲染与输入图的差异修正体素特征与 Gaussian；模型仅在 DL3DV 上训练，在六个真实与合成数据集上优于 feed-forward 与逐场景优化基线。",
+      "tags": [
+        "论文",
+        "三维",
+        "图像"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_e8064f00f2",
+          "url": "https://huggingface.co/papers/2612.01299"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.01299",
+          "quote": "We present 4K4World, a framework that reconstructs a 3D Gaussian scene for 4K novel-view rendering from fewer than 10 forward-facing 4K images in approximately 2 seconds."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01299",
+          "quote": "We first fuse multi-view observations in a sparse, non-uniform frustum voxel grid, reducing cross-view redundancy while allocating finer cells nearby and coarser cells farther away."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01299",
+          "quote": "We then progressively incorporate 2K and 4K image features into the fixed grid to update the Gaussian prediction and recover fine detail."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01299",
+          "quote": "Finally, a learned refiner uses differences between renderings and input images to update voxel features and correct the Gaussians."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.01299",
+          "quote": "Trained only on DL3DV, 4K4World outperforms feed-forward and per-scene optimization baselines in novel-view synthesis quality across six real and synthetic datasets covering indoor and outdoor scenes."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Hugging Face 开源 hf-s3ream 批量复制 S3 数据",
+      "summary": "hf-s3ream 是把 AWS S3 bucket 数据复制到 Hugging Face Storage Bucket 的开源工具，既可用 CLI 也可用浏览器 Space 启动，复制任务在 HF Jobs 上按分钟计费。官方给出的最大规模测试中，它在不到 6 小时内复制超过 1,000 TiB、11.7 million files，Jobs 成本低于每 TiB 1 美元；数据经 Xet 写入，只上传存储端尚不存在的分块。",
+      "tags": [
+        "工具",
+        "开源",
+        "行业"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_457ba31e59",
+          "url": "https://huggingface.co/blog/hf-s3ream"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "quote": "Today we introduce hf-s3ream, a tool that copies data from an AWS S3 bucket into a Hugging Face Storage Bucket ."
+        },
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "quote": "You can start it from a terminal or from a web page."
+        },
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "quote": "The copy itself runs on HF Jobs , billed by the minute."
+        },
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "quote": "It is open source, and it is the tool we suggest to partners who bring large datasets from S3."
+        },
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "quote": "These jobs write with Xet , the storage system of the Hub, which uploads only the chunks that the storage does not have yet."
+        },
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "quote": "In our largest test, hf-s3ream copied more than 1,000 TiB across 11.7 million files in less than 6 hours, for less than $1 of Jobs per TiB."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.15631"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/cloudflare/security-audit-skill"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/hindsightai/hindsight"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.13730"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17181"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17246"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17172"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.16984"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17346"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.15230"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.14377"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.14777"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.01299"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.16694"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.16310"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17336"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.16918"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17132"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/hf-s3ream"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/forcedotcom/sf-skills"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-12T04:42:49+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": [
+      "6 headline items (target 3-5)",
+      "10 paper items (target 2-4)"
+    ]
+  }
+}
