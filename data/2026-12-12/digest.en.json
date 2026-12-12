@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-12T04:37:49+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "OpenAI released GPT-6.3 Astra at unchanged GPT-6.2 Astra API prices, adding persistent mode and audio/video understanding; Codex 0.177.3 makes it the default model.",
+    "Anthropic says Claude is increasingly speeding up AI research and sees a better than even chance of AI vastly exceeding the best humans at most cognitive tasks by the end of 2028.",
+    "Cloudflare open-sourced security-audit, a security audit skill for coding agents."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "OpenAI releases GPT-6.3 Astra with persistent mode and audio/video understanding",
+      "summary": "GPT-6.3 Astra is rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users and in the API as gpt-6.3-astra, at the same per-million-token prices as GPT-6.2 Astra ($8 input, $40 output). Persistent mode lets it work independently on one request for hours, and Astra can now perceive motion and sound directly. Artificial Analysis puts it at 64, behind only Claude Fable 5.2 (65), at $6.13 per Intelligence Index task against $26.54, so it is worth re-benchmarking for long-running and agentic workloads.",
+      "sources": [
+        {
+          "candidate_id": "c_794fe3a924",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        },
+        {
+          "candidate_id": "c_44bc093467",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+        },
+        {
+          "candidate_id": "c_794fe3a924",
+          "url": "https://news.ycombinator.com/item?id=50857431"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "GPT‑6.3 Astra is rolling out starting today in ChatGPT and Codex for all Plus, Pro, Business, Edu, and Enterprise users, as well as in the API as gpt-6.3-astra ."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "In the API, prices per million tokens are unchanged from GPT-6.2 Astra ($8 for input, $0.40 for cached input, and $40 for output, all per million tokens)."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "Persistent mode gives Astra more time to work on a single request than it would typically spend, even at max effort. It can work independently for hours, sometimes for more than a day"
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "quote": "And for the first time, Astra can perceive motion and sound directly."
+        },
+        {
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+          "quote": "With max effort, GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude Fable 5.2 (65) and still ahead of Gemini 4 Neon (62)"
+        },
+        {
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+          "quote": "At max it costs $6.13 per Intelligence Index task against $26.54 for Claude Fable 5.2"
+        }
+      ],
+      "tags": [
+        "模型",
+        "产品",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic models when AI capability acceleration could continue",
+      "summary": "Anthropic writes that the evidence indicates Claude is increasingly speeding up AI research, and that AI may now be doubling its overall rate of capabilities progress. The authors' subjective guess is a better than even chance that, absent further pacing efforts, AI will be vastly more capable than the best humans at most cognitive tasks by the end of 2028; Anthropic also notes it has delayed pretraining of its next frontier model. It is a first-hand read on how a frontier lab sees the pace ahead.",
+      "sources": [
+        {
+          "candidate_id": "c_6fc527b895",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+          "quote": "the evidence indicates that Claude is increasingly speeding up AI research . The latest estimates suggest that AI may now be doubling Anthropic’s overall rate of capabilities progress."
+        },
+        {
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+          "quote": "there is a better than even chance that by the end of 2028—roughly two years from now—AI will be vastly more capable than the best humans at most cognitive tasks."
+        },
+        {
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+          "quote": "Anthropic, for example, recently announced that it has delayed the pretraining of its next frontier model"
+        }
+      ],
+      "tags": [
+        "行业",
+        "安全"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Cloudflare open-sources security-audit, a skill that turns coding agents into auditors",
+      "summary": "security-audit audits a whole codebase, reviews each change in CI against that audit, and offers a six-phase workflow of isolated agents that reproduces findings in a sandbox; it works with OpenCode, Claude Code, Codex and Pi / oh-my-pi under the MIT license. The README warns the default audit runs no code, so findings are leads rather than proof, and a medium repository takes about 1-2.5 hours and $17-51. Teams wanting an AI security pass in their repo and CI can try it today.",
+      "sources": [
+        {
+          "candidate_id": "c_57e1609901",
+          "url": "https://github.com/cloudflare/security-audit-skill"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "A coding-agent skill that turns your agent into a security auditor. It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper with a six-phase workflow of isolated agents that reproduces findings in a sandbox."
+        },
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "A full audit of a medium repository takes about 1-2.5 hours and $17-51 at effort medium ; a small one 20-40 minutes. Findings are strong leads from reading the code, not proof: the default audit runs no code."
+        },
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "Needs: a coding agent with sub-agents (OpenCode, Claude Code, Codex, or Pi / oh-my-pi; see the table under Install)"
+        },
+        {
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "quote": "Code of conduct Contributing MIT license"
+        }
+      ],
+      "tags": [
+        "开源",
+        "安全",
+        "Agent"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "ACE Music releases ACE Music v1 Flash for local song generation",
+      "summary": "ACE Music v1 Flash is the edition of ACE Music v1 trained for local inference: it generates up to 10 minutes of 48 kHz stereo, sung in 30 languages or instrumental, from a description and optional lyrics, and can write melody and chords in ABC notation first. First audio arrives after 4.4 s on an RTX 5090, and it runs from 8 GB of GPU memory. Developers get another open-weight local music model, under a community license.",
+      "sources": [
+        {
+          "candidate_id": "c_f00fbf3ee1",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "quote": "ACE Music v1 Flash is the edition of ACE Music v1 trained specifically for local inference"
+        },
+        {
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "quote": "Up to 10 minutes of 48 kHz stereo, sung in 30 languages or instrumental, from a description and optional lyrics. ⚡ You hear it while it is written. First audio after 4.4 s on an RTX 5090"
+        },
+        {
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "quote": "Flash can write melody and chords in ABC notation first, follow your changes, and cover a song you give it."
+        },
+        {
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "quote": "(about 13 GB of disk, from 8 GB of GPU memory)"
+        },
+        {
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "quote": "License: ace-music-v1-flash-community-license"
+        }
+      ],
+      "tags": [
+        "模型",
+        "语音"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ideogram 4.6 dev model files repackaged for ComfyUI",
+      "summary": "Ideogram has published Ideogram 4.6 dev model files repackaged for ComfyUI, along with a Magic Prompt LoRA for the qwen3vl_8b text encoder. The Ideogram 4.6 Non-Commercial license allows non-commercial use and commercial use under US$1M annual revenue, while offering it as an API or hosting service needs a separate agreement. ComfyUI users can drop it into image workflows, but should check the license before commercial use.",
+      "sources": [
+        {
+          "candidate_id": "c_6745ebec11",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+          "quote": "Ideogram 4.6 dev model files repackaged for ComfyUI."
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+          "quote": "Magic Prompt The qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf1"
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+          "quote": "under the Ideogram 4.6 Non-Commercial license, the same as ideogram-ai/Ideogram-4.6-dev . It allows non-commercial use, and commercial use if your total annual revenue (including affiliates) is under US$1M."
+        },
+        {
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+          "quote": "Offering the model to others as an API or hosting service is not covered and needs a separate agreement with Ideogram."
+        }
+      ],
+      "tags": [
+        "模型",
+        "图像"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Meta's Grog3D turns unposed images into complete scene meshes",
+      "summary": "Grog3D turns one or more unposed images into a complete, optionally textured scene mesh by grounding the TRELLIS.2 generator in points predicted by VGGT-Ω. Weights are under the FAIR Noncommercial Research License, and the command-line tool needs an NVIDIA GPU with at least 48 GB of memory. Useful for 3D reconstruction research, with commercial use restricted.",
+      "sources": [
+        {
+          "candidate_id": "c_1178f243a2",
+          "url": "https://huggingface.co/facebook/grog3d"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/facebook/grog3d",
+          "quote": "Grog3D turns one or more unposed images into a complete, optionally textured, scene mesh. It grounds a 3D generator (TRELLIS.2) in the points predicted by a feed-forward reconstructor (VGGT-Ω)"
+        },
+        {
+          "url": "https://huggingface.co/facebook/grog3d",
+          "quote": "The Grog3D weights ( ss_flow.pt , geo_flow.pt , tex_flow.pt ) are released under the FAIR Noncommercial Research License ."
+        },
+        {
+          "url": "https://huggingface.co/facebook/grog3d",
+          "quote": "An NVIDIA GPU with at least 48 GB of memory for the command-line tool locally."
+        }
+      ],
+      "tags": [
+        "模型",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Search-Engine Bench tests whether coding agents can build search engines",
+      "summary": "Search-Engine Bench has 47 realistic tasks spanning search pipelines, backbone model training and RAG systems, with development on public validation data separated from evaluation on private held-out queries. Coding agents produce executable solutions on most runs, but struggle with task adaptation, quality-latency trade-offs, use of validation feedback and generalization to unseen queries. A useful map for teams deciding which retrieval work to hand to agents.",
+      "sources": [
+        {
+          "candidate_id": "c_8a8fe16417",
+          "url": "https://huggingface.co/papers/2612.16984"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.16984",
+          "quote": "Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models , and developing retrieval-augmented generation systems ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16984",
+          "quote": "A benchmark of 47 realistic tasks evaluates coding agents on building and optimizing search engines, revealing limitations in task adaptation, quality-latency trade-offs, validation feedback use, and generalization to unseen qu"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.16984",
+          "quote": "Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapt"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "KTransformers-FineTune fine-tunes a 671B MoE with 10 GB of VRAM",
+      "summary": "KT-FT turns the host CPU into an active participant in MoE fine-tuning instead of a passive offload target, reaching 4.0x–16.1x the throughput of prior offloading systems. It enables BF16 fine-tuning of the 671B-parameter DeepSeek model at 2K context with just 10 GB of GPU VRAM, and the code is in KTransformers. Relevant for anyone adapting very large MoE models on private local data.",
+      "sources": [
+        {
+          "candidate_id": "c_83c6293348",
+          "url": "https://huggingface.co/papers/2612.13730"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.13730",
+          "quote": "4.0x–16.1x fine-tuning throughput over prior offloading systems across frontier MoE models, enabling BF16 fine-tuning of the 671B-parameter DeepSeek model (2K context) with just 10 GB of GPU VRAM alongside the host CPU. Code is available in KTransformers: https://github.com/kvcache-ai/ktransformers"
+        }
+      ],
+      "tags": [
+        "论文",
+        "训练",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "SearchEvo evolves a search agent's harness while keeping weights frozen",
+      "summary": "SearchEvo traces failures through retrieval tools, evidence memory, loop control and research planning, and refines the harness over practice runs with the model frozen. A harness evolved on 25 DRACO practice tasks lifted Qwen3.5-9B from 39.0 to 54.9 on ResearchRubrics, and Qwen3.8-27B with SearchEvo beat six baseline harnesses run with DeepSeek-V4.1-Flash-1017. Harness engineering can pay off as much as a bigger model.",
+      "sources": [
+        {
+          "candidate_id": "c_5e6e1f30e6",
+          "url": "https://huggingface.co/papers/2612.15230"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.15230",
+          "quote": "SearchEvo automatically refines a web search agent’s harness over successive practice runs while keeping the underlying language model frozen."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15230",
+          "quote": "SearchEvo traces failures through retrieval tools, evidence memory, loop control, and research planning, then tests one targeted ch"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.15230",
+          "quote": "a harness evolved on 25 DRACO practice tasks lifted Qwen3.5-9B’s score from 39.0 to 54.9 on the 76-task ResearchRubrics test split. On both benchmarks, Qwen3.8-27B with SearchEvo outscored all six baseline harnesses we tested with DeepSeek-V4.1-Flash-1017 (552B backbone)."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Qwen-SVG generates vision, language and audio as code",
+      "summary": "Qwen-SVG uses a shared representation written entirely in code to generate vision, language and audio, drawing images and videos with SVG paths, gradients and animateTransform. An explicit, interpretable representation is a useful idea for developers working on vector graphics, animation and multimodal generation.",
+      "sources": [
+        {
+          "candidate_id": "c_f06695a360",
+          "url": "https://huggingface.co/papers/2612.15631"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.15631",
+          "quote": "Qwen-SVG generates vision, language, and audio using a shared representation written entirely in code. Vision | Drawing with code 🎨 — Images and videos use <path> to draw shapes, <linearGradient> to depict light and shadow, and <animateTransform> to set objects in motio"
+        }
+      ],
+      "tags": [
+        "论文",
+        "多模态",
+        "代码"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.346 lets the macOS sandbox create repos and expands OTel spans",
+      "summary": "The new sandbox.allowNewRepositories setting lets sandboxed commands on macOS clone or create git repositories inside the project, and OpenTelemetry spans now carry error.type, request settings and tool names, with failed turns marked as error. Check dashboards and alerts that count that status; the release also fixes Claude often ignoring the next message after Esc on /compact.",
+      "sources": [
+        {
+          "candidate_id": "c_ac15a93ce7",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+        }
+      ],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "hf-s3ream copies S3 data into Hugging Face Buckets at petabyte scale",
+      "summary": "hf-s3ream runs on HF Jobs to copy an AWS S3 bucket into a Hugging Face Storage Bucket; its largest test moved more than 1,000 TiB across 11.7 million files in less than 6 hours for less than $1 of Jobs per TiB. The code is Apache-2.0, so teams moving large training data off S3 can use it directly.",
+      "sources": [
+        {
+          "candidate_id": "c_457ba31e59",
+          "url": "https://huggingface.co/blog/hf-s3ream"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "quote": "In our largest test, hf-s3ream copied more than 1,000 TiB across 11.7 million files in less than 6 hours, for less than $1 of Jobs per TiB."
+        },
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "quote": "The code and the documentation, under the Apache-2.0 license: github.com/glutamatt/hf-s3ream ."
+        }
+      ],
+      "tags": [
+        "工具",
+        "开源",
+        "训练"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Codex 0.177.3 makes GPT-6.3 Astra the default model",
+      "summary": "Codex 0.177.3 makes GPT-6.3 Astra the default in the bundled catalog and available on Amazon Bedrock and Google Vertex AI, hiding unsupported options there.",
+      "sources": [
+        {
+          "candidate_id": "c_d312a0d46b",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3"
+        }
+      ],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Google DeepMind's CANOS models ease power grid congestion",
+      "summary": "On a synthetic network, CANOS-PST cut line overloads by 31%, matching a traditional optimizer at 2–3 orders of magnitude faster; domain experts must evaluate it before control-room use.",
+      "sources": [
+        {
+          "candidate_id": "c_bfb1a22ce8",
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+          "quote": "CANOS-PST cut total line overloads by 31%, matching a traditional optimizer but 2–3 orders of magnitude faster."
+        },
+        {
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+          "quote": "Before either model can be deployed in control rooms, it must be evaluated by domain experts with rigorous offline testing and comparisons against live operations."
+        }
+      ],
+      "tags": [
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Hugging Face tests when it helps to let an agent swarm talk",
+      "summary": "Forwarding facts let agents score 95.9% on HiddenBench, but when all agents saw the same information, debate, a shared blackboard and a coordinator did no better than a token-matched vote.",
+      "sources": [
+        {
+          "candidate_id": "c_a25edb290e",
+          "url": "https://huggingface.co/blog/training-swarms-part-2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/training-swarms-part-2",
+          "quote": "They scored 95.9% , about 31 percentage points above independent pass@n"
+        },
+        {
+          "url": "https://huggingface.co/blog/training-swarms-part-2",
+          "quote": "In He et al.’s tests across six benchmarks where agents all saw the same information, debate, a shared blackboard and a coordinator agent all scored at or below the token-matched vote for Qwen3.5-9B."
+        },
+        {
+          "url": "https://huggingface.co/blog/training-swarms-part-2",
+          "quote": "On HiddenBench, a facts-only board helped four agents beat independent voting at the same generation cap"
+        }
+      ],
+      "tags": [
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/cloudflare/security-audit-skill"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.15631"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.13730"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.16984"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/hf-s3ream"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/training-swarms-part-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/facebook/grog3d"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.15230"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openface.co/"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines OR Baidu ERNIE announcement December 11 2026"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-12T04:37:49+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
