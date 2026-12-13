@@ -1,0 +1,2401 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T04:18:52+00:00",
+  "window": {
+    "start": "2026-12-12T03:00:00+00:00",
+    "end": "2026-12-13T04:18:47.641530+00:00"
+  },
+  "stats": {
+    "filtered": 51,
+    "raw": 63,
+    "after_url_merge": 63,
+    "dropped_already_published": 16,
+    "candidates": 47,
+    "clusters": 3,
+    "seen_before": 29,
+    "reported_before": 16
+  },
+  "sources": [
+    {
+      "id": "openai-news",
+      "status": "ok",
+      "count": 1,
+      "seconds": 0.4637151469999985,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "anthropic-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.532405838999999,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "anthropic-research",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.5544917550000008,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "deepmind-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.6323393740000007,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "google-ai-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.5419329459999993,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "mistral-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.4838542130000008,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "huggingface-blog",
+      "status": "ok",
+      "count": 2,
+      "seconds": 0.5158288659999997,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "meta-ai-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.6861617379999991,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "minimax-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 2.0110956149999986,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "kimi-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.9490226479999997,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "deepseek-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.959567750999998,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "deepseek-website",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.8132262610000005,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "qwen-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 2.280307455999999,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "seed-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.9547413829999982,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "google-research",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.3661787039999993,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "microsoft-research",
+      "status": "ok",
+      "count": 0,
+      "seconds": 2.1775330969999978,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "apple-ml-research",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.7175183549999993,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "ai2-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.0855686039999988,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "thinking-machines",
+      "status": "error",
+      "count": 0,
+      "seconds": 1.0531086869999982,
+      "error": "HTTPStatusError: Client error '404 Not Found' for url 'https://thinkingmachines.ai/blog/index.xml'",
+      "filtered": {}
+    },
+    {
+      "id": "stability-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.5404428060000015,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "baidu-ernie",
+      "status": "error",
+      "count": 0,
+      "seconds": 3.2103603219999997,
+      "error": "HTTPStatusError: Client error '404 Not Found' for url 'https://ernie.baidu.com/blog/index.xml'",
+      "filtered": {}
+    },
+    {
+      "id": "xai-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.6099870729999992,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "claude-blog",
+      "status": "ok",
+      "count": 1,
+      "seconds": 1.3405311059999967,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "black-forest-labs",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.070572936999998,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "liquid-ai",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.3222226359999993,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "cohere-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 2.2280320509999996,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "cursor-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.0598519250000003,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "hf-daily-papers",
+      "status": "ok",
+      "count": 10,
+      "seconds": 2.2842318739999996,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "github-releases",
+      "status": "ok",
+      "count": 21,
+      "seconds": 3.910291765,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "github-trending",
+      "status": "ok",
+      "count": 9,
+      "seconds": 1.9850813360000004,
+      "error": null,
+      "filtered": {
+        "not_ai": 3
+      }
+    },
+    {
+      "id": "hf-trending-models",
+      "status": "ok",
+      "count": 31,
+      "seconds": 0.7154410159999998,
+      "error": null,
+      "filtered": {
+        "noisy_model": 13,
+        "max_age_days": 6
+      }
+    },
+    {
+      "id": "simon-willison",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.8045362390000008,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "interconnects",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.9022010839999979,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "import-ai",
+      "status": "disabled",
+      "count": 0,
+      "seconds": 0.0,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "latent-space",
+      "status": "ok",
+      "count": 0,
+      "seconds": 2.5812448739999994,
+      "error": null,
+      "filtered": {
+        "exclude_title": 1
+      }
+    },
+    {
+      "id": "sebastian-raschka",
+      "status": "ok",
+      "count": 1,
+      "seconds": 1.9373956240000005,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "karpathy",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.7368855369999991,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "lilian-weng",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.7106083880000007,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "answer-ai",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.3100049130000002,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "sam-altman",
+      "status": "ok",
+      "count": 0,
+      "seconds": 2.066814095999998,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "ethan-mollick",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.0484835630000013,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "kexue-fm",
+      "status": "ok",
+      "count": 1,
+      "seconds": 2.5883356269999993,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "recode-china-ai",
+      "status": "disabled",
+      "count": 0,
+      "seconds": 0.0,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "chinai",
+      "status": "disabled",
+      "count": 0,
+      "seconds": 0.0,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "hackernews",
+      "status": "ok",
+      "count": 6,
+      "seconds": 1.4773744979999996,
+      "error": null,
+      "filtered": {
+        "not_ai": 28
+      }
+    },
+    {
+      "id": "reddit-ai",
+      "status": "error",
+      "count": 0,
+      "seconds": 1.072029939,
+      "error": "HTTPStatusError: Client error '404 Not Found' for url 'https://www.reddit.com/r/LocalLLaMA+MachineLearning/top/.rss?t=day&limit=50'",
+      "filtered": {}
+    }
+  ],
+  "clusters": [
+    {
+      "id": "k_956da47bd9",
+      "title": "thinkingmachines/Inkling-2-Mini-Base",
+      "candidate_ids": [
+        "c_956da47bd9",
+        "c_271b21f503"
+      ]
+    },
+    {
+      "id": "k_70ec8e0f44",
+      "title": "ukisai/Swift-Qwen4-35B-A3B",
+      "candidate_ids": [
+        "c_70ec8e0f44",
+        "c_24f42e20f0",
+        "c_b2468493e8",
+        "c_c18f2d64d1",
+        "c_520854bd53",
+        "c_b7e4a92baa",
+        "c_6d2ff8d8e3"
+      ]
+    },
+    {
+      "id": "k_d53e394a18",
+      "title": "google/medgemma-2-26B-A4B-it",
+      "candidate_ids": [
+        "c_d53e394a18",
+        "c_043e451b4a"
+      ]
+    }
+  ],
+  "filtered": [
+    {
+      "source": "github-trending",
+      "title": "zed-industries/gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "github-trending",
+      "title": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "github-trending",
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "unsloth/Qwen4-35B-A3B-GGUF",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "Lightricks/LTX-2.5",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "reason": "max_age_days",
+      "value": "142 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "url": "https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "BILGEM-AI/Bilge-9B-base",
+      "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+      "reason": "max_age_days",
+      "value": "148 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "facebook/sam3",
+      "url": "https://huggingface.co/facebook/sam3",
+      "reason": "max_age_days",
+      "value": "400 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "Qwen/Qwen4-35B-A3B-FP8",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "reason": "noisy_model",
+      "value": "repo id contains fp8"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "url": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "reason": "noisy_model",
+      "value": "repo id contains lora"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "black-forest-labs/flux-3-image-klein-comfy",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+      "reason": "max_age_days",
+      "value": "59 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "Nanbeige/Nanbeige4.3-3B-GGUF",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "reason": "max_age_days",
+      "value": "57 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+      "url": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "facebook/sam-3d-body-dinov3",
+      "url": "https://huggingface.co/facebook/sam-3d-body-dinov3",
+      "reason": "max_age_days",
+      "value": "390 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+      "url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "latent-space",
+      "title": "[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode",
+      "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+      "reason": "exclude_title",
+      "value": "title matches ^\\[AINews\\]"
+    },
+    {
+      "source": "hackernews",
+      "title": "Seagate has sold out all of next years HDD supply, raising prices to test demand",
+      "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Installing PWA just became way easier",
+      "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "BMDS - Bare Metal Do Stuff",
+      "url": "https://github.com/jthwho/bmds",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "I found re-used images in Alzheimer's papers",
+      "url": "https://science.caseyhandmer.com/alzheimers/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Zinc: An OCaml Bytecode CPU on FPGA",
+      "url": "https://www.tunbury.org/2026/12/02/zinc-fpga/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Debian Linux on 2020 iPad Pro with A12Z SoC",
+      "url": "https://github.com/Pauli1Go/a12z-linux",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Cat Petting Simulator",
+      "url": "https://pet-the-cat.pages.dev/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
+      "url": "https://github.com/tuct/alpstuga-esphome",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "The abc conjecture [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "QEMU is wasting your time",
+      "url": "https://fzakaria.com/2026/12/11/qemu-is-wasting-your-time",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Critical security update in Home Assistant 2026.12.2",
+      "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
+      "url": "https://github.com/McFredward/TableTop-Beamer",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Southern Ocean nears shell-dissolving threshold",
+      "url": "https://www.science.org/content/article/southern-ocean-nears-ominous-shell-dissolving-threshold",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Where we live, and where we don't",
+      "url": "https://wherewelive.bogachev.fr/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Ptolemy - A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon",
+      "url": "https://github.com/dadanobel/ptolemy",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: What are your favorite niche books?",
+      "url": "https://news.ycombinator.com/item?id=50865757",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: Egron, an open-source macOS firewall in the spirit of Little Snitch",
+      "url": "https://github.com/Azzurriii/egron",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Which UK city leaves you with the most money after rent?",
+      "url": "https://priceplanet.org/blog/uk-take-home-pay-after-rent-2026",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: No Slop UI",
+      "url": "https://no-slop-ui.dev/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "What the old internet was and why it was better",
+      "url": "https://www.plainmeaning.com/Articles/Money/14_what-the-old-internet-was-and-why-it-was-better.html",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Majority of proposed data centres in Texas do not have customers",
+      "url": "https://www.ft.com/content/e6e26762-735b-4501-adae-aa2a164eb914",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: Building a peer to peer \"internet\"",
+      "url": "https://github.com/plainprince/pwb",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "LakeFS Outperformed Mountpoint for Amazon S3 on MLPerf Storage",
+      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Apple Store subscription trial sign-ups",
+      "url": "https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Humans Have Rights. Machines Do Not",
+      "url": "https://spectrum.ieee.org/human-vs-machine-rights",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: Turning an old iPad into an always-on wall dashboard",
+      "url": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Notes on the TRACE Act",
+      "url": "https://neilmacintyre.com/posts/trace-act/",
+      "reason": "not_ai",
+      "value": null
+    }
+  ],
+  "dropped": [
+    {
+      "id": "c_a25edb290e",
+      "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "published_on": "2026-12-12"
+    },
+    {
+      "id": "c_457ba31e59",
+      "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+      "url": "https://huggingface.co/blog/hf-s3ream",
+      "published_on": "2026-12-12"
+    },
+    {
+      "id": "c_e4021eec48",
+      "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+      "url": "https://huggingface.co/papers/2612.12838",
+      "published_on": "2026-12-10"
+    },
+    {
+      "id": "c_3c5996df3e",
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "published_on": "2026-12-10"
+    },
+    {
+      "id": "c_57e1609901",
+      "title": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "published_on": "2026-12-12"
+    },
+    {
+      "id": "c_0c6e8f8049",
+      "title": "ideogram-ai/Ideogram-4.6-dev",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "published_on": "2026-12-10"
+    },
+    {
+      "id": "c_06a66a2b60",
+      "title": "CohereLabs/cohere-transcribe-2.0",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "published_on": "2026-12-08"
+    },
+    {
+      "id": "c_98268c4cf0",
+      "title": "Nanbeige/Nanbeige4.3-3B",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "published_on": "2026-12-10"
+    },
+    {
+      "id": "c_6745ebec11",
+      "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "published_on": "2026-12-12"
+    },
+    {
+      "id": "c_f00fbf3ee1",
+      "title": "ACE-Music/ACE-Music-V1-Flash",
+      "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "published_on": "2026-12-12"
+    },
+    {
+      "id": "c_08115f6efa",
+      "title": "GensPI/Vidu-S3",
+      "url": "https://huggingface.co/GensPI/Vidu-S3",
+      "published_on": "2026-12-08"
+    },
+    {
+      "id": "c_0094ef0741",
+      "title": "google/magenta-realtime-3",
+      "url": "https://huggingface.co/google/magenta-realtime-3",
+      "published_on": "2026-12-10"
+    },
+    {
+      "id": "c_547fe911fa",
+      "title": "CohereLabs/cohere-transcribe-2.0-nano",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "published_on": "2026-12-08"
+    },
+    {
+      "id": "c_7c8289bfde",
+      "title": "Cactus-Compute/mirage",
+      "url": "https://huggingface.co/Cactus-Compute/mirage",
+      "published_on": "2026-12-08"
+    },
+    {
+      "id": "c_638a2d95a6",
+      "title": "weightspacelabs/theta-3B",
+      "url": "https://huggingface.co/weightspacelabs/theta-3B",
+      "published_on": "2026-12-10"
+    },
+    {
+      "id": "c_1178f243a2",
+      "title": "facebook/grog3d",
+      "url": "https://huggingface.co/facebook/grog3d",
+      "published_on": "2026-12-12"
+    }
+  ],
+  "candidates": [
+    {
+      "source": "openai-news",
+      "source_name": "OpenAI News",
+      "tier": 1,
+      "kind": "blog",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {},
+      "tags": [],
+      "links": [],
+      "id": "c_bf167b703a",
+      "key": "openai.com/business/customer-stories/mozilla-firefox-security",
+      "cluster_id": "k_bf167b703a",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "claude-blog",
+      "source_name": "Claude Blog",
+      "tier": 1,
+      "kind": "blog",
+      "title": "Giving defenders the advantage in the AI transition",
+      "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+      "summary": "Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {},
+      "tags": [],
+      "links": [],
+      "id": "c_b05f436eba",
+      "key": "claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+      "cluster_id": "k_b05f436eba",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "url": "https://huggingface.co/papers/2612.17181",
+      "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation,...",
+      "published_at": "2026-12-10T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 129,
+        "comments": 2,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/Halley-Lab/Awesome-3D-Coding",
+        "github_stars": 211,
+        "organization": "Halley-Lab"
+      },
+      "tags": [
+        "3D generative models",
+        "meshes",
+        "radiance fields",
+        "Gaussian splats",
+        "3D coding",
+        "executable programs",
+        "parametric CAD",
+        "procedural geometry"
+      ],
+      "links": [],
+      "id": "c_b0e487317e",
+      "key": "arxiv:2612.17181",
+      "cluster_id": "k_b0e487317e",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "url": "https://huggingface.co/papers/2612.17246",
+      "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions. We trace its formation and organization, relate it to parametric and implicit knowledge and to dark knowledge in distillation, and compare studies by content, internal carrier, method, and supporting evidence. Behavioral comparisons reveal when answers change, but attributing a change to knowledge access requires accounting for the evidence each condition provides. Probes can recover information absent from an answer, while targeted interventions on components and computational paths test whether the model uses it to reach a decision. When performance improves, we must also ask where the information comes from. A prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue. We therefore assess reuse by asking how recipients perform on new inputs, whether they still need the donor at inference, and which original capabilities they retain. We also review how studies measure accessibility and stability, use internal signals to assess answer reliability and model capabilities, and weigh gains against...",
+      "published_at": "2026-12-10T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 87,
+        "comments": 2,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/muzishen/Awesome-Latent-Knowledge",
+        "github_stars": 22,
+        "organization": "National University of Singapore"
+      },
+      "tags": [
+        "large foundation models",
+        "latent knowledge",
+        "parametric knowledge",
+        "implicit knowledge",
+        "dark knowledge",
+        "distillation",
+        "behavioral comparisons",
+        "probes"
+      ],
+      "links": [],
+      "id": "c_88da14d578",
+      "key": "arxiv:2612.17246",
+      "cluster_id": "k_88da14d578",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+      "url": "https://huggingface.co/papers/2612.14777",
+      "summary": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. We argue that each object should have a persistent spatial anchor, providing a shared reference for relating its observations. Based on this insight, we introduce Object Anchor, an instance-centric framework for generative rendering. At its core, InstRoPE extends conventional rotary position embeddings with instance identity and the 6-DoF camera-to-anchor transform. By defining a fixed anchor for each object in world coordinates, InstRoPE enables attention to reason about observations in consistent object-centric reference coordinates. To support training and evaluation for generative rendering, we construct HyperScene, a dataset of real artist-modeled indoor scenes with complete instance-level meshes and annotations. It includes short (5--15 s) and long (1--2 min) rendered videos featuring static and dynamic objects, with physically simulated object motion. We verify our design on MiniMax-H3 and Wan2.1-I2V-14B. Object Anchor achieves state-of-the-art object consistency and camera following among open-source models on PROWBench. Project page:",
+      "published_at": "2026-12-09T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 93,
+        "comments": 2,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/GenuX-Tech/ObjectAnchor",
+        "github_stars": 15,
+        "organization": "GenuX"
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_1b0fc6005b",
+      "key": "arxiv:2612.14777",
+      "cluster_id": "k_1b0fc6005b",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+      "url": "https://huggingface.co/papers/2612.11222",
+      "summary": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves. We present Seoul Drive Model, a programmable driving world model that grounds both the streets and the traffic of Seoul by coupling a city-scale traffic simulation with video generation. In a simulation built on lane-level road maps, signal data, and traffic measurements, an LLM server agent turns each natural-language what-if request into an executable program and corrects it based on the simulated outcome, while client agents drive the surrounding vehicles and react only to what they observe. A video generator conditioned on the simulated state and street-view images renders this world from any vehicle, starting at any moment, and the Consensus Cache stores vehicle and scene appearance so that independently generated views show one consistent world. Grounding traffic as well as streets turns a world model into a tool for what-if questions about a real city, such as how drivers would make way for an approaching ambulance.",
+      "published_at": "2026-12-07T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 119,
+        "comments": 5,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/naver-ai/seoul-drive-model",
+        "github_stars": 57,
+        "organization": "NAVER AI Lab"
+      },
+      "tags": [
+        "world models",
+        "video generation",
+        "street-view images",
+        "city-scale traffic simulation",
+        "lane-level road maps",
+        "signal data",
+        "traffic measurements",
+        "LLM server agent"
+      ],
+      "links": [],
+      "id": "c_5c5c2b1209",
+      "key": "arxiv:2612.11222",
+      "cluster_id": "k_5c5c2b1209",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
+      "url": "https://huggingface.co/papers/2612.11702",
+      "summary": "Recent advances in LLM-based 3D modeling have made it possible to pair agent-built coarse proxies with video diffusion renderers, enabling a hybrid generation paradigm for interactive video world models. Scaling this paradigm requires models to handle diverse proxy types and varying levels of detail while maintaining consistent appearance across long trajectories and repeated visits. However, existing datasets are limited in scale and cover a narrow range of proxy fidelities and modalities, with short trajectories that lack sufficient loop closures for learning long-term consistency. To address these limitations, we introduce WorldRender, a comprehensive dataset for proxy-conditioned world modeling. It pairs RGB videos with colored and white-box proxies at three levels of detail, covering diverse local revisits and long traversals in both first- and third-person views. Each sequence also includes aligned ground-truth depth, normals, optical flow, and material buffers. To improve long-horizon consistency, we also develop a geometry-guided memory mechanism that retrieves complementary historical views as references for subsequent generation. Trained on WorldRender, the resulting model produces high-quality videos and surpasses state-of-the-art closed-source models in revisit consistency. Finally, we introduce a benchmark to evaluate appearance memory across scenes and revisit intervals, enabling systematic comparisons of how well models retain generated content under proxy...",
+      "published_at": "2026-12-07T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 90,
+        "comments": 2,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/TencentARC/WorldRender",
+        "github_stars": 139
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_1c2bd4b32d",
+      "key": "arxiv:2612.11702",
+      "cluster_id": "k_1c2bd4b32d",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "Coding2Anything",
+      "url": "https://huggingface.co/papers/2612.11844",
+      "summary": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions. We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated. Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions. By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations.",
+      "published_at": "2026-12-06T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 194,
+        "comments": 2,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/OpenDCAI/Coding2Anything",
+        "github_stars": 39,
+        "organization": "OpenDCAI"
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_020ca5e245",
+      "key": "arxiv:2612.11844",
+      "cluster_id": "k_020ca5e245",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-11"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+      "url": "https://huggingface.co/papers/2612.09310",
+      "summary": "On-policy self-distillation (OPSD) provides dense token-level supervision on a student's own trajectories. Reward extrapolation strengthens this supervision by amplifying teacher--student log-probability gaps, producing more discriminative targets that can improve student learning. However, we observe that training with extrapolated targets can be highly unstable across random seeds, with some runs collapsing within only a few training steps. Further analysis reveals a consistent signature of these failures: the entropy of the student's generation drops abruptly, sampling becomes nearly deterministic, and the model produces short, degenerate outputs. To mitigate this instability, we introduce Exploration-Calibrated On-policy Self-distillation (ECOS). ECOS estimates each extrapolated target's effect on generation entropy, preserves targets whose entropy reduction remains consistent with the teacher, and recalibrates those that would reduce entropy too aggressively. Experiments across fifteen task--scale settings show that ECOS achieves superior task performance with improved cross-seed stability.",
+      "published_at": "2026-12-06T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 85,
+        "comments": 2,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/AMAP-ML/ECOS",
+        "github_stars": 78,
+        "organization": "AMAP-ML"
+      },
+      "tags": [
+        "on-policy self-distillation",
+        "OPSD",
+        "dense token-level supervision",
+        "reward extrapolation",
+        "teacher-student log-probability gaps",
+        "extrapolated targets",
+        "generation entropy",
+        "entropy reduction"
+      ],
+      "links": [],
+      "id": "c_44da699335",
+      "key": "arxiv:2612.09310",
+      "cluster_id": "k_44da699335",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-10"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+      "url": "https://huggingface.co/papers/2612.05429",
+      "summary": "We present Vidu S3, a family of models for character interaction, video editing, and code-driven gaming. Each uses a large mixture-of-experts backbone and outputs 1080p video in real time on consumer GPUs. Vidu S3-Avatar generates character videos from speech, text instructions, and visual references. Users can ask characters to move, handle objects, or change clothes and backgrounds during a stream. Vidu S3-Editing edits incoming video streams, covering clothing changes, style transfer, background replacement, subject replacement, local editing, and visual effects. Vidu S3-Game turns game descriptions into playable worlds: agents write and update the game code, while a streaming video model renders low-fidelity RGB gameplay in a chosen visual style. All three models support synchronized left- and right-eye views for spatial interaction. Starting December 7, 2026, the model weights will be available on Hugging Face ( and the code on GitHub (",
+      "published_at": "2026-12-03T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 195,
+        "comments": 3,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/shengshu-ai/Vidu-S3",
+        "github_stars": 1501,
+        "organization": "Tsinghua University"
+      },
+      "tags": [
+        "mixture-of-experts backbone",
+        "streaming video model",
+        "character interaction",
+        "video editing",
+        "code-driven gaming",
+        "Vidu S3-Avatar",
+        "Vidu S3-Editing",
+        "Vidu S3-Game"
+      ],
+      "links": [],
+      "id": "c_0c26412abb",
+      "key": "arxiv:2612.05429",
+      "cluster_id": "k_0c26412abb",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+      "url": "https://huggingface.co/papers/2612.05701",
+      "summary": "We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities. The levels range from programmed control to improvement of the learning process itself, with task breadth reported alongside learning autonomy. Operating experience can change policies, executable skills, or persistent memory. A retained skill can improve later behavior even when the underlying model weights stay fixed. Our evaluation protocol measures gains on tasks held out from practice across operating periods, using a matched control with the updated weights, skills, or memory held fixed to estimate the effect of the update. A reporting template traces each retained update to its source and records the human effort involved in practice, resets, and approval. We audited public evidence for 24 selected systems. The reports document different parts of the learning cycle, from months of experience collection to skill gains within individual sessions. No system in the sample had public evidence that met the full criteria for sustained autonomous improvement, mainly because physical runs were short or lacked matched controls. The roadmap proposes experiments to compare learning in service with further offline training, test retention of earlier skills through self-initiated learning cycles, and assess revised learning procedures on fresh learners facing unfamiliar tasks. The comparisons account for computation, robot time,...",
+      "published_at": "2026-12-03T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 103,
+        "comments": 5,
+        "week": "2026-W50",
+        "github_repo": "https://github.com/Roban-AI/levels-of-embodied-intelligence",
+        "github_stars": 18,
+        "organization": "Roban"
+      },
+      "tags": [
+        "Levels of Embodied Intelligence",
+        "embodied systems",
+        "learning autonomy",
+        "policies",
+        "executable skills",
+        "persistent memory",
+        "model weights",
+        "matched control"
+      ],
+      "links": [],
+      "id": "c_22c2821786",
+      "key": "arxiv:2612.05701",
+      "cluster_id": "k_22c2821786",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-releases",
+      "source_name": "GitHub Releases",
+      "tier": 1,
+      "kind": "release",
+      "title": "openai/codex 0.177.4 (rust-v0.177.4)",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+      "summary": "Changelog Full Changelog:",
+      "published_at": "2026-12-12T21:59:07+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {},
+      "tags": [
+        "openai/codex"
+      ],
+      "links": [],
+      "id": "c_0eef44ca18",
+      "key": "github.com/openai/codex/releases/tag/rust-v0.177.4",
+      "cluster_id": "k_0eef44ca18",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "summary": "AI agents that work in your chats 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 3,
+        "stars_today": 927,
+        "stars": 24017
+      },
+      "tags": [
+        "Python"
+      ],
+      "links": [],
+      "id": "c_4d3f16f0dd",
+      "key": "github.com/langbot-app/langbot",
+      "cluster_id": "k_4d3f16f0dd",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "BaaRai/ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "summary": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 4,
+        "stars_today": 1090,
+        "stars": 39400
+      },
+      "tags": [
+        "Go"
+      ],
+      "links": [],
+      "id": "c_8f3bd799f1",
+      "key": "github.com/baarai/artex",
+      "cluster_id": "k_8f3bd799f1",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-11"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server - live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 7,
+        "stars_today": 607,
+        "stars": 93624
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "links": [],
+      "id": "c_1181d4d864",
+      "key": "github.com/koala73/worldmonitor",
+      "cluster_id": "k_1181d4d864",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "CopilotKit/OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "summary": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 8,
+        "stars_today": 229,
+        "stars": 15565
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "links": [],
+      "id": "c_ab910b95a8",
+      "key": "github.com/copilotkit/openbot",
+      "cluster_id": "k_ab910b95a8",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "summary": "The agent that grows with you",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 9,
+        "stars_today": 342,
+        "stars": 271191
+      },
+      "tags": [
+        "Python"
+      ],
+      "links": [],
+      "id": "c_4b41e86508",
+      "key": "github.com/nousresearch/hermes-agent",
+      "cluster_id": "k_4b41e86508",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-11"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "summary": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 10,
+        "stars_today": 1109,
+        "stars": 210774
+      },
+      "tags": [
+        "JavaScript"
+      ],
+      "links": [],
+      "id": "c_fbf3b1d665",
+      "key": "github.com/dietrichgebert/ponytail",
+      "cluster_id": "k_fbf3b1d665",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "weave-os/router",
+      "url": "https://github.com/weave-os/router",
+      "summary": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 11,
+        "stars_today": 293,
+        "stars": 6340
+      },
+      "tags": [
+        "Go"
+      ],
+      "links": [],
+      "id": "c_3625997afa",
+      "key": "github.com/weave-os/router",
+      "cluster_id": "k_3625997afa",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "SteelmanLabs/Dexter-1-0.8B",
+      "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+      "summary": "robotics, license:apache-2.0",
+      "published_at": "2026-12-10T13:37:26+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 29,
+        "trending_score": 183,
+        "likes": 212,
+        "downloads": 624
+      },
+      "tags": [
+        "SteelmanLabs"
+      ],
+      "links": [],
+      "id": "c_9689d9d7f5",
+      "key": "huggingface.co/steelmanlabs/dexter-1-0.8b",
+      "cluster_id": "k_9689d9d7f5",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "thinkingmachines/Inkling-2-Mini-Base",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-12-09T21:59:57+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 23,
+        "trending_score": 219,
+        "likes": 226,
+        "downloads": 828
+      },
+      "tags": [
+        "thinkingmachines"
+      ],
+      "links": [],
+      "id": "c_956da47bd9",
+      "key": "huggingface.co/thinkingmachines/inkling-2-mini-base",
+      "cluster_id": "k_956da47bd9",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [
+        {
+          "date": "2026-11-21",
+          "title": "Thinking Machines 开放 Inkling 2 Mini 权重：26.4B 总参数、3.4B 激活"
+        },
+        {
+          "date": "2026-11-22",
+          "title": "Transformers v5.24.0 加入 Inkling 2 Mini、Apertus 1.5 和 Dory"
+        },
+        {
+          "date": "2026-11-26",
+          "title": "Hugging Face 用编码 agent 把 Inkling 2 Mini 单卡解码提速 40%"
+        },
+        {
+          "date": "2026-12-08",
+          "title": "Hugging Face 给 Inkling 2 Mini 训练 harness 适配器"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "Cloudflare/clef-2",
+      "url": "https://huggingface.co/Cloudflare/clef-2",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-12-08T22:06:42+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 42,
+        "trending_score": 142,
+        "likes": 148,
+        "downloads": 200
+      },
+      "tags": [
+        "Cloudflare"
+      ],
+      "links": [],
+      "id": "c_d4105b5177",
+      "key": "huggingface.co/cloudflare/clef-2",
+      "cluster_id": "k_d4105b5177",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "ukisai/Swift-Qwen4-35B-A3B",
+      "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-12-07T18:55:29+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 13,
+        "trending_score": 297,
+        "likes": 321,
+        "downloads": 829
+      },
+      "tags": [
+        "ukisai"
+      ],
+      "links": [],
+      "id": "c_70ec8e0f44",
+      "key": "huggingface.co/ukisai/swift-qwen4-35b-a3b",
+      "cluster_id": "k_70ec8e0f44",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "SyzygyResearch/Majorana-1",
+      "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+      "summary": "image-text-to-text, vllm, license:apache-2.0",
+      "published_at": "2026-12-07T07:52:13+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 43,
+        "trending_score": 138,
+        "likes": 335,
+        "downloads": 2364
+      },
+      "tags": [
+        "SyzygyResearch"
+      ],
+      "links": [],
+      "id": "c_398d89905a",
+      "key": "huggingface.co/syzygyresearch/majorana-1",
+      "cluster_id": "k_398d89905a",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "summary": "text-generation, trellis",
+      "published_at": "2026-12-05T06:58:02+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 35,
+        "trending_score": 168,
+        "likes": 259,
+        "downloads": 70978
+      },
+      "tags": [
+        "shinmegamiboson"
+      ],
+      "links": [],
+      "id": "c_24f42e20f0",
+      "key": "huggingface.co/shinmegamiboson/qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
+      "cluster_id": "k_70ec8e0f44",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+      "summary": "safetensors, license:mit",
+      "published_at": "2026-12-05T00:03:40+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 50,
+        "trending_score": 120,
+        "likes": 545,
+        "downloads": 0
+      },
+      "tags": [
+        "sliderforthewin"
+      ],
+      "links": [],
+      "id": "c_b2468493e8",
+      "key": "huggingface.co/sliderforthewin/looped-qwen4-35b-a3b",
+      "cluster_id": "k_70ec8e0f44",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "jesdga/Qwen4-35B-A3B-Basalt",
+      "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+      "summary": "basalt, license:apache-2.0",
+      "published_at": "2026-12-04T10:01:59+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 22,
+        "trending_score": 228,
+        "likes": 706,
+        "downloads": 3620596
+      },
+      "tags": [
+        "jesdga"
+      ],
+      "links": [],
+      "id": "c_c18f2d64d1",
+      "key": "huggingface.co/jesdga/qwen4-35b-a3b-basalt",
+      "cluster_id": "k_70ec8e0f44",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-08",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "black-forest-labs/flung-8b",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b",
+      "summary": "text-generation, transformers, license:cc-by-nc-4.0",
+      "published_at": "2026-12-04T09:17:50+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 40,
+        "trending_score": 145,
+        "likes": 593,
+        "downloads": 5898
+      },
+      "tags": [
+        "black-forest-labs"
+      ],
+      "links": [],
+      "id": "c_af5efa05ec",
+      "key": "huggingface.co/black-forest-labs/flung-8b",
+      "cluster_id": "k_af5efa05ec",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [
+        {
+          "date": "2026-12-05",
+          "title": "Black Forest Labs 发布语言流模型 FLUNG 8B"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-12-04T06:33:16+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 47,
+        "trending_score": 130.9,
+        "likes": 791,
+        "downloads": 384534
+      },
+      "tags": [
+        "OBLITERATUS"
+      ],
+      "links": [],
+      "id": "c_520854bd53",
+      "key": "huggingface.co/obliteratus/qwen4-35b-a3b-obliterated",
+      "cluster_id": "k_70ec8e0f44",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "strata-engine/Qwen4-35B-A3B-Strata",
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+      "summary": "text-generation, license:apache-2.0",
+      "published_at": "2026-12-04T05:44:10+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 15,
+        "trending_score": 288,
+        "likes": 933,
+        "downloads": 1617272
+      },
+      "tags": [
+        "strata-engine"
+      ],
+      "links": [],
+      "id": "c_b7e4a92baa",
+      "key": "huggingface.co/strata-engine/qwen4-35b-a3b-strata",
+      "cluster_id": "k_70ec8e0f44",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-12-03T02:45:46+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 1,
+        "trending_score": 2381,
+        "likes": 8941,
+        "downloads": 269386
+      },
+      "tags": [
+        "Qwen"
+      ],
+      "links": [],
+      "id": "c_6d2ff8d8e3",
+      "key": "huggingface.co/qwen/qwen4-35b-a3b",
+      "cluster_id": "k_70ec8e0f44",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-11-16",
+          "title": "Qwen 发布 Qwen4-Max，基于新的 Qwen4 架构"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "facebook/universal-brain-base",
+      "url": "https://huggingface.co/facebook/universal-brain-base",
+      "summary": "pytorch, license:cc-by-nc-4.0",
+      "published_at": "2026-12-02T16:23:48+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 25,
+        "trending_score": 206,
+        "likes": 333,
+        "downloads": 27627
+      },
+      "tags": [
+        "facebook"
+      ],
+      "links": [],
+      "id": "c_4507fdad35",
+      "key": "huggingface.co/facebook/universal-brain-base",
+      "cluster_id": "k_4507fdad35",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "LumineResearch/Lumine2",
+      "url": "https://huggingface.co/LumineResearch/Lumine2",
+      "summary": "image-text-to-text, license:apache-2.0",
+      "published_at": "2026-12-02T00:04:35+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 26,
+        "trending_score": 200,
+        "likes": 887,
+        "downloads": 11206
+      },
+      "tags": [
+        "LumineResearch"
+      ],
+      "links": [],
+      "id": "c_8e6075953a",
+      "key": "huggingface.co/lumineresearch/lumine2",
+      "cluster_id": "k_8e6075953a",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-03",
+          "title": "Lumine Research 开源游戏 Agent Lumine2"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "google/medgemma-2-26B-A4B-it",
+      "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "summary": "image-text-to-text, transformers, license:other",
+      "published_at": "2026-12-01T10:30:53+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 38,
+        "trending_score": 157,
+        "likes": 892,
+        "downloads": 11707
+      },
+      "tags": [
+        "google"
+      ],
+      "links": [],
+      "id": "c_d53e394a18",
+      "key": "huggingface.co/google/medgemma-2-26b-a4b-it",
+      "cluster_id": "k_d53e394a18",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Google 发布医疗开放模型 MedGemma 2，加入工具调用和引用溯源"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "google/medgemma-2-E4B-it",
+      "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+      "summary": "any-to-any, transformers, license:other",
+      "published_at": "2026-12-01T10:29:45+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 34,
+        "trending_score": 169,
+        "likes": 782,
+        "downloads": 12582
+      },
+      "tags": [
+        "google"
+      ],
+      "links": [],
+      "id": "c_043e451b4a",
+      "key": "huggingface.co/google/medgemma-2-e4b-it",
+      "cluster_id": "k_d53e394a18",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Google 发布医疗开放模型 MedGemma 2，加入工具调用和引用溯源"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "baidu/Unlimited-SVG",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG",
+      "summary": "image-text-to-text, transformers, license:mit",
+      "published_at": "2026-11-25T03:40:42+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 8,
+        "trending_score": 513,
+        "likes": 3194,
+        "downloads": 38963
+      },
+      "tags": [
+        "baidu"
+      ],
+      "links": [],
+      "id": "c_9e2df66e4e",
+      "key": "huggingface.co/baidu/unlimited-svg",
+      "cluster_id": "k_9e2df66e4e",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-01",
+          "title": "百度开源 Unlimited-SVG：把图片重绘成可编辑 SVG"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "Amazon-FMR/Ergo",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "summary": "text-generation, transformers, license:other",
+      "published_at": "2026-11-23T19:59:25+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 12,
+        "trending_score": 323,
+        "likes": 3087,
+        "downloads": 48112
+      },
+      "tags": [
+        "Amazon-FMR"
+      ],
+      "links": [],
+      "id": "c_881e3af731",
+      "key": "huggingface.co/amazon-fmr/ergo",
+      "cluster_id": "k_881e3af731",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-02",
+          "title": "Amazon 开放 Ergo 权重：1.1T 总参数、55B 激活"
+        },
+        {
+          "date": "2026-12-05",
+          "title": "llama.cpp v1.1.1：加入 Amazon-FMR/Ergo 等模型，shell 工具支持后台任务"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "openbmb/MiniCPM5-15B-A2.5B",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "summary": "text-generation, transformers, license:apache-2.0",
+      "published_at": "2026-11-18T12:49:58+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 27,
+        "trending_score": 191,
+        "likes": 1290,
+        "downloads": 42273
+      },
+      "tags": [
+        "openbmb"
+      ],
+      "links": [],
+      "id": "c_bf9d022924",
+      "key": "huggingface.co/openbmb/minicpm5-15b-a2.5b",
+      "cluster_id": "k_bf9d022924",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "OpenBMB 开源端侧 MoE 模型 MiniCPM5-15B-A2.5B"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "thinkingmachines/Inkling-2-Mini",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-11-17T00:26:57+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 21,
+        "trending_score": 229,
+        "likes": 4314,
+        "downloads": 451582
+      },
+      "tags": [
+        "thinkingmachines"
+      ],
+      "links": [],
+      "id": "c_271b21f503",
+      "key": "huggingface.co/thinkingmachines/inkling-2-mini",
+      "cluster_id": "k_956da47bd9",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-11-21",
+          "title": "Thinking Machines 开放 Inkling 2 Mini 权重：26.4B 总参数、3.4B 激活"
+        },
+        {
+          "date": "2026-11-22",
+          "title": "Transformers v5.24.0 加入 Inkling 2 Mini、Apertus 1.5 和 Dory"
+        },
+        {
+          "date": "2026-11-26",
+          "title": "Hugging Face 用编码 agent 把 Inkling 2 Mini 单卡解码提速 40%"
+        },
+        {
+          "date": "2026-11-27",
+          "title": "llama.cpp v1.1.0：加入 Inkling 2 系列和一批音频模型"
+        },
+        {
+          "date": "2026-12-08",
+          "title": "Hugging Face 给 Inkling 2 Mini 训练 harness 适配器"
+        }
+      ]
+    },
+    {
+      "source": "sebastian-raschka",
+      "source_name": "Sebastian Raschka",
+      "tier": 2,
+      "kind": "commentary",
+      "title": "How US and Chinese LLMs Build on Each Other",
+      "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+      "summary": "In a short Note on Substack, I recently wrote that US open-weight models wouldn't be this good without Chinese open-weight models and vice versa. And proprietary models wouldn't be this good (and cheap) without open-weight models. In this article, I wanted to follow up on this post and analyze the contributions from each side in a bit more detail, one component at a time. Figure 1. A timeline of architectural ideas shared by US and Chinese labs. Updated from my original chart . (Note that many people reached out asking about European models, and they are covered later in this article as well.) Another point worth mentioning is that both the figure and the article focus on architectural components. I left out training techniques for two reasons. First, most labs don't share their training techniques, so it would be harder to give proper credit and figure out how many models currently use each technique. Second, at approximately nine thousand words, this article is already one of the longest articles on my blog, and training techniques deserve a separate article (maybe some time in the future). Before we begin, I'd like to clarify a few things about the figure above. A solid arrow means the later team cited the earlier work or documented using the component explicitly in their technical report. I used dotted lines where I found the same idea in two models but couldn't establish a direct connection. For example, Primer and Kimi Linear both apply short convolutions to the...",
+      "published_at": "2026-12-12T12:21:28+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {},
+      "tags": [],
+      "links": [],
+      "id": "c_061bdd9cb1",
+      "key": "magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+      "cluster_id": "k_061bdd9cb1",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "kexue-fm",
+      "source_name": "科学空间",
+      "tier": 2,
+      "kind": "commentary",
+      "title": "Any-Gram：迈向任意阶的统计语言模型",
+      "url": "https://kexue.fm/archives/12048",
+      "summary": "这篇文章分享一下这几天捣鼓出来的一个小工具-- any-gram 。顾名思义，这是用来训练任意阶统计语言模型的工具：只需训练一次，就能随时当作$1$-gram、$6$-gram乃至 $\\infty$-gram模型来使用 项目背景 大家都知道笔者，这段时间在更新BytePiece，目前已经开发到了 0.9.3 版。作为一个Tokenizer库，不管从压缩率还是BPB（Bits Per Byte）看，BytePiece都已经相当有竞争力。 然而，压缩率高或者BPB低，都不代表它跟LLM结合后的端到端效果好。这是因为BytePiece所优化的BPB，是它作为一个uni-gram模型的BPB，而LLM，本质上是一个高阶语言模型，它优化的是带上下文的条件概率对应的BPB，两者的优化目标并不一致。 [...]",
+      "published_at": "2026-12-12T09:49:00+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {},
+      "tags": [],
+      "links": [],
+      "id": "c_53fbc88441",
+      "key": "kexue.fm/archives/12048",
+      "cluster_id": "k_53fbc88441",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
+      "url": "https://math.mit.edu/~drew/erh/",
+      "summary": "",
+      "published_at": "2026-12-12T22:48:46+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=50870672",
+      "signals": {
+        "hn_points": 241,
+        "hn_comments": 136
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_7167f0328a",
+      "key": "math.mit.edu/~drew/erh",
+      "cluster_id": "k_7167f0328a",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "OpenAI claims a proof of Schanuel's conjecture [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+      "summary": "",
+      "published_at": "2026-12-12T21:35:37+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=50869920",
+      "signals": {
+        "hn_points": 113,
+        "hn_comments": 71
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_0f35e037b6",
+      "key": "github.com/openai/math/blob/main/preprints/schanuels-conjecture-december-11-2026/paper.pdf",
+      "cluster_id": "k_0f35e037b6",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Claude Ultra Plan now only 10x Pro",
+      "url": "https://claude.com/pricing",
+      "summary": "",
+      "published_at": "2026-12-12T21:12:15+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=50869666",
+      "signals": {
+        "hn_points": 58,
+        "hn_comments": 62
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_19b6afcc84",
+      "key": "claude.com/pricing",
+      "cluster_id": "k_19b6afcc84",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+      "summary": "",
+      "published_at": "2026-12-12T21:00:02+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=50869544",
+      "signals": {
+        "hn_points": 147,
+        "hn_comments": 133
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_c99a7961a4",
+      "key": "wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+      "cluster_id": "k_c99a7961a4",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Anthropic employees using newfound wealth to build sprawling doomsday compounds",
+      "url": "https://www.the-express.com/news/us-news/221359/anthropic-employees-wealth-doomsday-compounds",
+      "summary": "",
+      "published_at": "2026-12-12T18:43:23+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=50868206",
+      "signals": {
+        "hn_points": 66,
+        "hn_comments": 47
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_61c9e0c9ce",
+      "key": "the-express.com/news/us-news/221359/anthropic-employees-wealth-doomsday-compounds",
+      "cluster_id": "k_61c9e0c9ce",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "summary": "",
+      "published_at": "2026-12-12T06:09:21+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=50863065",
+      "signals": {
+        "hn_points": 711,
+        "hn_comments": 200
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_687b37e124",
+      "key": "danshapiro.com/blog/2026/12/search-smuggling",
+      "cluster_id": "k_687b37e124",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    }
+  ]
+}
