@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-13T04:38:30+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "A verification report finds that the Lean proofs in openai/math for the Extended Riemann Hypothesis and related statements all pass, while noting that whether the statements match the papers is a separate question.",
+    "Cloudflare released Clef-2, a decision model on a Qwen4-35B-A3B backbone that returns option probabilities instead of generating text.",
+    "CopilotKit open-sourced OpenBot, a self-hostable workspace for AI coworkers that can connect existing agents through AG-UI."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Verification report: Lean proofs of the Extended Riemann Hypothesis in openai/math all pass",
+      "summary": "A verification report on the openai/math repository checked the Lean proofs of the Extended Riemann Hypothesis (ERH), the Riemann Hypothesis and GRH, and lists the current state as all pass: the solution comes to 1,081 modules and 199,784 lines of Lean, and 2008 of 2008 modules were accepted in kernel replay with 0 failed. The report stresses that it only checks the statements in OpenAI's challenge files; whether they say what the papers claim is a separate question. For developers following formal mathematics, it is a reproducible example of verifying a very large Lean proof.",
+      "sources": [
+        {
+          "candidate_id": "c_7167f0328a",
+          "url": "https://math.mit.edu/~drew/erh/"
+        },
+        {
+          "candidate_id": "c_7167f0328a",
+          "url": "https://news.ycombinator.com/item?id=50870672"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://math.mit.edu/~drew/erh/",
+          "quote": "The statements checked are those in OpenAI’s challenge files; whether they say what the papers claim is a separate question, not settled by these checks."
+        },
+        {
+          "url": "https://math.mit.edu/~drew/erh/",
+          "quote": "The solution modules for these challenges and everything they import from the repository come to 1,081 modules and 199,784 lines of Lean"
+        },
+        {
+          "url": "https://math.mit.edu/~drew/erh/",
+          "quote": "2008 of 2008 modules accepted, 0 failed; 192 s."
+        },
+        {
+          "url": "https://math.mit.edu/~drew/erh/",
+          "quote": "The Extended Riemann Hypothesis extends it to Dedekind zeta functions of number fields."
+        },
+        {
+          "url": "https://math.mit.edu/~drew/erh/",
+          "quote": "The Generalized Riemann Hypothesis extends this to Dirichlet $L$-functions of primitive Dirichlet characters."
+        }
+      ],
+      "tags": [
+        "推理",
+        "行业"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Cloudflare releases Clef-2, a decision model that outputs option probabilities",
+      "summary": "Clef-2 is a multimodal decision model from Cloudflare under Apache-2.0: given a state (text, JSON, images or video) and a schema of typed questions, it returns probabilities for the allowed options in one forward pass, with no free-form text generation. The backbone is Qwen4-35B-A3B in BF16 with its vision encoder, topped by a joint schema head that scores all questions together. For routing, classification and other fixed-choice decisions, it removes output parsing and malformed-response handling.",
+      "sources": [
+        {
+          "candidate_id": "c_d4105b5177",
+          "url": "https://huggingface.co/Cloudflare/clef-2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Cloudflare/clef-2",
+          "quote": "Clef-2 is a multimodal decision model. It takes a state (text, JSON, images, or video) and a schema of typed questions, then returns probabilities for the allowed options in one forward pass. There is no free-form text generation or output parsing."
+        },
+        {
+          "url": "https://huggingface.co/Cloudflare/clef-2",
+          "quote": "Backbone: Qwen/Qwen4-35B-A3B in BF16, including its vision encoder."
+        },
+        {
+          "url": "https://huggingface.co/Cloudflare/clef-2",
+          "quote": "Joint schema head: a transformer head that reads the backbone's final hidden states and scores the options for all questions jointly."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "CopilotKit open-sources OpenBot, a self-hostable workspace for AI coworkers",
+      "summary": "OpenBot from CopilotKit is a modular, self-hostable workspace for AI coworkers: you choose the models, run built-in Bots in the OpenBot server or connect existing agents through AG-UI, and connect tools through MCP. The application template is MIT-licensed and can be forked and white-labeled, while the CopilotKit Intelligence component it uses is licensed separately. Teams that want a multi-agent workspace on their own infrastructure can start from it.",
+      "sources": [
+        {
+          "candidate_id": "c_ab910b95a8",
+          "url": "https://github.com/CopilotKit/OpenBot"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/CopilotKit/OpenBot",
+          "quote": "A modular, self-hostable workspace for AI coworkers. Choose your models. Bring your agents. Own your infrastructure."
+        },
+        {
+          "url": "https://github.com/CopilotKit/OpenBot",
+          "quote": "Bots in the OpenBot server, or connect your existing agents through AG-UI from any agent execution platform."
+        },
+        {
+          "url": "https://github.com/CopilotKit/OpenBot",
+          "quote": "AG-UI connects agents, MCP connects tools, and the frontends and backend can evolve independently."
+        },
+        {
+          "url": "https://github.com/CopilotKit/OpenBot",
+          "quote": "The OpenBot application template is open source under the MIT license . You can fork, modify, and white-label it. It uses CopilotKit Intelligence , which is separately licensed"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "开源",
+        "工具"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Meta releases Universal Brain Model, a foundation model for brain recordings",
+      "summary": "AI at Meta published universal-brain-base on Hugging Face, a foundation model jointly trained on EEG, MEG, iEEG, fMRI and fNIRS recordings, pretrained on 113k hours of public data as a masked autoencoder; the base model has 12 layers, width 768 and 85M parameters. It is licensed cc-by-nc-4.0 (non-commercial), and the card says this checkpoint used only a subset of the pretraining studies, with a large model coming soon. Researchers decoding neural data can use it as a shared encoder.",
+      "sources": [
+        {
+          "candidate_id": "c_4507fdad35",
+          "url": "https://huggingface.co/facebook/universal-brain-base"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/facebook/universal-brain-base",
+          "quote": "Universal Brain Model is a foundation model jointly trained on five recording devices of human brain activity: EEG, MEG, intracranial EEG (iEEG), fMRI and fNIRS. It was pretrained on 113k hours of public recordings as a masked autoencoder"
+        },
+        {
+          "url": "https://huggingface.co/facebook/universal-brain-base",
+          "quote": "universal-brain-base 12 layers, width 768 85M"
+        },
+        {
+          "url": "https://huggingface.co/facebook/universal-brain-base",
+          "quote": "Note: this checkpoint was trained on a subset of the pretraining studies. Updated checkpoints and the large model are coming soon."
+        },
+        {
+          "url": "https://huggingface.co/facebook/universal-brain-base",
+          "quote": "Follow AI at Meta"
+        },
+        {
+          "url": "https://huggingface.co/facebook/universal-brain-base",
+          "quote": "License: cc-by-nc-4.0"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Steelman Labs releases Dexter-1 0.8B, a VLA model for computer use",
+      "summary": "Dexter-1 0.8B is a Vision-Language-Action model for computer use: given a short instruction, it perceives the screen as video and performs clicks, drags, scrolls and other mouse actions by controlling the cursor directly. It is fine-tuned from Hcompany/Holo-3.1-0.8B, built on Qwen 3.5 0.8B, under the Apache License 2.0, and is designed as a manipulator for an LLM planner but can run on its own. Computer-use agents can hand mouse execution to a small dedicated model and keep planning in the LLM.",
+      "sources": [
+        {
+          "candidate_id": "c_9689d9d7f5",
+          "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+          "quote": "Dexter-1 is a Vision-Language-Action model for computer use."
+        },
+        {
+          "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+          "quote": "It perceives the screen as video and executes the clicks, drags, scrolls and other mouse actions by directly controlling the cursor."
+        },
+        {
+          "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+          "quote": "Dexter-1 is built to be a manipulator for an LLM planner, but can be used on its own."
+        },
+        {
+          "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+          "quote": "Developed by: Steelman Labs Model size: 0.8B parameters. Base model: Hcompany/Holo-3.1-0.8B , which is built on Qwen 3.5 0.8B."
+        },
+        {
+          "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+          "quote": "Dexter-1 is licensed under the Apache License 2.0."
+        }
+      ],
+      "tags": [
+        "模型",
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Vidu S3 paper covers real-time avatars, video editing and code-driven games",
+      "summary": "The Vidu S3 paper presents three models: Vidu S3-Avatar generates character videos from speech, text instructions and visual references, Vidu S3-Editing edits incoming video streams, and Vidu S3-Game has agents write and update game code while a streaming video model renders the gameplay in a chosen style. All use a large mixture-of-experts backbone and output 1080p video in real time on consumer GPUs. It gives design details useful for developers building interactive video and game generation.",
+      "sources": [
+        {
+          "candidate_id": "c_0c26412abb",
+          "url": "https://huggingface.co/papers/2612.05429"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.05429",
+          "quote": "Vidu S3-Game turns game descriptions into playable worlds: agents write and update the game code, while a streaming video model renders low-fidelity RGB gameplay in a chosen visual style."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05429",
+          "quote": "Starting December 7, 2026, the model weights will be available on Hugging Face"
+        }
+      ],
+      "tags": [
+        "论文",
+        "视频"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Seoul Drive Model turns Seoul's streets and traffic into a programmable world",
+      "summary": "The paper couples a city-scale traffic simulation of Seoul, built on lane-level maps, signal data and traffic measurements, with video generation: an LLM server agent turns natural-language what-if requests into executable programs and corrects them from the simulated outcome, while client agents drive surrounding vehicles. A video generator renders the world from any vehicle, and a Consensus Cache keeps independently generated views consistent. It shows a way to make world models answer traffic what-if questions, not just reproduce how a city looks.",
+      "sources": [
+        {
+          "candidate_id": "c_5c5c2b1209",
+          "url": "https://huggingface.co/papers/2612.11222"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11222",
+          "quote": "the Consensus Cache stores vehicle and scene appearance so that independently generated views show one consistent world"
+        }
+      ],
+      "tags": [
+        "论文",
+        "视频",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ECOS stabilizes on-policy self-distillation with extrapolated rewards",
+      "summary": "On-policy self-distillation (OPSD) can be strengthened with reward extrapolation, but the authors find training becomes unstable across seeds, with collapsing runs showing a sudden entropy drop and short, degenerate outputs. ECOS estimates each extrapolated target's effect on generation entropy, keeps targets consistent with the teacher and recalibrates those that would reduce entropy too aggressively, improving task performance and cross-seed stability across fifteen task-scale settings. Teams using self-distillation can watch entropy as an early collapse signal.",
+      "sources": [
+        {
+          "candidate_id": "c_44da699335",
+          "url": "https://huggingface.co/papers/2612.09310"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.09310",
+          "quote": "and recalibrates those that would reduce entropy too aggressively. Experiments across fifteen task--scale settings show that ECOS achieves superior task performance with improved cross-seed stability"
+        }
+      ],
+      "tags": [
+        "论文",
+        "训练"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "ARTEX: self-hosted multi-agent autonomous penetration testing",
+      "summary": "ARTEX is a self-hosted, model-agnostic, LLM-driven penetration testing system: a planner explores, workers run real tools, and every finding stays bound to the assets and HTTP traffic that prove it, with human approvals, scope/deny gates and token and turn budgets limiting autonomous actions. It is a community continuation of Autumn-27/ARTEX under AGPL-3.0, and the README says to use it only against systems you own or are explicitly authorized to test. Security teams can use it for authorized testing with an evidence trail.",
+      "sources": [
+        {
+          "candidate_id": "c_8f3bd799f1",
+          "url": "https://github.com/BaaRai/ARTEX"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/BaaRai/ARTEX",
+          "quote": "A planner explores, workers run real tools, and every finding stays bound to the assets and HTTP traffic that prove it."
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX",
+          "quote": "Human-in-the-loop approvals, argv-prefix rules, scope/deny gates, token and turn budgets"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX",
+          "quote": "Use it only against systems you own, or that you are explicitly authorized to test"
+        }
+      ],
+      "tags": [
+        "安全",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Weave Router: a proxy that picks a model for each API request",
+      "summary": "Weave Router is a proxy that selects a model for each API request, works with Anthropic, OpenAI and Gemini APIs, and uses an HMM classifier policy to choose among enabled models, with streaming, tool calls and vision supported. `npx @weave-os/router` connects tools such as Claude Code, Codex, Copilot and opencode to the hosted router; the self-hosted version is a frozen, barebones policy. The project claims routing in <50ms and 40-70% cost cuts, but shows no benchmark results, so test before adopting.",
+      "sources": [
+        {
+          "candidate_id": "c_3625997afa",
+          "url": "https://github.com/weave-os/router"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/weave-os/router",
+          "quote": "Weave Router is a proxy that selects a model for each API request. It works with Anthropic, OpenAI, and Gemini APIs"
+        },
+        {
+          "url": "https://github.com/weave-os/router",
+          "quote": "The router uses an HMM classifier policy to choose from enabled models. It supports streaming, tool calls, and vision."
+        },
+        {
+          "url": "https://github.com/weave-os/router",
+          "quote": "npx @weave-os/router --claude npx @weave-os/router --codex npx @weave-os/router --copilot npx @weave-os/router --opencode"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "LangBot brings AI agents into Discord, WeChat, Lark and other chat apps",
+      "summary": "LangBot is an open-source platform for AI agents in chat apps, with workflow, agent and knowledge-base orchestration and a plugin system, and official support for Discord, Telegram, Slack, LINE, QQ, WeChat, WeCom, Lark and DingTalk. A built-in MCP Server and the lbctl CLI let coding agents deploy and manage instances, and it is licensed under Apache 2.0 for commercial use. Teams shipping bots across chat platforms can skip per-platform integration work.",
+      "sources": [
+        {
+          "candidate_id": "c_4d3f16f0dd",
+          "url": "https://github.com/langbot-app/LangBot"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/langbot-app/LangBot",
+          "quote": "Built-in MCP Server : Exposes an /mcp endpoint authenticated with an API key"
+        },
+        {
+          "url": "https://github.com/langbot-app/LangBot",
+          "quote": "CLI ( lbctl ) : The standalone LangBot CLI lets agents operate a running instance from the terminal through the Service API."
+        },
+        {
+          "url": "https://github.com/langbot-app/LangBot",
+          "quote": "Licensed under Apache 2.0 for commercial use"
+        },
+        {
+          "url": "https://github.com/langbot-app/LangBot",
+          "quote": "Officially Maintained Platform Notes Discord Official support Telegram Official support Slack Official support LINE Official support QQ"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "开源",
+        "工具"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Claude pricing page lists Ultra at $200/month with 10x Pro weekly usage",
+      "summary": "Claude's Ultra plan is listed at $200 per month with everything in Max, 10x Pro usage every week and $200 a month in API credits.",
+      "sources": [
+        {
+          "candidate_id": "c_19b6afcc84",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "candidate_id": "c_19b6afcc84",
+          "url": "https://news.ycombinator.com/item?id=50869666"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/pricing",
+          "quote": "Ultra For your longest tasks $200 Per month Try Claude Everything in Max, plus:"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "quote": "10x Pro usage every week"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "quote": "$200 a month in API credits, up from $100 on Max"
+        }
+      ],
+      "tags": [
+        "产品"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI posts a preprint claiming a proof of Schanuel's conjecture",
+      "summary": "OpenAI posted the December 11, 2026 edition of a preprint titled Schanuel's conjecture in its openai/math repository, with a proof built on estimates for periods; it has yet to be checked by mathematicians.",
+      "sources": [
+        {
+          "url": "https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026",
+          "title": "openai/math"
+        },
+        {
+          "candidate_id": "c_0f35e037b6",
+          "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026",
+          "quote": "Schanuel’s conjecture OpenAI · December 11, 2026 edition"
+        },
+        {
+          "url": "https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026",
+          "quote": "The proof treats a complex number as an integral along a path and applies the estimates for periods"
+        }
+      ],
+      "tags": [
+        "推理",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Anthropic's cybersecurity lead on how defenders can counter AI-enabled attacks",
+      "summary": "Anthropic Cybersecurity Lead Michael Moore lays out steps security teams can take now against AI-enabled attacks and argues AI will favor defenders in the long run.",
+      "sources": [
+        {
+          "candidate_id": "c_b05f436eba",
+          "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "安全"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "any-gram: train once, use as a statistical language model of any order",
+      "summary": "A kexue.fm post introduces any-gram, a tool that trains once and can then act as a 1-gram, 6-gram or unbounded-order statistical language model, motivated by the gap between BytePiece's uni-gram BPB and what LLMs optimize.",
+      "sources": [
+        {
+          "candidate_id": "c_53fbc88441",
+          "url": "https://kexue.fm/archives/12048"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "训练"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://math.mit.edu/~drew/erh/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/pricing"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Cloudflare/clef-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SyzygyResearch/Majorana-1"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/facebook/universal-brain-base"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.05429"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11222"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.09310"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11844"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/BaaRai/ARTEX"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/weave-os/router"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/CopilotKit/OpenBot"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/langbot-app/LangBot"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/math"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-13T04:38:56+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
