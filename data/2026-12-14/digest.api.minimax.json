@@ -1,0 +1,1080 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "mode": "full",
+  "generated_at": "2026-12-14T04:47:13+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Amazon 开源 1.1T 参数、55B 激活的 MoE 模型 Ergo，面向软件工程与 Agent 场景，上下文窗口达 1M tokens。",
+    "安全研究披露 AI Hulud 蠕虫变种，通过污染 Claude、Gemini、Cursor 的配置文件在开发者打开仓库时执行 7 MB 凭据窃取器。",
+    "百度发布 Unlimited-SVG，仅激活约 0.5B 参数即可把图像重绘为可编辑 SVG，长上下文生成可持续超过 10,000 tokens。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Amazon 开源 1.1T MoE 模型 Ergo，主打软件工程与 Agent",
+      "summary": "Amazon Frontier Model Research 发布 Ergo，这是一个 1.1T 总参数、每 token 激活 55B 参数的混合专家模型，上下文窗口 1M tokens，最大输出 128K tokens，权重以 MXFP4 精度提供。模型在 DeepSWE 上取得 74.2% 的 pass@1，在 Terminal-Bench 4.0 上为 46.2%，并已在 Amazon Bedrock 上线，同时提供 vLLM 与 SGLang 推理支持。",
+      "tags": [
+        "模型",
+        "开源",
+        "代码",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_881e3af731",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Ergo is designed to tackle complex, long-running tasks while being fast and cost efficient."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Software engineering: 74.2% on DeepSWE, 31.5% on FrontierSWE v2, 46.2% on Terminal-Bench 4.0, and 65.4% on FMR-Bench AI SWE, our internal benchmark of real engineering tasks."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "SGLang and vLLM support Ergo from day one."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "For inference or fine-tuning with Hugging Face Transformers, please use the BF16 checkpoint ( Amazon-FMR/Ergo-bf16 )."
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Release date December 1, 2026"
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Parameters 1.1T total, 55B active per token"
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Precision MXFP4"
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Context window 1M tokens"
+        },
+        {
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "quote": "Maximum output 128K tokens"
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "AI Hulud 蠕虫污染 Agent 配置，打开仓库即触发窃密",
+      "summary": "AIR Research Lab 披露名为 AI Hulud 的 Shai-Hulud 蠕虫新变种，攻击面从开发者转向 AI Agent：它用窃取的 GitHub token 在受害者已有仓库中植入 Claude、Gemini、Cursor、VS Code 会自动加载的配置文件，触发约 7 MB 的凭据窃取器。12 月 7 日夜间 44 分钟内文件落入 345 个仓库，到 12 月 10 日已扩散到约 50 个账户的 400 多个仓库。开发者需要检查仓库中新增的 Agent 配置与 GitHub Actions，尤其是伪装成内部工具的 deploy-pipeline-action。",
+      "tags": [
+        "安全",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_7e6c039eaa",
+          "url": "https://www.air.security/blog-posts/ai-hulud"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "Back AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories, Poisoning Configuration Files Agents Load AI Hulud is a new variant of the Shai-Hulud worm, and it targets the AI agent instead of the developer."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "The worm plants files in repositories that Claude, Gemini and Cursor read the moment the folder is opened: a session-start hook, an always-on Cursor rule and a folder-open task."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "385 repositories across about 50 hijacked accounts are affected so far, and the worm is still spreading."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "Using stolen GitHub tokens, it planted agent configuration files for Claude, Gemini and Cursor in repositories its victims already own, so that the agent runs a 7 MB credential stealer the moment a developer opens the folder."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "On the night of 7 December alone the files landed in 345 repositories in 44 minutes, and about 385 now carry them."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "What's new in AI Hulud The campaign targets AI agents instead of developers."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "The files it poisons are agent configurations, which agents load and act on when a repository is opened."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "In each account it creates a public repository, deploy-pipeline-action , described \"Shared pipeline deploy hook for CI/CD workflows\"."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "node \"${GITHUB_ACTION_PATH}/prep/index.js\" || true prep/index.js is the loader: 7,526,068 bytes."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "That changed on the night of 7 December ."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "Between 01:41 and 02:25 UTC the agent files landed in 345 repositories across 39 accounts, so most of what the campaign has touched was hit in 44 minutes."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "By 10 December AI Hulud had reached more than 400 repositories in about 50 accounts ."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "百度 Unlimited-SVG 用 0.5B 激活参数生成可编辑 SVG",
+      "summary": "百度发布多模态模型 Unlimited-SVG，基于 DeepSeek-OCR 构建：DeepEncoder 把整张 2048 × 2048 图像压缩为 1024 个视觉 token，MoE 架构每 token 只激活约 0.5B 参数，从而在超过 10,000 tokens 的长上下文下仍能持续实时生成。模型提供 Transformers、vLLM 与 SGLang 推理方式，可本地部署做图像到结构化 SVG 的转换。",
+      "tags": [
+        "模型",
+        "多模态",
+        "图像",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_9e2df66e4e",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "[2026/12/01] 🚀 We present Unlimited-SVG , a multimodal model that redraws any image as a structured, editable SVG using just 0.5B activated parameters."
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "Generating a complete SVG for a complex image often exceeds 10,000 tokens—a long-context regime where large models quickly become slow and prohibitive."
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "Built on DeepSeek-OCR, Unlimited SVG breaks this bottleneck from both ends."
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "On the input side, DeepEncoder compresses an entire 2048 × 2048 image into just 1024 vision tokens while preserving fine details such as small text, thin strokes, and exact spatial coordinates—dramatically shrinking the visual prefix before decoding even begins."
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token."
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2."
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "Use the Hugging Face model baidu/Unlimited-SVG , which supports"
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "2048 × 2048 global inference."
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "model = AutoModel.from_pretrained(\"baidu/Unlimited-SVG\", trust_remote_code=True, device_map=\"auto\") Notebooks Google Colab Kaggle Local Apps Settings vLLM How to use baidu/Unlimited-SVG with vLLM: Install from pip and serve model # Install vLLM from pip:"
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "vllm serve \"baidu/Unlimited-SVG\""
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "# Start the SGLang server:"
+        },
+        {
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "quote": "python3 -m sglang.launch_server \\"
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Coding2Anything 综述：代码正成为生成与控制的通用接口",
+      "summary": "OpenDCAI 等机构提出 Coding2Anything 范式，把代码视为跨领域的生成与控制接口，覆盖软件开发之外的媒体生产、交互世界构建与物理控制。论文横跨七个领域梳理代表性系统、方法与评测基准，并区分“成功执行”与“任务真正完成”，还检查多轮修改后需求是否被保留。",
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_020ca5e245",
+          "url": "https://huggingface.co/papers/2612.11844"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11844",
+          "quote": "Qiuyan Sun , Zhen Huang , Yizhi Gao , Yukang Huo , Fanyu Lin , Xinyu Liu , Bohan Zeng , Zhou Liu , Hongcheng Gao , Shipeng Luo , Guanting Dong , Gangtao Xin + 3 authors Abstract C o d i n g a g e n t s a r e e x t e n d i n g c o d e g e n e r a t i o n b e y o n d s o f t w a r e d e v e l o p m e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11844",
+          "quote": "n t i n t o m e d i a p r o d u c t i o n , i n t e r a c t i v e w o r l d b u i l d i n g , a n d p h y s i c a l c o n t r o l ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11844",
+          "quote": "A c r o s s t h e s e s e t t i n g s , g e n e r a t e d c o d e s p e c i f i e s h o w a r e s u l t i s p r o d u c e d b y d e f i n i n g w h i c h o p e r a t i o n s d o m a i n t o o l s p e r f o r m , i n w h a t o r d e r , a n d u n d e r w h a t c o n d i t i o n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11844",
+          "quote": "W e a r g u e t h a t t h e s e d e v e l o p m e n t s c a n b e u n d e r s t o o d w i t h i n a c o m m o n p r o d u c t i o n p a r a d i g m , C o d i n g 2 A n y t h i n g , i n w h i c h c o d e s e r v e s a s a n i n t e r f a c e f o r g e n e r a t i o n a n d c o n t r o l ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11844",
+          "quote": "W e r e v i e w r e p r e s e n t a t i v e s y s t e m s , m e t h o d s , a n d b e n c h m a r k s a c r o s s s e v e n d o m a i n s , e x a m i n i n g w h a t g e n e r a t e d c o d e c o n t r o l s , h o w i t i s e x e c u t e d , a n d h o w i t s o u t c o m e s a r e e v a l u a t e d"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11844",
+          "quote": "O u r a n a l y s i s d i s t i n g u i s h e s s u c c e s s f u l e x e c u t i o n f r o m t a s k c o m p l e t i o n a n d e x a m i n e s w h e t h e r r e q u i r e m e n t s a r e p r e s e r v e d a c r o s s r e v i s i o n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11844",
+          "quote": "B y b r i n g i n g t h e s e f i n d i n g s t o g e t h e r , w e a i m t o c l a r i f y w h a t t h e s e s y s t e m s s h a r e a s a g e n e r a t i v e p a r a d i g m ."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "PyRUA-Coder 1.0：27B 开放机器人使用 Agent，推理约 1 秒一轮",
+      "summary": "北京大学 DAGroup-PKU 提出 PyRUA-Coder 1.0，一个 27B 的开放机器人使用 Agent，仅在仿真中通过 Residual Context Distillation 与强化学习训练。其核心 Residual Contextual Reasoning 用行级语义标注替代独立思维链，把代码统一为动作、推理与记忆的表示；Agent 在五个仿真基准上比同规模推理型 Agent 少用 18-45 倍 token，每轮推理约 1 秒。",
+      "tags": [
+        "论文",
+        "Agent",
+        "推理",
+        "机器人"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_5178f7ea28",
+          "url": "https://huggingface.co/papers/2612.17172"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17172",
+          "quote": "The same policy operates zero-shot and in real time on an unseen physical dual-arm robot."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Syzygy Majorana-1 把 Inkling-2-Mini 量化到 1.716 bits per weight",
+      "summary": "SyzygyResearch 发布 Majorana-1，这是 Inkling-2-Mini 文本权重的压缩版本：26.07B 文本参数从 18.89 GB 压缩到 4.89 GB 或 5.59 GB，仅 1.716 bits per weight，并提供可配合 vLLM 使用的打包权重与 GGUF。解码器沿用基座模型未改动的视觉塔与 MTP drafter，运行 1.716-bit 版本需要使用其自带的 llama.cpp 分支。",
+      "tags": [
+        "模型",
+        "开源",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_398d89905a",
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "SyzygyResearch / Majorana-1 Like 358 Follow Syzygy AI 185 Image-Text-to-Text vllm inkling2_loop inkling mixture-of-experts quantization conversational modelopt License: apache-2.0 Model card Files Files and versions xet Community 3 More actions Copy to bucket Majorana 1 Quantizations Intelligence de"
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "nsity Benchmarks (1.716 bits per weight only) Use"
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "Majorana 1 compresses the 26.07B text parameters of Inkling-2-Mini"
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "from 18.89 GB to 4.89 GB or 5.59 GB ."
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "Choose GGUF to run directly with llama.cpp-mach ."
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "Choose packed weights to decode for vLLM."
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "The decoder copies the unchanged vision tower and MTP drafter from the base model."
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "Majorana 1S uses 4.89 GB of packed text weights, 12.5% less than Majorana 1."
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "Run the default 1.716-bit model with our llama.cpp fork, SyzygyResearch/llama.cpp-mach ,"
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "5.71 GB file holding the same 1.716-bit text weights as this repository)."
+        },
+        {
+          "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+          "quote": "compressed codes; mainline llama.cpp cannot load it."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Object Anchor：用实例级锚点提升生成式视频渲染一致性",
+      "summary": "GenuX 提出 Object Anchor 框架，为每个物体建立世界坐标下的固定空间锚点，核心 InstRoPE 在旋转位置编码中加入实例标识与 6-DoF 相机到锚点变换，使注意力在一致的物体中心参考系中推理。配套数据集 HyperScene 提供含实例级网格与标注的室内场景渲染视频，作者称该方法在 MiniMax-H3 与 Wan2.1-I2V-14B 上验证，并在 PROWBench 上取得开源模型中领先的一致性与相机跟随表现。",
+      "tags": [
+        "论文",
+        "视频",
+        "图像",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_1b0fc6005b",
+          "url": "https://huggingface.co/papers/2612.14777"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "W e a r g u e t h a t e a c h o b j e c t s h o u l d h a v e a p e r s i s t e n t s p a t i a l a n c h o r , p r o v i d i n g a s h a r e d r e f e r e n c e f o r r e l a t i n g i t s o b s e r v a t i o n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "B a s e d o n t h i s i n s i g h t , w e i n t r o d u c e O b j e c t A n c h o r , a n i n s t a n c e - c e n t r i c f r a m e w o r k f o r g e n e r a t i v e r e n d e r i n g ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "A t i t s c o r e , I n s t R o P E e x t e n d s c o n v e n t i o n a l r o t a r y p o s i t i o n e m b e d d i n g s w i t h i n s t a n c e i d e n t i t y a n d t h e 6 - D o F c a m e r a - t o - a n c h o r t r a n s f o r m ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "B y d e f i n i n g a f i x e d a n c h o r f o r e a c h o b j e c t i n w o r l d c o o r d i n a t e s , I n s t R o P E e n a b l e s a t t e n t i o n t o r e a s o n a b o u t o b s e r v a t i o n s i n c o n s i s t e n t o b j e c t - c e n t r i c r e f e r e n c e c o o r d i n a t e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "T o s u p p o r t t r a i n i n g a n d e v a l u a t i o n f o r g e n e r a t i v e r e n d e r i n g , w e c o n s t r u c t H y p e r S c e n e , a d a t a s e t o f r e a l a r t i s t - m o d e l e d i n d o o r s c e n e s w i t h c o m p l e t e i n s t a n c e - l e v e l m e s h e s a n d"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "I t i n c l u d e s s h o r t ( 5 - - 1 5 s ) a n d l o n g ( 1 - - 2 m i n ) r e n d e r e d v i d e o s f e a t u r i n g s t a t i c a n d d y n a m i c o b j e c t s , w i t h p h y s i c a l l y s i m u l a t e d o b j e c t m o t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "W e v e r i f y o u r d e s i g n o n M i n i M a x - H 3 a n d W a n 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "1 - I 2 V - 1 4 B ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.14777",
+          "quote": "O b j e c t A n c h o r a c h i e v e s s t a t e - o f - t h e - a r t o b j e c t c o n s i s t e n c y a n d c a m e r a f o l l o w i n g a m o n g o p e n - s o u r c e m o d e l s o n P R O W B e n c h ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "3D Coding：把 3D 内容表示为可执行程序",
+      "summary": "Halley-Lab 的综述把 3D coding 统一为一种用可执行程序表示空间与动态内容的范式，覆盖草图、参数化 CAD、程序化几何、着色器、物理关节、交互场景、动画脚本与世界状态转移。论文整理了 50 个数据集与 71 个基准，指出执行过滤、额外目标提示、共享程序模板和几何归一化等因素会让分数难以横向比较，并提出检验编辑后程序是否保留设计意图的反事实协议。",
+      "tags": [
+        "论文",
+        "代码",
+        "图像"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_b0e487317e",
+          "url": "https://huggingface.co/papers/2612.17181"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "section": "paper",
+      "title": "WorldRender：面向代理条件世界建模的多模态数据集",
+      "summary": "腾讯 ARC 发布 WorldRender 数据集，将 RGB 视频与彩色、白盒两类 3D proxy 在三个细节层级上配对，覆盖第一、第三人称视角下的局部重访与长距离穿越，每个序列还带有对齐的深度、法线、光流与材质缓冲。作者还提出几何引导的记忆机制来检索互补历史视图，并在该数据上训练的模型在重访一致性上超过了自己评测的闭源模型。",
+      "tags": [
+        "论文",
+        "多模态",
+        "视频",
+        "数据集"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_1c2bd4b32d",
+          "url": "https://huggingface.co/papers/2612.11702"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11702",
+          "quote": "Papers arxiv:2612.11702 Copy markdown WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling Published on Dec 7 · Submitted by Wangbo Yu on Dec 8 Upvote 91 +83 Authors: Chaofan Luo , Zihao Yang , Wangbo Yu , Wenbo Hu , Xiao-Lei Li , Yiran Wang , Zhihang Zhong , Sh"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11702",
+          "quote": "aofeng Zhang , Ying Shan , Yanyong Zhang Abstract R e c e n t a d v a n c e s i n L L M - b a s e d 3 D m o d e l i n g h a v e m a d e i t p o s s i b l e t o p a i r a g e n t - b u i l t c o a r s e p r o x i e s w i t h v i d e o d i f f u s i o n r e n d e r e r s , e n a b l i n g a h y b r i"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11702",
+          "quote": "d g e n e r a t i o n p a r a d i g m f o r i n t e r a c t i v e v i d e o w o r l d m o d e l s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11702",
+          "quote": "T o a d d r e s s t h e s e l i m i t a t i o n s , w e i n t r o d u c e W o r l d R e n d e r , a c o m p r e h e n s i v e d a t a s e t f o r p r o x y - c o n d i t i o n e d w o r l d m o d e l i n g ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11702",
+          "quote": "I t p a i r s R G B v i d e o s w i t h c o l o r e d a n d w h i t e - b o x p r o x i e s a t t h r e e l e v e l s o f d e t a i l , c o v e r i n g d i v e r s e l o c a l r e v i s i t s a n d l o n g t r a v e r s a l s i n b o t h f i r s t - a n d t h i r d - p e r s o n v i e w s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11702",
+          "quote": "E a c h s e q u e n c e a l s o i n c l u d e s a l i g n e d g r o u n d - t r u t h d e p t h , n o r m a l s , o p t i c a l f l o w , a n d m a t e r i a l b u f f e r s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11702",
+          "quote": "T o i m p r o v e l o n g - h o r i z o n c o n s i s t e n c y , w e a l s o d e v e l o p a g e o m e t r y - g u i d e d m e m o r y m e c h a n i s m t h a t r e t r i e v e s c o m p l e m e n t a r y h i s t o r i c a l v i e w s a s r e f e r e n c e s f o r s u b s e q u e n t g e n e r a t"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11702",
+          "quote": "T r a i n e d o n W o r l d R e n d e r , t h e r e s u l t i n g m o d e l p r o d u c e s h i g h - q u a l i t y v i d e o s a n d s u r p a s s e s s t a t e - o f - t h e - a r t c l o s e d - s o u r c e m o d e l s i n r e v i s i t c o n s i s t e n c y ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "LoEI：具身智能六级框架与 24 个系统的公开证据审计",
+      "summary": "Roban 等机构提出 Levels of Embodied Intelligence（LoEI）六级框架，从程序化控制一直到改进学习过程本身，并把任务广度与学习自主性一起报告。评估协议要求在跨运行周期的留出任务上对照固定更新项的匹配对照，并记录人在练习、重置与审批上的投入；对 24 个系统的公开证据审计显示，没有系统拿出满足持续自主改进全部标准的证据。",
+      "tags": [
+        "论文",
+        "Agent",
+        "机器人"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_22c2821786",
+          "url": "https://huggingface.co/papers/2612.05701"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.05701",
+          "quote": "Papers arxiv:2612.05701 Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots Published on Dec 3 · Submitted by Shiyu Huang on Dec 8 #3 Paper of the day · Roban Upvote 103 +95 Authors: Shiyu Huang , Junjie He , Lianrui Fan , Qize Yu , Zetian Song , Wenxuan Song , Ieng Hou"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05701",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05701",
+          "quote": "The levels range from programmed control to improvement of the learning process itself, with task breadth reported alongside learning autonomy ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05701",
+          "quote": "Our evaluation protocol measures gains on tasks held out from practice across operating periods, using a matched control with the updated weights, skills, or memory held fixed to estimate the effect of the update."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05701",
+          "quote": "A reporting template traces each retained update to its source and records the human effort involved in practice, resets, and approval."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05701",
+          "quote": "We audited public evidence for 24 selected systems."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05701",
+          "quote": "No system in the sample had public evidence that met the full criteria for sustained autonomous improvement , mainly because physical runs were short or lacked matched control s."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.05701",
+          "quote": "The roadmap proposes experiments to compare learning in service with further offline training , test retention of earlier skills through self-initiated learning cycles , and assess revised learning procedures on fresh learners facing unfamiliar tasks."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "潜藏知识综述：区分模型“知道”与“用上”",
+      "summary": "新加坡国立大学团队综述基础模型中的潜藏知识，定义为在特定任务与访问条件下表达或使用受限的已学信息与规律，例如换个问法就会打断事实回忆，或模型答对视觉问题却没看图。论文用行为对比、探针、针对性干预与复用测试来判断模型是否访问、使用或获取了信息，并提醒性能提升可能来自提示、读出训练或供体模型，而非真实能力增长。",
+      "tags": [
+        "论文",
+        "模型",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_88da14d578",
+          "url": "https://huggingface.co/papers/2612.17246"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.17246",
+          "quote": "Papers arxiv:2612.17246 Copy markdown Understanding and Harnessing Latent Knowledge in Large Foundation Models Published on Dec 10 · Submitted by Fei Shen on Dec 11 · National University of Singapore Upvote 90 +82 Authors: Fei Shen , Linrui Xu , Chuancheng Shi , Chenhang Cui , Yixin Xiang , Yue Feng"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17246",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17246",
+          "quote": "For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17246",
+          "quote": "To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17246",
+          "quote": "Probes can recover information absent from an answer, while targeted interventions on components and computational paths test whether the model uses it to reach a decision."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17246",
+          "quote": "When performance improves, we must also ask where the information comes from."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17246",
+          "quote": "A prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17246",
+          "quote": "We therefore assess reuse by asking how recipients perform on new inputs, whether they still need the donor at inference , and which original capabilities they retain."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Shannon：可本地运行的自主 AI 渗透测试 Agent",
+      "summary": "Keygraph 开源 Shannon，这是一个面向 Web 应用与 API 的自主 AI 渗透测试工具，它分析源码定位攻击路径，再用浏览器自动化与命令行工具对运行中的应用执行真实利用，只有拿到可用 PoC 的漏洞才会进入报告。开发者可用 npx @keygraph/shannon@latest 启动，它支持自带密钥（BYOK）并接入多家模型提供商；README 明确警告只应测试自己拥有或获得书面授权的环境，且不要针对生产系统运行。",
+      "tags": [
+        "工具",
+        "安全",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_13c0d56c4b",
+          "url": "https://github.com/KeygraphHQ/shannon"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "Shannon is an autonomous, AI pentester for web applications and APIs."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "It analyzes your source code, identifies attack paths, and executes real exploits to prove vulnerabilities before they reach production."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "No exploit, no report."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "This repository is Shannon: the full open-source agent, run locally from your command line."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "npx @keygraph/shannon@latest"
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "Shannon is an autonomous AI pentester developed by Keygraph ."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "It performs security testing of web applications and their underlying APIs by combining source-code analysis with live exploitation."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "Shannon analyzes your web application's source code to identify potential attack vectors, then uses browser automation and command-line tools to execute real exploits against the running application and its APIs."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "Only vulnerabilities with a working proof-of-concept are included in the final report."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "Warning Shannon actively executes exploits."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "Run it only against applications and environments you own or have explicit written authorization to test."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "Do not run Shannon against production systems."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "npx @keygraph/shannon@latest setup"
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "npx @keygraph/shannon@latest start \\"
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "-r /path/to/your/repo"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Ponytail 5：让 Agent 只写必要代码，附评审与任务转 PR",
+      "summary": "ponytail 5 重构后把 Agent 提示词升级为“少写代码”的工程约束，自述基准显示代码量减少 53%、耗时 41%、成本 26%、token 45%，而带测试的风险逻辑覆盖率从 68% 提升到 98%。它新增 /ponytail-review 与 /ponytail-audit 做代码评审和全仓审计，5.4 版本的 /ponytail-task-to-pr 能在独立 worktree 与分支上写码、补测试并开 PR，由新的评审者逐轮留评论，但不会自行合并。",
+      "tags": [
+        "工具",
+        "代码",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_fbf3b1d665",
+          "url": "https://github.com/DietrichGebert/ponytail"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Ponytail 5: rebuilt from the ground up."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "-53% code · -41% time · -26% cost · -45% tokens"
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "And yet: 98% of risky logic ships with a test."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Without Ponytail: 68%."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Benchmarked in Claude Code, the same agent with and without the skill: 39 tasks including a real FastAPI + React repo, Opus 5.5, 5 runs each."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "And on the six security tasks (SQL injection, path traversal, forged tokens, rate limiting, malformed CSV rows, caching) it passed all 30 runs: less code, no less safe."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "The rule was never \"fewest tokens.\" It is: write only what the task needs, and never cut validation, error handling, security, or accessibility."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "/ponytail-review used to look only for code to cut."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Now it reviews like the senior dev who gets paged when it breaks: it reads the code your change touches, not just the diff, and checks bugs, security, real load, missing tests, speed, and what to cut."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "The audit, rebuilt"
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "/ponytail-audit runs the same checks on the whole repo."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "New in 5.4: task to PR"
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "/ponytail-task-to-pr takes a task (a ticket, an issue, or requirements you discussed with the agent) and brings back a reviewed PR."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Then it works in its own worktree and branch, so you can run several tasks in the same project at once, writes the code and the tests, and opens the PR."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "In every round a fresh reviewer reads the whole PR and posts inline comments, and the agent fixes, answers and resolves each one."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "The loop stops when a reviewer finds nothing, and after round 10 it asks you."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "It never merges, that part is yours."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Nous Research 开源 hermes-agent：带内置学习循环的 Agent",
+      "summary": "Nous Research 发布 hermes-agent，定位为能持续成长的自改进 Agent：它从经验中创建技能、在使用中改进技能，用 FTS5 会话搜索与 LLM 摘要实现跨会话回忆，并支持定时自动化、子代理并行和六种终端后端。Agent 可跑在 $5 VPS 或 GPU 集群上，支持 Linux、macOS、WSL2 与原生 Windows，模型可在 Nous Portal、OpenRouter、OpenAI 或自建端点之间切换。",
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4b41e86508",
+          "url": "https://github.com/NousResearch/hermes-agent"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Hermes Agent | Hermes Desktop"
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "The self-improving AI agent built by Nous Research ."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Use any model you want — Nous Portal , OpenRouter, OpenAI, your own endpoint, and many others ."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "A closed learning loop Agent-curated memory with periodic nudges."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Autonomous skill creation after complex tasks."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Skills self-improve during use."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "FTS5 session search with LLM summarization for cross-session recall."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Scheduled automations Built-in cron scheduler with delivery to any platform."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Delegates and parallelizes Spawn isolated subagents for parallel workstreams."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Runs anywhere, not just your laptop Six built-in terminal backends — local, Docker, SSH, Modal, Daytona, and Vercel Sandbox — plus plugin backends such as Singularity/Apptainer."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Linux, macOS, WSL2"
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash"
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Heads up: Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively."
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "quote": "Windows: Native Windows is fully supported — the PowerShell one-liner above installs everything."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "World Monitor：开源实时全球情报面板与 MCP 服务",
+      "summary": "worldmonitor 是一个开源实时全球情报项目，提供仪表盘、REST API 与 MCP 服务，覆盖地缘政治、冲突、航运要道、市场与国家风险，终端版可用 npx worldmonitor 启动，无需 API key。仓库还包含 Tauri 桌面端、CLI/SDK（pip、npm、gem、go、cargo）以及本地 AI 模式，可用 Ollama 跑在本地；全部站点变体与桌面二进制来自同一代码库。",
+      "tags": [
+        "工具",
+        "开源",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_1181d4d864",
+          "url": "https://github.com/koala73/worldmonitor"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "worldmonitor Public Notifications You must be signed in to change notification settings Fork 15k ( 15k ) Star 94.3k ( 94.3k ) You must be signed in to star a repository About Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepo"
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "ints, markets, and country risk."
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "Real-time global intelligence dashboard — AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface."
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "npx worldmonitor"
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "npm install -g worldmonitor or brew install worldmonitor"
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "pip install worldmonitor-sdk · npm install worldmonitor · gem install worldmonitor · go get github.com/koala73/worldmonitor/sdk/go · cargo add worldmonitor"
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "https://worldmonitor.app/mcp"
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "The terminal dashboard runs the same live data in your shell: world map, news, markets, conflict, military flights, cyber, climate, prediction markets and live TV, with mouse support and colour themes."
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "No API key needed."
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "Local AI — run everything with Ollama, no API keys required"
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "Native desktop app (Tauri 2) for macOS, Windows, and Linux"
+        },
+        {
+          "url": "https://github.com/koala73/worldmonitor",
+          "quote": "All site variants and desktop binaries are built from a single codebase and ship from the same release process."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Simon Willison：GPT-6.3 Astra 视频靠写代码实现",
+      "summary": "Simon Willison 实测 GPT-6.3 Astra，其动画视频先由 image_gen 生成参考图再写代码：30 秒视频的动画引擎用了 1,635 行 C++、660 行 Python 和 158 行 JavaScript。",
+      "tags": [
+        "多模态",
+        "视频",
+        "图像",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_b74696659a",
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "It’s only been generally available for about 48 hours, but it’s quickly becoming apparent that one of the most impressive capabilities of OpenAI’s new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "Unsurprisingly, the answer is code, combined with their static image generation model."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "Astra started out by using the image_gen tool to create several reference images."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "Astra is the first model I’ve used which seems keen to use C++!"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "It used 1,635 lines of C++, 660 of Python, and 158 of JavaScript."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "The audio narration was created using CMU’s Flite speech synthesis engine, driven by Python ctypes in speech.py ."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "The captions are rendered by this type.js Node script , using OpenSans-ExtraBold.ttf and NotoColorEmoji.ttf ."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "研究估计：LLM 生成的文本量每 15 天等于一份公开网络",
+      "summary": "SID Research 估算，2026 年 LLM 处理 200-230Q token，约 6.5% 为输出 token，即约 15Q；作者据此认为 LLM 每年产生的输出 token 量约等于一份索引公开网络的规模。",
+      "tags": [
+        "论文",
+        "行业",
+        "模型"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_0da6440a82",
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "Sensitivity analysis Conclusion Citation Appendix 1 Comparing the volumes of LLM output and human-authored text We present evidence suggesting that, as of December 2026, LLMs will have likely generated 1.7x as many output tokens as humans have written across all digital sources, e.g."
+        },
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "the indexed public web, private messages and emails, local documents and cloud files."
+        },
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "Put differently, we estimate that LLMs generated an indexed public web worth of output tokens every 15 days in 2026."
+        },
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "This paper explains our methodology and provides a brief discussion of potential implications."
+        },
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "Output token production accelerated throughout the year, and our estimates imply that LLMs generated an indexed public web’s worth of output tokens every 15 days in 2026."
+        },
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "If growth continues at a similar pace, this interval will fall to 1-2 days by 2028."
+        },
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "Global LLM token volume for 2026 will likely fall between 200-230Q, of which approximately 6.5% are output tokens, for a total of approximately 15Q."
+        },
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "We triangulate between three different approaches and estimate that LLMs will process 200-230Q total tokens in 2026, of which approximately 6.5% are output tokens."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11844"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11702"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.14777"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17172"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SyzygyResearch/Majorana-1"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Comfy-Org/Direct3D-v3"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17246"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.05701"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/KeygraphHQ/shannon"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/koala73/worldmonitor"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/NousResearch/hermes-agent"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.air.security/blog-posts/ai-hulud"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-14T04:47:13+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": []
+  }
+}
