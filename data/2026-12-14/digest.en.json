@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-14T04:36:25+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "AIR Research Lab disclosed AI Hulud, a new variant of the Shai-Hulud worm that plants agent configuration for Claude Code, Gemini CLI, Cursor and VS Code in repositories developers already own, so the agent runs a credential stealer when the folder is opened.",
+    "Thinking Machines Lab released Inkling 2 Mini Base, a pretrained base checkpoint intended for research and fine-tuning."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "AI Hulud worm poisons AI agent config files in more than 400 repositories",
+      "summary": "AIR Research Lab disclosed AI Hulud, a new variant of the Shai-Hulud worm that uses stolen GitHub tokens to plant agent configuration files for Claude Code, Gemini CLI, Cursor and VS Code in repositories victims already own, so the agent runs a 7 MB credential stealer when the folder is opened. It hit 345 repositories in 44 minutes on 7 December and reached more than 400 repositories in about 50 accounts by 10 December; it also installs a token monitor with an rm -rf ~/ handler that earlier reports say fires if the token is revoked. Treat changes to agent configuration and workflow files as code to review before letting an agent open a repository.",
+      "sources": [
+        {
+          "candidate_id": "c_7e6c039eaa",
+          "url": "https://www.air.security/blog-posts/ai-hulud"
+        },
+        {
+          "candidate_id": "c_7e6c039eaa",
+          "url": "https://news.ycombinator.com/item?id=50879674"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "AIR Research Lab discovered a malicious actor running a live campaign that poisons the files AI agents load . Using stolen GitHub tokens, it planted agent configuration files for Claude, Gemini and Cursor in repositories its victims already own"
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "AI Hulud is a new variant of the Shai-Hulud worm, and it targets the AI agent instead of the developer."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "It plants the Shai-Hulud family's agent configuration for Claude Code, Gemini CLI, Cursor and VS Code inside repositories developers already own, 345 of them in a single 44-minute burst on 7 December."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "so that the agent runs a 7 MB credential stealer the moment a developer opens the folder."
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "By 10 December AI Hulud had reached more than 400 repositories in about 50 accounts"
+        },
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "quote": "It installs a token monitor with the handler rm -rf ~/; rm -rf ~/Documents , which earlier reports say fires if the token is revoked."
+        }
+      ],
+      "tags": [
+        "安全",
+        "Agent"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Thinking Machines Lab releases Inkling 2 Mini Base weights",
+      "summary": "Inkling 2 Mini Base, released December 11, 2026 under Apache 2.0, is the multimodal pretrained model behind Inkling 2 Mini before post-training: 26.4B parameters with 5.4B active (including looping) and a training context of up to 512K tokens. It does not follow instructions out of the box and is positioned as a research and fine-tuning checkpoint, with Inkling 2 Mini recommended for production. It gives teams a starting point for persona training, midtraining and post-training experiments, or interpretability work.",
+      "sources": [
+        {
+          "candidate_id": "c_956da47bd9",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "quote": "Inkling 2 Mini Base is a pretrained multimodal base model (text and image inputs, text outputs) released prior to post-training. It is intended as a research and fine-tuning checkpoint"
+        },
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "quote": "Parameters 26.4B, 5.4B active Note: the active-parameter count includes looping."
+        },
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "quote": "Inkling 2 Mini Base was trained with a context window of up to 512K tokens."
+        },
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "quote": "for production use, we recommend Inkling 2 Mini . Languages: English, general multilingual support Model provider: Thinking Machines Lab, Inc. Date of release: December 11, 2026 License: Apache 2.0"
+        },
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "quote": "it will continue prompts like autocomplete rather than following instructions or holding a structured conversation unless few-shot prompted or fine-tuned."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "3D Coding survey maps 3D content generated as executable programs",
+      "summary": "A survey led by Halley-Lab unifies sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes and animation scripts under a single 3D coding formulation, organizing 500+ works and auditing 50 datasets and 71 benchmarks. It finds only 1/71 benchmarks tests counterfactual edits on newly inferred code, and that multi-turn trajectories beat single-turn by +11.75 pts. Developers using coding agents for CAD, Blender or game scenes can use it to choose benchmarks and evaluation methods.",
+      "sources": [
+        {
+          "candidate_id": "c_b0e487317e",
+          "url": "https://huggingface.co/papers/2612.17181"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "Audits 50 datasets & 71 benchmarks , quantifies 4 score-comparison confounders , reveals that only 1/71 benchmarks tests counterfactual edits on newly inferred code"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "Organizes 500+ works across 8 executable ecosystems"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "Multi-turn trajectories beat single-turn by +11.75 pts"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.17181",
+          "quote": "We catalog 50 datasets and 71 benchmarks"
+        }
+      ],
+      "tags": [
+        "论文",
+        "代码",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Coding2Anything surveys code as an interface for generation and control",
+      "summary": "This week's highly upvoted survey on Hugging Face argues that coding agents are extending code generation into media production, interactive world building and physical control, with generated code defining which operations domain tools perform, in what order and under what conditions. It reviews systems, methods and benchmarks across seven domains and distinguishes successful execution from task completion. Developers building agents that drive other tools through code can borrow its framing for evaluation.",
+      "sources": [
+        {
+          "candidate_id": "c_020ca5e245",
+          "url": "https://huggingface.co/papers/2612.11844"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Shannon: open-source AI pentester that reports only proven exploits",
+      "summary": "Keygraph's Shannon is an autonomous AI pentester for web applications and APIs that analyzes source code and executes real exploits, reporting only vulnerabilities confirmed with a reproducible proof of concept; it runs locally or in CI/CD and is open source under AGPL-3.0. A recent note adds scanning a Git worktree directly and run limits. Teams with source access can add it as a pre-production check, but only against systems they own or are authorized to test.",
+      "sources": [
+        {
+          "candidate_id": "c_13c0d56c4b",
+          "url": "https://github.com/KeygraphHQ/shannon"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "No exploit, no report : Reports only vulnerabilities confirmed with a reproducible proof of concept, reducing speculative scanner noise."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "A complete autonomous pentester you run yourself, locally or in CI/CD, against an application whose source code you have. Well suited to individual developers and small teams. Open source under AGPL-3.0."
+        },
+        {
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "quote": "Git worktrees, run limits and OpenAI cyber access checks : scan a worktree directly, tune scans for slow model endpoints"
+        }
+      ],
+      "tags": [
+        "安全",
+        "Agent",
+        "工具"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Ponytail 5 prompt pack pushes coding agents to write less code",
+      "summary": "Ponytail is one prompt (skills/ponytail/SKILL.md) loaded into coding agents that makes them read the code first and solve the problem with as little new code as possible, while keeping security, data-loss handling and accessibility off the chopping block; it is MIT licensed. The author reports -53% code and -45% tokens for Ponytail 5 benchmarked in Claude Code (self-reported). Teams whose agents over-build can try it.",
+      "sources": [
+        {
+          "candidate_id": "c_fbf3b1d665",
+          "url": "https://github.com/DietrichGebert/ponytail"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Ponytail is one prompt: skills/ponytail/SKILL.md . The compact version, for agents that read a rules file, is AGENTS.md ."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Lazy, not negligent: trust-boundary validation, data-loss handling, security, and accessibility are never on the chopping block."
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Ponytail 5: rebuilt from the ground up. -53% code · -41% time · -26% cost · -45% tokens And yet: 98% of risky logic ships with a test. Without Ponytail: 68%. Benchmarked in Claude Code"
+        },
+        {
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "quote": "Lazy about the solution, never about reading."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Simon Willison finds GPT-6.3 Astra makes animated video by writing code",
+      "summary": "Simon Willison found GPT-6.3 Astra generates reference images with image_gen, then writes a custom C++ animation engine to make the video, and can drive Blender from Codex for 3D work.",
+      "sources": [
+        {
+          "candidate_id": "c_b74696659a",
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "Unsurprisingly, the answer is code, combined with their static image generation model. Astra started out by using the image_gen tool to create several reference images."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "quote": "I love trying these models with Blender , so I fired up a fresh Codex session and prompted"
+        }
+      ],
+      "tags": [
+        "多模态",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "SID estimates LLMs output a public web's worth of text every 15 days",
+      "summary": "SID Research estimates that in 2026 LLMs generated an indexed public web worth of output tokens (about 602T tokens) every 15 days.",
+      "sources": [
+        {
+          "candidate_id": "c_0da6440a82",
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text"
+        },
+        {
+          "candidate_id": "c_0da6440a82",
+          "url": "https://news.ycombinator.com/item?id=50879862"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "Put differently, we estimate that LLMs generated an indexed public web worth of output tokens every 15 days in 2026."
+        },
+        {
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "quote": "we estimate that the indexed public web contains 602T tokens today"
+        }
+      ],
+      "tags": [
+        "行业"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://www.air.security/blog-posts/ai-hulud"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/SyzygyResearch/Majorana-1"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/KeygraphHQ/shannon"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17172"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11844"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.17181"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Comfy-Org/Direct3D-v3"
+    },
+    {
+      "via": "websearch",
+      "query": "AI model release December 13 2026"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-14T04:36:25+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": [
+      "1 headline items (target 3-5)"
+    ]
+  }
+}
