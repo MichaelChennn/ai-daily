@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-16T04:38:16+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Google 发布判别模型 Gemini Decision 2 和音乐模型 Lyria 4，均已可通过 API 使用。",
+    "OpenAI 演示用 GPT-6 Cyber 在运行中驱动 NGINX 漏洞利用，提醒防守方重新评估“难以利用”的漏洞。",
+    "Hugging Face 发布 Diffusers.js，在浏览器里用 WebGPU 本地运行扩散模型。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Google 发布判别模型 Gemini Decision 2，API 延迟 120-170 ms",
+      "summary": "Gemini Decision 2 不逐字生成文本，而是对文本、图像、音频、视频或 PDF 输入和一组固定问题，一步返回每个选项的概率分数；它在 Artificial Analysis Decision Index 上以 79 分并列第一，端到端 API 延迟 120-170 ms。价格仍是每 1M 输入 token $0.10、输出 token $0，已在 Google AI Studio 的 Gemini Decisions API 上线。批量分类、打分、agent 路由和 RAG 重排这类判断任务，可以不再为生成长文本付费。",
+      "sources": [
+        {
+          "candidate_id": "c_8c9df161c6",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+        },
+        {
+          "candidate_id": "c_660c2cc01b",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "quote": "Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "quote": "You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business , at the same price of $0.10 per 1M input tokens with $0 output tokens."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "quote": "a decision model takes your input (text, images, audio, video, or PDFs) along with fixed questions and directly returns probability scores for each option in one step."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "quote": "In-context ranking and retrieval: Stronger ranking accuracy enables search and RAG pipelines to rerank candidate documents or products in a single request."
+        }
+      ],
+      "tags": [
+        "模型",
+        "产品",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Google DeepMind 发布音乐模型 Lyria 4，支持分段和分轨编辑",
+      "summary": "Lyria 4 在生成前先规划带时间戳的歌曲结构（段落、BPM、配器、歌词），可以围绕用户上传的录音生成，并只改写某一段而保持其余部分不变，曲长 45 秒到五分钟。它从今天起在 Google Flow Music、Gemini API、Google AI Studio 上线，Gemini app 面向符合条件的 Google AI Ultra 订阅者。做音乐和音频应用的开发者可以通过 Gemini API 接入可编辑的生成流程，而不是每次整首重来。",
+      "sources": [
+        {
+          "candidate_id": "c_f4be694d48",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "Lyria 4 uses that understanding to help map out a structured song outline: sections from intro and build-up to verse, chorus, bridge, and outro, alongside BPM, instrumentation, styling, and lyrics for tracks from 45 seconds up to five minutes."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "Starting today, it's rolling out in Google Flow Music , the Gemini API , Google AI Studio , and the Gemini app for eligible Google AI Ultra subscribers (broader access and feature availability coming)."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "you can rework a specific window — rewriting a section's lyrics or reshaping an instrumental passage — while keeping the rest of the song unchanged."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "It plans a song before it generates, builds around your own recordings, and lets you change a single section or instrument while keeping everything that already works."
+        }
+      ],
+      "tags": [
+        "模型",
+        "语音",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "OpenAI 用 GPT-6 Cyber 在运行中驱动 NGINX 漏洞利用",
+      "summary": "OpenAI 提出“dynamic weird machine programming”：让 GPT-6 Cyber 在漏洞利用运行时读取泄露的堆内存、对照 NGINX 源码决定下一步。在高负载的 Rocky Linux 测试服务器上，固定脚本的利用在每次运行中都失败，模型驱动的利用每次都拿到了代码执行；该漏洞（CVE-2026-123007）已在 NGINX Open Source 1.31.9 和 1.30.7 修复。防守方不能再把“太难利用”当作降低修复优先级的理由，应尽快升级。",
+      "sources": [
+        {
+          "candidate_id": "c_ec7a01c578",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "In our tests against an NGINX HTTP/2 vulnerability, GPT‑6 Cyber achieved code execution in every trial under conditions where a conventional exploit consistently failed."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "On our Rocky Linux test server under heavy load, the hardcoded exploit stopped in every run we observed."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "We also give it NGINX source code so it can connect the bytes returned by the live reader to the objects and code that use them. We call this approach “ dynamic weird machine programming .”"
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "The issue is tracked as CVE-2026-123007. F5 released fixes for NGINX Open Source in versions 1.31.9 and 1.30.7."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "Some vulnerabilities that security teams considered too difficult to exploit may now be reliably exploitable with AI. Defenders should revisit how they assess exploitability and prioritize fixes."
+        }
+      ],
+      "tags": [
+        "安全",
+        "模型"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Hugging Face 发布 Diffusers.js，在浏览器里本地跑扩散模型",
+      "summary": "Diffusers.js 是 Diffusers 的 JavaScript 版，基于 WebGPU 内核在浏览器本地生成和编辑图像、短视频和音乐，支持 Qwen-Image 2.1、FLUX.3 Klein、Wan 2.1、ACE-Step 1.5 等模型，直接读取 Hub 上的 safetensors、GGUF 等原始格式。不需要服务器和 API key，提示词和生成结果不离开设备。目前是 preview，API 可能变化，适合先做隐私敏感或零推理成本的前端原型。",
+      "sources": [
+        {
+          "candidate_id": "c_966a65caad",
+          "url": "https://huggingface.co/blog/diffusersjs"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Today we're releasing Diffusers.js , a JavaScript library that runs state-of-the-art diffusion models locally, in your browser."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Eight model families, running locally: images with Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image and Kandinsky ImageSR 2.0; video with Wan 2.1; music with ACE-Step 1.5."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "There's no server and no API key, meaning none of your prompts or generations leave your device."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "models load straight from the Hugging Face Hub, in the formats their authors published (safetensors, GGUF, MLX and even bitsandbytes NF4)."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Diffusers.js is in preview, and its API may change between releases."
+        }
+      ],
+      "tags": [
+        "开源",
+        "工具",
+        "图像"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Fish Audio 开放语音推理模型 Realtime1-Mini-Thinker",
+      "summary": "Realtime1-Mini-Thinker 是 35B-A3B 的开放权重模型，语音输入、文本输出，直接听原始通话音频（不经过 ASR 转写），在 <think> 中推理后输出可朗读的回复或结构化工具调用，是 Fish Audio 全双工语音 agent 的核心。搭配轮次检测和流式 TTS，可组成兼容 OpenAI Realtime 的语音 agent。许可证是 fish-audio-community-license-1.1，商用前要看清条款。",
+      "sources": [
+        {
+          "candidate_id": "c_1070d98c16",
+          "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+          "quote": "Fish Audio Realtime1-Mini-Thinker is the open-weight 35B-A3B speech-in, text-out reasoning model behind Fish Audio Realtime1-Mini , Fish Audio's full-duplex real-time voice agent."
+        },
+        {
+          "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+          "quote": "listens directly to raw caller audio through a causal streaming audio encoder (with no intermediate ASR transcript), reasons inside an explicit <think> block, and outputs either a speakable reply or a structured tool call."
+        },
+        {
+          "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+          "quote": "it powers an OpenAI Realtime-compatible full-duplex voice agent."
+        },
+        {
+          "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+          "quote": "License: fish-audio-community-license-1.1"
+        }
+      ],
+      "tags": [
+        "模型",
+        "语音",
+        "Agent"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Gradium 开源三个小型 TTS 模型 Phonon，最小 11.5 MB",
+      "summary": "Gradium 开源 Phonon 4.5M、6.8M 和 13M 三个英文 TTS 模型，下载最小 11.5 MB；在数字、日期等难句上，Phonon 13M 的词错率低于此前的 Phonon 31M（1.83% vs 2.08%）。目标是微控制器、可穿戴设备、浏览器和旧手机这类端侧场景。许可证为 CC BY-NC 4.0，只能用于研究和非商业用途。",
+      "sources": [
+        {
+          "candidate_id": "c_b5d5131c77",
+          "url": "https://huggingface.co/blog/phonon-small"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/phonon-small",
+          "quote": "Today we open-source three much smaller English models, down to an 11.5 MB download, more than 5x smaller. Phonon 4.5M with 9 built-in voices, embedded in the weights. Phonon 6.8M with any custom cloned and generated voices. Phonon 13M with any custom cloned and generated voices."
+        },
+        {
+          "url": "https://huggingface.co/blog/phonon-small",
+          "quote": "Phonon 13M makes fewer errors than the October Phonon 31M (1.83% vs 2.08% word error rate)"
+        },
+        {
+          "url": "https://huggingface.co/blog/phonon-small",
+          "quote": "Many of you told us 31M parameters is still too much for microcontrollers, wearables, toys, cars, browsers and older phones."
+        },
+        {
+          "url": "https://huggingface.co/blog/phonon-small",
+          "quote": "All three models are on Hugging Face under the CC BY-NC 4.0 license: free for research and non-commercial use."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "语音"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "NVIDIA 开放表格预测模型 Kumo-Labs TLP",
+      "summary": "Kumo-Labs TLP 把表格当作 LLM 的一种输入模态：用表格基础模型 NVIDIA KumoTabular 读取样例行和查询行，再接 NVIDIA Nemotron 3 Nano 结合列说明和任务描述做预测。NVIDIA 的评测显示，提供相关描述能减少准确预测所需的样例行。权重在 Hugging Face，代码库采用允许商用的 OpenMDW-1.1 许可，适合想把领域知识直接写进提示词的表格分类场景。",
+      "sources": [
+        {
+          "candidate_id": "c_35773b462e",
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "quote": "NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) encoder to make predictions on tabular data."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "quote": "Our published model uses the NVIDIA KumoTabular model as the TFM and NVIDIA Nemotron 3 Nano as the LLM."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "quote": "In our evaluations, providing relevant descriptions reduced the number of example rows needed for accurate predictions."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "quote": "is available through our open-source library under the OpenMDW-1.1 license for commercial use."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "NexTron：把模型状态放进主机内存的训练引擎",
+      "summary": "Physion Labs 的 NexTron 把持久模型状态放在主机 RAM，GPU HBM 只放计算工作集，从而支持更大 batch、更少重计算和更长上下文。在 4B 到 2.8T 参数的 14 个模型、8 到 224 张 H100 上，BF16 MFU 最高 54.9%，每卡吞吐是 Megatron Core 和 DeepSpeed ZeRO-3 的 3.35–21.4 倍；在 AMD Instinct MI325X 上 MFU 为 45.6%。显存受限、想做长上下文全参训练的团队值得关注。",
+      "sources": [
+        {
+          "candidate_id": "c_762ff652e1",
+          "url": "https://huggingface.co/papers/2612.20313"
+        }
+      ],
+      "tags": [
+        "论文",
+        "训练",
+        "硬件"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ArtRL：让编码 agent 在线改写训练任务的 agentic RL",
+      "summary": "ArtRL 在任务不再提供学习信号时，让编码 agent 读取 rollout，改写任务的指令、环境、参考解和验证器，并让另一个 agent 在看不到参考解的情况下写验证器。只用 RL（无 SFT）和 1,235 个种子任务，Qwen3.5-9B 在 Terminal-Bench 2.1 上从 22.2% 提升到 40.2%，固定任务 RL 只到 31.0%。对训练长程 agent 的团队，这是缓解任务难度失配的一个思路。",
+      "sources": [
+        {
+          "candidate_id": "c_c5e6d4d7de",
+          "url": "https://huggingface.co/papers/2612.21970"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "FLEx：利用失败尝试改进测试时搜索",
+      "summary": "论文提出 Failure Logit Extrapolation（FLEx），一种无需训练的对比解码方法，外推独立采样与以失败尝试为条件的顺序采样之间的 token 级 logit 差。在六个数学、代码和指令遵循基准、4B 到 235B 的八个模型上，solve@8 平均比独立采样高 3.3pp、比顺序采样高 11.5pp。可直接用于推理时搜索和 RL 的拒绝采样数据生成。",
+      "sources": [
+        {
+          "candidate_id": "c_bcfd28fbf2",
+          "url": "https://huggingface.co/papers/2612.21487"
+        }
+      ],
+      "tags": [
+        "论文",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PreMortem：LLM 评审能否预判 agent 代码改动的收益",
+      "summary": "PreMortem 收集了 agent 在 62 个任务中提出并实测的 448 个代码改动，测试十二个 LLM 评审能否在执行前预判改动是否有效。给出实现计划时，十一个评审的逐点预测高于随机（AUROC 0.602-0.728），但所有评审都偏好建立在先前改动上的后续改动；加大推理力度、联网搜索和集成都没有显著帮助。做自主实验 agent 的开发者不要指望用 LLM 评审省掉实际运行。",
+      "sources": [
+        {
+          "candidate_id": "c_0cbbcc189a",
+          "url": "https://huggingface.co/papers/2612.21234"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Codex 0.178.0：新对话默认 GPT-6.3 Astra，加入持久模式",
+      "summary": "符合条件且未配置模型的账户，新对话默认使用 GPT-6.3 Astra；新增 /goal 和 /persistent（持久模式），/status 显示每月花费并在花费上限的 70% 和 85% 时提醒。codex exec --json 补上了之前缺失的工具调用、hook 提示和子 agent 活动，脚本集成更可靠。",
+      "sources": [
+        {
+          "candidate_id": "c_e14d38d01f",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+        }
+      ],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.348：hook 可拿到附件，修复两个回归",
+      "summary": "UserPromptSubmit hook 的输入加入了随提示发送的图片和文档附件，每张图片附带文件路径；claude -p 可通过新环境变量从最新的完好备份恢复损坏的 ~/.claude.json。同时修复了 2.1.347 引入的 HTTP MCP 服务器断网后丢失工具、以及网关拒绝新 beta header 导致消息全部失败的问题，用网关或代理的团队建议升级。",
+      "sources": [
+        {
+          "candidate_id": "c_35ca5447e2",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+        }
+      ],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "ChatGPT 合并 Chat 与 Work，和 Codex 共用用量额度",
+      "summary": "ChatGPT 去掉 Chat 和 Work 两个标签页，ChatGPT 与 Codex 改为共用一份用量额度，Instant 文本对话达到上限后仍不限量。",
+      "sources": [
+        {
+          "candidate_id": "c_243febb104",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "quote": "ChatGPT and Codex now share one usage allowance. Text chats on Instant remain unlimited, even if you reach your limit."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "quote": "As part of this update, we’re removing the separate Chat and Work tabs."
+        }
+      ],
+      "tags": [
+        "产品"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Go 项目发布 LLM 时代贡献政策",
+      "summary": "Go 要求贡献者自审并能解释每一行改动，AI 工具不得列为共同作者，不合规的贡献可不经审查直接关闭。",
+      "sources": [
+        {
+          "candidate_id": "c_071efacee7",
+          "url": "https://go.dev/blog/llm-era"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://go.dev/blog/llm-era",
+          "quote": "AI tools must not be listed as co-authors."
+        },
+        {
+          "url": "https://go.dev/blog/llm-era",
+          "quote": "They can explain every line of code changed or discuss an issue commented on in detail."
+        },
+        {
+          "url": "https://go.dev/blog/llm-era",
+          "quote": "If a contribution does not meet these expectations, maintainers may close it without review."
+        }
+      ],
+      "tags": [
+        "代码",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Anthropic 和 OpenAI 的 Go SDK 让二进制膨胀 75 MB",
+      "summary": "一位开发者发现，html/template 的反射让 Go 链接器保留了约 500 个 SDK 服务方法，再加上 SDK 在 init 中注册联合类型，使这两个 SDK 占了 75 MB。",
+      "sources": [
+        {
+          "candidate_id": "c_b454b095e3",
+          "url": "https://jo3-l.dev/posts/chonky-sdk/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://jo3-l.dev/posts/chonky-sdk/",
+          "quote": "It turned out that 75 MB of that was due to the Anthropic and OpenAI SDKs."
+        },
+        {
+          "url": "https://jo3-l.dev/posts/chonky-sdk/",
+          "quote": "my final binary ultimately linked in ~500 OpenAI and Anthropic service methods in (while actually only calling one)."
+        },
+        {
+          "url": "https://jo3-l.dev/posts/chonky-sdk/",
+          "quote": "the SDK chooses to record the discriminator and variants at runtime in an initialization function."
+        }
+      ],
+      "tags": [
+        "代码",
+        "工具"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Google 展示科学家用 Gemini 4 和 Antigravity 做研究的案例",
+      "summary": "案例涵盖量子物理证明、蛋白质结构和开源模拟软件加速，免费访问试点已有超过 10,000 名研究者参与。",
+      "sources": [
+        {
+          "candidate_id": "c_d2f1bcf3c7",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+        },
+        {
+          "candidate_id": "c_0c86d7f693",
+          "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+          "quote": "including more than 10,000 in our free-of-charge access pilot"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+          "quote": "see how Gemini 4 and Google Antigravity are helping scientists make discoveries more quickly."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Google Flow agent 开放早期体验，可做 60 秒多镜头视频",
+      "summary": "面向符合条件的 Google AI Ultra 订阅者，Flow agent 可在一个聊天线程里规划、生成、配乐并编辑最长 60s 的多镜头视频。",
+      "sources": [
+        {
+          "candidate_id": "c_ea001097a7",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "quote": "Flow can now plan, generate, score, and edit multi-shot videos up to 60s, taking creative projects from idea to finished asset in a continuous chat thread."
+        }
+      ],
+      "tags": [
+        "视频",
+        "产品",
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/diffusersjs"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/phonon-small"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://go.dev/blog/llm-era"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://jo3-l.dev/posts/chonky-sdk/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.20313"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21970"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21487"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21234"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-16T04:38:22+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": []
+  }
+}
