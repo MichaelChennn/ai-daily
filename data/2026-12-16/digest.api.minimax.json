@@ -1,0 +1,1059 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "mode": "full",
+  "generated_at": "2026-12-16T04:38:20+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Google DeepMind 发布 Lyria 4 音乐模型，支持以自己的录音为基础生成歌曲、改写段落、替换乐器分轨。",
+    "Google 发布 Gemini Decision 2 决策模型，原生支持文本、图像、音频、视频和 PDF，API 端到端延迟降至 120-170 ms。",
+    "Physion Labs 提出 NexTron 训练引擎，用主机内存承载模型状态，声称在 NVIDIA H100 上达到最高 54.9% MFU。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Google DeepMind 发布 Lyria 4 音乐模型",
+      "summary": "Lyria 4 是 Google DeepMind 的新音乐模型，先规划带时间戳的歌曲结构，再围绕用户自己的录音生成，并可改写段落、替换乐器分轨或整曲换风格。开发者今天就能通过 Google Flow Music、Gemini API、Google AI Studio 和 Gemini app 使用，其中 Gemini app 面向符合条件的 Google AI Ultra 订阅者开放早期预览。",
+      "tags": [
+        "模型",
+        "多模态",
+        "音频",
+        "工具"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_f4be694d48",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "We're introducing Lyria 4, our newest music model designed to work like a collaborator in the studio."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "You can build songs around your own audio recordings, rewrite specific sections, and swap instrument stems without starting from scratch."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "Try Lyria 4 today in Google Flow Music, Google AI Studio, the Gemini API, and the Gemini app."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "Starting today, it's rolling out in Google Flow Music , the Gemini API , Google AI Studio , and the Gemini app for eligible Google AI Ultra subscribers (broader access and feature availability coming)."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "When it analyzes audio, it breaks the track into timestamped sections and identifies the instruments, transitions, tempo (BPM), styling, and lyrics in each part."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "Before creating a single note, Lyria 4 uses that understanding to help map out a structured song outline: sections from intro and build-up to verse, chorus, bridge, and outro, alongside BPM, instrumentation, styling, and lyrics for tracks from 45 seconds up to five minutes."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "Lyria 4 makes editing native to the model itself, tying generation to a timestamped outline so you can rework specific moments instead of regenerating from scratch."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "When a track is close to what you want, you can rework a specific window — rewriting a section's lyrics or reshaping an instrumental passage — while keeping the rest of the song unchanged."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "With prompt-controlled stem editing, you can extract, swap, or re-orchestrate instruments around vocals or melodies, or create covers that preserve the vocals"
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "You can also flip an entire track into a new genre, moving an Island Pop groove into R&B, or turning an acoustic ballad into an electronic club mix."
+        },
+        {
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+          "quote": "Gemini app : Rolling out today as an early preview for eligible Google AI Ultra subscribers, with Lyria 4's upgraded musicality and audio uploads (editing capabilities and broader access will be available in the coming months)."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Google 发布 Gemini Decision 2 决策模型",
+      "summary": "Gemini Decision 2 是 Google 最新的决策模型，可对文本、图像、音频、视频和 PDF 一次性返回各选项的概率分数，支持原生多模态与最长 256K tokens 上下文，API 端到端延迟为 120-170 ms。它已在 Google AI Studio 和 Gemini for business 提供公开预览，价格与 Gemini Decision 1 相同，为每 1M 输入 tokens $0.10、输出 tokens $0。",
+      "tags": [
+        "模型",
+        "多模态",
+        "推理",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_8c9df161c6",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+        },
+        {
+          "candidate_id": "c_660c2cc01b",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "Today, we're releasing Gemini Decision 2, our latest decision model."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business , at the same price of $0.10 per 1M input tokens with $0 output tokens."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "Unlike generative models that write out text word by word, a decision model takes your input (text, images, audio, video, or PDFs) along with fixed questions and directly returns probability scores for each option in one step."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "You can ask hundreds of yes/no, multiple-choice, or rubric-scoring questions against one shared input in milliseconds."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "It also lowers end-to-end API latency to 120-170 ms."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "What improves in practice Five areas see the biggest practical jump: Long-context document and transcript evaluation: Better reasoning lets you run dozens of compliance and rubric checks over contracts, PDFs, and multi-turn agent histories with up to 256K tokens in a single request."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "Start building today Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens, with a no-cost tier in Google AI Studio for prototyping."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "Your shared input is billed once per request regardless of how many questions you evaluate, with no output-token charges or variable thinking-token bills."
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "quote": "Existing Gemini Decision users: Update your model code to gemini-decision-2 and follow the migration guide ."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "NexTron 用主机内存突破显存训练瓶颈",
+      "summary": "Physion Labs 提出 GPU-agnostic 训练引擎 NexTron，把权重、梯度和优化器状态等持久化模型状态放在主机内存中，GPU 高带宽内存只保留计算工作集。论文报告它在 8 到 224 张 NVIDIA H100 上训练 4B 到 2.8T 参数模型时，BF16 下最高达到 54.9% MFU，并支持 2.8T 参数的 Kimi-K3.1-Pro 在百万 token 上下文下全参数训练。",
+      "tags": [
+        "论文",
+        "训练",
+        "硬件"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_762ff652e1",
+          "url": "https://huggingface.co/papers/2612.20313"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "W e p r e s e n t N e x T r o n , P h y s i o n L a b s ' G P U - a g n o s t i c t r a i n i n g e n g i n e , w h i c h i n t r o d u c e s a n e w p a r a d i g m f o r m o d e l t r a i n i n g b y b r e a k i n g t h e t r a d i t i o n a l d e p e n d e n c e o f m o d e l s c a l e a n d t r"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "a i n i n g e f f i c i e n c y o n G P U m e m o r y c a p a c i t y t h r o u g h a R A M - c e n t r i c a r c h i t e c t u r e : p e r s i s t e n t m o d e l s t a t e s r e s i d e i n h o s t R A M , w h i l e G P U h i g h - b a n d w i d t h m e m o r y ( H B M ) h o l d s o n l y t h e w"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "o r k i n g s e t o f c o m p u t a t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "T h i s s e p a r a t i o n e n a b l e s l a r g e r b a t c h e s , l e s s r e c o m p u t a t i o n , a n d l o n g e r c o n t e x t s , w h i l e t h e r u n t i m e o v e r l a p s d a t a m o v e m e n t a n d s t a t e u p d a t e s w i t h G P U e x e c u t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "A c r o s s 1 4 o p e n d e n s e a n d M i x t u r e - o f - E x p e r t s ( M o E ) m o d e l s s p a n n i n g 4 B t o 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "8 T p a r a m e t e r s o n 8 t o 2 2 4 N V I D I A H 1 0 0 G P U s , N e x T r o n a c h i e v e s u p t o 5 4 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "5 % o f l i n e a r t h r o u g h p u t , a n d e n a b l e s f u l l - p a r a m e t e r t r a i n i n g o f t h e 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "8 T - p a r a m e t e r K i m i - K 3 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20313",
+          "quote": "1 - P r o a t a m i l l i o n - t o k e n c o n t e x t l e n g t h ."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "OpenAI 用 GPT-6 Cyber 攻破 NGINX HTTP/2 漏洞",
+      "summary": "OpenAI 提出 dynamic weird machine programming，让模型在 exploit 运行过程中根据目标实时状态动态定制 payload 与利用手法。在对 Ikotas Labs 分享的 NGINX HTTP/2 漏洞测试中，GPT-6 Cyber 在传统 exploit 持续失败的条件下每次试验都实现了代码执行，OpenAI 建议防御方重新评估漏洞可利用性并在有证据时修订 CVSS 评分。",
+      "tags": [
+        "安全",
+        "推理",
+        "研究"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ec7a01c578",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "We describe a new exploitation technique, dynamic weird machine programming , in which a model can dynamically customize its payload and exploit techniques for the current live target, for example, by taking different actions based on disclosed heap memory contents."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "In our tests against an NGINX HTTP/2 vulnerability, GPT‑6 Cyber achieved code execution in every trial under conditions where a conventional exploit consistently failed."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "Historically, writing a reliable exploit was often quite difficult and time intensive: you had to account for subtle differences in many versions of the vulnerable application or library, different configurations, the language runtime and operating system beneath it, proxies that may run in front, a"
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "With dynamic weird machine programming, we demonstrate that an attacker no longer has to create a single exploit that works for every configuration."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "A model-in-the-loop exploit can customize the payload as it assesses the runtime state of the target."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "This can fundamentally change the in-the-wild realistic exploitability of a given vulnerability, and thus how important it is to prioritize fixing it."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "We recommend that defenders incorporate AI-assisted testing into vulnerability triage and revise CVSS scores where the evidence indicates higher exploitability."
+        },
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "quote": "That question became concrete when Ikotas Labs ⁠ (opens in a new window) , a Japanese security research firm, shared an NGINX HTTP/2 vulnerability they discovered using Codex, along with a working remote code execution exploit and proposed fixes."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Codex 0.178.0 新增目标模式与支出提醒",
+      "summary": "openai/codex 0.178.0 让符合条件的账户新建会话默认使用 GPT-6.3 Astra，并在支持的会话中新增 /goal 与 Persistent mode，可让任务在后台运行时用 Tab 继续引导。开发者还能在 /status 查看每月支出，Codex 会在 70% 和 85% 限额处发出警告，codex exec --json 也补上了此前缺失的工具调用与子代理活动记录。",
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_e14d38d01f",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "quote": "New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "quote": "Choose Try in this thread to switch without changing your saved default."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "quote": "In supported chats, run /goal on its own, then send your task."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "quote": "Use /persistent to toggle Persistent mode and Tab to steer the current turn, even while it sleeps."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "quote": "/status shows monthly spending for supported providers and gateways."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "quote": "Codex warns you at 70% and 85% of your spending limit."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "quote": "codex exec --json reports previously missing tool calls, hook prompts, and subagent activity."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "quote": "It also labels warnings so scripts can distinguish them from errors."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "ArcheOne-3D 输出指令引导的 3D 边界框",
+      "summary": "ArcheOne-3D 是一个 3D 原生多模态大模型，输入图像和自然语言指令后直接输出结构化 3D bounding boxes，并可借助深度输入增强空间感知。其训练数据包含 858K 图像与深度图、4.69M 个 3D 框和 8.50M 条指令-回复对；基于它构建的 VLA 模型在 RoboTwin2.0 上成功率提升了 4.2%。",
+      "tags": [
+        "模型",
+        "多模态",
+        "论文"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_832583d6c5",
+          "url": "https://huggingface.co/papers/2612.19038"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.19038",
+          "quote": "We present ArcheOne-3D, a 3D-native MLLM that extends the MLLM paradigm from 2D image-language understanding to instruction-guided 3D object grounding ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19038",
+          "quote": "Given an image and a natural-language instruction, ArcheOne-3D identifies the objects referred to by the instruction and directly outputs structured 3D bounding boxes ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19038",
+          "quote": "Moreover, it can interpret depth input to further enhance spatial perception ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19038",
+          "quote": "To support this capability, we introduce four natural language instruction-based 3D grounding tasks alongside conventional tasks using labels and 2D prompts , covering semantic reasoning and spatial understanding ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19038",
+          "quote": "We build a large-scale dataset spanning these tasks, containing 858K images and depth maps, 4.69M 3D boxes, and 8.50M instruction-response pairs, with an average of 5.47 boxes per image."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19038",
+          "quote": "Extensive experiments across seven instruction types and four grounding benchmarks show that ArcheOne-3D outperforms specialist monocular 3D grounding models and spatial understanding models, demonstrating strong instruction understanding and spatial localization capabilities."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19038",
+          "quote": "Notably, VLA models built on ArcheOne-3D improve the success rate on RoboTwin2.0 by 4.2%, highlighting its potential for downstream task transformation ."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "HiDream 发布视频生成与可编程世界模型",
+      "summary": "HiDream 报告同时提出 HiDream-O1-Video 与 HiDream-A1：前者做原生文本-视频-音频生成，支持 1080p 下 5–20 秒的内容自适应生成；后者让编码 Agent 构建可执行环境、修改实体状态与物理规则，并维护持续的 world state。论文还构造了覆盖 38 个任务族、1,064 个 episode 的 API World Bench 来评估物理一致性、因果响应与反事实行为。",
+      "tags": [
+        "模型",
+        "视频",
+        "多模态",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_20d4bea153",
+          "url": "https://huggingface.co/papers/2612.22396"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "T h i s r e p o r t i n t r o d u c e s a s e r i e s o f H i D r e a m V i d e o m o d e l s , n a m e l y H i D r e a m - O 1 - V i d e o a n d H i D r e a m - A 1 , a s c o m p l e m e n t a r y p a t h s t o w a r d t h i s o b j e c t i v e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "I t s u p p o r t s c o n t e n t - a d a p t i v e 5 - - 2 0 - s e c o n d g e n e r a t i o n a t 1 0 8 0 p a n d r a n k s f i r s t o n t h e V B e n c h l e a d e r b o a r d w i t h a T o t a l S c o r e o f 8 9 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "H i D r e a m - A 1 e x t e n d s t h e s a m e o b j e c t i v e t o a g e n t i c , p r o g r a m m a b l e , a n d i n t e r a c t i v e w o r l d s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "A c o d i n g a g e n t c o n s t r u c t s e x e c u t a b l e e n v i r o n m e n t s , a n d m o d i f y e n t i t y s t a t e s , p h y s i c a l p a r a m e t e r s , a n d b e h a v i o r r u l e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "S u c c e s s i v e i n t e r v e n t i o n s u p d a t e a p e r s i s t e n t w o r l d s t a t e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "S e m a n t i c r o l l o u t s g u i d e v i d e o d i f f u s i o n , w h i l e e n t i t y - g r o u n d e d W o r l d M e m o r y s u p p o r t s v i s u a l c o n t i n u i t y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "W e s p e c i f i c a l l y c o n s t r u c t a n e w A P I W o r l d B e n c h t o e v a l u a t e p h y s i c a l c o n s i s t e n c y , c a u s a l r e s p o n s e , a n d c o u n t e r f a c t u a l b e h a v i o r i n v i d e o g e n e r a t i o n a c r o s s 3 8 t a s k f a m i l i e s a n d"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "1 , 0 6 4 e p i s o d e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "It supports content-adaptive 5–20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "We also introduce API World Bench , comprising 1,064 episodes across 38 task families, to evaluate physical consistency, causal reasoning, and interactive video generation."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Ash-Droid 在 Jetson 上控制真实机械臂",
+      "summary": "Multiverse Computing 的 Ash-Droid 以 1.51B 参数在 Jetson Orin Nano Super (8 GB) 上端到端控制 SO-101 开源机械臂，完成捡笔入杯和递零食两项任务，训练全部来自 MuJoCo 仿真、脚本专家与视频模型，没有真实机械臂上的遥操作示范。它在板上每次决策约 230 ms、整机功耗约 21 W，SO-101 微调 checkpoint 尚未发布。",
+      "tags": [
+        "模型",
+        "Agent",
+        "硬件",
+        "机器人"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_6132eef454",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "Here it is, driving a real arm from a Jetson Orin Nano Super (8 GB), on tasks it learned in simulation."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "We fine-tuned Ash-Droid for the SO-101, a low-cost open-source robot arm."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "We did no teleoperation ourselves: the two tasks come from a custom MuJoCo simulation, a scripted expert and a video model, with no demonstration of either task ever recorded on the real arm."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "Two real runs, each controlled end to end by the model."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "The model was served on board, on a Jetson Orin Nano Super next to the arm, which also handled the cameras and the motors."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "No cloud, no GPU server, no one steering."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "The original π0.5 has 3.62B parameters and does not fit in the memory of the Jetson Orin Nano Super (8 GB), with stock PyTorch or with TensorRT."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "Ash-Droid has 1.51B parameters, 58% fewer, and runs there."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "As we reported in our first post, Ash-Droid on that board takes 230 ms per decision with TensorRT."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "The whole board draws about 21 W while doing it, roughly 5 joules per decision."
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "quote": "The SO-101 fine-tuned checkpoints are not released yet."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "OpenPhysics-Bench 衡量 AI 自主物理研究能力",
+      "summary": "OpenPhysics-Bench 是覆盖物理七个分支的 50 项研究任务基准，其中 41 项是开放研究问题，每项都配有程序化验证器来衡量进展。在 20 种模型-框架配置、1,200 次自主研究运行中，AI Agent 在 41 个开放问题中的 30 个上超过了既有研究参考，实验还产出了 35 项经独立验证与文献比对的新科学结果。",
+      "tags": [
+        "论文",
+        "Agent",
+        "评测"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ff4f743aab",
+          "url": "https://huggingface.co/papers/2612.18501"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.18501",
+          "quote": "W e i n t r o d u c e O p e n P h y s i c s - B e n c h , a b e n c h m a r k o f 5 0 r e s e a r c h t a s k s a c r o s s s e v e n s u b d o m a i n s o f p h y s i c s , i n c l u d i n g 4 1 o p e n r e s e a r c h p r o b l e m s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18501",
+          "quote": "E a c h t a s k e s t a b l i s h e s a r e s e a r c h r e f e r e n c e f r o m t h e l i t e r a t u r e o r v e r i f i e d r e s u l t s a n d u s e s a p r o g r a m m a t i c v e r i f i e r t o m e a s u r e f u r t h e r p r o g r e s s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18501",
+          "quote": "T h e b e n c h m a r k i s v a l i d a t e d t h r o u g h d o m a i n - e x p e r t r e v i e w , a d v e r s a r i a l v e r i f i e r t e s t i n g , a n d t r a j e c t o r y a u d i t s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18501",
+          "quote": "U s i n g O p e n P h y s i c s - B e n c h , w e e v a l u a t e 2 0 m o d e l - h a r n e s s c o n f i g u r a t i o n s a c r o s s 1 , 2 0 0 a u t o n o m o u s r e s e a r c h r u n s , w i t h a s i x - h o u r b u d g e t p e r t a s k ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18501",
+          "quote": "A I a g e n t s a d v a n c e b e y o n d e s t a b l i s h e d r e s e a r c h r e f e r e n c e s o n 3 0 o f t h e 4 1 o p e n p r o b l e m s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18501",
+          "quote": "B e y o n d b e n c h m a r k p e r f o r m a n c e , t h e s e e x p e r i m e n t s y i e l d 3 5 n e w s c i e n t i f i c r e s u l t s i d e n t i f i e d t h r o u g h i n d e p e n d e n t v e r i f i c a t i o n a n d l i t e r a t u r e c o m p a r i s o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18501",
+          "quote": "A m o n g t h e m , a g e n t s e s t a b l i s h o p t i m a l d i s t a n c e s f o r s e v e n q u a n t u m e r r o r - c o r r e c t i n g c o d e - t a b l e e n t r i e s , r i g o r o u s l y p r o v e t h e e x i s t e n c e o f p e r i o d i c t h r e e - b o d y o r b i t s , a n d c o n"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "FLEx 用失败尝试改进测试时搜索",
+      "summary": "Meta 的 FLEx（Failure Logit Extrapolation）是一种免训练的对比解码算法，通过外推独立采样与顺序采样之间 token 级 logits 的差异来利用先前的失败。在 6 个数学、代码和指令遵循基准、8 个从 4B 到 235B 参数的模型上，FLEx 的 solve@8 比独立采样平均高 3.3pp、比顺序采样高 11.5pp，作者称已开源并提供 vLLM 集成。",
+      "tags": [
+        "论文",
+        "推理",
+        "训练",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_bcfd28fbf2",
+          "url": "https://huggingface.co/papers/2612.21487"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.21487",
+          "quote": "W e p r o p o s e F a i l u r e L o g i t E x t r a p o l a t i o n ( F L E x ) , a s i m p l e , t r a i n i n g - f r e e , c o n t r a s t i v e d e c o d i n g a l g o r i t h m t h a t e x t r a p o l a t e s t h e d i f f e r e n c e b e t w e e n t o k e n - l e v e l l o g i t s g e n e r a"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21487",
+          "quote": "t e d i n d e p e n d e n t l y a n d s e q u e n t i a l l y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21487",
+          "quote": "A c r o s s s i x m a t h , c o d i n g , a n d i n s t r u c t i o n - f o l l o w i n g b e n c h m a r k s , a n d e i g h t m o d e l s r a n g i n g f r o m 4 B t o 2 3 5 B p a r a m e t e r s , F L E x i m p r o v e s s o l v e @ 8 o v e r i n d e p e n d e n t s a m p l i n g b y 3 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21487",
+          "quote": "3 p p a n d 1 1 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21487",
+          "quote": "5 p p o v e r s e q u e n t i a l s a m p l i n g o n a v e r a g e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21487",
+          "quote": "O n t h e f o u r m a t h e m a t i c s b e n c h m a r k s , i t a l s o i n c r e a s e s a n s w e r d i v e r s i t y , m e a s u r e d b y t h e f r a c t i o n o f u n i q u e a n s w e r s , b y 5 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21487",
+          "quote": "I t s g a i n s c o n s i s t e n t l y i n c r e a s e a s m o r e f a i l e d a t t e m p t s a r e r e t a i n e d i n i t s c o n t e x t a n d a s m o r e s a m p l i n g b u d g e t i s p r o v i d e d ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21487",
+          "quote": "We have open-sourced FLEx with vLLM integration!"
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ArtRL 在线改写 Agent 强化学习任务",
+      "summary": "ArtRL 提出让每个训练任务的难度随策略能力自适应：当任务不再提供学习信号时，由编码 Agent 阅读 rollout 并改写指令、环境、参考解与验证器。它只用 1,235 个种子任务、不做 SFT，就把 Qwen3.5-9B 在 Terminal-Bench 2.1 上的成绩从 22.2% 提升到 40.2%，高于固定任务 RL 的 31.0%。",
+      "tags": [
+        "论文",
+        "Agent",
+        "训练",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_c5e6d4d7de",
+          "url": "https://huggingface.co/papers/2612.21970"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "W e i n t r o d u c e A r t R L ( A d a p t i v e l y R e w r i t i n g T a s k s O n l i n e f o r A g e n t i c R L ) , a n e w p a r a d i g m i n w h i c h e v e r y t r a i n i n g t a s k a d a p t s i t s d i f f i c u l t y t o t h e p o l i c y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "W h e n a t a s k g i v e s n o s i g n a l , a c o d i n g a g e n t r e a d s i t s r o l l o u t s a n d r e w r i t e s t h e t a s k ' s i n s t r u c t i o n , e n v i r o n m e n t , r e f e r e n c e s o l u t i o n , a n d v e r i f i e r ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "A r t R L m e e t s t h i s w i t h f o u r d e s i g n s : t r a c e - g u i d e d r e w r i t i n g a d d s s c a f f o l d i n g w h e r e a t t e m p t s g e t s t u c k a n d r e a l d o m a i n r e q u i r e m e n t s w h e r e a l l p a s s ; t w o - l e v e l t a s k m e m o r y , s p a n n"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "e c k s w h a t i s a s k e d , n o t h o w ; a n d a s y n c h r o n o u s t a s k r e f r e s h r u n s a l o n g s i d e R L , a d d i n g z e r o w a l l - c l o c k t i m e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "W i t h R L a l o n e ( n o S F T ) o n o n l y 1 , 2 3 5 s e e d t a s k s , A r t R L l i f t s Q w e n 3 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "5 - 9 B f r o m 2 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "2 % o n T e r m i n a l - B e n c h 2 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "1 , m o r e t h a n d o u b l i n g t h e g a i n o f f i x e d - t a s k R L ( 3 1 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "0 % ) a n d s e t t i n g o p e n - s o u r c e S O T A a t t h i s s c a l e , w i t h o v e r 4 x t h e g a i n o f T m a x - 9 B , t r a i n e d o n 1 5 K t a s k s ( 2 6 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21970",
+          "quote": "With 1,235 seed tasks, this takes Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1, versus 31.0% with fixed tasks."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "CAMEL 发布多 Agent 系统框架技术报告",
+      "summary": "CAMEL 是一个模块化多 Agent 框架，围绕 evolvability、scalability、statefulness 和 code-as-prompt 四个原则设计，用于研究 Agent、环境与演化的规模规律。论文报告其在 30 多个基准和应用上做了评估，框架代码以 Apache-2.0 协议开源，已获得超过 18,000 stars 和 2,200 forks。",
+      "tags": [
+        "论文",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_905fb7a11f",
+          "url": "https://huggingface.co/papers/2612.18082"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.18082",
+          "quote": "onian Hu + 144 authors Abstract CAMEL is a modular multi-agent framework designed to support research on scaling laws of agents through scaling agents, environments, and evolution, and it is empirically validated across over 30 benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18082",
+          "quote": "Guided by this, we propose CAMEL , a multi-agent framework built on four core principles: evolvability , scalability , statefulness , and code-as-prompt ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18082",
+          "quote": "It provides a suite of plug-and-play modular components , with interfaces designed for both autonomous coding agents and human developers."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18082",
+          "quote": "We empirically evaluate the framework on 30+ benchmarks and applications across several domains, demonstrating its generality and effectiveness."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.18082",
+          "quote": "CAMEL is open-sourced under the Apache-2.0 license and has received over 18,000 stars and 2,200 forks."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "OpenOCRv2 用小模型做通用 OCR",
+      "summary": "OpenOCRv2 把可扩展的数据构建与紧凑的专用检测、识别模型结合起来：其数据引擎对齐三个异构标注器的预测，把 12M+ 图像转成 60M+ 识别裁剪和 8M+ 检测图像，叠加已有开源数据后达到 9M+ 检测图像和 90M+ 识别裁剪。模型侧是 9M 参数的低秩轮廓检测器加 37M 参数自回归识别器或 22M 参数 CTC 识别器，整条流水线参数不到 50M。",
+      "tags": [
+        "论文",
+        "多模态",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_bfb72891b7",
+          "url": "https://huggingface.co/papers/2612.19433"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.19433",
+          "quote": "We develop OpenOCRv2, which combines advances in text detection and recognition with a large-scale automated data engine based on heterogeneous model predictions ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19433",
+          "quote": "The data engine aligns the predictions of three heterogeneous annotators at the text-instance level , selects consensus transcriptions while retaining valid text regions, and turns 12M+ diverse images into 60M+ recognition crops and 8M+ detection images ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19433",
+          "quote": "Adding existing open-source data brings the totals to 9M+ detection images and 90M+ recognition crops ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19433",
+          "quote": "OpenOCRv2 pairs a compact 9M-parameter low-rank contour detector with a 37M-parameter autoregressive (AR) recognizer or a 22M-parameter connectionist temporal classification (CTC) recognizer , both based on a strong visual encoder ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19433",
+          "quote": "We compare OpenOCRv2 with eight dedicated OCR systems and seven VLMs on 35 tasks covering end-to-end text spotting , multilingual text reading , short-text and full-page OCR , text grounding , and counting."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19433",
+          "quote": "The AR pipeline ranks among the top three on 29 tasks in the dedicated OCR comparison."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.19433",
+          "quote": "With fewer than 50M parameters per pipeline, OpenOCRv2 achieves state-of-the-art general OCR performance while maintaining inference speed comparable to leading systems."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Diffusers.js 在浏览器本地跑扩散模型",
+      "summary": "Hugging Face 发布 JavaScript 库 Diffusers.js，基于自研的 WebGPU kernels 在浏览器本地执行扩散模型，支持图像生成、编辑与放大、短视频和音乐创作，无需服务器和 API key。首个版本覆盖 Qwen-Image 2.1、FLUX.3 Klein、Ideogram 4.6、Wan 2.1、ACE-Step 1.5 等模型系列，模型可直接从 Hugging Face Hub 按作者发布的格式加载，无需转换步骤。",
+      "tags": [
+        "工具",
+        "开源",
+        "多模态",
+        "图像"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_966a65caad",
+          "url": "https://huggingface.co/blog/diffusersjs"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Today we're releasing Diffusers.js , a JavaScript library that runs state-of-the-art diffusion models locally, in your browser."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "You can generate, edit, and upscale images, make short videos and even compose songs, all on your own GPU powered by custom WebGPU kernels."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "There's no server and no API key, meaning none of your prompts or generations leave your device."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Eight model families, running locally: images with Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image and Kandinsky ImageSR 2.0; video with Wan 2.1; music with ACE-Step 1.5."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "The Diffusers API in JavaScript: from_pretrained , LoRAs, schedulers, CPU offload, and seeded generators that match PyTorch's."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "No conversion step: models load straight from the Hugging Face Hub, in the formats their authors published (safetensors, GGUF, MLX and even bitsandbytes NF4)."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Fast: it runs on @huggingface/kernels , our optimized WebGPU kernels."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Open source: the code is at huggingface/diffusers.js ."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Diffusers.js is in preview, and its API may change between releases."
+        },
+        {
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "quote": "Diffusers.js needs a browser with WebGPU."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "claude-code v2.1.348 修复 MCP 与网关回归",
+      "summary": "anthropics/claude-code v2.1.348 为 UserPromptSubmit hooks 增加随提示发送的图片和文档附件，并新增 CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP 以便 claude -p 从最新备份恢复损坏的 ~/.claude.json。该版本还修复了 2.1.347 引入的回归，包括 HTTP MCP 服务器在短暂断网后丢失工具，以及网关拒绝新 beta header 时所有消息返回 403。",
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_35ca5447e2",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "quote": "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "quote": "Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP : with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "quote": "Added a warning on stderr when claude -p continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal)"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "quote": "Fixed some HTTP MCP servers losing their tools after a short network loss (regression in 2.1.347)"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "quote": "Fixed every message failing on newer models behind a gateway or cloud proxy that refuses a new beta header with a 403 naming it (regression in 2.1.347)"
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Track Action Model 把 3D 点追踪器改造成操作策略",
+      "summary": "KAIST AI 的 TAM 将预训练的视频扩散 3D 点追踪器改造成机械臂操作策略，仅用合成数据训练即可零样本迁移到真实任务，并在 10 次示范后学会新任务。",
+      "tags": [
+        "论文",
+        "机器人",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_542decb3ed",
+          "url": "https://huggingface.co/papers/2612.22942"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.22942",
+          "quote": "Generated by deepseek-ai/DeepSeek-V4.1-Flash We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22942",
+          "quote": "From a single RGB-D observation and an instruction, TAM forecasts dense 3D scene motion anchored to the initial scene, and its action head reads these motion latents at task-relevant points to predict a complete sequence of robot poses and gripper commands ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22942",
+          "quote": "Trained only on synthetic data, TAM transfers zero-shot to real-world tasks with occlusion, distractors, and pouring, outperforming a video-generation pipeline and a simulation-trained VLM-based policy ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22942",
+          "quote": "With ten demonstrations, it learns new tasks and adapts to layouts where all baselines fail."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "AuxGeoWAM 用几何监督提升机械臂策略",
+      "summary": "清华大学的 AuxGeoWAM 增加辅助几何扩散 transformer 监督策略主干，推理时移除该分支即可保持原架构；LIBERO 成功率达 99.25%。",
+      "tags": [
+        "论文",
+        "机器人"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_9970cbfa5d",
+          "url": "https://huggingface.co/papers/2612.21728"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.21728",
+          "quote": "Our method, AuxGeoWAM, adds an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on the backbone 's visual features ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21728",
+          "quote": "Removing the branch at inference preserves the original inputs and inference architecture, avoiding additional requirements for accurate geometric observations at deployment."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21728",
+          "quote": "AuxGeoWAM achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "SENS 用需求驱动合成实现自我进化",
+      "summary": "SENS 以 token 级 KL 散度暴露能力缺口并合成针对性题目，在 Qwen3-4B 上经九轮自生成训练，六项数学基准平均分相对冷启动教师提升 24.28 个百分点至 68.05%。",
+      "tags": [
+        "论文",
+        "训练",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_f3790ab232",
+          "url": "https://huggingface.co/papers/2612.20551"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.20551",
+          "quote": "W e i n t r o d u c e S E N S ( S e l f - E v o l u t i o n v i a N e e d s - D r i v e n S y n t h e s i s ) , w h i c h u s e s a m o d e l ' s p o s t - R L c o p y t o e x p o s e c a p a b i l i t y g a p s v i a t o k e n - l e v e l K L d i v e r g e n c e , s y n t h e s i z e s t a r g e t"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20551",
+          "quote": "O v e r n i n e s e l f - g e n e r a t e d r o u n d s o n Q w e n 3 - 4 B , S E N S r a i s e s t h e s i x - b e n c h m a r k m a t h a v e r a g e b y 2 4 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20551",
+          "quote": "2 8 p e r c e n t a g e p o i n t s a b o v e t h e c o l d - s t a r t t e a c h e r t o 6 8 ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20551",
+          "quote": "Over nine self-generated rounds on Qwen3-4B, SENS raises the six-benchmark math average by 24.28 percentage points above the cold-start teacher to 68.05% (AIME2024: 28.96% to 60.42%), transferring across mathematical structures to geometry and continuous math (45.33% of AIME net gain) and zero-shot"
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "EraseAnything 统一视频物体与叠加层擦除",
+      "summary": "EraseAnything 用一套权重处理物体擦除与叠加层擦除，并配套构建了覆盖 6 类任务、9 种语言、1,200 个配对变体的 EraseKeep-Bench，分别衡量擦除与保留效果。",
+      "tags": [
+        "论文",
+        "视频",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_12a294e246",
+          "url": "https://huggingface.co/papers/2612.20776"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.20776",
+          "quote": "W e p r e s e n t E r a s e A n y t h i n g , w h i c h c o n d i t i o n s f u l l - f r a m e r e c o n s t r u c t i o n o n s p a t i a l o r s e m a n t i c s e l e c t i o n a n d l e a r n s c o m p l e t e e d i t s f r o m i n c o m p l e t e c u e s u s i n g p a i r e d c l e a n v i d e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20776",
+          "quote": "B o t h t a s k s s h a r e o n e s e t o f w e i g h t s t r a i n e d t h r o u g h t h e f o u r E u l e r u p d a t e s u s e d a t i n f e r e n c e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20776",
+          "quote": "W e f u r t h e r c o n s t r u c t E r a s e K e e p - B e n c h , c o m p r i s i n g 1 , 2 0 0 p a i r e d v a r i a n t s o f 2 0 0 b a c k g r o u n d s a c r o s s s i x t a s k s a n d n i n e l a n g u a g e s , w i t h e x a c t o v e r l a y s u p p o r t s a n d i d e n t i t y c o n t r"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20776",
+          "quote": "o l s t o m e a s u r e e r a s u r e a n d p r e s e r v a t i o n s e p a r a t e l y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20776",
+          "quote": "E r a s e A n y t h i n g a c h i e v e s t h e h i g h e s t P S N R o n R O S E a n d V O R - E v a l a n d l e a d s m i x e d - o v e r l a y e r a s u r e a n d p r e s e r v a t i o n o n E r a s e K e e p - B e n c h ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.20776",
+          "quote": "We also introduce EraseKeep-Bench , with 1,200 paired variants across six tasks and nine languages, to measure erasure and background preservation separately."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/diffusersjs"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/phonon-small"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.22396"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.20313"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.18501"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.19038"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.18082"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21487"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21970"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.20551"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.22942"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21728"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.20776"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21234"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.20507"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.19433"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-16T04:38:20+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "Phonon 开源三款微型 TTS 模型",
+        "section": "tool",
+        "candidates": [
+          "c_b5d5131c77"
+        ],
+        "reasons": [
+          "number 10 does not appear in the cited material"
+        ]
+      },
+      {
+        "title": "LoopServe 按 loop step 粒度调度推理",
+        "section": "brief",
+        "candidates": [
+          "c_80a6a19b1d"
+        ],
+        "reasons": [
+          "summary longer than 120 characters"
+        ]
+      }
+    ],
+    "warnings": [
+      "19 items, more than 18 (expected about 15)",
+      "5 paper items (target 2-4)"
+    ]
+  }
+}
