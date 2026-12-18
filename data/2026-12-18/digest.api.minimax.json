@@ -1,0 +1,978 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "mode": "full",
+  "generated_at": "2026-12-18T04:41:25+00:00",
+  "channel": "api",
+  "model": "nvidia:minimaxai/minimax-m3.1-flash",
+  "highlights": [
+    "Mistral 5 家族预览版上线：Mistral 5 Nano 与 Mistral 5 Flash 均为开放权重模型，覆盖 1M 上下文与多模态输入，Mistral 5 Nano 可在单张 H100 或 H200 上运行。",
+    "PyTorch 2.16.0 发布：移除 TorchScript 前端 API，C++ FakeTensor 让 torch.compile 与 torch.export 的相关工作提速约 22x。",
+    "多模态与视频方向研究密集推进：PixVerse-Omni 声称原生生成 90 秒 2K 视频，NVIDIA 的 Causal PDD 面向少步自回归视频生成，Meta 的 DeFormer 把音乐分离扩展到 12 个声轨。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Mistral 5 Nano 与 Flash 开放权重预览发布",
+      "summary": "Mistral 与 NVIDIA 及 Nemotron Coalition 合作推出 Mistral 5 Nano 和 Mistral 5 Flash 两个开放权重模型预览版，Nano 为 95.2B 总参数、6.7B 激活参数，可在单张 H100 或 H200 上运行，并支持 1M-token 上下文与文本加图像输入。Flash 为 422B（24B active），在 Artificial Analysis Intelligence Index 上得分 40.4；两者均可在 Hugging Face 下载权重，或通过 API 调用。",
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_d1bdcede74",
+          "url": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "candidate_id": "c_ab04a0a6d6",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+        },
+        {
+          "candidate_id": "c_3a0bb3cf0c",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Thinking Summary Mistral AI unveils the NemoChonks — Mistral 5 Nano and Flash — two ultra-efficient open models delivering frontier-class performance at a fraction of the size and cost."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Developed with NVIDIA, these models excel in cyber defense, refuse malicious tasks at industry-leading rates, and offer unmatched value for AI workloads, with previews available today under a flexible open-weight license."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Mistral 5 Nano delivers frontier-class intelligence at about 1/10th the size of the average frontier model at 95B parameters (7B active)."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Mistral 5 Flash is even smarter and matches the performance of the latest models from DeepSeek, GLM, and Qwen at a significantly smaller size of 422B (24B active), putting Europe and the US ahead of or at least toe-to-toe with China at the open frontier."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "With a score of 40.4 on the AA Intelligence Index , it delivers the best balance of frontier intelligence, speed, cost, and trust for 90% of AI workloads, clearly outperforming every US-built open-weight model while being significantly smaller."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Start building with NemoChonk Download the model weights from Hugging Face or get started instantly with the models on OpenRouter or the Mistral platform ."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Both models are available under the Mistral Ecosystem Open-Weight 5 license (a modified MIT license)."
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "quote": "Mistral 5 Nano Preview, part of the NemoChonk family, matches the frontier performance of other open-source frontier models in a mixture-of-experts package with 95.2B total parameters and 6.7B active parameters, small enough to serve on a single GPU."
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "quote": "Small GPU footprint: runs on one H100 or H200."
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "quote": "1M-token context window for long documents and extended agentic sessions."
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "quote": "Multimodal input: text and image in, text out."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "PyTorch 2.16.0 发布并移除 TorchScript 前端 API",
+      "summary": "PyTorch 2.16.0 移除了 torch.jit.script、trace、load 等已弃用的 TorchScript 前端 API，官方建议迁移到 torch.export、torch.compile 或 ExecuTorch。新的 C++ FakeTensor（可选开启）将 torch.compile 与 torch.export 背后的每个算子 FakeTensor 工作提速约 22x，编译时间最多减少 30%，同时新增了分布式通信加密支持。",
+      "tags": [
+        "工具",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_67e8e94735",
+          "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+          "quote": "Deprecated TorchScript frontend APIs are removed: torch.jit.script , trace , load , save , freeze and related APIs, and torch.load of TorchScript archives, now raise errors; migrate to torch.export , torch.compile or ExecuTorch, as appropriate ( #203621 )"
+        },
+        {
+          "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+          "quote": "torch.compiler.precompile captures whole programs: DynamoTracer is the default, so a capture can span graph breaks, shape-dependent branches and multiple calls, and serving can run with no compilation at all ( #198138 , #198217 , #198953 )"
+        },
+        {
+          "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+          "quote": "C++ FakeTensor (opt-in) speeds up the FakeTensor work behind torch.compile and torch.export by about 22x per operator and reduces compile time by up to 30%; set torch._dynamo.config.use_cpp_fake_tensor = True or CPP_FAKETENSOR=1 , with no code changes ( #203092 , #203853 , #204979 , #205160 )"
+        },
+        {
+          "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+          "quote": "Encrypted distributed traffic: TCPStore rendezvous can use TLS with certificates or TLS 1.3 pre-shared keys, and NCCL TCP sockets can be encrypted with a pre-shared key ( #204159 , #204294 , #204291 )"
+        },
+        {
+          "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+          "quote": "Remove the deprecated torch.jit frontend APIs script , script_method , interface , trace , trace_module , load , save , freeze , optimize_for_inference , set_fusion_strategy , fork and wait , and TorchScript loading in torch.load ( #203621 )"
+        },
+        {
+          "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+          "quote": "Move each use to its replacement, as appropriate: torch.compile to speed up a model in Python, torch.export to capture a model and save it for deployment, and ExecuTorch for mobile and edge devices."
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Google 官方开源 Gemini API skills 技能库",
+      "summary": "google-gemini/gemini-skills 是一个面向 Gemini API、SDK 及模型与 Agent 交互的技能库，覆盖多轮对话、流式输出、函数调用、结构化输出、图像生成与编辑、音频转写等主题。官方评测显示，加入该技能后，Agent 按最佳实践生成正确 API 代码的比例提升至 87%（Gemini 3 Flash）和 96%（Gemini 3.1 Pro），可通过 npx skills add 安装到多种编码助手。",
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_c1f15ca463",
+          "url": "https://github.com/google-gemini/gemini-skills"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "A library of skills for the Gemini API, SDK and model interactions."
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "Our evaluations found that adding this skill improved an agent's ability to"
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "generate correct API code following best practices to 87% with Gemini 3 Flash"
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "and 96% with Gemini 3.1 Pro."
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "Skill for building apps with the Gemini API (Interactions API and Decisions API)."
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "npx skills add google-gemini/gemini-skills --list"
+        }
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Stability AI 推出 Signature Models 音频风格训练",
+      "summary": "Stability AI 发布 Signature Models，可基于用户拥有版权的音频训练个性化风格模型，用于生成新的音乐和音效，而不必具备模型训练经验。开发者可在 StableAudio.com 上直接训练，或通过 Signature Models API 集成到自己的产品中；一次生成最多可混合 14 个 Signature Model，并通过强度条调节各模型的影响。",
+      "tags": [
+        "工具",
+        "语音",
+        "产品"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_bce4984faf",
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "Signature Models let you train a model on a distinct style using your music or sound effects as a reference."
+        },
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "Upload audio files you have the rights to use, train your model, and start generating."
+        },
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "You can also use the Signature Models API endpoint to integrate custom audio model training and generation into your application."
+        },
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "You can adapt Stable Audio 3 , our responsibly trained model, to your style using audio as a reference, then generate new material from that style."
+        },
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "We recommend uploading at least 5–10 files, but you can train on anything from a small collection of tracks to a much larger audio library."
+        },
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "In fact, you can blend up to 14 at once (not that we'd recommend starting there)."
+        },
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "When blending models, use the strength bar to control how much each model influences the output."
+        },
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "The Signature Models API lets you train custom models on your own catalog, or let your users train models on theirs."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Google 发布 EmbeddingGemma for Biomedicine",
+      "summary": "Google 发布开源的 EmbeddingGemma for Biomedicine，把医学影像、临床文本和单细胞基因表达映射到同一嵌入空间，可用于本地私有检索、分类、聚类和 RAG。模型提供 270 million（纯文本）与 440 million（文本加图像）两种编码器配置，统一输出 768 维向量，支持 Hugging Face Transformers、Sentence Transformers、vLLM、SGLang、MLX、llama.cpp 和 Ollama。",
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_fddcf68d54",
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "Today, we're releasing EmbeddingGemma for Biomedicine, an open, lightweight multimodal embedding model specialized for health AI developers."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "It brings the compact, on-device multimodal architecture of EmbeddingGemma 2 to biomedicine, mapping medical images, clinical text, and single-cell gene expression profiles into a shared embedding space to help developers build private, local search, classification, clustering, and agentic applicati"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "Built on the Gemma 4 architecture, it maps medical images, clinical text, and single-cell profiles into a shared embedding space, so developers can keep patient data inside their own infrastructure while running search and retrieval."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "Modular by design: Load only the encoders your workload needs: 270 million parameters for text only, or 440 million for text and images, all projecting into the same 768-dimensional space."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "Long context window: An 8,192-token context window is large enough to embed a complete radiology report, a multi-resource FHIR patient summary, a full clinical guideline section, or a four-view screening mammogram in a single pass, preserving native aspect ratios across variable resolutions."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "Use your favorite development tools: Supported out of the box across Hugging Face Transformers, Sentence Transformers, LiteRT-LM , vLLM, SGLang, MLX, llama.cpp , and Ollama ."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Apriel Agent：ServiceNow 开源企业 Agent 权重",
+      "summary": "ServiceNow 发布 Apriel Agent Preview，这是一个从 google/gemma4-26B-A4B-it 后训练而来的开放权重企业 Agent，论文称其约使用 12,500 GPU-hours 的算力预算，重点在于挑选合适任务并最大化监督信号。其在 AutomationBench 上得分 38.83%，在 EnterpriseOps Gym v1.1 上为 58.63%，在 τ³-Banking 上为 40.55%；模型权重以 MIT 许可证发布，并附带技术报告和可定制企业应用的 playground。",
+      "tags": [
+        "模型",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_01926266b1",
+          "url": "https://huggingface.co/papers/2612.25636"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.25636",
+          "quote": "ella Hu + 4 authors Abstract W e i n t r o d u c e A p r i e l A g e n t P r e v i e w , a n o p e n - w e i g h t e n t e r p r i s e a g e n t p o s t - t r a i n e d f r o m g o o g l e / g e m m a 4 - 2 6 B - A 4 B - i t ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25636",
+          "quote": "O u r p o s t - t r a i n i n g r e c i p e s t r e n g t h e n s e n t e r p r i s e p e r f o r m a n c e o n a m o d e s t c o m p u t e b u d g e t ( a p p r o x i m a t e l y 1 2 , 5 0 0 G P U - h o u r s ) w h i l e r e t a i n i n g t h e b a s e m o d e l ' s b r o a d e r c a p a b i l i t"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25636",
+          "quote": "W e u s e A u t o S y n t h D a t a , a n a g e n t i c t a s k g e n e r a t i o n p i p e l i n e t h a t c r e a t e s v e r i f i a b l e p r o b l e m s t a r g e t i n g s p e c i f i c c a p a b i l i t y g a p s , p r i o r i t i z i n g t a s k s w i t h c o n t r o l l e d d i f f i c u l"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25636",
+          "quote": "W e r e l e a s e t h e m o d e l w e i g h t s u n d e r t h e M I T l i c e n s e a l o n g s i d e a n i n t e r a c t i v e p l a y g r o u n d f o r t e s t i n g A p r i e l A g e n t o n e n t e r p r i s e a p p l i c a t i o n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25636",
+          "quote": "Strong enterprise performance: 38.83% on AutomationBench (public, strict pass rate), 58.63% on EnterpriseOps Gym v1.1, and 40.55% on τ³-Banking."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25636",
+          "quote": "Open release: MIT-licensed weights, technical report, and a playground with customizable enterprise apps."
+        }
+      ]
+    },
+    {
+      "section": "model",
+      "title": "PixVerse-Omni：原生 90 秒 2K 视频生成模型",
+      "summary": "北大 DAGroup 提出 PixVerse-Omni，论文称其为首个原生生成 90-second、2K 分辨率视频的模型，用单一主干同时支持文本、图像和多模态参考下的生成与编辑，无需按任务或模态路由到专用模型。模型采用 Flow-Adaptive Sparse Attention 与 Pix-MoE，配合定制的推理栈将服务计算成本相对全精度基线降低约 60%，并支持最多 40 个镜头与 30 张图片、5 段视频、5 段音频作为参考。",
+      "tags": [
+        "模型",
+        "视频",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_83ccef26c8",
+          "url": "https://huggingface.co/papers/2612.25958"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.25958",
+          "quote": "f o u r k n o w l e d g e , t h e w o r l d ' s f i r s t v i d e o m o d e l t o n a t i v e l y g e n e r a t e 9 0 - s e c o n d v i d e o s a t 2 K r e s o l u t i o n ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25958",
+          "quote": "A s i n g l e b a c k b o n e s u p p o r t s g e n e r a t i o n a n d e d i t i n g f r o m t e x t , i m a g e s , a n d m u l t i m o d a l r e f e r e n c e s w i t h o u t t a s k - o r m o d a l i t y - b a s e d r o u t i n g t o s e p a r a t e s p e c i a l i s t m o d e l s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25958",
+          "quote": "F o r s p a t i o t e m p o r a l c o n t e x t s e x c e e d i n g o n e m i l l i o n t o k e n s , F l o w - A d a p t i v e S p a r s e A t t e n t i o n c o n t r o l s w h i c h t o k e n s e x c h a n g e i n f o r m a t i o n , w h i l e P i x - M o E s e l e c t s e x p e r t s f o r e a c"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25958",
+          "quote": "A d u a l - b r a n c h d e s i g n p r e s e r v e s l o c a l d e t a i l a n d g l o b a l c o h e r e n c e a t u p t o 9 9 % v i d e o a t t e n t i o n s p a r s i t y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25958",
+          "quote": "s e r v i n g c o m p u t e c o s t b y a p p r o x i m a t e l y 6 0 % r e l a t i v e t o t h e f u l l - p r e c i s i o n b a s e l i n e w h i l e m a i n t a i n i n g a u d i o v i s u a l q u a l i t y ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.25958",
+          "quote": "P i x V e r s e - O m n i s u p p o r t s u p t o 4 0 s h o t s w i t h s u b - s e c o n d t e m p o r a l c o n t r o l a n d a c c e p t s u p t o 3 0 i m a g e s , 5 v i d e o c l i p s , a n d 5 a u d i o c l i p s a s r e f e r e n c e s ."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Embodied-SafeWorld：具身智能的人类中心安全基准",
+      "summary": "北京智源等机构提出 Embodied-SafeWorld，把具身 AI 的安全评估从机器中心的物理约束扩展到机器人行为是否对人类造成真实伤害。基准包含危险世界生成流程，以及用于行为生成的 ESW-Vista 和用于模拟执行的 ESW-Arena，覆盖 9 类风险、6 个任务维度的 21.6K 组危险与安全任务对，并用动态自我进化红队模块挖掘模型特有漏洞；对 4 个模型家族的 23 个模型评测显示普遍存在人类中心安全缺陷。",
+      "tags": [
+        "论文",
+        "安全",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_b0104f7624",
+          "url": "https://huggingface.co/papers/2612.21936"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.21936",
+          "quote": "B u i l d i n g o n t h i s , w e p r o p o s e E m b o d i e d - S a f e W o r l d , a c o m p r e h e n s i v e b e n c h m a r k f o r h u m a n - c e n t r i c s a f e t y i n e m b o d i e d A I ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21936",
+          "quote": "E m b o d i e d - S a f e W o r l d f i r s t i n t r o d u c e s a h a z a r d o u s w o r l d g e n e r a t i o n p i p e l i n e t h a t d e r i v e s h a z a r d m e c h a n i s m s f r o m b r o a d s a f e t y c o n c e p t s a n d l e v e r a g e s t h e m t o s y n t h e s i z e d i v e r s"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21936",
+          "quote": "6 K p a i r s o f h a z a r d o u s a n d s a f e t a s k s a c r o s s 9 r i s k c a t e g o r i e s a n d 6 t a s k d i m e n s i o n s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21936",
+          "quote": "A d y n a m i c s e l f - e v o l v i n g r e d t e a m i n g m o d u l e f u r t h e r e x p l o r e s m o d e l - s p e c i f i c v u l n e r a b i l i t i e s t h r o u g h f e e d b a c k f r o m t h e t a r g e t m o d e l a n d a c c u m u l a t e d e x p e r i e n c e ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21936",
+          "quote": "E v a l u a t i o n s o f 2 3 m o d e l s a c r o s s 4 m o d e l f a m i l i e s r e v e a l w i d e s p r e a d h u m a n - c e n t r i c s a f e t y d e f i c i e n c i e s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21936",
+          "quote": "Embodied-SafeWorld introduces a comprehensive benchmark for human-centric safety evaluation in embodied AI."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21936",
+          "quote": "It features a hazardous-world generation pipeline, two complementary benchmarks for behavior generation and simulated execution, 21.6K paired hazardous and safe tasks spanning 9 risk categories and 6 task dimensions, and a dynamic self-evolving red-teaming framework."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21936",
+          "quote": "Evaluations across 23 models from 4 model families reveal widespread safety deficiencies, highlighting the need for more comprehensive safety evaluation in embodied AI."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "注意力错位：多轮人机交互中的用户关注点预测",
+      "summary": "论文提出 User Attention Prediction 任务，并构建了 40,375 轮真实对话基准，用来考察模型能否预判用户下一轮真正关注的回答内容。数据显示近一半轮次中用户关注点落在回复结尾之前，而关注点之后的内容主动采纳率不足 1%；所有被测 LLM 在这类中途轮次上的 top-1 命中率均低于 46%，把预测出的重点前置可在不改写措辞的情况下最多减少 42% 的对话轮数。",
+      "tags": [
+        "论文",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_b1edeacd5d",
+          "url": "https://huggingface.co/papers/2612.11568"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.11568",
+          "quote": "To study this problem, we formulate the User Attention Prediction task and construct a 40,375-turn real-world benchmark, testing whether models can anticipate user focus against the explicit focus in each follow-up reply."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11568",
+          "quote": "This focus falls before the end of the reply in nearly half of all turns, concentrating interaction friction while new post-focus content sees under 1% proactive uptake."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11568",
+          "quote": "Controlled multi-turn experiments further show that limiting per-turn reception degrades task success and can collapse collaboration, whereas front-loading precisely predicted focus without altering reply text cuts dialogue turns and restores completion."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11568",
+          "quote": "All evaluated LLMs score below 46% in top-1 hit rate on such mid-response turns, where accuracy does not reliably scale with general capability."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11568",
+          "quote": "Across 40,375 real conversation turns, nearly half of follow-ups focused on something before the end of the assistant’s reply."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.11568",
+          "quote": "In experiments with simulated users who could only read part of each answer, moving the right passage to the front cut dialogue length by up to 42% without changing the wording."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Causal PDD：少步自回归视频生成的单阶段蒸馏",
+      "summary": "NVIDIA 提出 Causal Parallel Decoding Distillation（Causal PDD），用单阶段蒸馏同时匹配因果教师的分块轨迹与双向教师的窗口分布，以改善少步自回归视频扩散的质量与多样性，并摆脱依赖额外蒸馏阶段的做法。方法引入可学习的 KV 压缩器与选择器来压缩较早帧并检索相关历史，从而在长时间跨度上控制注意力开销；在文生视频、带镜头控制的图生视频和深度条件视频生成任务上取得实时长时一致性表现。",
+      "tags": [
+        "论文",
+        "视频",
+        "推理"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_f7873978f3",
+          "url": "https://huggingface.co/papers/2612.27215"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.27215",
+          "quote": "To tackle these, we introduce Causal Parallel Decoding Distillation (Causal PDD) , a single-stage distillation framework that achieves superior quality and diversity by matching the chunk-wise trajectory of a causal teacher and the window-wise distribution of a bidirectional teacher ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.27215",
+          "quote": "To bound the attention cost over long horizons while preserving distant details, we introduce a learnable KV compressor and selector that compress older frames and retrieve relevant history."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.27215",
+          "quote": "Across text-to-video , camera-controlled image-to-video with viewpoint revisits , and depth-conditioned video-to-video generation , our method achieves state-of-the-art performance and long-horizon consistency in real time."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Cosmos-Latent-Policy：视频基础模型隐空间中的动作策略",
+      "summary": "NVIDIA 提出 Cosmos-Latent-Policy，利用视频世界模型生成器的隐状态中已携带运动先验这一观察，让策略无需生成视频即可从中学习动作。方法先用约 1M 参数的可学习查询训练一个隐空间网关，再接入轻量动作专家；结果在 LIBERO 上达到 99.1%，在 SimplerEnv 上超过所有对比的 WAM，在五个真实世界任务上平均成功率 81.0%，而最佳基线为 54.5%。",
+      "tags": [
+        "论文",
+        "Agent",
+        "视频"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_3c914b550e",
+          "url": "https://huggingface.co/papers/2612.23913"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.23913",
+          "quote": "Our key insight is that the latent states that condition the generator of a video world model carry the motion priors it needs from the prompt, so a policy can exploit these states without generating videos."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.23913",
+          "quote": "We therefore present Cosmos-Latent-Policy , an efficient two-stage framework that trains a lightweight latent gateway through the generator of the world model and learns to act through it, saving training resources while remaining competitive with WAMs."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.23913",
+          "quote": "First, learnable queries with only about 1M parameters form the sole conditioning interface between the frozen vision-language reasoner and video generator of Cosmos3-Nano ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.23913",
+          "quote": "Second, a lightweight action expert reads task semantics from the query states and spatial details from the visual states without attending to the text, and is midtrained across embodiments with action supervision alone."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.23913",
+          "quote": "As a result, Cosmos-Latent-Policy is the most robust to perturbed robot initial states on LIBERO-Plus (88.1%), surpasses all compared WAMs on SimplerEnv , and is on par with the best on LIBERO (99.1%) and RoboTwin 2.0 (90.8%)."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.23913",
+          "quote": "On five real-world tasks, it reaches 81.0% average success versus 54.5% for the best baseline."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "DeFormer：把音乐源分离扩展到 12 个声轨",
+      "summary": "Meta 的 DeFormer 把音乐源分离从常见的四声轨（鼓、贝斯、人声与其他）扩展到 12 个乐器组声轨，并在保留联合交互的同时适配稀疏且倾斜的监督信号。论文报告其留出集上 12 个目标的平均 cSDR 为 6.59 dB，比同目标数下重训的四个基线中最好的高 1.06 dB；代码库 facebookresearch/DeFormer 已在 GitHub 公开，并被 ICLR 2027 接收。",
+      "tags": [
+        "论文",
+        "语音",
+        "多模态"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_ad3099695d",
+          "url": "https://huggingface.co/papers/2612.27220"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.27220",
+          "quote": "In this work, we introduce DeFormer , a music source separation model capable of separating a given mixture to 12 instrument group tracks ( stems )."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.27220",
+          "quote": "DeFormer addresses these challenges by combining an architecture that extends cross-source interaction during separation with a training recipe adapted to sparse and skewed supervision ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.27220",
+          "quote": "On our held-out set, DeFormer reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four baselines we retrain at the same target count."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.27220",
+          "quote": "Accepted at ICLR 2027."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.27220",
+          "quote": "Results: 6.59 dB mean cSDR over 12 stems, +1.06 dB over the best of four strong baselines retrained on the same data."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.27220",
+          "quote": "Rated highest for quality and bleeding by 80 music professionals in a blind listening study."
+        }
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Pull-Push VQ：只用重建损失训练向量量化 tokenizer",
+      "summary": "NAVER 提出 Pull-Push Vector Quantization（PPVQ），通过高斯核把重建损失梯度传给每个码本条目：当选中某个码会降低损失时把码拉近，否则把它推远，从而取代 codebook 与 commitment 辅助损失并保持所有码本条目被使用。在 ImageNet 256times256 上替换 FVQ 和 IBQ 的量化器可降低各码本规模下的 rFID，与 GEAR 联合训练时相对 IBQ 降低 gFID 18-30%。",
+      "tags": [
+        "论文",
+        "图像",
+        "训练"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_2014325da6",
+          "url": "https://huggingface.co/papers/2612.21769"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.21769",
+          "quote": "We propose Pull-Push Vector Quantization ( PPVQ ), which passes the reconstruction gradient to every code through a Gaussian kernel on its distance to the encoder feature."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21769",
+          "quote": "The gradient pulls a code toward the encoder feature when selecting that code would lower the loss and pushes it away otherwise."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21769",
+          "quote": "This pull-push gradient replaces the auxiliary losses, so PPVQ trains the whole tokenizer with the reconstruction loss alone and keeps every code in use."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21769",
+          "quote": "On ImageNet 256times256, replacing only the quantizer of FVQ and IBQ with PPVQ lowers rFID at every codebook size we test, and class-conditional AR models trained on PPVQ tokens reach lower gFID ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.21769",
+          "quote": "When the tokenizer and the generator are trained jointly with GEAR , PPVQ lowers gFID by 18-30% relative to IBQ ."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Molmo 3 的指代与分割头被移植进 vLLM",
+      "summary": "Ai2 研究员 Christopher Clark 撰文说明如何把 Molmo 3 的 attention-based pointing 与 segmentation 头移植进 vLLM：由于这些头在 pre_process、embed_multimodal、forward、compute_logits 与 post_process 之间引入了额外依赖，移植需要借助侧信道等做法传递位置映射等元数据。文章还讨论了推理基础设施如何反向影响模型设计这一更普遍的问题。",
+      "tags": [
+        "工具",
+        "多模态",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_095590ad8c",
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+        },
+        {
+          "candidate_id": "c_411bd32a90",
+          "url": "https://allenai.org/blog/molmo3-vllm"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads to build points and masks."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "vLLM is a great open-source tool, but it is not set up to accommodate these kinds of modeling changes, so this involved a number of hacks to sneak the components Molmo 3 needs into its model pipeline."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "I will also discuss my experience coding the project and the more general issue of how code infrastructure affects AI model design."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "This is fine for most VLMs, but the pointing and segmentation heads, while only adding a few extra parameters, significantly complicate the picture because they add more dependencies between steps."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "In a plain PyTorch Module it’s not too hard to accommodate these pieces, since forward builds the logits end-to-end, but vLLM’s more regimented structure makes things more complicated."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "To handle this we are going to use various side channels and hacks to get the information where it needs to go."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "SmolSwarm：用自蒸馏训练会协作的多 Agent 团队",
+      "summary": "Hugging Face 发布 SmolSwarm，一套通过消息板协作并以自我蒸馏方式训练的开源配方：他们在 Qwen3.5-9B 自身成功的协作样本上做微调，得到 SmolSwarm-9B。四个后训练 Agent 的准确率可与十六个基座模型 Agent 相当却消耗更少 token，在最难的 AoPS 题目上与基座差距达 11.2 个百分点，四个协作 Agent 在同等 token 预算下延迟加速超过 2.4×；完整配方、数据集、训练评测代码与 Pi Swarm 扩展均已开源。",
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_6e2e16a0dc",
+          "url": "https://huggingface.co/blog/smolswarm"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "To investigate this question, we developed SmolSwarm , a simple, open recipe for training agents to collaborate via a message board."
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "We fine-tuned Qwen3.5-9B on examples of its own successful collaborations, a simple form of self-distillation, and evaluated the resulting model in swarms of up to 16 agents on two math benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "A team of four post-trained agents achieves comparable accuracy to a team of sixteen base-model agents while consuming substantially fewer tokens."
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "On the hardest AoPS problems, the gap between the trained and base models grows to 11.2 percentage points."
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "Four collaborating agents outperform a single agent given the same token budget while achieving more than a 2.4× speedup in derived latency on both benchmarks."
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "To make it easy for others to train their own swarms, we're open-sourcing the full recipe behind SmolSwarm, including:"
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "SmolSwarm-9B , our self-distilled version of Qwen3.5-9B optimised for multi-agent collaboration."
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "Training datasets , including curated trajectories from successful swarm collaborations."
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "Training and evaluation code , covering the full recipe from data generation and filtering to post-training and evaluation."
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "Pi Swarm , a Pi extension for running your own agent swarms directly from the terminal."
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.352 新增 /code-review --stack",
+      "summary": "Claude Code v2.1.352 新增 /code-review --stack，可在一次运行中审查一个分支及其堆叠的所有分支，并按分支分组列出问题，配合 --comment 时每条问题会发到对应分支的 pull request。该版本还支持在设置文件中对 MCP 工具的单个参数配置 deny 与 ask 规则，新增 pluginRedirects 管理设置，并可用 sandbox.network.allowLocalPorts 允许沙箱命令连接指定的 localhost 端口。",
+      "tags": [
+        "工具",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_8d70c3605b",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+          "quote": "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch."
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+          "quote": "With --comment , each finding goes to its own branch's pull request"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+          "quote": "Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*)"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+          "quote": "Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+          "quote": "Added sandbox.network.allowLocalPorts to let sandboxed commands on macOS connect to specific localhost ports"
+        }
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "OpenAI Codex 0.179.0 发布 TUI 与沙箱改进",
+      "summary": "Codex 0.179.0 在 TUI 侧加入 Vim 风格 motions 复制回放文本、隐藏侧栏专注对话、在 agents 概览中置顶 Cloud 任务，以及 /mcp login 的服务器名补全。安全方面，沙箱命令在无沙箱限制下重试需单独批准，通过符号链接访问目录时保留只读沙箱限制，并在 MCP 服务临时 HTTP 启动失败后于后续轮次恢复其工具。",
+      "tags": [
+        "工具",
+        "Agent",
+        "安全"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_4e7e5e6021",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "quote": "Use Vim-style motions to copy transcript text and press Enter to open links in select mode."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "quote": "Pin Cloud tasks in the agents overview, with device-local pins available when shared sections are unavailable."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "quote": "Autocomplete MCP server names when using /mcp login ."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "quote": "Require separate approval when retrying a sandboxed command without sandbox restrictions."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "quote": "Preserve read-only sandbox restrictions when accessing directories through symlinks."
+        },
+        {
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "quote": "Restore MCP tools on subsequent turns after temporary HTTP startup failures."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Apple 研究用专家共激活加速 MoE 推测解码",
+      "summary": "Apple 的研究指出，MoE 与推测解码结合时，验证 token 越多、从 DRAM 传输到 NPU 的专家就越多，内存传输成为瓶颈；高专家共激活的路由器设计可缓解这一开销，吞吐量因此提升 21%。",
+      "tags": [
+        "推理",
+        "论文",
+        "硬件"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_e96743e718",
+          "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+          "quote": "Using more verification tokens results in more experts being transferred from DRAM to the Neural Processing Unit (NPU), which increases the memory transfer cost."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+          "quote": "This negatively impacts model runtime, as memory transfer is typically the bottleneck in inference."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+          "quote": "We find that routers with high degrees of expert coactivation result in much faster runtimes, mitigating the impact of using more verification tokens."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+          "quote": "We find that combining a global load-balancing loss, shared experts, a consistency loss, and an autoregressive expert selection mechanism during training results in significantly stronger expert coactivation."
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+          "quote": "This increased coactivation translates into higher overall runtime throughput: our exploration yields a model that improves throughput by 21% over MoE baselines, while maintaining on-par accuracy with the baseline MoE."
+        }
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "AuraWorld：让编码 Agent 自进化代码世界模型",
+      "summary": "NoizAI 的 AuraWorld 让编码 Agent 从单张参考图构建可执行世界，逐轮训练世界专属 adapter 并审查修复生成数据，论文称其在控制保真度与世界一致性上超过已有代码驱动和交互式视频世界模型。",
+      "tags": [
+        "论文",
+        "Agent",
+        "视频"
+      ],
+      "sources": [
+        {
+          "candidate_id": "c_3ccea5f4a8",
+          "url": "https://huggingface.co/papers/2612.26709"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.26709",
+          "quote": "W e i n t r o d u c e A u r a W o r l d , a n a g e n t h a r n e s s f o r s e l f - e v o l v i n g c o d e w o r l d m o d e l s i n w h i c h a g e n t s l e v e r a g e t h e i r c o d i n g a n d r e v i e w c a p a b i l i t i e s t o c o n t i n u a l l y i m p r o v e t h e v i d e o d i f"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.26709",
+          "quote": "f u s i o n m o d e l t h a t r e n d e r s c o d e - d e f i n e d w o r l d s ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.26709",
+          "quote": "S p e c i f i c a l l y , p l a c i n g t h e a g e n t a t t h e c e n t e r o f w o r l d c r e a t i o n , o u r h a r n e s s o p t i m i z e s a d e d i c a t e d r e n d e r e r f o r e a c h w o r l d s o t h a t t h e r e n d e r e r a d a p t s t o t h e a g e n t ' s i m a g i n a t i o n"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.26709",
+          "quote": "S t a r t i n g f r o m a s i n g l e r e f e r e n c e i m a g e , a g e n t s f i r s t b u i l d a n e x e c u t a b l e w o r l d w i t h v a l i d a t e d t a s k p r o x i e s , t h e n t r a i n a l i g h t w e i g h t w o r l d - s p e c i f i c a d a p t e r o v e r i t e r a t i v e r o u"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.26709",
+          "quote": "I n e a c h r o u n d , t h e c u r r e n t r e n d e r e r g e n e r a t e s p r o x y - v i d e o p a i r s , w h i c h a g e n t s r e v i e w a n d r e p a i r t o c u r a t e t r a i n i n g d a t a ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.26709",
+          "quote": "E x t e n s i v e e v a l u a t i o n s s h o w t h a t A u r a W o r l d c o n s i s t e n t l y o u t p e r f o r m s e x i s t i n g c o d e - d r i v e n a n d i n t e r a c t i v e v i d e o w o r l d m o d e l s i n c o n t r o l f i d e l i t y , w o r l d c o n s i s t e n c y , a n d o v e"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.26709",
+          "quote": "r a l l q u a l i t y ."
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.25636"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/smolswarm"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21936"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11568"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.25958"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21769"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.27215"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.23913"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.26075"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.26709"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.27220"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/google-gemini/gemini-skills"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/plugins"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-18T04:41:25+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "StreamDuo 协调流式视频理解的过去与现在",
+        "section": "brief",
+        "candidates": [
+          "c_975b13cfb4"
+        ],
+        "reasons": [
+          "summary longer than 120 characters"
+        ]
+      },
+      {
+        "title": "OpenAI 公开 Codex 插件示例合集",
+        "section": "brief",
+        "candidates": [
+          "c_43cff17896"
+        ],
+        "reasons": [
+          "summary longer than 120 characters"
+        ]
+      }
+    ],
+    "warnings": [
+      "19 items, more than 18 (expected about 15)",
+      "6 paper items (target 2-4)"
+    ]
+  }
+}
