@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-18T04:37:20+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Mistral 发布 Mistral 5 Nano（95B，7B 激活）和 Flash（422B，24B 激活）预览版开放权重，支持 1M 上下文。",
+    "Anthropic 公开 Claude agent 生成的生物学猜想目录 Claude Conjectures，并设立最高 $100 million 的资助计划。",
+    "PyTorch 2.16.0 移除 TorchScript 前端 API，torch.compiler.precompile 可捕获整个程序。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Mistral 发布 Mistral 5 Nano 和 Flash 预览版开放权重",
+      "summary": "Mistral 5 Nano 为 95B 参数（7B 激活），Mistral 5 Flash 为 422B（24B 激活），与 NVIDIA 通过 Nemotron Coalition 联合预训练，支持 1M 上下文，权重以 NemoChonk 之名放在 Hugging Face，采用修改版 MIT 的 Mistral Ecosystem Open-Weight 5 许可。API 预览价 Flash 为每百万 token 输入 $0.21、输出 $0.60，Nano 为 $0.105 / $0.30，Mistral 称 Nano 可在单张 NVIDIA Hopper GPU 上运行。对开发者来说，这是又一组可本地部署、价格很低的开放权重 MoE 选择，但模型托管商和大公司使用需留意许可限制。",
+      "sources": [
+        {
+          "candidate_id": "c_d1bdcede74",
+          "url": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "candidate_id": "c_d1bdcede74",
+          "url": "https://news.ycombinator.com/item?id=50940325"
+        },
+        {
+          "candidate_id": "c_ab04a0a6d6",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+        },
+        {
+          "candidate_id": "c_3a0bb3cf0c",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        },
+        {
+          "candidate_id": "c_68069b3487",
+          "url": "https://docs.mistral.ai/models/mistral-5-flash"
+        },
+        {
+          "candidate_id": "c_9e78910ad7",
+          "url": "https://twitter.com/MistralAI/status/2133584867233268201"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Mistral 5 Nano delivers frontier-class intelligence at about 1/10th the size of the average frontier model at 95B parameters (7B active). Nano delivers more intelligence per dollar than any open model today, available for you to run on a single NVIDIA Hopper GPU"
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Mistral 5 Flash is even smarter and matches the performance of the latest models from DeepSeek, GLM, and Qwen at a significantly smaller size of 422B (24B active)"
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Mistral 5 Flash is priced at $0.21 input / M, $0.025 cached input / M, and $0.60 output / M tokens, with Mistral 5 Nano at: $0.105 input / M, $0.0125 cached input / M, and $0.30 output / M tokens."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Both models are available under the Mistral Ecosystem Open-Weight 5 license (a modified MIT license). Essentially, they are free to use unless you are making a lot of money from them (model hosters or big companies)."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "quote": "Download the model weights from Hugging Face or get started instantly with the models on OpenRouter or the Mistral platform ."
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "quote": "Mistral 5 Nano Preview is the first model we jointly pretrained with NVIDIA through the Nemotron Coalition."
+        },
+        {
+          "url": "https://docs.mistral.ai/models/mistral-5-flash",
+          "quote": "Built for agentic and coding workloads, it combines frontier reasoning with high serving efficiency and a 1M-token context window."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic 发布 Claude Conjectures：Claude 生成的生物学猜想目录",
+      "summary": "Anthropic 的分子生物学团队让 Claude agent 分析公开基因组数据，得到数以万计的候选发现，从中整理出几百条放进公开目录，并设立最高 $100 million 的资助计划，每个入选项目先获 $120,000 现金和 $100,000 Claude 额度。Anthropic 称已在自己的实验室为其中四条找到初步证据。这是 agent 用于科学发现的一个大规模实例，猜想仍需实验验证。",
+      "sources": [
+        {
+          "candidate_id": "c_5fb7f105db",
+          "url": "https://www.anthropic.com/conjectures"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/conjectures",
+          "quote": "This has produced tens of thousands of candidate discoveries in biology."
+        },
+        {
+          "url": "https://www.anthropic.com/conjectures",
+          "quote": "Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them."
+        },
+        {
+          "url": "https://www.anthropic.com/conjectures",
+          "quote": "Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries. The agents analyzed publicly available genomics data"
+        },
+        {
+          "url": "https://www.anthropic.com/conjectures",
+          "quote": "Each accepted project will get an initial award of $120,000 in cash—which includes up to $20,000 for indirect costs—and an additional $100,000 in Claude credits"
+        },
+        {
+          "url": "https://www.anthropic.com/conjectures",
+          "quote": "We have preliminary evidence supporting four of them"
+        },
+        {
+          "url": "https://www.anthropic.com/conjectures",
+          "quote": "We’re now sharing a curated list of several hundred of"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "行业"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "PyTorch 2.16.0 移除 TorchScript 前端，precompile 可捕获整个程序",
+      "summary": "PyTorch 2.16.0 删除了已弃用的 TorchScript 前端 API（torch.jit.script、trace、load、save 等），调用会直接报错，官方建议迁移到 torch.export、torch.compile 或 ExecuTorch。torch.compiler.precompile 默认用 DynamoTracer，一次捕获可跨越 graph break，部署时可以完全不编译；可选的 C++ FakeTensor 让每个算子快约 22x、编译时间最多减少 30%。还在用 TorchScript 的项目升级前要先完成迁移。",
+      "sources": [
+        {
+          "candidate_id": "c_67e8e94735",
+          "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "训练"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Google 发布医疗嵌入模型 EmbeddingGemma for Biomedicine",
+      "summary": "EmbeddingGemma for Biomedicine 把医学影像、临床文本和单细胞基因表达数据映射到同一个 768 维空间，上下文 8,192 token，可按需只加载文本或图文编码器。按模型卡，它在 33 项主要生物医学基准中的 32 项上超过基线。模型以 HAI-DEF 使用条款发布在 Hugging Face、Kaggle 等处，Transformers、vLLM、llama.cpp、Ollama 都能直接用，适合在本地或离线环境里做医疗数据检索与分类。",
+      "sources": [
+        {
+          "candidate_id": "c_fddcf68d54",
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "Load only the encoders your workload needs: 270 million parameters for text only, or 440 million for text and images, all projecting into the same 768-dimensional space."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "An 8,192-token context window"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "outperforms baselines on 32 of 33 primary biomedical benchmarks in the model card"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "Available today on Hugging Face , the Gemini platform , and Kaggle under the HAI-DEF Terms of Use"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "quote": "Supported out of the box across Hugging Face Transformers, Sentence Transformers, LiteRT-LM , vLLM, SGLang, MLX, llama.cpp , and Ollama ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "IBM 发布 Granite Switch 4.1.2：小模型给前沿模型做路由与核查",
+      "summary": "Granite Switch 4.1.2 重新训练了 Decision adapter，30B LoRA 在 Jev Decision Index 上从 53.8 升到 67.6，8B LoRA 从 48.2 升到 64.4。新版还内置澄清问题、可答性检查、幻觉检测和引用生成等 agent adapter，以 MCP server 形式提供，任何支持工具调用的模型都能调用。适合把路由、核查这类细分任务交给便宜的小模型，前沿模型只处理其余部分。",
+      "sources": [
+        {
+          "candidate_id": "c_3da94ff0ba",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+          "quote": "The 30B LoRA improves from 53.8 to 67.6 overall and the 8B LoRA from 48.2 to 64.4"
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+          "quote": "A suite of helpful agent adapter functions (query clarification, answerability check, hallucination detection, and citation generation), expressed as an MCP server, for use by any model or agent with tool-calling capabilities"
+        }
+      ],
+      "tags": [
+        "模型",
+        "Agent"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Hugging Face 开源 SmolSwarm：自蒸馏训练小模型协作",
+      "summary": "Hugging Face 用 Qwen3.5-9B 自己成功的团队协作轨迹微调出 SmolSwarm-9B：在 AoPS Bench 上，4 个 SmolSwarm-9B agent 准确率 76.0%，超过 16 个基座模型 agent 的 74.6%，输出 token 少 4.8×。模型、训练数据和训练评测代码都已开源，想用多个小模型协作解题的开发者可以直接复用这套配方。",
+      "sources": [
+        {
+          "candidate_id": "c_6e2e16a0dc",
+          "url": "https://huggingface.co/blog/smolswarm"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "On AoPS Bench, four SmolSwarm-9B agents achieve 76.0% accuracy using an average of 75,600 output tokens per problem, outperforming sixteen base-model agents (74.6%) that consume approximately 360,000 output tokens, a 4.8× reduction in output tokens"
+        },
+        {
+          "url": "https://huggingface.co/blog/smolswarm",
+          "quote": "we're open-sourcing the full recipe behind SmolSwarm, including: SmolSwarm-9B , our self-distilled version of Qwen3.5-9B optimised for multi-agent collaboration. Training datasets"
+        }
+      ],
+      "tags": [
+        "开源",
+        "Agent",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Apriel Agent Preview：基于 Gemma 后训练的企业 agent 开放权重",
+      "summary": "论文用约 12,500 GPU-hours 对 google/gemma4-26B-A4B-it 做后训练，通过 AutoSynthData 生成难度可控的可验证任务、分阶段训练，再蒸馏合并各专项能力。作者称它在工作流自动化、客服和表格分析等企业基准上超过 Gemma，并以 MIT 许可发布权重，可作为企业 agent 后训练的参考配方。",
+      "sources": [
+        {
+          "candidate_id": "c_01926266b1",
+          "url": "https://huggingface.co/papers/2612.25636"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Embodied-SafeWorld：以人为中心的具身智能安全基准",
+      "summary": "基准包含 21.6K 对危险与安全任务，覆盖 9 类风险和 6 个任务维度，并带自演化红队模块；对 4 个模型家族的 23 个模型评测发现普遍存在以人为中心的安全缺陷。做机器人或世界模型的团队可以用它检查行为是否会对人造成实际伤害，而不只是动作是否合规。",
+      "sources": [
+        {
+          "candidate_id": "c_b0104f7624",
+          "url": "https://huggingface.co/papers/2612.21936"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "安全"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "论文：AI 助手的回答常偏离用户当下关注点",
+      "summary": "作者构建了 40,375 轮真实对话的用户注意力预测基准：近一半的追问关注的是回答结尾之前的内容，而在这类轮次上所有被测 LLM 的 top-1 命中率都低于 46%。实验显示把预测的关注点提到回答最前面能减少对话轮数，对设计多轮助手的回答结构有参考价值。",
+      "sources": [
+        {
+          "candidate_id": "c_b1edeacd5d",
+          "url": "https://huggingface.co/papers/2612.11568"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PixVerse-Omni：原生生成 90 秒 2K 视频的统一模型",
+      "summary": "论文介绍 PixVerse-Omni，用单一主干完成文本、图像和多模态参考下的视频生成与编辑，作者称是首个原生生成 90-second、2K 分辨率视频的模型。推理端用 NVFP4 专家执行等手段，服务算力成本比全精度基线降低约 60%。",
+      "sources": [
+        {
+          "candidate_id": "c_83ccef26c8",
+          "url": "https://huggingface.co/papers/2612.25958"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "视频"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Ai2 以 vLLM 插件支持 Molmo 3 的指点与分割",
+      "summary": "Ai2 把 Molmo 3 的 pointing 和 segmentation 头移植到 vLLM，基于 vLLM-Omni 保存每个请求的 grounding 状态，以插件形式提供而无需 fork vLLM。目前不支持 prefix caching、流水线并行和投机解码；需要大规模部署视觉 grounding 的开发者可以直接试用，文章也讨论了推理框架如何反过来约束模型设计。",
+      "sources": [
+        {
+          "candidate_id": "c_411bd32a90",
+          "url": "https://allenai.org/blog/molmo3-vllm"
+        },
+        {
+          "candidate_id": "c_095590ad8c",
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "it's to its credit that Molmo 3 could be supported as a plugin without forking at all."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "vLLM-Omni is an extension of vLLM primarily built for multi-stage models that generate images or audio, but critically for us its model runner gives the model a dictionary per request in which to track arbitrary state."
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "quote": "Prefix caching, pipeline parallelism, and speculative decoding are also not supported."
+        }
+      ],
+      "tags": [
+        "工具",
+        "多模态",
+        "推理"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "NVIDIA 微调 Nemotron 3.5 Decision，让编码 agent 适时切换到小模型",
+      "summary": "NVIDIA 微调 Nemotron 3.5 Decision 来判断编码 agent 何时可以把执行交给另一个模型；配合 Switchyard，在 Terminal-Bench 2.1 上 actor API 花费降低 44.2%、解题率相近，在 DeepSWE 1.1 上降低 39.0%、解题率低 2.95 个百分点。文章附 NeMo AutoModel 微调配方，可用自己的数据训练这类路由器来降低 agent 成本。",
+      "sources": [
+        {
+          "candidate_id": "c_6980c9af86",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "quote": "We fine-tuned Nemotron 3.5 Decision to predict when a coding agent can hand off execution to a different model."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "quote": "Switchyard handoffs guided by Nemotron 3.5 Decision cut actor API spend by 44.2% on Terminal-Bench 2.1 with a similar solve rate, and by 39.0% on DeepSWE 1.1, with a solve rate 2.95 percentage points lower."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "quote": "Follow the NVIDIA NeMo AutoModel fine-tuning recipe to adapt Nemotron Decision to your own dataset."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "gemini-skills：Gemini API 的 agent skills 合集",
+      "summary": "google-gemini/gemini-skills 收录 gemini-api-dev 等 skills，给编码 agent 补充 Gemini API 和 SDK 的最新用法，可用 npx skills add 安装，也提供 Claude Code、Codex、Cursor 的插件方式，许可为 Apache-2.0。用编码 agent 写 Gemini 应用时装上可减少过时 API 写法；README 注明这不是 Google 官方支持的产品。",
+      "sources": [
+        {
+          "candidate_id": "c_c1f15ca463",
+          "url": "https://github.com/google-gemini/gemini-skills"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "npx skills add google-gemini/gemini-skills --skill gemini-api-dev"
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "Readme Apache-2.0 license"
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-skills",
+          "quote": "This is not an officially supported Google product."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Stability AI 推出 Signature Models：用自己的音频定制 Stable Audio 3",
+      "summary": "Signature Models 让用户上传有权使用的音乐或音效，训练出带有自己风格的 Stable Audio 3 模型，一次生成最多可混合 14 个模型。除了 StableAudio.com，也提供 Signature Models API endpoint，开发者可以把定制训练和生成接进自己的应用。",
+      "sources": [
+        {
+          "candidate_id": "c_bce4984faf",
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "you can blend up to 14 at once"
+        },
+        {
+          "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+          "quote": "You can also use the Signature Models API endpoint to integrate custom audio model training and generation into your application."
+        }
+      ],
+      "tags": [
+        "工具",
+        "语音"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Claude Code v2.1.352：/code-review 支持堆叠分支",
+      "summary": "Claude Code v2.1.352 新增 /code-review --stack，一次审查一个分支及其所堆叠的分支；设置文件支持针对 MCP 工具的单个参数写 deny 和 ask 规则。",
+      "sources": [
+        {
+          "candidate_id": "c_8d70c3605b",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Codex 0.179.0：取消沙箱重试需单独审批，TUI 支持 Vim 式复制",
+      "summary": "OpenAI Codex 0.179.0 要求在取消沙箱限制重试命令时单独审批，并支持用 Vim 式移动复制对话记录、在 TUI 侧栏打开文件。",
+      "sources": [
+        {
+          "candidate_id": "c_4e7e5e6021",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Claude 桌面端推出 quick write，听写扩展到 60 种语言",
+      "summary": "Claude 桌面端推出 quick write（beta），可在几乎任何应用里语音输入或让 Claude 改写；听写支持的语言从 23 种增至 60 种，语音模式从 15 种增至 50 种。",
+      "sources": [
+        {
+          "candidate_id": "c_4a8bee9210",
+          "url": "https://claude.com/resources/articles/talk-instead-of-type"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/talk-instead-of-type",
+          "quote": "Today, we’re launching quick write in beta in the Claude desktop app."
+        },
+        {
+          "url": "https://claude.com/resources/articles/talk-instead-of-type",
+          "quote": "On all plans, you can now dictate in 60 languages (opens in new tab) , up from 23, and talk in voice mode in 50 languages (opens in new tab) , up from 15."
+        }
+      ],
+      "tags": [
+        "产品",
+        "语音"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "BytePiece 1.0.0 发布，首次引入高阶训练算法",
+      "summary": "以最小化 BPB 为目标的 Unigram 分词器 BytePiece 从 0.9.4 直接升到 1.0.0，作者在科学空间博客介绍这一版首次引入了高阶训练算法。",
+      "sources": [
+        {
+          "candidate_id": "c_c7f2ddc1ae",
+          "url": "https://kexue.fm/archives/12052"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "训练"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/conjectures"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/smolswarm"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.25636"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.25958"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.21936"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.11568"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/google-gemini/gemini-skills"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/plugins"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/talk-instead-of-type"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://docs.mistral.ai/models/mistral-5-flash"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines OR Baidu ERNIE announcement December 17 2026"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-18T04:37:22+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": [
+      "BytePiece 1.0.0 发布，首次引入高阶训练算法: could not check https://kexue.fm/archives/12052 (403)"
+    ]
+  }
+}
