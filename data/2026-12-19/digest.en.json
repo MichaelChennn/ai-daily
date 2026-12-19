@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-19T04:38:09+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Google launched Gemini Helium at $1.50 per million input tokens and $7.50 per million output tokens, rolling out in the Gemini API; OpenAI released GPT-Live-1.2, a voice model with full-duplex video that developers can use in the OpenAI API.",
+    "Anthropic published Rattle, a research-preview language aimed at end-to-end verification down to executable bytes, and said it will block pretraining research starting with its next Opus model.",
+    "On open weights, Meta Superintelligence Labs released Muse Glimmer 1.5 for local deployment, and Perplexity released Hydra 1 Flash, a 321B MoE model for web research agents."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Google launches Gemini Helium for high-volume workloads",
+      "summary": "Gemini Helium matches Gemini Hydrogen's top intelligence score at its default thinking setting while using over 40% fewer output tokens, and scores 55 on the Artificial Analysis Intelligence Index v5.1 at its xhigh thinking level. It is priced at $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window, and is rolling out in the Gemini API, Google AI Studio and Google Antigravity. For high-volume apps, it is a direct way to cut cost versus Hydrogen.",
+      "sources": [
+        {
+          "candidate_id": "c_0c8ca3f8fe",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "candidate_id": "c_062ff71d13",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium"
+        },
+        {
+          "candidate_id": "c_0c8ca3f8fe",
+          "url": "https://news.ycombinator.com/item?id=50953587"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "quote": "At its default thinking setting, it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens."
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "quote": "Helium also leads its class on the updated Artificial Analysis Intelligence Index v5.1 with a score of 55 at its xhigh thinking level"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "quote": "Helium is priced at $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window. It is rolling out today in the Gemini API, Google AI Studio , Google Antigravity"
+        }
+      ],
+      "tags": [
+        "模型",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "OpenAI releases GPT-Live-1.2 with full-duplex video",
+      "summary": "GPT-Live-1.2 can listen, speak and see at the same time; it is the default voice model for paid ChatGPT plans, while GPT-Live-1.2 Quip is the default for Free and Go users. Developers can use it in the OpenAI API, including full-duplex video, with a new speech_eagerness parameter to tune how quickly it responds and 40 API voices in total. It is a building block for real-time agents that watch a camera or a shared screen.",
+      "sources": [
+        {
+          "candidate_id": "c_31b0d23d93",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        },
+        {
+          "candidate_id": "c_31b0d23d93",
+          "url": "https://news.ycombinator.com/item?id=50953208"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "quote": "GPT‑Live‑1.2 Quip is now the default voice model for Free and Go users in ChatGPT."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "quote": "Developers can now use GPT‑Live‑1.2 in the OpenAI API, including full-duplex video capabilities."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "quote": "bringing the total number of API voices you can choose to 40"
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "quote": "developers can also adjust how quickly the model responds with the new speech_eagerness parameter"
+        }
+      ],
+      "tags": [
+        "模型",
+        "语音",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic open-sources Rattle, a verifiable Rust-like language",
+      "summary": "Rattle is a Rust-like, dependently-typed research-preview language from Anthropic under the Apache License 2.0, aiming for end-to-end verification down to the executable's bytes; it aims for 10x faster debug builds than Rust and has a verified O3 backend described as competitive with LLVM O3. The README says it is not security audited, not maintained and not accepting contributions, and an outside developer found three bugs in its verified parser that come from how the specification is written. Worth studying for anyone interested in verification as AI writes more code, but not for production.",
+      "sources": [
+        {
+          "candidate_id": "c_c521006bda",
+          "url": "https://github.com/anthropics/rattle"
+        },
+        {
+          "candidate_id": "c_0971d5d3f2",
+          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+        },
+        {
+          "candidate_id": "c_c521006bda",
+          "url": "https://news.ycombinator.com/item?id=50953345"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/anthropics/rattle",
+          "quote": "Research preview. Not maintained and not accepting contributions. Warning Rattle is not security audited"
+        },
+        {
+          "url": "https://github.com/anthropics/rattle",
+          "quote": "Rattle is a Rust-like, dependently-typed language with the following goals: Correctness : Rattle enables end-to-end verification of general-purpose programs, all the way down to their executable's bytes running on the target processor."
+        },
+        {
+          "url": "https://github.com/anthropics/rattle",
+          "quote": "Rattle aims for 10x faster debug builds than Rust"
+        },
+        {
+          "url": "https://github.com/anthropics/rattle",
+          "quote": "It has a fully verified, self-hosted O3 backend that is competitive with LLVM O3."
+        },
+        {
+          "url": "https://github.com/anthropics/rattle",
+          "quote": "Copyright 2026 Anthropic PBC The code is under the Apache License 2.0"
+        },
+        {
+          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+          "quote": "Formal verification proves that a parser does what its specification says. It can't prove that the specification says what its authors meant."
+        },
+        {
+          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+          "quote": "The programs are rejected by accident of how the specification is written, not by design."
+        }
+      ],
+      "tags": [
+        "开源",
+        "代码",
+        "工具"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic will block pretraining research starting with its next Opus model",
+      "summary": "Anthropic says that starting with its next Opus model it will block research on LLM pretraining; blocks are visible, blocked work falls back to an earlier Claude model in its apps, and API developers can opt in to that fallback. Machine-learning work on models other than LLMs, such as recommendation systems or fraud prevention tools, is not targeted, though Anthropic admits blocks may flag some work it didn't mean to block. It also delayed its next major pretraining run by at least six weeks and is testing a 14-day waiting period before using new frontier models on capabilities research.",
+      "sources": [
+        {
+          "candidate_id": "c_4aadaedbd1",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "candidate_id": "c_4aadaedbd1",
+          "url": "https://news.ycombinator.com/item?id=50960304"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs)."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Blocked work will fall back to an earlier Claude model automatically in our apps, and API developers can opt in."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren’t targeted. But the blocks won’t be perfect and may flag some work we didn’t mean to block"
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "We delayed our next major pretraining run by at least six weeks, primarily to improve model-weight security and alignment, and we’re testing a 14-day waiting period before we use new frontier models on capabilities research."
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Meta releases Muse Glimmer 1.5 open weights for local agents and coding",
+      "summary": "Meta Superintelligence Labs released Muse Glimmer 1.5, a 30-billion-parameter model with a dedicated perception encoder, designed for agentic workflows and coding with an emphasis on efficient local deployment. All artifacts are under Apache 2.0, including BF16 weights and INT4 and NVFP4 4-bit variants. Teams that want a multimodal coding agent on their own hardware get a permissively licensed option.",
+      "sources": [
+        {
+          "candidate_id": "c_eb95d50ea6",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "quote": "Authors: Meta Superintelligence Labs Model Release Date: December 2026 License: Apache 2.0 Muse Glimmer 1.5 is a 30-billion-parameter causal language model with a dedicated perception encoder, designed for agentic workflows and coding, with an emphasis on efficient local deployment."
+        },
+        {
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "quote": "All artifacts are released under Apache 2.0: Artifact Description Full-precision weights (BF16) Complete model weights for fine-tuning and research 4-bit quantized weights (2 variants) INT4 and NVFP4 weights"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Perplexity releases Hydra 1 Flash, an open model for multi-agent web research",
+      "summary": "Hydra 1 Flash is a 321B-parameter MoE model (8 of 288 experts active per token) post-trained from GLM-5.3-Flash with reinforcement learning for single-agent and multi-agent web research, under the MIT license. On Legal Research Bench v2 it reaches 55.77% at $0.09 per task versus 47.60% at $0.23 for GLM-5.3-Flash. Weights are FP8-GPTQ and can be self-hosted with engines such as vLLM or SGLang.",
+      "sources": [
+        {
+          "candidate_id": "c_df83e4e4f0",
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+          "quote": "Perplexity Hydra 1 Flash is a 321B-parameter MoE model (8 of 288 experts active per token) post-trained from GLM-5.3-Flash with large-scale asynchronous reinforcement learning for single-agent and multi-agent web research."
+        },
+        {
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+          "quote": "Weights format: Merged FP8-GPTQ quantized weights License: MIT"
+        },
+        {
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+          "quote": "(55.77% at $0.09 vs. 47.60% at $0.23 for GLM-5.3-Flash)"
+        },
+        {
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+          "quote": "serve the FP8-GPTQ weights locally with an OpenAI-compatible inference engine (such as vLLM or SGLang)"
+        },
+        {
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+          "quote": "On Legal Research Bench v2 (left), Hydra is the #1 open-weight model (as of December 16, 2026) and reaches the public cost-accuracy Pareto frontier"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "SmolSwarm-9B is an open model trained to be a teammate in agent swarms",
+      "summary": "SmolSwarm-9B is a 9B model fine-tuned from Qwen3.5-9B to collaborate with copies of itself. On AoPS-400, four SmolSwarm-9B agents score 76.0%, up from 67.7% for four base agents. A small, open starting point for collaborative multi-agent setups.",
+      "sources": [
+        {
+          "candidate_id": "c_426a6e8040",
+          "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+          "quote": "SmolSwarm-9B An open 9B model trained to work as a teammate in multi-agent swarms"
+        },
+        {
+          "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+          "quote": "On AoPS-400, four SmolSwarm-9B agents score 76.0% (Team@4), up from 67.7% for four base agents."
+        },
+        {
+          "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+          "quote": "SmolSwarm-9B is a 9B-parameter language model fine-tuned from Qwen3.5-9B to collaborate with copies of itself."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Hugging Face trains a Pi coding-agent adapter for Qwen4-35B-A3B",
+      "summary": "Hugging Face released Qwen4-35B-A3B-pi-adapted, one LoRA adapter for all three reasoning levels in the Pi coding agent, plus a training recipe built on TRL's AsyncGRPOTrainer. On SWE-bench Pro Hard, the adapter at high uses 21% fewer output tokens per solved attempt than the base model at low, and both reach a 69.3% solve rate at high. Useful for running local coding agents with fewer tokens.",
+      "sources": [
+        {
+          "candidate_id": "c_120b6e63fa",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "quote": "Our goal with Qwen4-35B-A3B-pi-adapted was to train one adapter for all three reasoning levels in the Pi coding agent . We’re also sharing the training recipe. We used TRL’s AsyncGRPOTrainer"
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "quote": "On SWE-bench Pro Hard, our Qwen4-35B-A3B harness adapter at high reasoning effort uses 21% fewer output tokens per solved attempt than the base model at low . At high , both models achieve a solve rate of 69.3%"
+        }
+      ],
+      "tags": [
+        "模型",
+        "代码",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "AASIST4: a speech deepfake detector that generalises",
+      "summary": "AASIST4 pairs a W2V-BERT 2.0 front-end with a deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages; on 15 public test benchmarks its pooled EER is 4.05%, four times lower than the best released detector (16.3%). The authors release the model, code, data and the Speech Anti-Spoofing Arena leaderboard. Voice products fighting spoofing get an open baseline to evaluate.",
+      "sources": [
+        {
+          "candidate_id": "c_46e907d8e2",
+          "url": "https://huggingface.co/papers/2612.23279"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.23279",
+          "quote": "We release the model, code, data and the Arena."
+        }
+      ],
+      "tags": [
+        "论文",
+        "语音",
+        "安全"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ARC-AGI-3D benchmarks agents on abstract goals in physics-based 3D scenes",
+      "summary": "ARC-AGI-3D spans 12 scenes, five domains and 48 tasks, each with a standard and an abstract prompt. In High-Level evaluations the top agent solves 45.8% of variants versus 88.1% for humans, and emergencies remain largely unsolved (4/240). Embodied planning and handling the unexpected remain clear gaps for current agents.",
+      "sources": [
+        {
+          "candidate_id": "c_1a3e9df655",
+          "url": "https://huggingface.co/papers/2612.28817"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude Code v2.1.353 makes skills from MCP servers generally available",
+      "summary": "Skills from MCP servers are now generally available, claude -p --output-format json now includes earlier turns' answers when background work starts another turn, and ctrl+x d denies a blocked site or command. It also adds retirement warnings for Claude Opus 4.1, which retires on Bedrock on January 8, 2027.",
+      "sources": [
+        {
+          "candidate_id": "c_e2a3d7e32b",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "openai-agents-python v0.28.0 adds a typed A2A client",
+      "summary": "v0.28.0 adds an optional typed A2A client for Python agents, optional speech synthesis limits in VoicePipeline, per-agent approval for local MCP tool calls, and opt-in renewal for expired Streamable HTTP sessions. Worth an upgrade for teams wiring agents together with the SDK.",
+      "sources": [
+        {
+          "candidate_id": "c_b33c11ea49",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Ollama v0.40.24 runs Ai2's MolmoWeb2 browser agents locally",
+      "summary": "Ollama now supports MolmoWeb2, Ai2's family of open browser agents in 2B, 4B, 9B and 27B sizes that complete tasks on websites by reading screenshots; it runs through Ai2's Chrome extension. The release also makes tool calling through the OpenAI-compatible API more reliable and fixes a crash when loading Qwen4 with a draft model on Apple silicon.",
+      "sources": [
+        {
+          "candidate_id": "c_a4c27474f0",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI study: researchers often can't tell what design decisions Codex made for them",
+      "summary": "Researchers were unsure what their agent had done 43 percent of the time, answered 45 percent of attempted questions correctly, and Codex disclosed just under half of its decisions in its final answer.",
+      "sources": [
+        {
+          "candidate_id": "c_ddaf58aca7",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "quote": "Overall, researchers self-reported being unsure what their agent had done 43 percent of the time."
+        },
+        {
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "quote": "they answered 45 percent correctly"
+        },
+        {
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "quote": "Codex disclosed just under half of the decisions it made in its final answer."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "安全"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Google's Cogentic multi-agent system advances several open math problems",
+      "summary": "Google Research says Cogentic, a multi-agent system built with Gemini, made progress across number theory, game theory and combinatorics, with results verified by human experts or machine-checked in Lean 4.",
+      "sources": [
+        {
+          "candidate_id": "c_0c520b9cf8",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+          "quote": "These results are either verified by human experts or formally machine-checked end-to-end in Lean 4."
+        },
+        {
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+          "quote": "With Cogentic, our multi-agent system built with Gemini, we have made substantial progress on several problems across theoretical computer science and pure mathematics."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Hamel Husain: read traces before trusting public AI benchmarks",
+      "summary": "The post catalogs grader and task flaws in popular benchmarks and recommends spending an hour reading a handful of traces before trusting one, then building task-specific evals.",
+      "sources": [
+        {
+          "candidate_id": "c_cdb4f5ec18",
+          "url": "https://hamel.dev/blog/posts/benchmarks/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hamel.dev/blog/posts/benchmarks/",
+          "quote": "At a minimum, we recommend spending an hour reading a handful of traces before trusting a benchmark"
+        }
+      ],
+      "tags": [
+        "行业"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/anthropics/rattle"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/human-oversight-of-ai-research"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/faster-inference-with-etched"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/V3sr/chonk.cpp"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2612.00000"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.23279"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.28817"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.29160"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.29132"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/Leonxlnx/cinetic"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://hamel.dev/blog/posts/benchmarks/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui-in-chatgpt"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-19T04:38:09+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
