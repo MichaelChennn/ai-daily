@@ -1,0 +1,26 @@
+---
+import { type Lang, strings } from "@/lib/i18n"
+
+interface Props {
+  lang: Lang
+}
+
+// The first visit's guide (#64): three steps that light up the rail's ticks, then the archive
+// icon, then the sources icon, each with a card beside it. guide.js shows it once, after the
+// entrance, and again from the ⓘ toolbar; until then it stays hidden.
+const { lang } = Astro.props
+const g = strings[lang].press.guide
+---
+
+<div class="guide" id="guide" hidden data-steps={JSON.stringify(g.steps)} data-next={g.next} data-done={g.done}>
+  <div class="guide-hole" id="guideHole"></div>
+  <div class="guide-card" id="guideCard" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-describedby="guideText">
+    <span class="guide-n" id="guideN"></span>
+    <h2 class="guide-t" id="guideTitle"></h2>
+    <p class="guide-p" id="guideText"></p>
+    <div class="guide-btns">
+      <button class="guide-skip" id="guideSkip">{g.skip}</button>
+      <button class="guide-next" id="guideNext"></button>
+    </div>
+  </div>
+</div>

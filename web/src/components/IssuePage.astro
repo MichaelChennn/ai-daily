@@ -1,4 +1,5 @@
 ---
+import Guide from "@/components/press/Guide.astro"
 import ItemCard from "@/components/press/ItemCard.astro"
 import ItemMeta from "@/components/press/ItemMeta.astro"
 import PressFooter from "@/components/press/PressFooter.astro"
@@ -8,6 +9,7 @@ import PressLayout from "@/layouts/PressLayout.astro"
 import { langOf, strings } from "@/lib/i18n"
 import { betaName, type Issue, issueHref } from "@/lib/issues"
 import controls from "@/scripts/controls.js?raw"
+import guide from "@/scripts/guide.js?raw"
 import script from "@/scripts/press.js?raw"
 
 interface Props {
@@ -74,8 +76,10 @@ const description = issue.description || t.description(issue.date)
       })
     }
   </main>
-  <PressFooter issue={issue} />
+  <PressFooter issue={issue} guide />
+  <Guide lang={lang} />
 
   <script is:inline set:html={controls} />
   <script is:inline set:html={script} />
+  <script is:inline set:html={guide} />
 </PressLayout>
