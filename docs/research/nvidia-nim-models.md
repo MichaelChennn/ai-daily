@@ -2,6 +2,8 @@
 
 结论：API 路线在 NIM 上继续用 `minimaxai/minimax-m3.1-flash`。`stepfun-ai/step-5-preview` 可以作为第二备选，其他模型都不建议用（#27，2026-10-28）。
 
+2026-12-20 复查：minimax 连续两天 504，但目录里没有能替代它的模型，暂时不换，见[文末](#2026-12-20-复查)。
+
 ## 怎么查模型
 
 `GET https://integrate.api.nvidia.com/v1/models`（OpenAI 兼容，用 `NVIDIA_API_KEY`）返回 85 个 id。它只是目录：
@@ -77,3 +79,44 @@ step 和 ultra 都把 Nanbeige 的跑分写成了全面领先。修正那一步�
 
 - Gemini（Google AI Studio）路线已于 2026-11-05 删除（#35）。
 - NIM 上只保留 MiniMax；step-5-preview 作为备选，需要时加进 `EDITOR_API_MODEL`。
+
+## 2026-12-20 复查
+
+起因：`editor-api` 在 12-13 收到 400 `DEGRADED function cannot be invoked`；12-19、12-20 两天的第一个请求（pick）都是挂约 5 分钟后被网关返回 504，重试 3 次仍然一样，每次 run 跑 23 分钟后失败。
+不是输入变大：12-18 有 90 条候选，pick 70 秒就完成；12-20 只有 56 条也失败了。
+这几天的日报都由 Claude 通道正常发布。
+
+`/v1/models` 只剩 33 个 id，`created` 字段全是 1993 年，看不出哪些是新模型，只能和上次的列表比对。
+
+### 探针（`Reply with OK`，`max_tokens=64`，90s 超时）
+
+| 模型 | 结果 | 说明 |
+|---|---|---|
+| `nvidia/nemotron-3.5-super-vl-120b-a12b` | ✅ 200，0.6s | 新出现 |
+| `qwen/qwen4-35b-a3b` | ✅ 200，15s | 新出现 |
+| `thinkingmachines/inkling-2-small` | ✅ 200，21s | 新出现 |
+| `thinkingmachines/inkling-2-mini` | ✅ 200，34s | 新出现 |
+| `minimaxai/minimax-m3.1-flash` | ⏱ 90s 无响应 | 在用的模型 |
+| `moonshotai/kimi-k3.1-pro` | ⏱ 90s 无响应 | 新出现 |
+| `stepfun-ai/step-5-preview` | ⏱ 90s 无响应 | 上次的备选 |
+| `z-ai/glm-5.3-flash` | ⏱ 90s 无响应 | |
+| `nvidia/nemotron-3-ultra-550b-a55b` | ❌ 400 | `DEGRADED function cannot be invoked` |
+
+`meta/llama-3.1-8b-instruct` 返回 410：已于 2026-08-26 下线。
+
+### 完整日报测试（2026-12-20 这一期）
+
+在单独的 worktree 里跑 `daily edit --date 2026-12-20 --model … --out …`，能通过探针的 4 个模型都没有产出日报：
+
+| 模型 | 结果 | 耗时 |
+|---|---|---|
+| nemotron-3.5-super-vl-120b | pick 8 条；写稿时回复被 `max_tokens`（16384）截断，正文 0 字，推理用完了全部 token | 6 分钟 |
+| qwen4-35b-a3b | pick 16 条；写稿时失败，原因同上 | 13 分钟 |
+| inkling-2-small | 先收到 529 `Service temporarily overloaded`，重试后 35 分钟以上连 pick 都没完成，手动停掉 | – |
+| inkling-2-mini | 排在 small 后面，没有跑到 | – |
+
+### 结论
+
+- `EDITOR_API_MODEL` 暂时不换，等 minimax 恢复；这段时间 `editor-api` 每天会有一次红色 run。
+- 改重试解决不了：一次请求要挂 5 分钟才收到 504，多重试只会更久。
+- nemotron-3.5-super-vl 和 qwen4 都是推理太长，把输出 token 耗尽了。调大 `MAX_TOKENS`，或者关掉、调低 reasoning，也许能让它们跑通，但要改 `daily/llm.py`，需要另开 issue 来试。
