@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-20T04:37:36+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "OpenAI models built a Kimi-K3 Gated MLA kernel for Etched hardware and optimized it to 97% of roofline in 28 hours.",
+    "NVIDIA released Nemotron-Labs Cascade-3, an open 30B MoE model with 3B activated parameters aimed at agentic coding.",
+    "Google Cloud open-sourced SpannerCG, which it says lets coding agents use up to 50% fewer tokens."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "OpenAI models write a near-roofline kernel for Etched chips in 28 hours",
+      "summary": "Given only documentation for Etched's programming model and architecture, OpenAI's models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours. On DeepSeek-V3.1 671B they improved decode performance by 27%, 49% and 116% at concurrencies C=1, C=16 and C=256. It suggests models can now do kernel optimization on hardware outside their training data, which could lower the software barrier for new chips.",
+      "sources": [
+        {
+          "candidate_id": "c_224efa9add",
+          "url": "https://openai.com/index/faster-inference-with-etched"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "quote": "Given documentation for Etched’s programming model and architecture, our models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours"
+        },
+        {
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "quote": "For DeepSeek-V3.1 671B, we improved decode performance across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%)"
+        }
+      ],
+      "tags": [
+        "推理",
+        "硬件"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "NVIDIA opens Nemotron-Labs Cascade-3, a 3B-active agentic coding model",
+      "summary": "Nemotron-Labs Cascade-3-30B-A3B is an open 30B Mixture-of-Experts model with 3B activated parameters, trained with Cascade RL and multi-domain on-policy distillation (MOPD) on nearly 1M environments and tasks spanning software engineering, terminal use, front-end coding, cybersecurity and 3D creation. It is post-trained from NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16 under the OpenMDW License Agreement, version 1.1; the small active footprint makes it a candidate for cheap, local coding agents.",
+      "sources": [
+        {
+          "candidate_id": "c_5577afdf3d",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "quote": "We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities."
+        },
+        {
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "quote": "building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation."
+        },
+        {
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "quote": "It is trained with Cascade RL and multi-domain on-policy distillation (MOPD). It is post-trained from NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16 , the same base model as Nemotron-Cascade 2, and is released under the OpenMDW License Agreement, version 1.1 ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "代码"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Google Cloud open-sources SpannerCG to cut coding-agent token use",
+      "summary": "SpannerCG is an open-source code-graph indexer and MCP tool that stores repository code graphs in Spanner, so agents can query for precise code slices, caller chains and impact paths instead of grepping and reading whole files. Google's internal A/B tests claim up to 50% fewer tokens and up to 65% fewer tool calls, and it plugs into Claude Code, Google Antigravity and OpenAI Codex via MCP, which matters for teams running agents on large codebases.",
+      "sources": [
+        {
+          "candidate_id": "c_3a6bb0545a",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+        },
+        {
+          "candidate_id": "c_3a6bb0545a",
+          "url": "https://news.ycombinator.com/item?id=50967147"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "quote": "we are introducing Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls."
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "quote": "It connects natively via Model Context Protocol (MCP) to tools like Claude Code, Google Antigravity, and OpenAI Codex"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "OpenAI posts a preprint claiming a proof of the BSD rank conjecture",
+      "summary": "A preprint in OpenAI's openai/math GitHub repository claims that for every elliptic curve E over ℚ, the rank of E(ℚ) equals the order of vanishing of L(E,s) at s=1, while leaving the leading coefficient undetermined in general. The page points to a Lean guide for the scope of the formalization but says nothing about how the proof was produced or about peer review, so the result still needs expert checking.",
+      "sources": [
+        {
+          "candidate_id": "c_04f466f758",
+          "url": "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026"
+        },
+        {
+          "candidate_id": "c_04f466f758",
+          "url": "https://news.ycombinator.com/item?id=50972351"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026",
+          "quote": "For every elliptic curve $E$ over ℚ, the rank of $E(\\mathbb Q)$ equals the order of vanishing of $L(E,s)$ at $s=1$ ."
+        },
+        {
+          "url": "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026",
+          "quote": "The rank equality leaves the leading coefficient undetermined in general."
+        },
+        {
+          "url": "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026",
+          "quote": "See the Lean guide for the scope of the formalization."
+        }
+      ],
+      "tags": [
+        "推理",
+        "行业"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Caramel-2: a 1.1B text-to-speech model that runs offline on Macs",
+      "summary": "naklecha's Caramel-2 is a 1.1B parameter text-to-speech model with one female and one male English voice that runs offline on Apple Silicon Macs and can laugh, hesitate and stutter. Its own test reports a 3.60% word error rate, and the Apache 2.0 license allows commercial use, so developers can try it for local voices in apps, games or podcasts.",
+      "sources": [
+        {
+          "candidate_id": "c_a04416c06d",
+          "url": "https://huggingface.co/naklecha/caramel-2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/naklecha/caramel-2",
+          "quote": "Caramel-2 is a 1.1B parameter text-to-speech model that we believe is the current state-of-the-art at producing human-sounding audio. It's free, open source and runs on consumer-grade hardware."
+        },
+        {
+          "url": "https://huggingface.co/naklecha/caramel-2",
+          "quote": "It can laugh, hesitate and stutter the way humans do. There are two English voices, one female and one male, and everything runs offline on a Mac with Apple Silicon."
+        },
+        {
+          "url": "https://huggingface.co/naklecha/caramel-2",
+          "quote": "words it got wrong 3.06% 4.13% 3.60%"
+        }
+      ],
+      "tags": [
+        "语音",
+        "开源",
+        "模型"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "General Reasoning opens Relic-Y2K-20B-Chat, a model frozen in 1999",
+      "summary": "Relic-Y2K-20B-Chat is a 20B model trained from scratch only on text written before 1 January 2000, the first open model in General Reasoning's Relic series of point-in-time language models, released under Apache 2.0. Because it has never seen the 21st century, its forecasts and scientific estimates can be checked against what actually happened, which is useful for studying forecasting and data leakage.",
+      "sources": [
+        {
+          "candidate_id": "c_4e35676a21",
+          "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+          "quote": "Relic-Y2K-20B-Chat is a 20B language model with a knowledge cutoff of 31 December 1999. It was pre-trained only on text written before 1 January 2000, so the 21st century is a future it has never seen."
+        },
+        {
+          "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+          "quote": "It is the first open model in General Reasoning's Relic series of point-in-time language models."
+        },
+        {
+          "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+          "quote": "Relic-Y2K is trained from scratch in three stages."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "OpenPhysics-Bench: AI agents advance 30 of 41 open physics problems",
+      "summary": "OpenPhysics-Bench contains 50 physics research tasks, 41 of them open problems, each with a programmatic verifier that measures progress beyond the best known result. Across 1,200 autonomous research runs, agents advanced beyond established references on 30 of the 41 open problems, giving 'AI does research' claims a verifiable yardstick.",
+      "sources": [
+        {
+          "candidate_id": "c_ff4f743aab",
+          "url": "https://huggingface.co/papers/2612.18501"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.18501",
+          "quote": "Across 1,200 autonomous research runs, AI agents advance beyond established research references on 30 of the 41 open problems"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "HiDream Video report: VBench No. 1 plus an interactive world model",
+      "summary": "The report introduces HiDream-O1-Video, which generates 5–20-second 1080p video and ranks first on the VBench leaderboard with a Total Score of 89.74, and HiDream-A1, where a coding agent builds executable environments that drive video generation. It also proposes API World Bench, with 1,064 episodes across 38 task families, for evaluating physical consistency and causal behavior.",
+      "sources": [
+        {
+          "candidate_id": "c_20d4bea153",
+          "url": "https://huggingface.co/papers/2612.22396"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "It supports content-adaptive 5–20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.22396",
+          "quote": "We also introduce API World Bench , comprising 1,064 episodes across 38 task families, to evaluate physical consistency, causal reasoning, and interactive video generation."
+        }
+      ],
+      "tags": [
+        "论文",
+        "视频"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "DwarfStar (ds4) runs DeepSeek V4 and other large models on consumer hardware",
+      "summary": "antirez's DwarfStar (ds4) is a deliberately narrow native inference engine optimized first for DeepSeek V4 Flash, with support for a few others such as GLM 5.2 and 5.3 and Qwen4-35B-A3B on Metal, CUDA and ROCm, plus SSD streaming when RAM runs short. It ships a native coding agent, ds4-agent, and suits developers who want big local models on a MacBook, DGX Spark or Strix Halo.",
+      "sources": [
+        {
+          "candidate_id": "c_5d240301aa",
+          "url": "https://github.com/antirez/ds4"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/antirez/ds4",
+          "quote": "DwarfStar aims to be the best way to run a few excellent large language models on consumer hardware (that is, hardware that people can actually own). To reach this goal, we are building a small native inference engine optimized first for DeepSeek V4 Flash"
+        },
+        {
+          "url": "https://github.com/antirez/ds4",
+          "quote": "If you want a smaller model that answers quickly, we also support Qwen4-35B-A3B for text and images on Metal, CUDA and ROCm."
+        },
+        {
+          "url": "https://github.com/antirez/ds4",
+          "quote": "You can run a very capable models in your consumer hardware, a MacBook, a DGX Spark, or a Strix Halo for example. Even if you have not enough RAM, with SSD streaming, you can run it at a decent speed."
+        },
+        {
+          "url": "https://github.com/antirez/ds4",
+          "quote": "Native coding agent ds4-agent runs inference directly, without a separate HTTP server."
+        },
+        {
+          "url": "https://github.com/antirez/ds4",
+          "quote": "and additionally GLM 5.2 and 5.3 , GLM 5.3 Flash and DeepSeek V4 PRO"
+        }
+      ],
+      "tags": [
+        "开源",
+        "推理",
+        "工具"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Manifold open-sources Chicane, a decoy layer against AI attack agents",
+      "summary": "Chicane is a free, open-source tool that sits in front of websites and APIs and answers suspicious requests with convincing decoys, so attacking agents explore fake data while your team sees what they tried to read or change; the requests never reach the application. It runs as a standalone reverse proxy or with Envoy under the Apache 2.0 licence, adding an observation layer for agent-driven attacks.",
+      "sources": [
+        {
+          "candidate_id": "c_3fea9fa244",
+          "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
+        },
+        {
+          "candidate_id": "c_3fea9fa244",
+          "url": "https://news.ycombinator.com/item?id=50967788"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+          "quote": "Today, we’re releasing Chicane , a free, open-source tool that helps defend websites and APIs against AI-powered attacks. Chicane slows attackers down by giving their agents convincing decoys to explore."
+        },
+        {
+          "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+          "quote": "When a decoy answers a request, your team can see what the agent tried to read or change. The request never reaches your application."
+        },
+        {
+          "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+          "quote": "Chicane runs as a standalone reverse proxy or with Envoy."
+        },
+        {
+          "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+          "quote": "Anyone can download Chicane from GitHub under the Apache 2.0 licence."
+        }
+      ],
+      "tags": [
+        "安全",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Cinetic lets coding agents make launch films from code",
+      "summary": "Cinetic is a motion design skill for coding agents: from a brief, the agent writes the script, animates, cuts to music and checks the export, producing both the film and its source. It ships Codex and Claude Code plugins under MIT and sits at No. 2 on GitHub Trending today, handy for teams that want agents to churn out launch and demo videos.",
+      "sources": [
+        {
+          "candidate_id": "c_ac4f503169",
+          "url": "https://github.com/Leonxlnx/cinetic"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/Leonxlnx/cinetic",
+          "quote": "Cinetic v3 is a motion design skill for coding agents."
+        },
+        {
+          "url": "https://github.com/Leonxlnx/cinetic",
+          "quote": "Codex and Claude Code plugins Both plugins include Studio and the Cinetic 2 Remotion kit ."
+        },
+        {
+          "url": "https://github.com/Leonxlnx/cinetic",
+          "quote": "License MIT © 2026 Leonxlnx."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "视频"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "anarlog 2.0 rebuilds the open-source meeting notepad in Rust GPUI",
+      "summary": "Fastrepl's anarlog, which started as Hyprnote, is an open-source alternative to Granola that records device audio instead of sending a bot into the call, can transcribe on-device and keeps notes in local SQLite. Version 2.0 replaces the Tauri shell with a native Rust UI on GPUI, and summaries can run through local servers such as Ollama or LM Studio, which suits privacy-sensitive teams.",
+      "sources": [
+        {
+          "candidate_id": "c_1d1e6b20a5",
+          "url": "https://github.com/fastrepl/anarlog"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/fastrepl/anarlog",
+          "quote": "anarlog is an open-source alternative to Granola. It takes notes in your meetings without sending a bot to join the call: it listens to your device audio, can transcribe on your machine, and keeps your notes in a local SQLite database."
+        },
+        {
+          "url": "https://github.com/fastrepl/anarlog",
+          "quote": "Anarlog 2.0 replaces the Tauri and system WebView shell with a native Rust UI built on GPUI ."
+        },
+        {
+          "url": "https://github.com/fastrepl/anarlog",
+          "quote": "anarlog started as Hyprnote , then briefly used the char name."
+        },
+        {
+          "url": "https://github.com/fastrepl/anarlog",
+          "quote": "With a local model server such as Ollama or LM Studio, summaries and chat run on your computer too"
+        }
+      ],
+      "tags": [
+        "工具",
+        "开源",
+        "语音"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Ollama v0.40.25 adds quantized Mistral 5 import to its MLX runner",
+      "summary": "Ollama v0.40.25 adds NemoChonk (Mistral 5) with quantized trunk import to mlxrunner, adds muse-glimmer-1.5, and skips opening a browser for sign-in on headless Linux. Mac users running Mistral 5 locally may want to upgrade.",
+      "sources": [
+        {
+          "candidate_id": "c_d93b1d64fd",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "MITNC-1.0: an MIT-style license that excludes Anthropic",
+      "summary": "Responding to Anthropic's restrictions on public AI R&D, MITNC-1.0 grants MIT-style terms to everyone except Anthropic, PBC, which makes it source-available rather than OSI Open Source.",
+      "sources": [
+        {
+          "candidate_id": "c_568875f64a",
+          "url": "https://github.com/the-shop/mitnc"
+        },
+        {
+          "candidate_id": "c_568875f64a",
+          "url": "https://news.ycombinator.com/item?id=50966598"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/the-shop/mitnc",
+          "quote": "Permissive MIT-style terms for everyone — except Anthropic, PBC."
+        },
+        {
+          "url": "https://github.com/the-shop/mitnc",
+          "quote": "Source-available, not OSI Open Source or FSF Free Software"
+        },
+        {
+          "url": "https://github.com/the-shop/mitnc",
+          "quote": "Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted."
+        }
+      ],
+      "tags": [
+        "开源",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Interconnects criticizes Anthropic's new guardrails on AI research",
+      "summary": "Interconnects argues Anthropic's expanded safeguards on AI research reduce safety to \"only we can be trusted to build and understand AI\" and will rapidly increase AI risk.",
+      "sources": [
+        {
+          "candidate_id": "c_b7825ebee0",
+          "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Anthropic's cybersecurity lead lists seven projects defenders should start now",
+      "summary": "Anthropic Cybersecurity Lead Michael Moore outlines seven longer-term projects security teams should start now to keep hardening against AI-enabled attacks.",
+      "sources": [
+        {
+          "candidate_id": "c_607321d7a9",
+          "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "安全"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Apple studies scaling laws for speech-only language models",
+      "summary": "Apple trained over 50 model configurations from scratch on a 7M-hour speech corpus with an IsoFLOP approach to see how spoken LMs without text supervision scale with compute and compare with text LMs.",
+      "sources": [
+        {
+          "candidate_id": "c_935a236c6c",
+          "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "语音",
+        "训练"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/faster-inference-with-etched"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.24611"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/antirez/ds4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/naklecha/caramel-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/LoyalAI/loyal-6gb"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/Leonxlnx/cinetic"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.18501"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.22396"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/fastrepl/anarlog"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-20T04:38:00+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
