@@ -83,6 +83,22 @@ export const strings = {
       theme: "切换日间/夜间",
       languages: "Switch to English",
       github: "GitHub",
+      // The first visit's guide to the rail (#64); `touch` is what step 1 says on a phone.
+      guide: {
+        name: "使用引导",
+        skip: "跳过",
+        next: "下一步",
+        done: "知道了",
+        steps: [
+          {
+            title: "左侧时间轴",
+            text: "一根刻度是一天，最新的在最上面。鼠标移上来能看到每天的头条，点一下就跳到那天，滚轮往下是更早的日子。",
+            touch: "一根刻度是一天，最新的在最上面。按住上下拖动，松手就跳到那一天。",
+          },
+          { title: "归档", text: "全部往期按月份排好，想找哪天的日报，从这里翻。" },
+          { title: "信源", text: "日报的新闻都从这些网站、博客和仓库抓来，每个源抓了多少、选上多少也写在这里。" },
+        ],
+      },
     },
     day: (date: Date) => ({
       year: date.getUTCFullYear(),
@@ -163,6 +179,21 @@ export const strings = {
       theme: "Toggle light / dark",
       languages: "切换到中文版",
       github: "GitHub",
+      guide: {
+        name: "Show the guide",
+        skip: "Skip",
+        next: "Next",
+        done: "Got it",
+        steps: [
+          {
+            title: "The timeline",
+            text: "Each tick is a day, the newest at the top. Hover to see each day's top story, click to go there, and scroll down for earlier days.",
+            touch: "Each tick is a day, the newest at the top. Press and drag along it, then let go to open that day.",
+          },
+          { title: "Archive", text: "Every past issue, by month. Look here for a particular day." },
+          { title: "Sources", text: "The sites, blogs and repos the news comes from, with how much each one is fetched and picked." },
+        ],
+      },
     },
     day: (date: Date) => ({
       year: date.getUTCFullYear(),

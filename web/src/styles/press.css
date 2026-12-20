@@ -95,7 +95,7 @@ a.tick{text-decoration:none}
 .icon-btn+.icon-btn{padding-top:4px}
 .rail.ready .icon-btn{opacity:1}
 .icon-btn .ic{margin-right:var(--icon-gap);opacity:.3;transition:opacity .2s}
-.icon-btn:hover .ic,.icon-btn[aria-current] .ic{opacity:1}
+.icon-btn:hover .ic,.icon-btn[aria-current] .ic,.icon-btn .ic.guide-lit{opacity:1}
 .icon-btn svg{display:block}
 .icon-btn .il,.ret .il{position:relative;top:-1px;display:none;opacity:0;font-size:var(--fs-m);line-height:16px;white-space:nowrap;font-family:var(--f-title);font-weight:700}
 .rail.labels-on .icon-btn:hover .il{animation:MenuLabelReveal .2s ease forwards}
@@ -250,13 +250,36 @@ footer .ext svg{display:block}
 .tools{position:fixed;right:calc(var(--rail-x) + 32px);bottom:15px;z-index:31;display:flex;align-items:center;gap:2px;height:36px;padding:0 4px;background:var(--card);border-radius:var(--r-pop);box-shadow:var(--shadow-pop);
   opacity:0;transform:translateX(8px);visibility:hidden;transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s}
 .tools.open{opacity:1;transform:none;visibility:visible;transition:opacity .2s var(--ease),transform .25s var(--ease)}
-.tools a{position:relative;display:grid;place-items:center;width:30px;height:28px;border-radius:var(--r-row);color:var(--ink)}
-.tools a svg{display:block}
-.tools a:hover,.tools a[aria-current]{background:var(--line)}
+.tools a,.tools button{position:relative;display:grid;place-items:center;width:30px;height:28px;border-radius:var(--r-row);color:var(--ink)}
+.tools button{padding:0;border:0;background:none;cursor:pointer}
+.tools a svg,.tools button svg{display:block}
+.tools a:hover,.tools a[aria-current],.tools button:hover{background:var(--line)}
 /* each icon's name above it on hover, as the rail's bubble; none on touch */
-.tools a::after{content:attr(data-label);position:absolute;bottom:calc(100% + 10px);right:0;padding:5px 9px;border-radius:var(--r-bubble);background:var(--ink);color:var(--paper);font-size:var(--fs-xs);line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}
-.tools a:hover::after,.tools a:focus-visible::after{opacity:1;transform:none}
+.tools a::after,.tools button::after{content:attr(data-label);position:absolute;bottom:calc(100% + 10px);right:0;padding:5px 9px;border-radius:var(--r-bubble);background:var(--ink);color:var(--paper);font-size:var(--fs-xs);line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}
+.tools a:hover::after,.tools a:focus-visible::after,.tools button:hover::after,.tools button:focus-visible::after{opacity:1;transform:none}
 .tools .sep{flex:none;width:1px;height:16px;margin:0 4px;background:var(--line)}
+
+/* ========== the first visit's guide (#64): a hole in a veil over the rail, a card beside it ========== */
+/* the veil is the page's own colour, as the rail's hover fades the page; it takes every click */
+.guide{position:fixed;inset:0;z-index:60}
+.guide-hole{position:fixed;border-radius:var(--r-row);box-shadow:0 0 0 1px var(--line),0 0 0 200vmax color-mix(in srgb,var(--paper) 92%,transparent);pointer-events:none;
+  transition:left .35s var(--ease),top .35s var(--ease),width .35s var(--ease),height .35s var(--ease)}
+.guide.still .guide-hole{transition:none}
+.guide-card{position:fixed;width:280px;padding:14px 16px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-pop);box-shadow:var(--shadow-pop);
+  transition:left .35s var(--ease),top .35s var(--ease)}
+.guide-card.in{animation:GuideIn .2s var(--ease) both}
+@keyframes GuideIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.guide-n{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--muted)}
+.guide-t{font-family:var(--f-title);font-weight:700;font-size:var(--fs-m);margin:6px 0 6px}
+.guide-p{margin:0;font-size:var(--fs-s);line-height:1.6;color:var(--ink-2)}
+.guide-btns{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.guide-btns button{font:inherit;font-size:var(--fs-s);border:0;border-radius:var(--r-row);padding:5px 12px;cursor:pointer}
+.guide-skip{background:none;color:var(--muted);margin-left:-8px}
+.guide-skip:hover{color:var(--ink)}
+.guide-next{background:var(--ink);color:var(--paper)}
+@media (max-width:899px){
+  .guide-card{left:var(--pad-l);right:var(--pad-r);bottom:16px;width:auto;transition:none}
+}
 
 /* view transition between pages */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
@@ -342,6 +365,8 @@ footer .ext svg{display:block}
   .rail.labels-on .tick:hover .label,.tick.touch-hit .label,.rail.labels-on .icon-btn:hover .il,.rail.labels-on .ret:hover .il{opacity:1}
   body.intro .drop,body.intro .logo,body.intro .issue-date{animation:none!important}
   .tools,.tools.open{transition:none;transform:none}
+  .guide-hole,.guide-card{transition:none}
+  .guide-card.in{animation:none}
 }
 /* arriving from another issue page: the rail is just there, without its entrance */
 .rail.still .tick,.rail.still .icon-btn{transition:none}
