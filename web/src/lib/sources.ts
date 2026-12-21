@@ -10,6 +10,8 @@ export type Source = {
   homepage: string | null
   icon: string | null
   enabled: boolean
+  /** Stopped after failing for days (daily/health.py). */
+  paused: boolean
   repos: string[]
   stats: { ok: number; runs: number; picked: number; candidates: number } | null
 }

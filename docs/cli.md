@@ -8,6 +8,8 @@ uv run python -m daily fetch --date 2026-10-20     # 指定期号（柏林时间
 uv run python -m daily fetch --only hackernews     # 只跑某个信源，调试用（可重复）
 
 uv run python -m daily list --date 2026-10-21      # 精简列出候选（给编辑看）
+uv run python -m daily list --date 2026-10-21 --backfill   # 列出补位候选：前几天打分够高、还没发过的
+uv run python -m daily health --date 2026-10-21    # 健康报告（Markdown）；--alerts FILE 把前一天没有的告警写进文件（health.yml 用）
 uv run python -m daily page <url> --grep 关键词     # 打印原始页面里关键词附近的原文，用来逐字摘录 evidence
 uv run python -m daily validate --date 2026-10-21 --check-links --drop-invalid   # 程序闸门
 uv run python -m daily degrade --date 2026-10-21   # digest.json 缺失或不合格时，写入“标题 + 链接”降级版

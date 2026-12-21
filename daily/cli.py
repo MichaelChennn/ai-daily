@@ -12,11 +12,13 @@ from datetime import date
 from pathlib import Path
 
 from daily import (
+    backfill,
     dedup,
     digest,
     edit,
     export,
     fallback,
+    health,
     ingest,
     issue,
     pipeline,
@@ -49,6 +51,10 @@ def main(argv: list[str] | None = None) -> int:
     _issue_args(listing)
     listing.add_argument("--kind", action="append", help="只看某类候选（可重复）")
     listing.add_argument("--summary-chars", type=int, default=160, help="摘要截断长度，0 不显示")
+
+    listing.add_argument(
+        "--backfill", action="store_true", help="改列补位候选：前几天打分够高、还没发过的（条数不足时用）"
+    )
 
     check = commands.add_parser("validate", help="校验 digest.json（程序闸门）")
     _issue_args(check)
@@ -113,6 +119,10 @@ def main(argv: list[str] | None = None) -> int:
     _issue_args(record)
     _channel_arg(record, "记进哪条路线的 trace")
 
+    well = commands.add_parser("health", help="打印一期的健康报告：候选、打分、条数、信源、API 通道")
+    _issue_args(well)
+    well.add_argument("--alerts", type=Path, metavar="FILE", help="有前一天没有的告警时，写进这个文件")
+
     page = commands.add_parser("page", help="打印页面里关键词附近的原文，供编辑逐字摘录 evidence")
     page.add_argument("url")
     page.add_argument("--grep", action="append", required=True, metavar="TEXT", help="关键词（可重复）")
@@ -140,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
             "export": _export,
             "page": _page,
             "trace": _trace,
+            "health": _health,
         }
         return handlers[args.command](args)
     except FileNotFoundError as exc:
@@ -173,9 +184,12 @@ def _fetch(args: argparse.Namespace) -> int:
             source.enabled = source.id in args.only
 
     window = issue_window(args.date or local_today())
-    raw, reports = asyncio.run(pipeline.fetch_all(sources, window))
+    # A source asked for by name is fetched even when it is paused.
+    paused = {} if args.only else health.to_pause(args.data_dir, window.issue_date)
+    raw, reports = asyncio.run(pipeline.fetch_all(sources, window, paused=paused))
     history = dedup.load_history(args.data_dir, window.issue_date, args.history_days, args.reported_days)
     data = pipeline.build_candidates(raw, sources, window, reports, history)
+    data["backfill"] = backfill.leftovers(args.data_dir, window.issue_date, data["candidates"], history)
     path = pipeline.write_candidates(data, args.data_dir)
 
     _print_report(data, path)
@@ -192,7 +206,11 @@ def _print_report(data: dict, path: Path) -> None:
     for report in data["sources"]:
         if report["status"] == "disabled":
             continue
-        detail = f"{report['count']:>4} items" if report["status"] == "ok" else f"ERROR {report['error']}"
+        detail = (
+            f"{report['count']:>4} items"
+            if report["status"] == "ok"
+            else f"{report['status'].upper()} {report['error']}"
+        )
         print(f"  {report['id']:<24} {detail}  ({report['seconds']:.1f}s)", file=sys.stderr)
     stats = data["stats"]
     print(
@@ -200,7 +218,7 @@ def _print_report(data: dict, path: Path) -> None:
         f"-> url-merged {stats['after_url_merge']} -> candidates {stats['candidates']} "
         f"({stats['dropped_already_published']} already published, {stats['seen_before']} seen before, "
         f"{stats['reported_before']} reported before, "
-        f"{stats['clusters']} clusters)",
+        f"{stats['clusters']} clusters); {len(data['backfill'])} leftovers to fill up with",
         file=sys.stderr,
     )
     print(path)
@@ -208,6 +226,9 @@ def _print_report(data: dict, path: Path) -> None:
 
 def _list(args: argparse.Namespace) -> int:
     data = _issue(args).read_candidates()
+    if args.backfill:
+        print(backfill.listing(data, args.summary_chars))
+        return 0
     print(pipeline.candidate_listing(data, args.kind, args.summary_chars))
     return 0
 
@@ -233,6 +254,12 @@ def _validate(args: argparse.Namespace) -> int:
     if not args.en and trace.needs_self_check(folder, data):
         report.warnings.append(
             f"no self_check in {routes.trace_name(data)}: run `daily trace self-check` (SKILL.md 5)"
+        )
+    kept = len(data["items"]) - len(report.item_errors) if not report.errors else 0
+    if not args.en and trace.skill_route(data) and data.get("mode") == "full" and 0 < kept < digest.FLOOR:
+        report.warnings.append(
+            f"{kept} items, below the floor of {digest.FLOOR}: fill up from `daily list --backfill` and "
+            "today's candidates with 4 points (SKILL.md 2)"
         )
     step = "en" if args.en else "final" if args.drop_invalid else "precheck" if args.check_links else "check"
     trace.record_validate(folder, data, trace.validate_step(step, data, report, checked_links))
@@ -267,7 +294,11 @@ def _trace(args: argparse.Namespace) -> int:
         return 1
     if args.what == "scores":
         scored, missing = trace.record_scores(folder, args.channel, candidates, value)
-        print(f"{scored} candidates scored, {missing} without a score", file=sys.stderr)
+        why = len((trace.load(folder.route_trace(args.channel)) or {}).get("why") or {})
+        print(
+            f"{scored} candidates scored, {missing} without a score, {scored - why} without a reason",
+            file=sys.stderr,
+        )
         return 0
     try:
         dropped = trace.record_self_check(folder, args.channel, candidates, value)
@@ -318,6 +349,16 @@ def _edit(args: argparse.Namespace) -> int:
 def _export(args: argparse.Namespace) -> int:
     issues = export.export(args.out, args.public, args.data_dir, load_sources(args.sources), args.base_url)
     print(f"{len(issues)} issues -> {args.out / 'issues'}", file=sys.stderr)
+    return 0
+
+
+def _health(args: argparse.Namespace) -> int:
+    day = args.date or local_today()
+    text = health.report(args.data_dir, day)
+    print(text)
+    if args.alerts and (new := health.new_alerts(args.data_dir, day)):
+        lines = [f"**{day} 新出现的问题**", "", *(f"- {message}" for message in new), "", text]
+        args.alerts.write_text("\n".join(lines), encoding="utf-8")
     return 0
 
 

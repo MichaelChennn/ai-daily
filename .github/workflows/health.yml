@@ -1,0 +1,52 @@
+# Every morning, after both editors and the fallback: `daily health` (daily/health.py) reports on
+# today's issue in the run's summary, and problems that were not there yesterday (a thin issue, a
+# source failing or paused, the API route failing for days) go to the open GitHub issue labelled
+# `health`, or a new one, so GitHub notifies. Close the issue once it is dealt with; the next new
+# problem opens another.
+name: health
+
+on:
+  schedule:
+    - cron: "3 5 * * *" # 07:03 CEST (summer)
+    - cron: "3 6 * * *" # 07:03 CET (winter)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Issue date (YYYY-MM-DD, Berlin time); empty = today"
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  due:
+    uses: ./.github/workflows/due.yml
+    with:
+      at: "07:03"
+
+  health:
+    needs: due
+    if: needs.due.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: ./.github/actions/setup
+      - name: Report and alert
+        env:
+          ISSUE_DATE: ${{ inputs.date }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          alerts="$RUNNER_TEMP/alerts.md"
+          uv run python -m daily health ${ISSUE_DATE:+--date "$ISSUE_DATE"} --alerts "$alerts" >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -s "$alerts" ]; then exit 0; fi
+          gh label create health --description "日报运行告警（health.yml）" --color D93F0B --force
+          open=$(gh issue list --label health --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$alerts"
+          else
+            gh issue create --title "日报运行告警" --label health --body-file "$alerts"
+          fi

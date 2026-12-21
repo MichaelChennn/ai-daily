@@ -12,6 +12,11 @@ sources.yaml ──► fetchers（并发、相互隔离）──► 去重 ─�
 
 第 D 期覆盖柏林时间 D-1 04:00 到 D 06:00（截止到运行时刻；跟随夏令时，UTC 时刻冬夏相差 1 小时）。比 24 小时多出的 2 小时用来接住上一次运行之后、06:00 之前发布的内容：只要每天在 04:00 之后运行，相邻两期之间就没有空档，Actions 的 cron 延迟也不会漏内容；重叠部分由跨天去重处理。
 
+## 自动停抓
+
+信源连续 7 期抓取失败（`health.PAUSE_AFTER`）后，`daily fetch` 不再抓它，`candidates.json` 里它的 `status` 是 `paused`。之后每 7 天自动重试一次（`RETRY_DAYS`），成功就恢复；失败就继续停。
+状态从最近 30 天的 `candidates.json` 推出来，`sources.yaml` 不变。改好 URL 之后最多等 7 天恢复。要永久停用，在 `sources.yaml` 里写 `enabled: false`。
+
 ## 信源类型
 
 `sources.yaml` 里每个信源有一个 `type`，对应 `daily/fetchers/` 里的一个抓取器：
@@ -102,7 +107,10 @@ sources.yaml ──► fetchers（并发、相互隔离）──► 去重 ─�
 
 英文版（`digest.en.json`）用同一套 schema 和检查，标题、摘要的长度上限放宽。
 
-条数目标：期望约 15 条（`ITEMS_EXPECTED`），8–18 条（`ITEMS_TARGET`）；🔥 头条 3–5 条、📄 论文 2–4 篇（`SECTION_TARGETS`）。不符合只给警告，不删条目，也不凑数。
+条数目标：期望约 15 条（`ITEMS_EXPECTED`），8–18 条（`ITEMS_TARGET`）；🔥 头条 3–5 条、📄 论文 2–4 篇（`SECTION_TARGETS`）。不符合只给警告，不删条目。
+
+**保底与补位**（`daily/backfill.py`）：Claude 通道的一期不足 10 条（`digest.FLOOR`）时，编辑补到 10 条为止：先用过去 7 天 ≥5 分、没发布也没报道过的候选，再用当天 4 分的候选，3 分及以下不补；仍不够就少发。前一种由 `daily fetch` 算好，写在 `candidates.json` 的 `backfill` 里（候选原样，加上 `backfill: {date, score, why}`），不算进当天的候选数。
+条目的 `backfill` 字段标明它是补位的：前几天的候选由 validate 填上原来的期号，当天 4 分的由编辑写 `low_score`；网站、RSS 和 `digest.md` 显示「补充 · 12-16」或「补充」。校验标准不变。API 通道不补位。
 
 编辑预算（立项书待决 2，暂定）：每期 WebFetch ≤ 30 次、WebSearch ≤ 5 次，超出时 validate 只给警告。
 
@@ -121,6 +129,6 @@ validate 只留下最后一轮删掉的条目。编辑过程中的其他步骤�
 | `trace.claude.json` | `daily trace scores`（开始新的记录）和 `daily trace self-check` 由 Claude 写；`daily validate` 每跑一轮自动追加；`degrade --force` 记下失败 | 自检、预检、正式校验、英文版校验 |
 | `trace.api.<slug>.json` | `daily edit` 和 `daily edit --en`，成功失败都写 | 无一手来源预先去掉、挑选、超出 18 组截掉、第一稿校验、修改稿校验、英文版校验 |
 
-- **打分**：两个通道都给每个候选打 SKILL.md 第 2 节的三维分数（重要性 0–3、实用性 0–3、新颖性 0–2），写在 `scores` 里。代码不按分数筛选，分数只用来看编辑是怎么选的。有生成记录之前的期没有分数。
+- **打分**：两个通道都给每个候选打 SKILL.md 第 2 节的三维分数（重要性 0–3、实用性 0–3、新颖性 0–2），写在 `scores` 里；Claude 通道还给每个候选写一句理由，存在 `why` 里，显示在「生成过程」页。代码不按分数筛选，分数只用来看编辑是怎么选的。有生成记录之前的期没有分数。
 - **adopt**：`daily adopt` 把结果（采用 / 不采用和原因）追加进那个通道的生成记录。生成记录跟着日报走：Claude 通道的新稿被采用，`daily ingest --ref`（`ingest.yml`）用分支上的 `trace.claude.json` 替换 main 上的；没被采用，就保留 main 上原来的，只追加一条「运行被拒」。API 通道每次运行都覆盖自己的 Beta 版，生成记录也一起覆盖，`editor-api.yml` 在模型失败时也提交。
 - **导出**：`daily export` 把每期的过程数据写进 `web/data/process/<期号>.json`（格式见 `daily/process.py`）。没有生成记录的旧期，只能从 digest 的 `validation` 推出最后一轮校验，页面上把其他步骤标为「当时未记录」。

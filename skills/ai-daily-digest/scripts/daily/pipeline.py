@@ -31,7 +31,7 @@ MAX_ERROR_CHARS = 1000  # html_listing puts what it got from the server in there
 @dataclass
 class SourceReport:
     id: str
-    status: str  # ok | error | disabled
+    status: str  # ok | error | disabled | paused (daily.health)
     count: int = 0
     seconds: float = 0.0
     error: str | None = None
@@ -68,10 +68,20 @@ async def run_source(
 
 
 async def fetch_all(
-    sources: list[SourceConfig], window: Window, client: httpx.AsyncClient | None = None
+    sources: list[SourceConfig],
+    window: Window,
+    client: httpx.AsyncClient | None = None,
+    paused: dict[str, str] | None = None,
 ) -> tuple[list[Candidate], list[SourceReport]]:
-    enabled = [s for s in sources if s.enabled]
+    """paused: enabled sources not to fetch this time, id -> why."""
+    paused = paused or {}
+    enabled = [s for s in sources if s.enabled and s.id not in paused]
     reports = [SourceReport(s.id, "disabled") for s in sources if not s.enabled]
+    reports += [
+        SourceReport(s.id, "paused", error=paused[s.id][:MAX_ERROR_CHARS])
+        for s in sources
+        if s.enabled and s.id in paused
+    ]
     owns_client = client is None
     client = client or make_client()
     try:

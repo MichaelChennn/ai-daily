@@ -12,6 +12,8 @@ export type Cell = {
   /** [重要性, 实用性, 新颖性], null where the route did not score. */
   score: [number, number, number] | null
   total: number | null
+  /** Why it got that score, in Chinese; null where the editor wrote nothing. */
+  why: string | null
 }
 
 export type Row = {
@@ -20,6 +22,8 @@ export type Row = {
   url: string
   source: string
   kind: string
+  /** The date of the earlier issue it is left over from (补位); null for this issue's own candidates. */
+  backfill: string | null
   cells: Record<string, Cell>
   differs: boolean
   dropped: boolean

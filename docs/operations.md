@@ -11,6 +11,7 @@
 | 05:30 | Actions `editor-api.yml` | API 通道：`EDITOR_API_MODEL` 里的每个模型各编一份 `digest.api.<slug>.json`（Beta 版）和生成记录 `trace.api.<slug>.json`（模型失败时也提交）；Claude 还没出结果时，第一份合格的成为主版，同一个模型再写一份英文版。谁写英文版由 `daily.publish` 决定，workflow 只调 `daily edit --out` 和 `daily ingest --from-dir` |
 | 推送后 | Actions `ingest.yml` | `daily ingest --ref`：用 main 上的候选重新校验，按规则并入 main，启动 `pages.yml` |
 | 06:30 | Actions `fallback.yml` | 当天没有合格的 digest 就发布降级版，提交并启动 `pages.yml` |
+| 07:03 | Actions `health.yml` | 生成健康报告，写在这次运行的 Summary 里；有新问题时发到带 `health` 标签的 GitHub issue |
 | 之后 | Actions `pages.yml` | `web/` 构建（含 `daily export`）→ GitHub Pages |
 | 合并到 main 时 | Actions `skill-release.yml` | 只在 `skills/ai-daily-digest/SKILL.md` 改了时运行：它的 `version` 还没有 Release 就打包 ai-daily-digest skill，发布 tag `skill-v<version>`（#75，见 [cli.md](cli.md)） |
 
@@ -41,6 +42,12 @@ Actions 失败时 GitHub 会发通知：
 - `fetch` 没有拿到任何内容；
 - 06:30 时连 `candidates.json` 都没有；
 - 连续两天都是降级版。
+
+`health.yml` 每天用 `daily health`（`daily/health.py`，不用 LLM）检查当天这一期。下面的问题**前一天还没有**时，在带 `health` 标签的 open issue 里评论，没有就新开一个；处理完关掉 issue 即可：
+
+- 没有日报、是降级版，或不足保底的 10 条（每天都算新问题）；
+- 信源连续失败满 3 期，或刚被自动停抓（满 7 期，见 [pipeline.md](pipeline.md)）；
+- API 通道的一个模型连续失败满 3 期。
 
 ## 时区
 
