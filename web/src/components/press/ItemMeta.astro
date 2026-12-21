@@ -14,7 +14,7 @@ interface Props {
 // at the right end opens a list of all of them (the page script opens and closes it).
 const { item, lang, compact = false } = Astro.props
 const t = strings[lang].press
-const { publisher, published, sources } = item
+const { publisher, published, sources, backfill } = item
 const host = (url: string) => {
   try {
     return new URL(url).hostname.replace(/^www\./, "")
@@ -33,6 +33,7 @@ const groups: [string, Source[]][] = [
 {
   compact ? (
     <div class="meta">
+      {backfill && <span class="bf">{backfill}</span>}
       <div class="srcs">
         <button type="button" aria-label={t.allSources(sources.length)} aria-expanded="false">
           <span class="dot mono">{publisher.name.charAt(0)}<img data-logo src={publisher.icon} alt="" referrerpolicy="no-referrer" /></span>
@@ -52,6 +53,7 @@ const groups: [string, Source[]][] = [
       <span class="logo16">{publisher.name.charAt(0)}<img data-logo src={publisher.icon} alt="" loading="lazy" referrerpolicy="no-referrer" /></span>
       <span class="pub">{publisher.name}</span>
       {published && <><span>·</span><time class="date" datetime={published.iso}>{published.label}</time></>}
+      {backfill && <span class="bf">{backfill}</span>}
       <span class="sp"></span>
       {
         sources.length > 1 && (

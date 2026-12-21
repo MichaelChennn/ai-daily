@@ -53,6 +53,7 @@ export const strings = {
       picked: "入选条目",
       neverFetched: "还没有抓取记录",
       notFetched: "暂不抓取",
+      paused: "连续失败，已停抓",
       repos: (n: number) => `${n} 个仓库`,
     },
     // The issue pages (issue #43 design): the timeline on the left, the cards, the footer.
@@ -150,6 +151,7 @@ export const strings = {
       picked: "Picked",
       neverFetched: "Not fetched yet",
       notFetched: "Not fetched",
+      paused: "Kept failing, paused",
       repos: (n: number) => `${n} ${n === 1 ? "repo" : "repos"}`,
     },
     press: {

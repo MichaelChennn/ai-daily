@@ -73,7 +73,7 @@ class Issue:
 
     @property
     def by_id(self) -> dict[str, dict[str, Any]]:
-        return {c["id"]: c for c in self.candidates.get("candidates", [])}
+        return digest_mod.by_id(self.candidates)
 
     def edition(self, lang: str = "zh") -> dict[str, Any]:
         """The digest in one language: in English the English edition, or the main issue without one."""
@@ -183,6 +183,8 @@ def issue_body(issue: Issue, lang: str = "zh") -> str:
 
 def _item(item: dict[str, Any], by_id: dict[str, dict[str, Any]], lang: str) -> str:
     meta = f'<span class="sources">{"Sources" if lang == "en" else "来源"} {_links(item, by_id, lang)}</span>'
+    if mark := digest_mod.backfill_label(item, lang):
+        meta += f' <span class="backfill">{escape(mark)}</span>'
     if item.get("tags") and lang == "zh":
         meta += '<span class="tags">' + " ".join(f"#{escape(t)}" for t in item["tags"]) + "</span>"
     return (
@@ -195,6 +197,8 @@ def _item(item: dict[str, Any], by_id: dict[str, dict[str, Any]], lang: str) -> 
 def _brief(item: dict[str, Any], by_id: dict[str, dict[str, Any]], lang: str) -> str:
     summary = f" {escape(item['summary'])}" if item.get("summary") else ""
     links = f'<span class="sources">{_links(item, by_id, lang)}</span>'
+    if mark := digest_mod.backfill_label(item, lang):
+        links += f' <span class="backfill">{escape(mark)}</span>'
     return f"<li><strong>{escape(item['title'])}</strong>{summary} {links}</li>"
 
 

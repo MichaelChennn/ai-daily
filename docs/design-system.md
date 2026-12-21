@@ -176,7 +176,7 @@ uv run --no-project --with fonttools --with brotli python docs/assets/readme/sou
 ### 新闻卡和书脊叠放（每期页）
 
 - **展开状态 `.full`**：
-  - 元信息行 `.meta`：16px logo、等宽的出版方、日期。有多个来源时，右端是来源堆。
+  - 元信息行 `.meta`：16px logo、等宽的出版方、日期。补位条目后面跟一个描边小标签 `.bf`（「补充 · 12-16」），快讯里放在 logo 前。有多个来源时，右端是来源堆。
   - 20px 标题，链接到第一个来源。
   - 摘要。
 - **书脊 `.strip`**：卡片滚到顶部时收成 48px 的窄条，只显示 logo 和一行标题，在同一分区内 sticky 叠放。快讯不叠放。

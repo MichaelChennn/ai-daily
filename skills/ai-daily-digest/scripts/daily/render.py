@@ -6,7 +6,8 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from daily.dedup import url_key
-from daily.digest import SECTIONS
+from daily.digest import SECTIONS, backfill_label
+from daily.digest import by_id as candidates_by_id
 
 FALLBACK_NOTE = "> 降级版：今天的编辑环节没有完成，以下是按热度挑选的候选标题和原始链接，未经编辑。"
 HOST_LABELS = {
@@ -20,7 +21,7 @@ HOST_LABELS = {
 
 
 def to_markdown(digest: dict[str, Any], candidates: dict[str, Any] | None = None) -> str:
-    by_id = {c["id"]: c for c in (candidates or {}).get("candidates", [])}
+    by_id = candidates_by_id(candidates)
     lines = [f"# {digest['date']} · AI 晨报", ""]
     if digest.get("mode") == "fallback":
         lines += [FALLBACK_NOTE, ""]
@@ -34,6 +35,8 @@ def to_markdown(digest: dict[str, Any], candidates: dict[str, Any] | None = None
         lines += [f"## {heading}", ""]
         for item in items:
             links = " · ".join(f"[{label}]({s['url']})" for s, label in source_labels(item["sources"], by_id))
+            if mark := backfill_label(item):
+                links += f"（{mark}）"
             if section == "brief" or not item.get("summary"):
                 lines.append(f"- **{item['title']}** {item.get('summary', '')} {links}".replace("  ", " "))
                 continue

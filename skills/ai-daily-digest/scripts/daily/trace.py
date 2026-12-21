@@ -13,6 +13,7 @@ to show.
   started_at  when the run started
   scores      candidate id -> [重要性 0-3, 实用性 0-3, 新颖性 0-2], the rubric of SKILL.md section 2;
               null when the route did not record them
+  why         candidate id -> one sentence, why it got that score; only where the editor wrote one
   steps[]     step, at, and per step:
     no_first_hand    candidates[]: removed before the API route's pick, as discussion threads alone
     pick             groups[]: the API route's picks, candidate ids, main source first
@@ -80,11 +81,22 @@ def scores(raw: Any, known: set[str]) -> dict[str, list[int]]:
     """The well-formed scores of known candidates; the rest is left out, not guessed."""
     result: dict[str, list[int]] = {}
     for cid, value in raw.items() if isinstance(raw, dict) else []:
-        if cid not in known or not isinstance(value, list) or len(value) != len(SCORE_MAX):
+        if cid not in known or not isinstance(value, list):
             continue
-        if all(type(v) is int and 0 <= v <= m for v, m in zip(value, SCORE_MAX, strict=True)):
+        if len(value) == len(SCORE_MAX) + 1 and isinstance(value[-1], str):
+            value = value[:-1]  # the reason, see reasons()
+        if len(value) == len(SCORE_MAX) and all(
+            type(v) is int and 0 <= v <= m for v, m in zip(value, SCORE_MAX, strict=True)
+        ):
             result[cid] = value
     return result
+
+
+def reasons(raw: Any, scored: dict[str, list[int]]) -> dict[str, str]:
+    """The reasons that came with the scores, as [重要性, 实用性, 新颖性, "why"]."""
+    return {
+        cid: raw[cid][-1].strip() for cid in scored if len(raw[cid]) > len(SCORE_MAX) and raw[cid][-1].strip()
+    }
 
 
 def validate_step(step: str, data: Any, report: digest.Report, checked_links: bool) -> dict[str, Any]:
@@ -150,6 +162,8 @@ def record_scores(folder: IssueDir, channel: str, candidates: dict[str, Any], ra
     known = {c["id"] for c in candidates["candidates"]}
     record = new(candidates["date"], channel)
     record["scores"] = scores(raw, known)
+    if why := reasons(raw, record["scores"]):
+        record["why"] = why
     save(folder.route_trace(channel), record)
     return len(record["scores"]), len(known - record["scores"].keys())
 

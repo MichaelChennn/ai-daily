@@ -15,6 +15,8 @@ export type Item = {
   compact: boolean
   publisher: { name: string; icon: string; host: string }
   published: { iso: string; label: string } | null
+  /** "补充 · 12-16": the item only fills a thin issue up (daily/backfill.py); null for the others. */
+  backfill: string | null
   sources: Source[]
 }
 

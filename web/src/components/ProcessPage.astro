@@ -186,6 +186,7 @@ const STATE = { published: t.legend[0], dropped: t.legend[1], unpicked: t.legend
                                 ) : (
                                   <span class="note">{t.unscored}</span>
                                 )}
+                                {d.why && <span class="note" lang="zh">{d.why}</span>}
                               </div>
                             </div>
                           ))}

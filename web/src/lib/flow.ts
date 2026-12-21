@@ -68,7 +68,7 @@ export type MatrixRow = {
   source: string
   filters: string[]
   marks: Mark[]
-  details: { logo: string | null; initial: string; head: string; scores: number[] | null }[]
+  details: { logo: string | null; initial: string; head: string; scores: number[] | null; why: string | null }[]
 }
 export type Matrix = {
   channels: { label: string; logo: string | null; initial: string }[]
@@ -100,7 +100,7 @@ export function buildFlow(p: Process, lang: Lang = "zh"): Flow {
     href: "sources/",
     num: t.sources(p.sources.length, fetched),
     cuts: failedSources.length
-      ? [{ label: t.sourcesFailed(failedSources.length), items: failedSources.map((s) => ({ title: s.name, why: t.fetchError(s.error) })) }]
+      ? [{ label: t.sourcesFailed(failedSources.length), items: failedSources.map((s) => ({ title: s.name, why: s.status === "paused" ? t.sourcePaused : t.fetchError(s.error) })) }]
       : [],
   }
 
@@ -247,7 +247,9 @@ function lane(c: Channel, p: Process, rows: Map<string, Row>, t: Copy): Lane {
     nodes.push({ id: id(), name: t.lane.unrecorded, num: t.unrecorded, cuts: [], unrecorded: true })
   }
 
-  let pool = p.rows.map((r) => r.id)
+  // the leftovers of earlier issues come on top of the issue's own candidates
+  let pool = p.rows.filter((r) => !r.backfill).map((r) => r.id)
+  const extra = p.rows.filter((r) => r.backfill && r.cells[c.id]?.state !== "unpicked").length
   const gone = steps.find((s) => s.step === "no_first_hand")
   if (gone) {
     const dropped = new Set(gone.candidates ?? [])
@@ -286,14 +288,15 @@ function lane(c: Channel, p: Process, rows: Map<string, Row>, t: Copy): Lane {
       .sort((a, b) => (cell(b)?.total ?? 0) - (cell(a)?.total ?? 0))
       .map((i) => {
         const total = cell(i)?.total
-        return { title: row(i)!.title, why: total != null ? t.points(total) : undefined, source: row(i)!.source }
+        const why = [total != null ? t.points(total) : null, cell(i)?.why].filter(Boolean).join(" · ")
+        return { title: row(i)!.title, why: why || undefined, source: row(i)!.source }
       })
     nodes.push({
       id: id(),
       name: t.lane.pick.name,
       at: hm(gone ? pick?.at : (c.started_at ?? pick?.at)),
       num: t.count(pool.length, picked.length, "c"),
-      rule: t.lane.pick.rule(pick?.kept && pick.kept !== picked.length ? pick.kept : null),
+      rule: t.lane.pick.rule(pick?.kept && pick.kept !== picked.length ? pick.kept : null) + (extra ? `<br>${t.lane.pick.extra(extra)}` : ""),
       cuts: unpicked.length ? [{ label: t.lane.pick.cut(unpicked.length), items: unpicked }] : [],
     })
 
@@ -452,7 +455,7 @@ function matrix(p: Process, chans: Channel[], t: Copy): Matrix {
         const cell = r.cells[c.id]
         if (!cell) return []
         const head = m.head(c.label, m.state[cell.state], cell.step ? t.stepLabel(cell.step) : null, t.reasons(cell.reasons))
-        return [{ logo: logoOf(c), initial: initialOf(c), head, scores: cell.score }]
+        return [{ logo: logoOf(c), initial: initialOf(c), head, scores: cell.score, why: cell.why }]
       }),
     })),
   }
@@ -504,6 +507,7 @@ const zh = {
   points: (n: number) => `${n} 分`,
   sources: (n: number, fetched: number | null) => `${n} 个信源` + (fetched != null ? ` · 共 ${fetched} 条候选` : ""),
   sourcesFailed: (n: number) => `${n} 个信源出错`,
+  sourcePaused: "连续失败，已停抓",
   // 「抓取出错（429 Too Many Requests）」
   fetchError: (error: string | null) => {
     const m = fetchCode(error)
@@ -540,6 +544,7 @@ const zh = {
       rule: (groups: number | null) =>
         `每条候选打分因素：<a class="dim" href="#mx">重要性、实用性、新颖性</a>。<br>按分数和当天的分量挑选${groups ? `，合成 ${groups} 组` : ""}。`,
       cut: (n: number) => `${n} 条没选`,
+      extra: (n: number) => `条数不足，另用前几天没发的 ${n} 条高分候选补位。`,
     },
     write: {
       name: "参考原文写稿",
@@ -634,6 +639,7 @@ const en: Copy = {
   points: (n) => nOf(n, "point"),
   sources: (n, fetched) => nOf(n, "source") + (fetched != null ? ` · ${nOf(fetched, "candidate")}` : ""),
   sourcesFailed: (n) => `${nOf(n, "source")} failed`,
+  sourcePaused: "Kept failing, paused",
   fetchError: (error) => {
     const m = fetchCode(error)
     return m ? `Fetch failed (${m[1]} ${m[2]})` : "Fetch failed"
@@ -674,6 +680,7 @@ const en: Copy = {
       rule: (groups) =>
         `Every candidate is scored on <a class="dim" href="#mx">importance, usefulness and novelty</a>.<br>Picked by score and by how much news the day has${groups ? `, merged into ${groups} groups` : ""}.`,
       cut: (n) => `${n} not picked`,
+      extra: (n) => `Too few items: filled up with ${nOf(n, "high-scoring candidate")} earlier issues left out.`,
     },
     write: {
       name: "Write from the originals",

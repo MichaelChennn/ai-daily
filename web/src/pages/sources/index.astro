@@ -23,7 +23,7 @@ const groups = data.groups.map((g, i) => ({
   label: g.label,
   kind: kindIn(g),
   // the paused sources go last in their group
-  sources: [...g.sources].sort((a, b) => Number(b.enabled) - Number(a.enabled)),
+  sources: [...g.sources].sort((a, b) => Number(b.enabled && !b.paused) - Number(a.enabled && !a.paused)),
 }))
 const avatar = (repo: string) => `https://github.com/${repo.split("/")[0]}.png?size=40`
 const stats = (st: NonNullable<Source["stats"]>) => [
@@ -93,7 +93,7 @@ const stats = (st: NonNullable<Source["stats"]>) => [
                       </div>
                     )}
                   </div>
-                  {src.stats ? (
+                  {src.stats && !src.paused ? (
                     <dl class="stats">
                       {stats(src.stats).map(([dt, dd]) => (
                         <div>
@@ -103,7 +103,7 @@ const stats = (st: NonNullable<Source["stats"]>) => [
                       ))}
                     </dl>
                   ) : (
-                    <p class="nostats">{src.enabled ? s.neverFetched : s.notFetched}</p>
+                    <p class="nostats">{src.paused ? s.paused : src.enabled ? s.neverFetched : s.notFetched}</p>
                   )}
                 </div>
               </article>

@@ -168,6 +168,7 @@ def test_process_data_follows_each_candidate_through_each_route(issue_dir):
         "reasons": [],
         "score": None,
         "total": None,
+        "why": None,
     }
 
 
@@ -241,3 +242,17 @@ def test_process_data_has_what_the_flow_chart_counts(issue_dir):
     assert self_check["fed"] is None  # its items are the ones it dropped
     assert final["fed"] == len(data["items"])
     assert deepseek["steps"][0]["fed"] == len(api["items"])  # from its digest's validation
+
+
+def test_scores_may_carry_a_reason(issue_dir, monkeypatch, capsys):
+    scores = {
+        "c_gpt": [3, 2, 2, "重大发布"],
+        "c_vllm": [2, 2, 1],
+        "c_qwen": [3, 3, 2, " "],
+        "c_hn": [1, 1, 1, 0],
+    }
+    assert _cli(issue_dir, "trace", "scores", stdin=scores, monkeypatch=monkeypatch) == 0
+    record = _trace(issue_dir)
+    assert record["scores"] == {"c_gpt": [3, 2, 2], "c_vllm": [2, 2, 1], "c_qwen": [3, 3, 2]}
+    assert record["why"] == {"c_gpt": "重大发布"}
+    assert "2 without a reason" in capsys.readouterr().err

@@ -40,6 +40,8 @@ MODES = ("full", "fallback")
 # were written and passed are not cut.
 ITEMS_TARGET = (8, 18)
 ITEMS_EXPECTED = 15
+FLOOR = 10  # a thinner issue is filled up (补位, daily.backfill); still a warning, never a failure
+LOW_SCORE = "low_score"  # an item's `backfill` when it is one of today's just below the bar
 MIN_ITEMS = 3  # fewer surviving items in a full digest means the edit failed: publish the fallback
 SECTION_TARGETS = {"headline": (3, 5), "paper": (2, 4)}
 COMMENTARY_MAX = 2  # items whose main source is a writer's or newsletter's post; over it they are dropped
@@ -155,6 +157,8 @@ def validate(digest: Any, candidates: dict[str, Any], pages: dict[str, Page] | N
                 commentary += 1
         if errors:
             report.item_errors[index] = errors
+        else:
+            _mark_backfill(item, context)
 
     surviving = [item for i, item in enumerate(items) if i not in report.item_errors]
     if mode == "full" and len(surviving) < MIN_ITEMS:
@@ -169,9 +173,34 @@ def validate(digest: Any, candidates: dict[str, Any], pages: dict[str, Page] | N
     return report
 
 
+def _mark_backfill(item: dict[str, Any], context: _Context) -> None:
+    """`backfill` says an item only fills the issue up: the date its main candidate is left over from,
+    which is filled in here, or LOW_SCORE, which only the editor knows."""
+    leftover = (context.by_id.get(_source_id(item["sources"][0], context) or "") or {}).get("backfill")
+    if leftover:
+        item["backfill"] = leftover["date"]
+    elif item.get("backfill") != LOW_SCORE:
+        item.pop("backfill", None)
+
+
+def by_id(candidates: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    """Every candidate an item may cite: the issue's own and the leftovers of earlier ones."""
+    data = candidates or {}
+    return {c["id"]: c for c in [*(data.get("backfill") or []), *data.get("candidates", [])]}
+
+
+def backfill_label(item: dict[str, Any], lang: str = "zh") -> str | None:
+    """How an item that fills the issue up is marked; None for the others."""
+    value = item.get("backfill")
+    if not value:
+        return None
+    label = "Extra" if lang == "en" else "补充"
+    return label if value == LOW_SCORE else f"{label} · {value[5:]}"
+
+
 class _Context:
     def __init__(self, candidates: dict[str, Any], research: Any, report: Report) -> None:
-        self.by_id = {c["id"]: c for c in candidates.get("candidates", [])}
+        self.by_id = by_id(candidates)
         self.by_key: dict[str, str] = {}
         for c in self.by_id.values():
             for url in candidate_urls(c):

@@ -14,6 +14,7 @@ the main issue), out/beta/YYYY-MM-DD/<slug>.json:
   sections[]   id, label, items[]
     items[]    title, summary, compact (rendered as a one-line brief),
                publisher {name, icon, host}, published {iso, label} or null,
+               backfill (how an item that only fills the issue up is marked, or null),
                sources[] {label, url, discussion}
 
 The English site gets one file per issue too, out/en/issues/YYYY-MM-DD.json, in the same shape
@@ -26,7 +27,7 @@ the same in English):
   runs         how many of the latest issues the stats cover
   groups[]     label, sources[]
     sources[]  id, name, kind ("官方博客 · RSS"), homepage or null, icon (the site's favicon) or null,
-               enabled, repos[] ("owner/name"),
+               enabled, paused (stopped after failing for days, daily.health), repos[] ("owner/name"),
                stats {ok, runs, candidates (average per run), picked} or null (disabled, never fetched)
 
 And out/process/YYYY-MM-DD.json, how each issue was made, for its 生成过程 page: see daily/process.py.
@@ -49,7 +50,7 @@ from daily import issue as issue_mod
 from daily import process, routes
 from daily.config import SourceConfig
 from daily.dedup import url_key
-from daily.digest import SECTIONS
+from daily.digest import SECTIONS, backfill_label
 from daily.render import HOST_LABELS, source_labels
 from daily.routes import is_api
 from daily.site import (
@@ -149,6 +150,7 @@ class SourceStats:
     runs: int = 0  # issues in which the source was enabled
     ok: int = 0
     candidates: int = 0
+    paused: bool = False  # in the latest issue
     picked: int = 0  # items of full issues citing one of its candidates
 
 
@@ -211,6 +213,7 @@ def sources_data(
                 "homepage": homepage,
                 "icon": f"https://www.google.com/s2/favicons?domain={quote(host)}&sz=64" if host else None,
                 "enabled": source.enabled,
+                "paused": s.paused,
                 "repos": list(source.options.get("repos") or []) if source.type == "github_releases" else [],
                 "stats": (
                     {
@@ -240,7 +243,10 @@ def source_stats(sources: list[SourceConfig], data_dir: Path, issues: list[Issue
             continue
         for report in reports:
             s = stats.get(report.get("id"))
-            if s is None or report.get("status") == "disabled":
+            if s is None:
+                continue
+            s.paused = report.get("status") == "paused"
+            if s.paused or report.get("status") == "disabled":
                 continue
             s.runs += 1
             s.ok += report.get("status") == "ok"
@@ -371,6 +377,7 @@ def _item(
         "compact": section == "brief" or not item.get("summary"),
         "publisher": publisher(primary["url"], candidate),
         "published": published(candidate, lang),
+        "backfill": backfill_label(item, lang),
         "sources": sources,
     }
 

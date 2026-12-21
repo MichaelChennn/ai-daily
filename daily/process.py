@@ -23,11 +23,13 @@ false: the page marks the rest 当时未记录.
     dropped[]  title, candidates[], reasons[]
     highlights[]
                text (a 日报简介 sentence; null if unknown), missing[]: its words that no passing item has
-  rows[]       one per candidate: id, title, url, source, kind, cells {channel id: cell},
-               differs (the routes did not treat it alike), dropped (a route dropped it),
+  rows[]       one per candidate, and per leftover of an earlier issue (补位) a route used:
+               id, title, url, source, kind, backfill (the date it is left over from, or null),
+               cells {channel id: cell}, differs (the routes did not treat it alike),
+               dropped (a route dropped it),
                high_unpicked (scored >= HIGH_SCORE by a route that did not publish it)
     cell       state ("unpicked" | "dropped" | "published"), step (label) or null, reasons[],
-               score [重要性, 实用性, 新颖性] or null, total or null
+               score [重要性, 实用性, 新颖性] or null, total or null, why (of the score) or null
 """
 
 from __future__ import annotations
@@ -163,7 +165,7 @@ def _channel(
         "funnel": _funnel(candidates, steps, published),
         "steps": [_step(s, (raw or {}).get("highlights") or []) for s in visible_steps(steps)],
         "adopt": (record or {}).get("adopt") or [],
-        "cells": _cells(candidates, steps, published, (record or {}).get("scores") or {}),
+        "cells": _cells(candidates, steps, published, record or {}),
     }
 
 
@@ -286,7 +288,7 @@ def _cells(
     candidates: dict[str, Any],
     steps: list[dict[str, Any]],
     published: dict[str, Any] | None,
-    scores: dict[str, list[int]],
+    record: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
     """Each candidate's fate in one route: published, or the last step that dropped it."""
     out = {cid for item in (published or {}).get("items") or [] for cid in digest.source_ids(item)}
@@ -319,27 +321,35 @@ def _cells(
                     fates[cid] = ("dropped", label, ["这一轮的稿子里已经删掉"])
             previous = present
     cells = {}
-    for c in candidates.get("candidates") or []:
-        cid = c["id"]
+    scores, why = record.get("scores") or {}, record.get("why") or {}
+    for cid, c in digest.by_id(candidates).items():
         state, step, reasons = (
             ("published", None, []) if cid in out else fates.get(cid, ("unpicked", None, []))
         )
         if state == "passed":  # passed validate, but its digest was not published
             state, step, reasons = "dropped", "未发布", []
-        score = scores.get(cid)
+        # A leftover's score is from its own issue; a route that did not use it did not score it.
+        leftover = (c.get("backfill") or {}) if state != "unpicked" else {}
+        score = scores.get(cid) or leftover.get("score")
         cells[cid] = {
             "state": state,
             "step": step,
             "reasons": reasons,
             "score": score,
             "total": sum(score) if score else None,
+            "why": why.get(cid) or leftover.get("why"),
         }
     return cells
 
 
 def _rows(candidates: dict[str, Any], channels: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
-    for c in candidates.get("candidates") or []:
+    used = [
+        c
+        for c in candidates.get("backfill") or []
+        if any(ch["cells"][c["id"]]["state"] != "unpicked" for ch in channels)
+    ]
+    for c in [*(candidates.get("candidates") or []), *used]:
         cells = {ch["id"]: ch["cells"][c["id"]] for ch in channels}
         states = {cell["state"] for cell in cells.values()}
         rows.append(
@@ -349,6 +359,7 @@ def _rows(candidates: dict[str, Any], channels: list[dict[str, Any]]) -> list[di
                 "url": c["url"],
                 "source": c.get("source_name") or c["source"],
                 "kind": c["kind"],
+                "backfill": (c.get("backfill") or {}).get("date"),
                 "cells": cells,
                 "differs": len(states) > 1,
                 "dropped": "dropped" in states,
