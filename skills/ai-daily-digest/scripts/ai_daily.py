@@ -8,7 +8,7 @@ Run with `uv run scripts/ai_daily.py <command>` (uv installs the three dependenc
 cache), or with plain `python` once httpx, feedparser and PyYAML are installed. Issues are written
 under ./ai-daily/<date>/ in the current folder unless --data-dir says otherwise.
 
-The `daily` package next to this file is copied from the ai-daily repo by scripts/build_skill.py:
+The `daily` package next to this file is copied from the ai-daily repo by skills/build.py:
 change it there, not here.
 """
 
@@ -26,11 +26,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True  # the skill folder may be a symlink into a git repo
 
-from render_doc import edition_file, to_html, to_markdown  # noqa: E402
+from render_doc import edition_file, to_html  # noqa: E402
 from render_process import to_process_html  # noqa: E402
 from render_sources import sources_view, to_sources_html  # noqa: E402
 
-from daily import dedup, digest, issue, pipeline, process, trace  # noqa: E402
+from daily import dedup, digest, issue, pipeline, process, render, trace  # noqa: E402
 from daily.config import load_sources  # noqa: E402
 from daily.issue import IssueDir  # noqa: E402
 from daily.window import Window  # noqa: E402
@@ -249,7 +249,7 @@ def _render(args: argparse.Namespace) -> int:
         made = {d for d in pages if (args.data_dir / d / edition_file("process", key)).exists()}
         sources_page = f"../{edition_file('sources', key)}"
         md = folder.path / f"digest{key}.md"
-        md.write_text(to_markdown(data, candidates), encoding="utf-8")
+        md.write_text(render.to_markdown(data, candidates), encoding="utf-8")
         html = folder.path / edition_file("digest", key)
         html.write_text(
             to_html(

@@ -1,5 +1,5 @@
 # ruff: noqa: E501  (the page is HTML markup in strings, kept one element per line where it fits)
-"""A digest as Markdown, and as one HTML file laid out like an issue page of the ai-daily website.
+"""A digest as one HTML file laid out like an issue page of the ai-daily website.
 
 The page is web/src/components/IssuePage.astro and the press components it uses, written out here
 in Python; its styles and scripts are the website's own (press.css, controls.js, press.js), which
@@ -21,63 +21,8 @@ from urllib.parse import urlsplit
 from daily import export, render, site
 
 WEB = Path(__file__).resolve().parent.parent / "assets" / "web"
-SECTION_ORDER = ("headline", "model", "paper", "tool", "brief")
-LABELS = {
-    "zh": {
-        "name": "AI 晨报",
-        "highlights": "今日要点",
-        "sources": "来源",
-        "fallback": "降级版：以下是候选标题和原始链接，未经编辑。",
-        "sections": {"headline": "🔥 头条", "model": "🧠 模型", "paper": "📄 论文",
-                     "tool": "🛠 开源与工具", "brief": "⚡ 快讯"},
-        "hosts": {},
-    },
-    "en": {
-        "name": "AI Daily",
-        "highlights": "Highlights",
-        "sources": "Sources",
-        "fallback": "Fallback: candidate titles and their links, not edited.",
-        "sections": {"headline": "🔥 Headlines", "model": "🧠 Models", "paper": "📄 Papers",
-                     "tool": "🛠 Open source & tools", "brief": "⚡ In brief"},
-        "hosts": {"HN 讨论": "HN discussion", "Reddit 讨论": "Reddit discussion"},
-    },
-}  # fmt: skip
-
-
-def _labels(digest: dict[str, Any]) -> dict[str, Any]:
-    return LABELS["zh" if digest.get("lang", "zh") == "zh" else "en"]
-
-
-def _links(item: dict[str, Any], by_id: dict[str, Any], hosts: dict[str, str]) -> list[tuple[str, str]]:
-    return [(s["url"], hosts.get(label, label)) for s, label in render.source_labels(item["sources"], by_id)]
-
-
-def _sections(digest: dict[str, Any]) -> list[tuple[str, list[dict[str, Any]]]]:
-    items = digest.get("items", [])
-    return [(s, [i for i in items if i.get("section") == s]) for s in SECTION_ORDER]
-
-
-def to_markdown(digest: dict[str, Any], candidates: dict[str, Any] | None = None) -> str:
-    labels = _labels(digest)
-    by_id = {c["id"]: c for c in (candidates or {}).get("candidates", [])}
-    lines = [f"# {digest['date']} · {labels['name']}", ""]
-    if digest.get("mode") == "fallback":
-        lines += [f"> {labels['fallback']}", ""]
-    if digest.get("highlights"):
-        lines += [f"## {labels['highlights']}", ""] + [f"- {h}" for h in digest["highlights"]] + [""]
-    for section, items in _sections(digest):
-        if not items:
-            continue
-        lines += [f"## {labels['sections'][section]}", ""]
-        for item in items:
-            links = " · ".join(f"[{text}]({url})" for url, text in _links(item, by_id, labels["hosts"]))
-            if section == "brief" or not item.get("summary"):
-                lines.append(f"- **{item['title']}** {item.get('summary', '')} {links}".replace("  ", " "))
-                continue
-            lines += [f"### {item['title']}", "", item["summary"], "", f"{labels['sources']}: {links}", ""]
-        if lines[-1] != "":
-            lines.append("")
-    return "\n".join(lines).rstrip() + "\n"
+# The paper's name in each language, as digest.md has it.
+LABELS = {lang: {"name": s["name"]} for lang, s in render.STRINGS.items()}
 
 
 # What the website's pages say around an issue (web/src/lib/i18n.ts, `press` and a few others).
