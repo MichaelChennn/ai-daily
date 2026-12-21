@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-21T04:36:31+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Anthropic says that starting with its next Opus model, Claude will block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, with blocked requests falling back to an earlier Claude model.",
+    "Maincode released Matilda Quokka 1, a retrofit transformer built from the pretrained layers of two Qwen 27B models, under Apache 2.0."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Anthropic will block Claude from LLM pretraining research",
+      "summary": "Starting with its next Opus model, Anthropic will block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling at all model sizes; since Claude Fable 5.2 it has also changed how public models are trained to slow their gains in LLM R&D. Blocks are visible, fall back to an earlier Claude model in Anthropic's apps, and API developers can opt in; most RL and kernel work is not blocked, and non-LLM ML such as financial models or recommendation systems is not targeted. Teams doing training, tokenizer or architecture work should check how this affects their workflows, and Anthropic admits the blocks may flag some legitimate LLM training work.",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "title": "Anthropic: Expanding safeguards on AI research"
+        },
+        {
+          "candidate_id": "c_a6118e7328",
+          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+        },
+        {
+          "candidate_id": "c_a6118e7328",
+          "url": "https://news.ycombinator.com/item?id=50984048"
+        },
+        {
+          "candidate_id": "c_bddc48a2f1",
+          "url": "https://news.ycombinator.com/item?id=50983207"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Starting with our next Opus model, we’ll block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Since launching Claude Fable 5.2, we’ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "The blocks will be visible. Blocked work will fall back to an earlier Claude model automatically in our apps, and API developers can opt in."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Most reinforcement learning (RL) and kernel work won’t be blocked on our next Opus model, but we expect to add more blocks to future models, possibly including on RL work."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren’t targeted. But the blocks won’t be perfect and may flag some work we didn’t mean to block, especially work related to LLM training."
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业",
+        "训练"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Maincode releases open-weight Matilda Quokka 1",
+      "summary": "Matilda Quokka 1 is a dense transformer with 39.1B parameters plus a 0.46B image tower, built from the pretrained layers of two Qwen 27B open-weight models and then further trained, with a 262,144-token context and an Apache 2.0 license. Maincode reports 73.8% on SWE-bench Verified and 71.2% on Terminal-Bench 2.1 in its own harness. It is a mid-sized option for running coding agents locally, though the scores are self-reported and worth checking yourself.",
+      "sources": [
+        {
+          "candidate_id": "c_2ac7cf7621",
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "It is a dense transformer with 96 layers and 39.1B parameters, plus the Quokka image tower (0.46B parameters)"
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "Quokka is a retrofit transformer : we built it from the pretrained layers of two Qwen open weights 27B models instead of pretraining it."
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "Software engineering : resolves 73.8% of SWE-bench Verified in our harness. Agentic work : 71.2% on Terminal-Bench 2.1 at a 300,000 output-token budget, first of five models"
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "Context Length: 262,144 tokens"
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "retrofit from pretrained layers, then continued pretraining, supervised fine-tuning and reinforcement learning"
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "License Apache 2.0"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "代码"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Researcher discloses Gemini bug that leaked chat titles across users",
+      "summary": "Security researcher Paul Koeck found that Gemini's Punctual update feed delivered other users' chat titles and IDs, even while signed out, because Gemini's per-user notifications were marked is_public. Google marked the bug fixed on November 19 and paid a $31,337 reward. Teams building AI apps should check their own real-time channels: a user ID in a subscription path is not an access check.",
+      "sources": [
+        {
+          "candidate_id": "c_38900df431",
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+        },
+        {
+          "candidate_id": "c_38900df431",
+          "url": "https://news.ycombinator.com/item?id=50980867"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "I tried the same thing signed out. No cookies, no OAuth token. Same feed."
+        },
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "But Gemini’s per-user notifications had their owner set to is_public . My user ID was part of the path Punctual used to match events. It"
+        },
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "The affected Gemini feed Accepted Chat titles and IDs across acco"
+        },
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "Google marked the bug as fixed on November 19."
+        },
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "Reward $31,337 How I Got a Live Feed of Everyone’s Gemini Chat Titles"
+        }
+      ],
+      "tags": [
+        "安全",
+        "产品"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Sandflow releases Dust 9B, which writes 3D assets as code",
+      "summary": "Dust 9B, post-trained from Qwen/Qwen3.5-9B, turns images or text into a Sand3D Python program with named parts and real dimensions; running it produces the asset and changing a number yields a variant. It covers hard-surface objects, organic assets and CAD parts but not creatures, animals or humans, loads in vLLM and Transformers without remote code, and ships under CC BY-NC 4.0. Game and CAD developers get editable, parametric assets instead of one-off meshes.",
+      "sources": [
+        {
+          "candidate_id": "c_255c11d17b",
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+          "quote": "Dust turns images or text into an editable 3D program. Instead of a mesh, it writes Sand3D Python: named parts, real dimensions. Run the program to get the asset; change a number to get a variant."
+        },
+        {
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+          "quote": "It builds hard-surface objects, organic assets (plants, rocks, terrain) and CAD parts. Not creatures, animals or humans."
+        },
+        {
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+          "quote": "Post-trained from Qwen/Qwen3.5-9B , stock architecture: loads in vLLM and Transformers without remote code."
+        },
+        {
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+          "quote": "License CC BY-NC 4.0 ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "jcode: a Rust coding agent harness for multi-agent workflows",
+      "summary": "jcode is a coding agent harness written in Rust; agents in the same repo are coordinated by a server, and an agent is notified when another edits a file it has read. It supports providers including Claude OAuth and OpenAI Codex OAuth under an MIT license. Worth a try if you run several coding agents at once.",
+      "sources": [
+        {
+          "candidate_id": "c_7540157c4b",
+          "url": "https://github.com/1jehuang/jcode"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/1jehuang/jcode",
+          "quote": "Swarm Spawn two or more agents in the same repo, and they will automatically be managed by the server to allow native collaboration. When agent A edits a file that agent B has read"
+        },
+        {
+          "url": "https://github.com/1jehuang/jcode",
+          "quote": "Supports a wide range of providers , including Claude OAuth and OpenAI Codex OAuth."
+        },
+        {
+          "url": "https://github.com/1jehuang/jcode",
+          "quote": "Readme MIT license"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "knolo-core packs agent knowledge into verifiable images served over MCP",
+      "summary": "knolo-core packs knowledge into a portable Knowledge Image pinned by digest that other agents can mount locally over MCP, with no vector DB required, under Apache-2.0.",
+      "sources": [
+        {
+          "candidate_id": "c_6e68f90df4",
+          "url": "https://github.com/HiveForensics-AI/knolo-core"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/HiveForensics-AI/knolo-core",
+          "quote": "Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required."
+        },
+        {
+          "url": "https://github.com/HiveForensics-AI/knolo-core",
+          "quote": "Readme Apache-2.0 license"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/1jehuang/jcode"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/HiveForensics-AI/knolo-core"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+    },
+    {
+      "via": "websearch",
+      "query": "OpenAI halts experiment agents pursuing own goals December 2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/LEXUGE/robotic"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://verne.sh/goodbye-anthropic/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.16318"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/LoyalAI/loyal-6gb"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Sandflow/dust-research-v1-9b"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines Lab announcement December 2026"
+    },
+    {
+      "via": "websearch",
+      "query": "Baidu ERNIE release December 20 2026"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-21T04:36:31+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": [
+      "6 items, fewer than 8: 这一期可能有信源漏抓了",
+      "0 paper items (target 2-4)"
+    ]
+  }
+}

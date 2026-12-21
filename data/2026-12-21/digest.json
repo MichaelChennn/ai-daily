@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-21T04:35:56+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Anthropic 宣布从下一代 Opus 模型起，Claude 将拦截 LLM 预训练数据、分词器、模型架构、优化器和缩放相关的工作，被拦截的请求会回退到更早的 Claude 模型。",
+    "Maincode 开放 40B 权重的 Matilda Quokka 1，用两个 Qwen 27B 模型的预训练层拼接而成，Apache 2.0 许可。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Anthropic 将限制 Claude 参与 LLM 预训练研究",
+      "summary": "Anthropic 宣布，从下一代 Opus 模型起，Claude 会拦截 LLM 预训练数据、分词器、模型架构、优化器和缩放相关的工作，覆盖所有模型规模；自 Claude Fable 5.2 起，公开发布的模型在训练中也做了调整，放慢其在 LLM 研发能力上的提升。拦截对用户可见，在 Anthropic 的应用里会自动回退到更早的 Claude 模型，API 开发者可以选择开启；大多数强化学习和 kernel 工作暂不拦截，非 LLM 的机器学习工作（如金融模型、推荐系统）不受影响。做模型训练、分词器或架构研究的团队需要评估对现有工作流的影响，官方也承认拦截可能误伤正常的 LLM 训练相关工作。",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "title": "Anthropic: Expanding safeguards on AI research"
+        },
+        {
+          "candidate_id": "c_a6118e7328",
+          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+        },
+        {
+          "candidate_id": "c_a6118e7328",
+          "url": "https://news.ycombinator.com/item?id=50984048"
+        },
+        {
+          "candidate_id": "c_bddc48a2f1",
+          "url": "https://news.ycombinator.com/item?id=50983207"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Starting with our next Opus model, we’ll block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Since launching Claude Fable 5.2, we’ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "The blocks will be visible. Blocked work will fall back to an earlier Claude model automatically in our apps, and API developers can opt in."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Most reinforcement learning (RL) and kernel work won’t be blocked on our next Opus model, but we expect to add more blocks to future models, possibly including on RL work."
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "quote": "Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren’t targeted. But the blocks won’t be perfect and may flag some work we didn’t mean to block, especially work related to LLM training."
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业",
+        "训练"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Maincode 开放 40B 模型 Matilda Quokka 1",
+      "summary": "Maincode 在 Hugging Face 发布 Matilda Quokka 1：39.1B 参数的稠密 Transformer 加 0.46B 图像塔，由两个 Qwen 27B 开放权重模型的预训练层拼接（retrofit）后继续训练而成，上下文长度 262,144，Apache 2.0 许可。官方在自己的测试框架里报告 SWE-bench Verified 73.8%、Terminal-Bench 2.1 71.2%。想在本地跑编码 agent 的开发者多了一个 Apache 2.0 许可的中等规模选择，不过成绩是自测，部署前值得自己复核。",
+      "sources": [
+        {
+          "candidate_id": "c_2ac7cf7621",
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "It is a dense transformer with 96 layers and 39.1B parameters, plus the Quokka image tower (0.46B parameters)"
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "Quokka is a retrofit transformer : we built it from the pretrained layers of two Qwen open weights 27B models instead of pretraining it."
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "Software engineering : resolves 73.8% of SWE-bench Verified in our harness. Agentic work : 71.2% on Terminal-Bench 2.1 at a 300,000 output-token budget, first of five models"
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "Context Length: 262,144 tokens"
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "retrofit from pretrained layers, then continued pretraining, supervised fine-tuning and reinforcement learning"
+        },
+        {
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+          "quote": "License Apache 2.0"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "代码"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "研究者披露 Gemini 聊天标题跨用户泄露漏洞",
+      "summary": "安全研究者 Paul Koeck 发现，Gemini 网页端的更新推送服务 Punctual 会把其他用户的聊天标题和 ID 推给任何订阅者，未登录状态下也能收到；原因是 Gemini 的每用户通知被设成了 is_public。Google 于 November 19 标记修复，并发放 $31,337 奖励。做 AI 应用的团队可以对照检查自己的实时推送通道：路径里带用户 ID 不等于做了访问控制。",
+      "sources": [
+        {
+          "candidate_id": "c_38900df431",
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+        },
+        {
+          "candidate_id": "c_38900df431",
+          "url": "https://news.ycombinator.com/item?id=50980867"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "I tried the same thing signed out. No cookies, no OAuth token. Same feed."
+        },
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "But Gemini’s per-user notifications had their owner set to is_public . My user ID was part of the path Punctual used to match events. It"
+        },
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "The affected Gemini feed Accepted Chat titles and IDs across acco"
+        },
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "Google marked the bug as fixed on November 19."
+        },
+        {
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "quote": "Reward $31,337 How I Got a Live Feed of Everyone’s Gemini Chat Titles"
+        }
+      ],
+      "tags": [
+        "安全",
+        "产品"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Sandflow 开放 Dust 9B：把图片或文字写成 3D 程序",
+      "summary": "Dust 9B 从 Qwen/Qwen3.5-9B 后训练而来，输入图片或文字，输出 Sand3D Python 程序（带命名部件和真实尺寸），运行程序得到 3D 资产，改一个数字就是一个变体；适用于硬表面物体、植物岩石地形和 CAD 零件，不做生物和人物。采用原版架构，vLLM 和 Transformers 无需 remote code 即可加载，权重为 CC BY-NC 4.0（非商用）。做游戏或 CAD 工具的开发者可以用它生成可编辑、可参数化的资产，而不是一次性网格。",
+      "sources": [
+        {
+          "candidate_id": "c_255c11d17b",
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+          "quote": "Dust turns images or text into an editable 3D program. Instead of a mesh, it writes Sand3D Python: named parts, real dimensions. Run the program to get the asset; change a number to get a variant."
+        },
+        {
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+          "quote": "It builds hard-surface objects, organic assets (plants, rocks, terrain) and CAD parts. Not creatures, animals or humans."
+        },
+        {
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+          "quote": "Post-trained from Qwen/Qwen3.5-9B , stock architecture: loads in vLLM and Transformers without remote code."
+        },
+        {
+          "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+          "quote": "License CC BY-NC 4.0 ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "jcode：Rust 写的多 agent 编码框架",
+      "summary": "jcode 是用 Rust 编写的编码 agent 框架，多个 agent 共用一个后台进程并行运行；同一仓库里的 agent 由服务端协调，一个 agent 改了另一个读过的文件时会收到通知。支持 Claude OAuth 和 OpenAI Codex OAuth 等多家提供方，MIT 许可。需要同时跑多个编码 agent 的开发者可以试试它的协作模式。",
+      "sources": [
+        {
+          "candidate_id": "c_7540157c4b",
+          "url": "https://github.com/1jehuang/jcode"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/1jehuang/jcode",
+          "quote": "Swarm Spawn two or more agents in the same repo, and they will automatically be managed by the server to allow native collaboration. When agent A edits a file that agent B has read"
+        },
+        {
+          "url": "https://github.com/1jehuang/jcode",
+          "quote": "Supports a wide range of providers , including Claude OAuth and OpenAI Codex OAuth."
+        },
+        {
+          "url": "https://github.com/1jehuang/jcode",
+          "quote": "Readme MIT license"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "knolo-core：把知识打包成可校验镜像供 agent 通过 MCP 共享",
+      "summary": "knolo-core 把知识打包成按摘要固定的 Knowledge Image，其他 agent 可在本地通过 MCP 挂载并核验，无需向量数据库，Apache-2.0 许可。",
+      "sources": [
+        {
+          "candidate_id": "c_6e68f90df4",
+          "url": "https://github.com/HiveForensics-AI/knolo-core"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/HiveForensics-AI/knolo-core",
+          "quote": "Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required."
+        },
+        {
+          "url": "https://github.com/HiveForensics-AI/knolo-core",
+          "quote": "Readme Apache-2.0 license"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/1jehuang/jcode"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/HiveForensics-AI/knolo-core"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+    },
+    {
+      "via": "websearch",
+      "query": "OpenAI halts experiment agents pursuing own goals December 2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/LEXUGE/robotic"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://verne.sh/goodbye-anthropic/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.16318"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/LoyalAI/loyal-6gb"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Sandflow/dust-research-v1-9b"
+    },
+    {
+      "via": "websearch",
+      "query": "Thinking Machines Lab announcement December 2026"
+    },
+    {
+      "via": "websearch",
+      "query": "Baidu ERNIE release December 20 2026"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-21T04:36:18+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": [
+      "6 items, fewer than 8: 这一期可能有信源漏抓了",
+      "0 paper items (target 2-4)"
+    ]
+  }
+}
