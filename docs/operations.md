@@ -17,13 +17,13 @@
 
 **为什么抓取放在 Actions**：Claude cloud session 访问不了其他仓库的 GitHub API，Reddit 也会拒绝它的请求；Actions 自带 `GITHUB_TOKEN`，网络不受限制。05:30 的 Claude 编辑任务直接从仓库读取候选。`fetch.yml` 也可以在 Actions 页面手动触发，指定期号日期补抓。
 
-**为什么要 ingest**：cloud session 只能推送到它自己的 `claude/` 分支。ingest（`daily/ingest.py`）只从分支拿 `data/*/digest.json`、`data/*/digest.en.json` 和生成记录 `data/*/trace.claude.json`（日报被采用时替换 main 上的，没被采用时只在 main 上的记录里记一笔），`digest.md` 在 main 上重新渲染，其他改动不会进入 main。也可以在 Actions 页面手动运行 ingest，指定分支名，补收没有触发它的分支。已经并入的 `claude/` 分支两天后由 `prune-branches.yml` 删除。
+**为什么要 ingest**：cloud session 只能推送到它自己的 `claude/` 分支。ingest（`skills/ai-daily-digest/scripts/daily/ingest.py`）只从分支拿 `data/*/digest.json`、`data/*/digest.en.json` 和生成记录 `data/*/trace.claude.json`（日报被采用时替换 main 上的，没被采用时只在 main 上的记录里记一笔），`digest.md` 在 main 上重新渲染，其他改动不会进入 main。也可以在 Actions 页面手动运行 ingest，指定分支名，补收没有触发它的分支。已经并入的 `claude/` 分支两天后由 `prune-branches.yml` 删除。
 
 **为什么用 workflow_dispatch 串起来**：用 `GITHUB_TOKEN` 推送的提交不会触发其他 workflow（workflow_dispatch 除外），所以 ingest 和兜底提交之后用 `gh workflow run pages.yml --ref main` 启动构建。人推到 main（合并 PR）会直接触发 `pages.yml`。
 
 ## 并入规则
 
-`daily/publish.py`（`daily adopt`）：
+`skills/ai-daily-digest/scripts/daily/publish.py`（`daily adopt`）：
 
 - 正式版替换降级版（编辑在 06:30 之后才完成），降级版不会覆盖正式版，正式版只会被更新的正式版替换（重做）。
 - 主版的优先级是 Claude 通道 > API 通道 > 降级版：Claude 的版本总会替换 API 通道的版本，API 通道的版本不替换任何正式版。
@@ -43,7 +43,7 @@ Actions 失败时 GitHub 会发通知：
 - 06:30 时连 `candidates.json` 都没有；
 - 连续两天都是降级版。
 
-`health.yml` 每天用 `daily health`（`daily/health.py`，不用 LLM）检查当天这一期。下面的问题**前一天还没有**时，在带 `health` 标签的 open issue 里评论，没有就新开一个；处理完关掉 issue 即可：
+`health.yml` 每天用 `daily health`（`skills/ai-daily-digest/scripts/daily/health.py`，不用 LLM）检查当天这一期。下面的问题**前一天还没有**时，在带 `health` 标签的 open issue 里评论，没有就新开一个；处理完关掉 issue 即可：
 
 - 没有日报、是降级版，或不足保底的 10 条（每天都算新问题）；
 - 信源连续失败满 3 期，或刚被自动停抓（满 7 期，见 [pipeline.md](pipeline.md)）；

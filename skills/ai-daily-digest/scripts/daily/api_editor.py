@@ -30,7 +30,7 @@ PICKS = 22  # stories the model shortlists: one page each, inside the webfetch b
 PAGE_CHARS = 8000  # of each page, cut into numbered passages
 PASSAGE_MIN = 15  # shorter pieces are menus and buttons
 CODE_SHARE = 0.08  # pieces with more of {}[]<>"=|\\ than this are inlined JSON and templates, not prose
-SKILL_FILE = Path(__file__).resolve().parent.parent / ".claude/skills/daily-editor/SKILL.md"
+SKILL_FILE = Path(__file__).resolve().parents[4] / ".claude/skills/daily-editor/SKILL.md"  # in the repo
 RULES = ("## 2.", "## 4.", "## 5.")  # the skill's editorial sections; this module does the other steps
 EN_RULES = ("## 4.", "## 5.", "## 7.")  # and those for the English edition
 

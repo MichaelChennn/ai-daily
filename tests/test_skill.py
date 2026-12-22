@@ -1,4 +1,4 @@
-"""skills/build.py: the standalone ai-daily-digest skill runs on the modules it copies."""
+"""skills/build.py: the standalone ai-daily-digest skill, with the files it copies in."""
 
 import json
 import re

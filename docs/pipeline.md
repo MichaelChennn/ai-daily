@@ -19,7 +19,7 @@ sources.yaml ──► fetchers（并发、相互隔离）──► 去重 ─�
 
 ## 信源类型
 
-`sources.yaml` 里每个信源有一个 `type`，对应 `daily/fetchers/` 里的一个抓取器：
+`sources.yaml` 里每个信源有一个 `type`，对应 `skills/ai-daily-digest/scripts/daily/fetchers/` 里的一个抓取器：
 
 | type | 信源 | 说明 |
 |---|---|---|
@@ -37,7 +37,7 @@ sources.yaml ──► fetchers（并发、相互隔离）──► 去重 ─�
 
 ## 去重
 
-`daily/dedup.py` 分三层：
+`skills/ai-daily-digest/scripts/daily/dedup.py` 分三层：
 
 1. **同一页面**：URL 归一化（去 tracking 参数、`www.`、结尾斜杠；arXiv abs/pdf/版本号和 HF Papers 页面统一成 `arxiv:ID`）。同一个 key 的记录合并成一条：tier 小的当主记录，同 tier 按 `sources.yaml` 中的顺序；其他记录放进 `also_from`，HN 分数等热度信号并入 `signals`。
 2. **同一事件**：标题词重合度 + 共同的模型名（`gpt-6`、`qwen3.5`、`deepseek-v4.1`……）。相似的候选会拿到同一个 `cluster_id`。聚类只是给编辑的提示，不会合并条目。
@@ -90,12 +90,12 @@ sources.yaml ──► fetchers（并发、相互隔离）──► 去重 ─�
 
 ## digest.json 与质量闸门
 
-编辑通道只负责写，能不能发布由 `daily validate`（`daily/digest.py`）决定。不合格的条目整条删掉并记录原因，不会被“修正”（立项书原则 5）：
+编辑通道只负责写，能不能发布由 `daily validate`（`skills/ai-daily-digest/scripts/daily/digest.py`）决定。不合格的条目整条删掉并记录原因，不会被“修正”（立项书原则 5）：
 
 | 检查 | 不通过时 |
 |---|---|
 | 结构：schema_version、期号、mode、版块、标题 / 摘要长度、正文里不能有链接 | 条目删除；整期结构错误则整期不合格 |
-| `channel` 是通道表（`daily/routes.py`）里的一行，`mode` 和它相符；API 通道还要写 `model` | 整期不合格 |
+| `channel` 是通道表（`skills/ai-daily-digest/scripts/daily/routes.py`）里的一行，`mode` 和它相符；API 通道还要写 `model` | 整期不合格 |
 | 每个来源都是候选，或是编辑记录在 `research` 里、用 WebFetch 打开过的页面 | 条目删除 |
 | 至少有一个一手来源，不能只有 HN / Reddit 讨论帖、`i.redd.it` / `v.redd.it` 图片和视频或 `x.com` / `twitter.com` 推文（正文下载不到，引文核对不了） | 条目删除 |
 | 📄 论文的主来源是 `kind` 为 `paper` 的候选，或 arXiv、HF papers、OpenReview 的链接 | 条目删除 |
@@ -109,7 +109,7 @@ sources.yaml ──► fetchers（并发、相互隔离）──► 去重 ─�
 
 条数目标：期望约 15 条（`ITEMS_EXPECTED`），8–18 条（`ITEMS_TARGET`）；🔥 头条 3–5 条、📄 论文 2–4 篇（`SECTION_TARGETS`）。不符合只给警告，不删条目。
 
-**保底与补位**（`daily/backfill.py`）：Claude 通道的一期不足 10 条（`digest.FLOOR`）时，编辑补到 10 条为止：先用过去 7 天 ≥5 分、没发布也没报道过的候选，再用当天 4 分的候选，3 分及以下不补；仍不够就少发。前一种由 `daily fetch` 算好，写在 `candidates.json` 的 `backfill` 里（候选原样，加上 `backfill: {date, score, why}`），不算进当天的候选数。
+**保底与补位**（`skills/ai-daily-digest/scripts/daily/backfill.py`）：Claude 通道的一期不足 10 条（`digest.FLOOR`）时，编辑补到 10 条为止：先用过去 7 天 ≥5 分、没发布也没报道过的候选，再用当天 4 分的候选，3 分及以下不补；仍不够就少发。前一种由 `daily fetch` 算好，写在 `candidates.json` 的 `backfill` 里（候选原样，加上 `backfill: {date, score, why}`），不算进当天的候选数。
 条目的 `backfill` 字段标明它是补位的：前几天的候选由 validate 填上原来的期号，当天 4 分的由编辑写 `low_score`；网站、RSS 和 `digest.md` 显示「补充 · 12-16」或「补充」。校验标准不变。API 通道不补位。
 
 编辑预算（立项书待决 2，暂定）：每期 WebFetch ≤ 30 次、WebSearch ≤ 5 次，超出时 validate 只给警告。
@@ -122,7 +122,7 @@ sources.yaml ──► fetchers（并发、相互隔离）──► 去重 ─�
 
 ## 生成记录（trace）
 
-validate 只留下最后一轮删掉的条目。编辑过程中的其他步骤（挑了哪些、自检删了什么、每一轮校验删了什么、通道在哪一步失败、adopt 有没有采用）记在每个通道的生成记录里，网站的「生成过程」页（`/<期号>/process/`）和 #25 的统计都读它。格式见 `daily/trace.py` 的模块说明。
+validate 只留下最后一轮删掉的条目。编辑过程中的其他步骤（挑了哪些、自检删了什么、每一轮校验删了什么、通道在哪一步失败、adopt 有没有采用）记在每个通道的生成记录里，网站的「生成过程」页（`/<期号>/process/`）和 #25 的统计都读它。格式见 `skills/ai-daily-digest/scripts/daily/trace.py` 的模块说明。
 
 | 文件 | 谁写 | 步骤 |
 |---|---|---|
@@ -131,4 +131,4 @@ validate 只留下最后一轮删掉的条目。编辑过程中的其他步骤�
 
 - **打分**：两个通道都给每个候选打 SKILL.md 第 2 节的三维分数（重要性 0–3、实用性 0–3、新颖性 0–2），写在 `scores` 里；Claude 通道还给每个候选写一句理由，存在 `why` 里，显示在「生成过程」页。代码不按分数筛选，分数只用来看编辑是怎么选的。有生成记录之前的期没有分数。
 - **adopt**：`daily adopt` 把结果（采用 / 不采用和原因）追加进那个通道的生成记录。生成记录跟着日报走：Claude 通道的新稿被采用，`daily ingest --ref`（`ingest.yml`）用分支上的 `trace.claude.json` 替换 main 上的；没被采用，就保留 main 上原来的，只追加一条「运行被拒」。API 通道每次运行都覆盖自己的 Beta 版，生成记录也一起覆盖，`editor-api.yml` 在模型失败时也提交。
-- **导出**：`daily export` 把每期的过程数据写进 `web/data/process/<期号>.json`（格式见 `daily/process.py`）。没有生成记录的旧期，只能从 digest 的 `validation` 推出最后一轮校验，页面上把其他步骤标为「当时未记录」。
+- **导出**：`daily export` 把每期的过程数据写进 `web/data/process/<期号>.json`（格式见 `skills/ai-daily-digest/scripts/daily/process.py`）。没有生成记录的旧期，只能从 digest 的 `validation` 推出最后一轮校验，页面上把其他步骤标为「当时未记录」。

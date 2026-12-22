@@ -8,8 +8,8 @@ Run with `uv run scripts/ai_daily.py <command>` (uv installs the three dependenc
 cache), or with plain `python` once httpx, feedparser and PyYAML are installed. Issues are written
 under ./ai-daily/<date>/ in the current folder unless --data-dir says otherwise.
 
-The `daily` package next to this file is copied from the ai-daily repo by skills/build.py:
-change it there, not here.
+The `daily` package next to this file is also the ai-daily repo's pipeline (`python -m daily`),
+which runs it from here (#88).
 """
 
 from __future__ import annotations
@@ -26,14 +26,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True  # the skill folder may be a symlink into a git repo
 
-from render_doc import edition_file, to_html  # noqa: E402
-from render_process import to_process_html  # noqa: E402
-from render_sources import sources_view, to_sources_html  # noqa: E402
-
 from daily import dedup, digest, issue, pipeline, process, render, trace  # noqa: E402
 from daily.config import load_sources  # noqa: E402
 from daily.issue import IssueDir  # noqa: E402
 from daily.window import Window  # noqa: E402
+from render_doc import edition_file, to_html  # noqa: E402
+from render_process import to_process_html  # noqa: E402
+from render_sources import sources_view, to_sources_html  # noqa: E402
 
 SOURCES_FILE = HERE.parent / "sources.yaml"
 DATA_DIR = Path("ai-daily")
