@@ -23,9 +23,10 @@
   })
 
   // The language switch remembers the choice, which then outranks the browser's language, and
-  // tells the next page to swap 文 and A from where they were here.
+  // tells the next page to swap 文 and A from where they were here. A page in one language only
+  // has no switch.
   const langBtn = $("#lang")
-  langBtn.addEventListener("click", () => {
+  langBtn?.addEventListener("click", () => {
     try {
       localStorage.setItem("lang", langBtn.dataset.lang)
       sessionStorage.setItem("press-lang", "1")
@@ -36,7 +37,7 @@
     swapLang = sessionStorage.getItem("press-lang") === "1"
     sessionStorage.removeItem("press-lang")
   } catch {}
-  if (swapLang && !reduce) {
+  if (swapLang && langBtn && !reduce) {
     langBtn.classList.add("from", "moving")
     requestAnimationFrame(() => requestAnimationFrame(() => langBtn.classList.remove("from")))
     setTimeout(() => langBtn.classList.remove("moving"), 600)

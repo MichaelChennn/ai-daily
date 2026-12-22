@@ -55,7 +55,7 @@ The Claude route runs as `/daily-editor 2026-10-30` in Claude Code. Every comman
 
 https://github.com/user-attachments/assets/33279cd2-5a56-48a9-ad16-ce98af8ff131
 
-`ai-daily-digest` is a standalone Claude Code skill built from this repo. Type `/ai-daily-digest` in any folder: it fetches the last day of posts from the same sources, writes today's issue in English, Chinese or both, and checks every number against a quote from its source. You get `digest.md` plus single-file HTML pages for the digest, the editing process and the sources. No API key, no schedule, no website.
+`ai-daily-digest` is a standalone Claude Code skill built from this repo. Type `/ai-daily-digest` in any folder: it fetches the last day of posts from the same sources, writes today's issue in English, Chinese or both, and checks every number against a quote from its source. You get `digest.md` and a local copy of this website with your own issues, opened from disk: the digest, the archive, how each issue was made and the sources. No API key, no schedule, no hosting. The pages need Node.js; uv downloads a copy if you have none.
 
 Install it with one command (it needs [uv](https://docs.astral.sh/uv/) to run):
 

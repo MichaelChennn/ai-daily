@@ -43,12 +43,31 @@ Claude 通道的编辑环节在 Claude Code 里运行 skill：`/daily-editor 202
 
 ## 独立 skill：ai-daily-digest（#75）
 
-`skills/ai-daily-digest/` 是可以脱离本仓库运行的精简版：在任意文件夹里抓取、编辑、校验，输出 `digest.md` 和三种单文件 HTML（日报、生成过程、信息源，样式和脚本来自网站），没有定时任务、API 通道和网站。
+`skills/ai-daily-digest/` 是可以脱离本仓库运行的精简版：在任意文件夹里抓取、编辑、校验，输出 `digest.md` 和一份本地网站，没有定时任务和 API 通道。
 它提交在 repo 里，`npx skills add MichaelChennn/ai-daily --skill ai-daily-digest` 直接从这里复制（#79）。
 
 skill 是唯一的来源（#88）：SKILL.md、`sources.yaml` 和 `scripts/`（含 `daily` 包）只有这一份，本 repo 也从 `scripts/daily/` import 它（`pyproject.toml` 的 `package-dir`）。
 本 repo 的命令行在根目录的 `deploy/` 包里（`python -m deploy`），连同 API 通道、ingest 和降级版，它们不进 skill。`fetch`、`list`、`validate`、`trace`、`page` 在 repo 和 skill 的 `scripts/ai_daily.py` 里是同一份实现（`daily/commands.py`），两边只有默认参数不同：抓取窗口（repo 按柏林时间的期号，skill 从现在往回 26 小时）和数据目录。
-放在 repo 别处的 `LICENSE` 和网站的 press.css、页面脚本由 `skills/build.py` 复制到 `LICENSE`、`assets/web/`：
+### 本地网站（#95）
+
+网站和 skill 的页面是同一套 Astro 代码。skill 的 `scripts/ai_daily.py render`（`scripts/local_site.py`）每次都重建整个 `./ai-daily/` 的页面：
+
+1. 写 `digest.md`。这一期没通过校验就到此为止，退出码 1。
+2. 找 Node（最低版本取 `web/package.json` 的 `engines`）：系统的 `node` 和 `npm` → `uv tool run --from nodejs-wheel==<固定版本>` → 都没有就提示怎么装，退出码 0。
+3. 在 `~/.cache/ai-daily-digest/web-<package-lock.json 的 hash>/` 里 `npm ci`，每个 lockfile 只装一次，旧版本的删掉。
+4. 用 `daily.export.export_local` 导出数据，`SITE_OUTPUT=local` 跑 `astro build`，把结果复制进 `./ai-daily/`。`.site-files.json` 记着上次写了哪些文件，只删这些里不再需要的。
+
+`SITE_OUTPUT=local` 和部署的网站有这些不同：
+
+| | 网站 | 本地 |
+|---|---|---|
+| 链接 | 绝对路径、目录 | 相对路径、写明 `index.html`，`file://` 能打开（`web/local.mjs` 在构建后改） |
+| 语言 | 每期都有中英两页，英文版没写时用原标题代替 | 只有写了的语言；全是英文时 `index.html` 跳到 `en/` |
+| 页脚 | 更新时间、GitHub、RSS、许可 | 只有编辑者 |
+| 生成过程 | 各通道、选定正式版，柏林时间 | 一条通道（按模型命名）、写出的版本，本机时间 |
+| 404、RSS、canonical | 有 | 没有 |
+
+放在 repo 别处的 `LICENSE` 和网站源码（`web/` 里构建要用的部分）由 `skills/build.py` 复制到 skill 的 `LICENSE`、`web/`：
 
 ```bash
 uv run python skills/build.py                                  # 重新复制
@@ -56,8 +75,8 @@ uv run python skills/build.py --check                          # 只检查复制
 uv run python skills/build.py --zip dist/ai-daily-digest.zip   # 另打一个 zip（上架 Agensi 等用）
 ```
 
-`LICENSE` 和 `assets/web/` 不要手改：pre-commit 的 `skill-build` hook 在相关文件改动时重新复制，`tests/test_skill.py` 在它们和原文件不一致时失败。
+`LICENSE` 和 skill 里的 `web/` 不要手改：pre-commit 的 `skill-build` hook 在相关文件改动时重新复制，`tests/test_skill.py` 在它们和原文件不一致时失败。
 `.claude/skills/daily-editor/` 是包在 skill 外面的一层，只在本 repo 内用，frontmatter 里的 `metadata.internal: true` 让 `npx skills` 不列出它。
 SKILL.md 的 frontmatter 要是严格的 YAML（含 `: ` 的 description 要加引号），否则 `npx skills` 会跳过这个 skill。
 
-改了 `skills/ai-daily-digest/` 里的任何文件（包括 `daily` 包和 `sources.yaml`），或 `web/src/` 的 press.css 和页面脚本之后，重新 build 并升 SKILL.md 的 `version`（CI 的 `skill-version` 会检查）：合并到 main 后 `skill-release` workflow 自动发 GitHub Release（tag `skill-v<version>`，附 zip）。
+改了 `skills/ai-daily-digest/` 里的任何文件（包括 `daily` 包和 `sources.yaml`），或 `web/` 的源码、依赖和配置之后，重新 build 并升 SKILL.md 的 `version`（CI 的 `skill-version` 会检查）：合并到 main 后 `skill-release` workflow 自动发 GitHub Release（tag `skill-v<version>`，附 zip）。

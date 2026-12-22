@@ -6,10 +6,14 @@
 // each step in the order its trace has them, then 选定正式版 and one end card per edition.
 // A route without a trace keeps only its digest's last validation; the steps before it are drawn
 // dashed and marked 当时未记录. A route that failed stops at the failed step.
+//
+// A user's own issues (lib/output.ts) have one route, the agent that ran the skill: it goes by its
+// model's name, and the end of the chart is the editions it wrote instead of 选定正式版.
 
 import type { Lang } from "@/lib/i18n"
-import { betaHref, betas, enIssues, issueHref } from "@/lib/issues"
-import { editionLogo, modelName } from "@/lib/models"
+import { betaHref, betas, enIssues, issueHref, issuesIn } from "@/lib/issues"
+import { editionLogo, modelLogo, modelName } from "@/lib/models"
+import { LOCAL } from "@/lib/output"
 import type { Channel, Process, Row, Step } from "@/lib/process"
 import { reasonZh } from "@/lib/process"
 
@@ -22,7 +26,7 @@ export type Cut = { label: string; items?: ListItem[]; groups?: string; note?: s
 export type FlowNode = {
   id: string
   name: string
-  /** Berlin time, HH:MM. */
+  /** Berlin time (the reader's own in the local output), HH:MM. */
   at?: string
   /** 「255 条 → 145 条」, 「17 条」 or 「当时未记录」. */
   num?: string
@@ -76,18 +80,19 @@ export type Matrix = {
   rows: MatrixRow[]
 }
 
-const BERLIN = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-export const hm = (iso: string | null | undefined) => (iso ? BERLIN.format(new Date(iso)) : "")
+const CLOCK = new Intl.DateTimeFormat("en-GB", { timeZone: LOCAL ? undefined : "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+export const hm = (iso: string | null | undefined) => (iso ? CLOCK.format(new Date(iso)) : "")
 
 const slugOf = (c: Channel) => (c.id.startsWith("api.") ? c.id.slice("api.".length) : c.id)
-const logoOf = (c: Channel) => editionLogo(c.id === "claude" ? "main" : slugOf(c))
-const initialOf = (c: Channel) => c.label.charAt(0)
-const modelOf = (c: Channel) => (c.model ? modelName(c.model.replace(/^\w+:/, "")) : c.label)
+const labelOf = (c: Channel) => (LOCAL ? (modelName(c.model) ?? "Agent") : c.label)
+const logoOf = (c: Channel) => (LOCAL ? modelLogo(c.model) : editionLogo(c.id === "claude" ? "main" : slugOf(c)))
+const initialOf = (c: Channel) => labelOf(c).charAt(0)
+const modelOf = (c: Channel) => (c.model ? modelName(c.model.replace(/^\w+:/, "")) : labelOf(c))
 const HOW: [RegExp, string][] = [
   [/^nvidia:/, "NVIDIA NIM API"],
   [/^gemini:/, "Gemini API"],
 ]
-const howOf = (c: Channel) => (c.id === "claude" ? "Claude Schedule Task" : (HOW.find(([re]) => re.test(c.model ?? ""))?.[1] ?? ""))
+const howOf = (c: Channel) => (LOCAL ? "" : c.id === "claude" ? "Claude Schedule Task" : (HOW.find(([re]) => re.test(c.model ?? ""))?.[1] ?? ""))
 
 export function buildFlow(p: Process, lang: Lang = "zh"): Flow {
   const t = COPY[lang]
@@ -112,7 +117,8 @@ export function buildFlow(p: Process, lang: Lang = "zh"): Flow {
     .map((d) => ({
       title: d.title,
       why: t.coveredOn(d.published_on),
-      href: issueHref(d.published_on, lang),
+      // that issue may be in the other language only, or not in the folder any more
+      href: issuesIn(lang).some((i) => i.date === d.published_on) ? issueHref(d.published_on, lang) : undefined,
       group: t.issueChip(d.published_on),
     }))
   const merged = f.raw != null && f.after_url_merge != null ? f.raw - f.after_url_merge : 0
@@ -216,6 +222,26 @@ export function buildFlow(p: Process, lang: Lang = "zh"): Flow {
     })),
   ]
 
+  if (LOCAL) {
+    const written = (["zh", "en"] as const).flatMap((l) => issuesIn(l).filter((i) => i.date === p.date).map((issue) => ({ l, issue })))
+    return {
+      source,
+      spine,
+      lanes,
+      adopt: { rule: t.local.rule, story: [] },
+      ends: written.map(({ l, issue }) => ({
+        slug: l,
+        href: issueHref(p.date, l),
+        hreflang: l === lang ? undefined : l,
+        logo: null,
+        initial: l === "zh" ? "中" : "EN",
+        title: t.local[l],
+        sub: t.ends.mainSub(issue.sections.reduce((n, s) => n + s.items.length, 0)),
+      })),
+      matrix: matrix(p, chans, t),
+      t: { ...t.page, adopt: t.local.name },
+    }
+  }
   return { source, spine, lanes, adopt: { rule, story }, ends, matrix: matrix(p, chans, t), t: t.page }
 }
 
@@ -440,7 +466,7 @@ function matrix(p: Process, chans: Channel[], t: Copy): Matrix {
   })
   const first = tests[0][0]
   return {
-    channels: chans.map((c) => ({ label: c.label, logo: logoOf(c), initial: initialOf(c) })),
+    channels: chans.map((c) => ({ label: labelOf(c), logo: logoOf(c), initial: initialOf(c) })),
     filters: tests.map(([key, label, test]) => ({ key, label, count: p.rows.filter(test).length, on: key === first })),
     rows: rows.map((r) => ({
       title: r.title,
@@ -454,7 +480,7 @@ function matrix(p: Process, chans: Channel[], t: Copy): Matrix {
       details: chans.flatMap((c) => {
         const cell = r.cells[c.id]
         if (!cell) return []
-        const head = m.head(c.label, m.state[cell.state], cell.step ? t.stepLabel(cell.step) : null, t.reasons(cell.reasons))
+        const head = m.head(labelOf(c), m.state[cell.state], cell.step ? t.stepLabel(cell.step) : null, t.reasons(cell.reasons))
         return [{ logo: logoOf(c), initial: initialOf(c), head, scores: cell.score, why: cell.why }]
       }),
     })),
@@ -597,6 +623,7 @@ const zh = {
     mainSub: (n: number | null) => `本期日报${n != null ? ` · 发布 ${n} 条` : ""}`,
     betaSub: (n: number) => `Beta · 发布 ${n} 条`,
   },
+  local: { name: "写成日报", rule: "通过校验的条目写成 digest.md 和网页。", zh: "中文版", en: "英文版" },
   matrix: {
     differs: "有分歧",
     dropped: "被删",
@@ -738,6 +765,7 @@ const en: Copy = {
     mainSub: (n) => `This issue${n != null ? ` · ${nOf(n, "item")}` : ""}`,
     betaSub: (n) => `Beta · ${nOf(n, "item")}`,
   },
+  local: { name: "Write the issue", rule: "The items that passed are written to digest.md and the pages.", zh: "Chinese edition", en: "English edition" },
   matrix: {
     differs: "Routes disagree",
     dropped: "Removed",
