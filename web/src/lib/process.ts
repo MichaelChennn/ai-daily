@@ -2,7 +2,7 @@ import type { Lang } from "@/lib/i18n"
 import { pageHref } from "@/lib/issues"
 
 // How each issue was made, for its 生成过程 page: web/data/process/*.json, written by
-// `python -m daily export` (daily/process.py documents the fields).
+// `python -m deploy export` (daily/process.py documents the fields).
 
 export type Cell = {
   state: "unpicked" | "dropped" | "published"

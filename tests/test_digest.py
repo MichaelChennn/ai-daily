@@ -4,9 +4,10 @@ import json
 import httpx
 import pytest
 
-from daily import api_editor, cli, dedup, digest, fallback, pipeline, render
+from daily import dedup, digest, pipeline, render
 from daily.digest import Page
 from daily.issue import IssueDir
+from deploy import api_editor, cli, fallback
 from tests.conftest import ISSUE, mock_client
 
 DATE = ISSUE.isoformat()

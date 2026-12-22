@@ -33,7 +33,7 @@
   <img src="docs/assets/readme/pipeline-zh-light.svg" width="100%" alt="流水线：官方和一手 31 个、博主与周报 10 个信源抓取去重后交给 Claude 通道和 API 通道编辑，validate 逐条核对引文，通过后按 Claude 通道、API 通道、降级版的顺序选出今日日报，发布中文、英文和 RSS">
 </picture>
 
-每天柏林时间 05:07 抓取并去重，05:30 两条通道开始编辑，`daily validate` 逐条核对后在 06:00 发布；06:30 还没有合格的日报就发布降级版。
+每天柏林时间 05:07 抓取并去重，05:30 两条通道开始编辑，`deploy validate` 逐条核对后在 06:00 发布；06:30 还没有合格的日报就发布降级版。
 
 细节见 [docs/pipeline.md](docs/pipeline.md)（抓取、去重、质量闸门）和 [docs/operations.md](docs/operations.md)（定时任务、发布、网站）。两条通道的取舍见 [ADR 0001](docs/adr/0001-two-editor-routes.md)。
 
@@ -43,10 +43,10 @@
 
 ```bash
 uv sync                                            # 按 uv.lock 建好 .venv
-uv run python -m daily fetch                       # 抓取今天这一期 → data/YYYY-MM-DD/candidates.json
-uv run python -m daily list                        # 浏览候选
-uv run python -m daily validate --check-links      # 校验 digest.json
-uv run python -m daily render                      # digest.json → digest.md
+uv run python -m deploy fetch                       # 抓取今天这一期 → data/YYYY-MM-DD/candidates.json
+uv run python -m deploy list                        # 浏览候选
+uv run python -m deploy validate --check-links      # 校验 digest.json
+uv run python -m deploy render                      # digest.json → digest.md
 
 cd web && npm ci && npm run dev                    # 本地网站：http://localhost:4321/ai-daily/
 ```
@@ -77,15 +77,19 @@ skills/ai-daily-digest/        ai-daily-digest skill，也是流水线唯一的�
   SKILL.md                     给任意 agent 的编辑步骤
   sources.yaml                 信源白名单
   scripts/ai_daily.py          skill 的命令行
-  scripts/daily/               Python 流水线（python -m daily）
+  scripts/daily/               Python 流水线，repo 每天运行也用它
     fetchers/                  各类信源的抓取器
     dedup.py                   三层去重
     digest.py                  digest.json 的 schema 与 validate
     issue.py                   一期目录：文件名与 JSON 读写
-    edit.py                    API 通道（编辑步骤在 api_editor.py，模型 API 在 llm.py）
+    commands.py                fetch、list、validate、trace、page：两个命令行共用的一份
     publish.py                 选主版的规则
     export.py                  各期、信息源和 RSS → 网站数据
 skills/build.py                把 LICENSE 和网站样式、脚本复制进 skill
+deploy/                        repo 每天运行用的包，不进 skill（python -m deploy）
+  cli.py                       repo 的命令行
+  edit.py                      API 通道（编辑步骤在 api_editor.py，模型 API 在 llm.py）
+  ingest.py, fallback.py       把日报并入 main；降级版
 web/                Astro 网站
 data/YYYY-MM-DD/    每期的候选、日报（中文、英文、Beta 版）
 .claude/skills/daily-editor/   编辑规则（两条通道共用）

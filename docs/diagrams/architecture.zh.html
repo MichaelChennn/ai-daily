@@ -65,11 +65,11 @@
   <div class="frame">
     <p class="eyebrow-html">Architecture · ai-daily</p>
     <h1>AI 晨报 · 后端架构</h1>
-    <p class="lede">三个触发方都只调 cli，cli 按命令分到五条流程，五条流程共用同一个下层。</p>
+    <p class="lede">三个触发方都只调 deploy 的 cli，cli 按命令分到五条流程，五条流程共用 skill 里的同一个下层。</p>
     <div class="diagram-container">
       <svg viewBox="0 0 1280 704" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="backend-architecture-title backend-architecture-desc">
         <title id="backend-architecture-title">AI 晨报 · 后端架构</title>
-        <desc id="backend-architecture-desc">GitHub Actions、daily-editor skill 和本地手动运行都经 cli.py 进入抓取、API 通道、Claude 通道与降级、并入、网站五条流程，它们共用 issue.py、trace、routes 和 digest 读写与校验 data 目录里的每一期。</desc>
+        <desc id="backend-architecture-desc">GitHub Actions、daily-editor skill 和本地手动运行都经 deploy/cli.py 进入抓取、API 通道、Claude 通道与降级、并入、网站五条流程，它们共用 skill 的 daily 包里的 issue.py、trace、routes 和 digest 读写与校验 data 目录里的每一期；deploy/ 只在 repo 里，不进 skill。</desc>
         <defs>
           <marker id="backend-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" style="fill:var(--muted)"/></marker>
         </defs>
@@ -107,11 +107,11 @@
 <g data-node-id="本地手动">
 <rect x="1016" y="32" width="224" height="56" rx="12" style="fill:var(--chip)"/>
 <text x="1128" y="58" class="name" style="fill:var(--ink)" text-anchor="middle">本地手动</text>
-<text x="1128" y="75" class="mono" style="fill:var(--muted)" text-anchor="middle">uv run python -m daily</text>
+<text x="1128" y="75" class="mono" style="fill:var(--muted)" text-anchor="middle">uv run python -m deploy</text>
 </g>
-<g data-node-id="cli.py">
+<g data-node-id="deploy/cli.py">
 <rect x="40" y="128" width="1200" height="56" rx="12" style="fill:var(--ink)"/>
-<text x="640" y="162" class="cli" style="fill:var(--paper)" text-anchor="middle">cli.py</text>
+<text x="640" y="162" class="cli" style="fill:var(--paper)" text-anchor="middle">deploy/cli.py</text>
 </g>
 <line x1="40" y1="224" x2="264" y2="224" style="stroke:var(--ink);stroke-width:2"/>
 <text x="152" y="248" class="head" style="fill:var(--ink)" text-anchor="middle">抓取</text>
@@ -146,27 +146,27 @@
 <g data-node-id="各模型编辑，选主版">
 <rect x="284" y="280" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="396" y="306" class="name" style="fill:var(--ink)" text-anchor="middle">各模型编辑，选主版</text>
-<text x="396" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">edit.py</text>
+<text x="396" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/edit.py</text>
 </g>
 <g data-node-id="选稿、写稿、英文版">
 <rect x="284" y="376" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="396" y="402" class="name" style="fill:var(--ink)" text-anchor="middle">选稿、写稿、英文版</text>
-<text x="396" y="419" class="mono" style="fill:var(--muted)" text-anchor="middle">api_editor</text>
+<text x="396" y="419" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/api_editor</text>
 </g>
 <g data-node-id="调用模型，断流重发">
 <rect x="284" y="472" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="396" y="498" class="name" style="fill:var(--ink)" text-anchor="middle">调用模型，断流重发</text>
-<text x="396" y="515" class="mono" style="fill:var(--muted)" text-anchor="middle">llm.py</text>
+<text x="396" y="515" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/llm.py</text>
 </g>
 <g data-node-id="降级版">
 <rect x="528" y="280" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="640" y="306" class="name" style="fill:var(--ink)" text-anchor="middle">降级版</text>
-<text x="640" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">fallback</text>
+<text x="640" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/fallback</text>
 </g>
 <g data-node-id="并入分支上的日报">
 <rect x="772" y="280" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="884" y="306" class="name" style="fill:var(--ink)" text-anchor="middle">并入分支上的日报</text>
-<text x="884" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">ingest</text>
+<text x="884" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/ingest</text>
 </g>
 <g data-node-id="按优先级选主版">
 <rect x="772" y="376" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
@@ -194,7 +194,7 @@
 <text x="1128" y="515" class="mono" style="fill:var(--muted)" text-anchor="middle">render</text>
 </g>
 <line x1="40" y1="568" x2="1240" y2="568" style="stroke:var(--ink);stroke-width:2"/>
-<text x="640" y="592" class="head" style="fill:var(--ink)" text-anchor="middle">共享下层</text>
+<text x="640" y="592" class="head" style="fill:var(--ink)" text-anchor="middle">共享下层（skill 的 daily 包）</text>
 <g data-node-id="一期的全部文件">
 <rect x="40" y="608" width="208" height="56" rx="12" style="fill:var(--paper);stroke:var(--muted);stroke-dasharray:4 3"/>
 <text x="144" y="634" class="name" style="fill:var(--ink)" text-anchor="middle">一期的全部文件</text>

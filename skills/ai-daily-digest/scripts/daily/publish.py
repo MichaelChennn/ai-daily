@@ -1,17 +1,17 @@
-"""`daily adopt`: decide whether a digest from an editor route replaces the one on main.
+"""`deploy adopt`: decide whether a digest from an editor route replaces the one on main.
 
 The Claude editor runs in a cloud session that can only push to its own claude/ branch;
-`daily ingest` (daily.ingest, .github/workflows/ingest.yml) hands each digest.json it pushes here.
+`deploy ingest` (deploy.ingest, .github/workflows/ingest.yml) hands each digest.json it pushes here.
 The rules match the skill's: an edited issue is never replaced by a fallback, a fallback is
 replaced by any valid digest (the editor finishing after the 06:30 fallback), and an edited issue
 is only replaced by a newer edit (an explicit redo).
 
-The API route (.github/workflows/editor-api.yml, daily.api_editor) hands its digests here too,
+The API route (.github/workflows/editor-api.yml, deploy.api_editor) hands its digests here too,
 so the main issue goes by the routes' priority (daily.routes): Claude route > API route > fallback.
 A Claude edit always replaces an API edit, and an API edit never replaces any edit, whichever was
 written first.
 
-The English edition (digest.en.json, `daily adopt --en`) goes with the main issue: it is written
+The English edition (digest.en.json, `deploy adopt --en`) goes with the main issue: it is written
 by the route that wrote the main issue (docs/adr/0001-two-editor-routes.md), so one from the other
 route (for the API route, the same model), or for a fallback, is not taken.
 """

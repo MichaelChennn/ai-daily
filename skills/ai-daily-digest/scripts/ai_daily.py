@@ -8,15 +8,13 @@ Run with `uv run scripts/ai_daily.py <command>` (uv installs the three dependenc
 cache), or with plain `python` once httpx, feedparser and PyYAML are installed. Issues are written
 under ./ai-daily/<date>/ in the current folder unless --data-dir says otherwise.
 
-The `daily` package next to this file is also the ai-daily repo's pipeline (`python -m daily`),
-which runs it from here (#88).
+The `daily` package next to this file is also what the ai-daily repo's daily run (`python -m
+deploy`) imports: both build and check an issue with the same daily.commands (#88).
 """
 
 from __future__ import annotations
 
 import argparse
-import asyncio
-import json
 import logging
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -26,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True  # the skill folder may be a symlink into a git repo
 
-from daily import dedup, digest, issue, pipeline, process, render, trace  # noqa: E402
+from daily import commands, digest, issue, process, render  # noqa: E402
 from daily.config import load_sources  # noqa: E402
 from daily.issue import IssueDir  # noqa: E402
 from daily.window import Window  # noqa: E402
@@ -57,6 +55,9 @@ def main(argv: list[str] | None = None) -> int:
     _issue_args(listing)
     listing.add_argument("--kind", action="append", help="only this kind of candidate (repeatable)")
     listing.add_argument("--summary-chars", type=int, default=160, help="summary length shown, 0 for none")
+    listing.add_argument(
+        "--backfill", action="store_true", help="list instead the leftovers of earlier issues worth an item"
+    )
 
     page = commands.add_parser("page", help="print the page text around keywords, to copy evidence verbatim")
     page.add_argument("url")
@@ -111,119 +112,26 @@ def _issue(args: argparse.Namespace) -> IssueDir:
 
 
 def _fetch(args: argparse.Namespace) -> int:
-    sources = load_sources(args.sources)
-    if args.only:
-        unknown = set(args.only) - {s.id for s in sources}
-        if unknown:
-            print(f"unknown source id(s): {', '.join(sorted(unknown))}", file=sys.stderr)
-            return 2
-        for source in sources:
-            source.enabled = source.id in args.only
-
     end = datetime.now(timezone.utc)
     window = Window(issue_date=args.date or date.today(), start=end - timedelta(hours=args.hours), end=end)
-    raw, reports = asyncio.run(pipeline.fetch_all(sources, window))
-    history = dedup.load_history(args.data_dir, window.issue_date, 7, dedup.REPORTED_DAYS)
-    data = pipeline.build_candidates(raw, sources, window, reports, history)
-    path = pipeline.write_candidates(data, args.data_dir)
-
-    for report in data["sources"]:
-        if report["status"] == "disabled":
-            continue
-        detail = f"{report['count']:>4} items" if report["status"] == "ok" else f"ERROR {report['error']}"
-        print(f"  {report['id']:<24} {detail}  ({report['seconds']:.1f}s)", file=sys.stderr)
-    stats = data["stats"]
-    print(
-        f"{stats['candidates']} candidates ({stats['raw']} fetched, {stats['seen_before']} seen before, "
-        f"{stats['reported_before']} reported before)",
-        file=sys.stderr,
-    )
-    print(path)
-    if not data["candidates"]:
-        print("no candidates at all: check the network", file=sys.stderr)
-        return 1
-    return 0
+    return commands.fetch(load_sources(args.sources), args.data_dir, window, args.only)
 
 
 def _list(args: argparse.Namespace) -> int:
-    print(pipeline.candidate_listing(_issue(args).read_candidates(), args.kind, args.summary_chars))
-    return 0
+    return commands.listing(_issue(args), args.kind, args.summary_chars, args.backfill)
 
 
 def _page(args: argparse.Namespace) -> int:
-    """The same fetch and text extraction as `validate --check-links`, so what it prints verifies."""
-
-    async def fetch() -> digest.Page:
-        async with pipeline.make_client() as client:
-            return (await digest.check_links([args.url], client))[args.url]
-
-    page = asyncio.run(fetch())
-    if page.text is None:
-        print(f"no page text ({page.error or page.status})", file=sys.stderr)
-        return 1
-    print(digest.grep_page(page.text, args.grep, args.context))
-    return 0
+    return commands.page(args.url, args.grep, args.context)
 
 
 def _trace(args: argparse.Namespace) -> int:
-    folder = _issue(args)
-    candidates = folder.read_candidates()
-    try:
-        value = json.loads(sys.stdin.read())
-    except json.JSONDecodeError as exc:
-        print(f"ERROR stdin is not JSON: {exc}", file=sys.stderr)
-        return 1
-    if args.what == "scores":
-        scored, missing = trace.record_scores(folder, CHANNEL, candidates, value)
-        print(f"{scored} candidates scored, {missing} without a score", file=sys.stderr)
-        return 0
-    try:
-        dropped = trace.record_self_check(folder, CHANNEL, candidates, value)
-    except ValueError as exc:
-        print(f"ERROR {exc}", file=sys.stderr)
-        return 1
-    print(f"{dropped} items dropped in the self-check recorded", file=sys.stderr)
-    return 0
+    return commands.record(_issue(args), args.what, CHANNEL, sys.stdin.read())
 
 
 def _validate(args: argparse.Namespace) -> int:
-    folder = _issue(args)
-    candidates = folder.read_candidates()
-    path = folder.edition(args.en)
-    data = issue.read(path)
-    if args.en and data.get("lang") != "en":
-        print('ERROR digest.en.json needs "lang": "en"', file=sys.stderr)
-        return 1
-    report = digest.validate(data, candidates)  # also fills in the candidate urls left out
-    checked_links = args.check_links and not report.errors
-    if checked_links:
-
-        async def check() -> dict[str, digest.Page]:
-            async with pipeline.make_client() as client:
-                return await digest.check_links(digest.digest_urls(data), client)
-
-        report = digest.validate(data, candidates, asyncio.run(check()))
-    if not args.en and trace.needs_self_check(folder, data):
-        report.warnings.append("no self-check recorded: run `trace self-check` (SKILL.md step 5)")
-    step = "en" if args.en else "final" if args.drop_invalid else "precheck" if checked_links else "check"
-    trace.record_validate(folder, data, trace.validate_step(step, data, report, checked_links))
-
-    for error in report.errors:
-        print(f"ERROR {error}", file=sys.stderr)
-    for index, errors in sorted(report.item_errors.items()):
-        title = data["items"][index].get("title") if isinstance(data["items"][index], dict) else None
-        print(f"DROP  item {index + 1} {title!r}: {'; '.join(errors)}", file=sys.stderr)
-    for warning in report.warnings:
-        print(f"WARN  {warning}", file=sys.stderr)
-    if report.errors:
-        return 1
-    if args.drop_invalid:
-        issue.write(path, digest.apply_report(data, report, args.check_links))
-        kept = len(data["items"]) - len(report.item_errors)
-        print(f"ok: {kept} items kept, {len(report.item_errors)} dropped", file=sys.stderr)
-        return 0
-    print("ok" if report.ok else f"{len(report.item_errors)} invalid items", file=sys.stderr)
-    return 0 if report.ok else 1
+    # The floor of items is a rule of the repo's issues; the skill's SKILL.md has none yet (#88 step 3).
+    return commands.validate(_issue(args), args.en, args.check_links, args.drop_invalid, floor=False)
 
 
 def _render(args: argparse.Namespace) -> int:

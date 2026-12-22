@@ -4,8 +4,9 @@ import copy
 import json
 from datetime import date
 
-from daily import backfill, cli, dedup, digest, process, render, trace
+from daily import backfill, dedup, digest, process, render, trace
 from daily.export import _item
+from deploy import cli
 from tests.test_digest import CANDIDATES, DATE, _candidate, _digest
 
 TODAY = date(2026, 10, 20)

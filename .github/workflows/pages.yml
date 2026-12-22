@@ -1,5 +1,5 @@
 # Builds the site from main and deploys it to GitHub Pages. The Astro front end (web/) builds every
-# page; its data and the RSS feed come from python -m daily export (npm's prebuild, run inside
+# page; its data and the RSS feed come from python -m deploy export (npm's prebuild, run inside
 # `uv run` so it finds the project environment), so the publish gate stays in Python.
 #
 # Pushes made with GITHUB_TOKEN do not trigger other workflows (workflow_dispatch is the exception),

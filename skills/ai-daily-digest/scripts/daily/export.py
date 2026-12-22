@@ -1,4 +1,4 @@
-"""`daily export`: the published issues as JSON for the web front end (web/, Astro).
+"""`deploy export`: the published issues as JSON for the web front end (web/, Astro).
 
 The front end only lays the data out. Everything that decides what gets published stays here:
 the same `validate` gate as the feed (site.load_issues), source labels, which link is a

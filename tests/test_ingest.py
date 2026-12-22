@@ -1,12 +1,13 @@
-"""`daily ingest`: a Claude branch's commit, or the folder an API run left, adopted into main's issues."""
+"""`deploy ingest`: a Claude branch's commit, or the folder an API run left, adopted into main's issues."""
 
 import json
 import subprocess
 
 import pytest
 
-from daily import cli, edit, fallback, pipeline
+from daily import pipeline
 from daily.issue import IssueDir
+from deploy import cli, edit, fallback
 from tests.test_api_editor import ENGLISH, MODEL, FakeWeb, _picks, _reply, _written
 from tests.test_digest import CANDIDATES, DATE, _digest
 from tests.test_site import _en
@@ -109,7 +110,7 @@ def issue_dir(tmp_path, monkeypatch):
     folder.mkdir(parents=True)
     (folder / "candidates.json").write_text(json.dumps({**CANDIDATES, "clusters": [], "sources": []}))
     monkeypatch.setenv("NVIDIA_API_KEY", "nvapi-test")
-    monkeypatch.setattr("daily.llm._sleep", _no_sleep)
+    monkeypatch.setattr("deploy.llm._sleep", _no_sleep)
     return folder
 
 

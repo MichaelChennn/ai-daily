@@ -1,9 +1,9 @@
-"""`daily edit`: one run of the API route on an issue.
+"""`deploy edit`: one run of the API route on an issue.
 
-Each model edits in turn (daily.api_editor) and leaves its digest as a beta, digest.api.<slug>.json,
+Each model edits in turn (deploy.api_editor) and leaves its digest as a beta, digest.api.<slug>.json,
 with its trace. The one whose digest adopt would make the main issue (publish.main_of) also writes
 the English edition, digest.en.<slug>.json. With an out folder, the run is left there for
-`daily ingest --from-dir` (ingest.save_run), which adopts it in the publish job.
+`deploy ingest --from-dir` (ingest.save_run), which adopts it in the publish job.
 
 The functions return the exit status of the command: 0 ok, 1 an edit failed, 2 a model that cannot
 run (unknown provider, no key). Every model runs whatever the others did.
@@ -16,9 +16,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from daily import api_editor, ingest, issue, pipeline, publish, trace
+from daily import issue, pipeline, publish, trace
 from daily.issue import IssueDir
-from daily.llm import LLMError, resolve
+from deploy import api_editor, ingest
+from deploy.llm import LLMError, resolve
 
 
 def run(folder: IssueDir, models: list[str], out: Path | None = None) -> int:

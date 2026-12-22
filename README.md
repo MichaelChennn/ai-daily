@@ -31,7 +31,7 @@
   <img src="docs/assets/readme/pipeline-en-light.svg" width="100%" alt="Pipeline: 31 official and primary sources plus 10 writers and newsletters are fetched and deduped, the Claude route and the API route edit, validate checks every quote, and today's issue is chosen in the order Claude, API, fallback and published in Chinese, English and RSS">
 </picture>
 
-Every day, Berlin time: fetch and dedupe at 05:07, both routes start editing at 05:30, and the issue that passes `daily validate` goes out at 06:00. If nothing has passed by 06:30, the fallback goes out.
+Every day, Berlin time: fetch and dedupe at 05:07, both routes start editing at 05:30, and the issue that passes `deploy validate` goes out at 06:00. If nothing has passed by 06:30, the fallback goes out.
 
 Details, in Chinese: [docs/pipeline.md](docs/pipeline.md) (fetching, dedup, the quality gate) and [docs/operations.md](docs/operations.md) (schedule, publishing, website). Why two routes: [ADR 0001](docs/adr/0001-two-editor-routes.md).
 
@@ -41,10 +41,10 @@ Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/); the website also needs 
 
 ```bash
 uv sync                                            # create .venv from uv.lock
-uv run python -m daily fetch                       # fetch today's issue → data/YYYY-MM-DD/candidates.json
-uv run python -m daily list                        # browse the candidates
-uv run python -m daily validate --check-links      # check digest.json
-uv run python -m daily render                      # digest.json → digest.md
+uv run python -m deploy fetch                       # fetch today's issue → data/YYYY-MM-DD/candidates.json
+uv run python -m deploy list                        # browse the candidates
+uv run python -m deploy validate --check-links      # check digest.json
+uv run python -m deploy render                      # digest.json → digest.md
 
 cd web && npm ci && npm run dev                    # local site: http://localhost:4321/ai-daily/
 ```
@@ -75,15 +75,19 @@ skills/ai-daily-digest/        the ai-daily-digest skill, and the one copy of th
   SKILL.md                     editing steps for any agent
   sources.yaml                 the source list
   scripts/ai_daily.py          the skill's command line
-  scripts/daily/               Python pipeline (python -m daily)
+  scripts/daily/               the Python pipeline, shared with the repo's daily run
     fetchers/                  one fetcher per kind of source
     dedup.py                   three-level dedup
     digest.py                  digest.json schema and validate
     issue.py                   an issue's folder: file names and JSON
-    edit.py                    the API route (steps in api_editor.py, model API in llm.py)
+    commands.py                fetch, list, validate, trace, page: one copy for both command lines
     publish.py                 which edit becomes the main issue
     export.py                  issues, sources and RSS → website data
 skills/build.py                copies the LICENSE and the site's CSS and scripts into the skill
+deploy/                        the repo's daily run, not in the skill (python -m deploy)
+  cli.py                       the repo's command line
+  edit.py                      the API route (steps in api_editor.py, model API in llm.py)
+  ingest.py, fallback.py       bring edits into main; the fallback issue
 web/                Astro website
 data/YYYY-MM-DD/    each issue's candidates and digests (Chinese, English, Beta)
 .claude/skills/daily-editor/   editing rules (shared by both routes)

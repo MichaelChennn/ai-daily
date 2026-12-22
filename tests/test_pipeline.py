@@ -3,10 +3,11 @@ from datetime import timedelta
 
 import pytest
 
-from daily import cli, dedup, pipeline
+from daily import dedup, pipeline
 from daily.config import DEFAULT_SOURCES_FILE, load_sources
 from daily.fetchers import FETCHERS
 from daily.models import Candidate
+from deploy import cli
 from tests.conftest import IN_WINDOW, ISSUE, mock_client, source
 from tests.test_fetchers import HN, RSS
 

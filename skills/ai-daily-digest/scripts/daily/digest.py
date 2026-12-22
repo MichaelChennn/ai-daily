@@ -1,4 +1,4 @@
-"""digest.json, the issue the editor writes, and `daily validate`, the program gate it must pass.
+"""digest.json, the issue the editor writes, and `deploy validate`, the program gate it must pass.
 
 The editor (Claude, .claude/skills/daily-editor) only writes; this module decides what may be
 published. Item-level failures drop the item and are never "fixed" (charter, principle 5):
@@ -505,7 +505,7 @@ def page_text(markup: str) -> str:
 
 
 def grep_page(text: str, needles: list[str], context: int = 200) -> str:
-    """`daily page`: the page text around each needle, verbatim as validate will match it."""
+    """`deploy page`: the page text around each needle, verbatim as validate will match it."""
     text = " ".join(text.split())
     lines = []
     for needle in needles:

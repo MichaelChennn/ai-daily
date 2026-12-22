@@ -70,5 +70,9 @@ _Avoid_: 用 `ai-daily-digest` 指网站
 对外发布的 skill：让用户在自己的文件夹里生成一份日报。在 `skills/ai-daily-digest/`；`/ai-daily-digest`、Agensi、`npx skills add`、video-kit 里的视频文件夹都用这个名字。要发 npm 包也用它（npm 上 `ai-daily` 已被占用）。
 _Avoid_: AI 晨报 skill、daily-digest
 
+**daily / deploy**（#88）：
+两个 Python 包。`daily` 在 skill 里（`skills/ai-daily-digest/scripts/daily/`），是抓取、去重、校验、渲染的唯一一份代码；`deploy` 在 repo 根目录，是 repo 每天运行用的命令行（`python -m deploy`）、API 通道、ingest 和降级版，不进 skill。`deploy` import `daily`，反过来不行。
+_Avoid_: 用「流水线」只指 `deploy`
+
 对外发布的 skill 一律叫 `ai-daily-<做什么>`，例如 Pro 版的 `ai-daily-digest-pro`（#78）。
 只在本 repo 内部用的 skill 不加前缀（如 `daily-editor`），并在 frontmatter 里写 `metadata.internal: true`，不让 `npx skills` 列出。

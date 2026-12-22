@@ -65,11 +65,11 @@
   <div class="frame">
     <p class="eyebrow-html">Architecture · ai-daily</p>
     <h1>AI Daily · Backend architecture</h1>
-    <p class="lede">All three triggers call cli, which hands each command to one of five flows, and all five share one layer below.</p>
+    <p class="lede">All three triggers call deploy's cli, which hands each command to one of five flows, and all five share one layer below, in the skill.</p>
     <div class="diagram-container">
       <svg viewBox="0 0 1280 704" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="backend-architecture-title backend-architecture-desc">
         <title id="backend-architecture-title">AI Daily · Backend architecture</title>
-        <desc id="backend-architecture-desc">GitHub Actions, the daily-editor skill and local runs all enter through cli.py into five flows: fetch, the API route, the Claude route and fallback, ingest, and the site. They share issue.py, trace, routes and digest to read, write and validate each issue under data/.</desc>
+        <desc id="backend-architecture-desc">GitHub Actions, the daily-editor skill and local runs all enter through deploy/cli.py into five flows: fetch, the API route, the Claude route and fallback, ingest, and the site. They share issue.py, trace, routes and digest from the skill's daily package to read, write and validate each issue under data/; deploy/ stays in the repo and is not in the skill.</desc>
         <defs>
           <marker id="backend-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" style="fill:var(--muted)"/></marker>
         </defs>
@@ -107,11 +107,11 @@
 <g data-node-id="By hand">
 <rect x="1016" y="32" width="224" height="56" rx="12" style="fill:var(--chip)"/>
 <text x="1128" y="58" class="name" style="fill:var(--ink)" text-anchor="middle">By hand</text>
-<text x="1128" y="75" class="mono" style="fill:var(--muted)" text-anchor="middle">uv run python -m daily</text>
+<text x="1128" y="75" class="mono" style="fill:var(--muted)" text-anchor="middle">uv run python -m deploy</text>
 </g>
-<g data-node-id="cli.py">
+<g data-node-id="deploy/cli.py">
 <rect x="40" y="128" width="1200" height="56" rx="12" style="fill:var(--ink)"/>
-<text x="640" y="162" class="cli" style="fill:var(--paper)" text-anchor="middle">cli.py</text>
+<text x="640" y="162" class="cli" style="fill:var(--paper)" text-anchor="middle">deploy/cli.py</text>
 </g>
 <line x1="40" y1="224" x2="264" y2="224" style="stroke:var(--ink);stroke-width:2"/>
 <text x="152" y="248" class="head" style="fill:var(--ink)" text-anchor="middle">Fetch</text>
@@ -146,27 +146,27 @@
 <g data-node-id="Models edit, pick main">
 <rect x="284" y="280" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="396" y="306" class="name" style="fill:var(--ink)" text-anchor="middle">Models edit, pick main</text>
-<text x="396" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">edit.py</text>
+<text x="396" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/edit.py</text>
 </g>
 <g data-node-id="Pick, write, English">
 <rect x="284" y="376" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="396" y="402" class="name" style="fill:var(--ink)" text-anchor="middle">Pick, write, English</text>
-<text x="396" y="419" class="mono" style="fill:var(--muted)" text-anchor="middle">api_editor</text>
+<text x="396" y="419" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/api_editor</text>
 </g>
 <g data-node-id="Call models, resend">
 <rect x="284" y="472" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="396" y="498" class="name" style="fill:var(--ink)" text-anchor="middle">Call models, resend</text>
-<text x="396" y="515" class="mono" style="fill:var(--muted)" text-anchor="middle">llm.py</text>
+<text x="396" y="515" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/llm.py</text>
 </g>
 <g data-node-id="Fallback issue">
 <rect x="528" y="280" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="640" y="306" class="name" style="fill:var(--ink)" text-anchor="middle">Fallback issue</text>
-<text x="640" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">fallback</text>
+<text x="640" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/fallback</text>
 </g>
 <g data-node-id="Take pushed issues">
 <rect x="772" y="280" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
 <text x="884" y="306" class="name" style="fill:var(--ink)" text-anchor="middle">Take pushed issues</text>
-<text x="884" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">ingest</text>
+<text x="884" y="323" class="mono" style="fill:var(--muted)" text-anchor="middle">deploy/ingest</text>
 </g>
 <g data-node-id="Pick the main">
 <rect x="772" y="376" width="224" height="56" rx="12" class="card" style="fill:var(--card);stroke:var(--line)"/>
@@ -194,7 +194,7 @@
 <text x="1128" y="515" class="mono" style="fill:var(--muted)" text-anchor="middle">render</text>
 </g>
 <line x1="40" y1="568" x2="1240" y2="568" style="stroke:var(--ink);stroke-width:2"/>
-<text x="640" y="592" class="head" style="fill:var(--ink)" text-anchor="middle">Shared layer</text>
+<text x="640" y="592" class="head" style="fill:var(--ink)" text-anchor="middle">Shared layer (the skill's daily package)</text>
 <g data-node-id="One issue's files">
 <rect x="40" y="608" width="208" height="56" rx="12" style="fill:var(--paper);stroke:var(--muted);stroke-dasharray:4 3"/>
 <text x="144" y="634" class="name" style="fill:var(--ink)" text-anchor="middle">One issue's files</text>

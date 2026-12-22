@@ -3,8 +3,9 @@ import json
 import httpx
 import pytest
 
-from daily import api_editor, cli, digest, edit, llm, pipeline, process, publish
+from daily import digest, pipeline, process, publish
 from daily.issue import IssueDir
+from deploy import api_editor, cli, edit, llm
 from tests.test_digest import CANDIDATES, DATE, _digest
 
 CHAT = "integrate.api.nvidia.com/v1/chat/completions"

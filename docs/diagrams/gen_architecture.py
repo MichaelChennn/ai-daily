@@ -2,8 +2,10 @@
 
 python3 docs/diagrams/gen_architecture.py --lang zh docs/diagrams/architecture.zh.html
 
-Three triggers, the one cli entry, five flows with their modules, and the shared layer under them. Every
-node is named by what it does and the module behind it; no descriptions, labels or legend.
+Three triggers, the one cli entry (deploy/), five flows with their modules, and the shared layer under them.
+Modules in deploy/ carry the prefix; the rest are the skill's daily package
+(skills/ai-daily-digest/scripts/daily/). Every node is named by what it does and the module behind it;
+no descriptions, labels or legend.
 """
 
 from press_style import Svg, args, page
@@ -55,11 +57,11 @@ arrows = s.take()
 # ---- nodes -----------------------------------------------------------------------------------------
 node(40, TRIG_Y, 468, NH, "GitHub Actions", "fetch · editor-api · ingest · fallback · pages", kind="input")
 node(528, TRIG_Y, 468, NH, "daily-editor skill", "Claude Code cloud session", kind="input")
-node(1016, TRIG_Y, 224, NH, T("本地手动", "By hand"), "uv run python -m daily", kind="input")
+node(1016, TRIG_Y, 224, NH, T("本地手动", "By hand"), "uv run python -m deploy", kind="input")
 
-s.add('<g data-node-id="cli.py">')
+s.add('<g data-node-id="deploy/cli.py">')
 s.box(40, CLI_Y, 1200, CLI_H, "focal")
-s.text(W // 2, CLI_Y + 34, "cli.py", "cli", "paper", "middle")
+s.text(W // 2, CLI_Y + 34, "deploy/cli.py", "cli", "paper", "middle")
 s.add("</g>")
 
 header(COLS[0], CW, HEAD_Y, T("抓取", "Fetch"), "fetch · list")
@@ -72,13 +74,13 @@ node(COLS[0], R1, CW, NH, T("抓取流程", "Fetch run"), "pipeline")
 node(40, R2, SW, NH, T("抓取器", "Fetchers"), "fetchers/*")
 node(160, R2, SW, NH, T("去重", "Dedup"), "dedup")
 
-node(COLS[1], R1, CW, NH, T("各模型编辑，选主版", "Models edit, pick main"), "edit.py")
-node(COLS[1], R2, CW, NH, T("选稿、写稿、英文版", "Pick, write, English"), "api_editor")
-node(COLS[1], R3, CW, NH, T("调用模型，断流重发", "Call models, resend"), "llm.py")
+node(COLS[1], R1, CW, NH, T("各模型编辑，选主版", "Models edit, pick main"), "deploy/edit.py")
+node(COLS[1], R2, CW, NH, T("选稿、写稿、英文版", "Pick, write, English"), "deploy/api_editor")
+node(COLS[1], R3, CW, NH, T("调用模型，断流重发", "Call models, resend"), "deploy/llm.py")
 
-node(COLS[2], R1, CW, NH, T("降级版", "Fallback issue"), "fallback")
+node(COLS[2], R1, CW, NH, T("降级版", "Fallback issue"), "deploy/fallback")
 
-node(COLS[3], R1, CW, NH, T("并入分支上的日报", "Take pushed issues"), "ingest")
+node(COLS[3], R1, CW, NH, T("并入分支上的日报", "Take pushed issues"), "deploy/ingest")
 node(COLS[3], R2, CW, NH, T("按优先级选主版", "Pick the main"), "publish")
 
 node(COLS[4], R1, CW, NH, T("导出给网站", "Export for the site"), "export")
@@ -86,7 +88,7 @@ node(1016, R2, SW, NH, T("每期页面", "Issues"), "site")
 node(1136, R2, SW, NH, T("过程页", "Process"), "process")
 node(COLS[4], R3, CW, NH, T("渲染 Markdown 版", "Render Markdown"), "render")
 
-header(40, 1200, BASE_HEAD_Y, T("共享下层", "Shared layer"))
+header(40, 1200, BASE_HEAD_Y, T("共享下层（skill 的 daily 包）", "Shared layer (the skill's daily package)"))
 node(BX[0], BASE_Y, BW, NH, T("一期的全部文件", "One issue's files"), "data/YYYY-MM-DD/", kind="store")
 node(BX[1], BASE_Y, BW, NH, T("一期目录读写", "Issue folder I/O"), "issue.py")
 node(BX[2], BASE_Y, BW, NH, T("生成记录", "Run trace"), "trace")
@@ -100,12 +102,12 @@ html = page(
     title=T("AI 晨报 · 后端架构", "AI Daily · Backend architecture"),
     eyebrow="Architecture · ai-daily",
     lede=T(
-        "三个触发方都只调 cli，cli 按命令分到五条流程，五条流程共用同一个下层。",
-        "All three triggers call cli, which hands each command to one of five flows, and all five share one layer below.",
+        "三个触发方都只调 deploy 的 cli，cli 按命令分到五条流程，五条流程共用 skill 里的同一个下层。",
+        "All three triggers call deploy's cli, which hands each command to one of five flows, and all five share one layer below, in the skill.",
     ),
     desc=T(
-        "GitHub Actions、daily-editor skill 和本地手动运行都经 cli.py 进入抓取、API 通道、Claude 通道与降级、并入、网站五条流程，它们共用 issue.py、trace、routes 和 digest 读写与校验 data 目录里的每一期。",
-        "GitHub Actions, the daily-editor skill and local runs all enter through cli.py into five flows: fetch, the API route, the Claude route and fallback, ingest, and the site. They share issue.py, trace, routes and digest to read, write and validate each issue under data/.",
+        "GitHub Actions、daily-editor skill 和本地手动运行都经 deploy/cli.py 进入抓取、API 通道、Claude 通道与降级、并入、网站五条流程，它们共用 skill 的 daily 包里的 issue.py、trace、routes 和 digest 读写与校验 data 目录里的每一期；deploy/ 只在 repo 里，不进 skill。",
+        "GitHub Actions, the daily-editor skill and local runs all enter through deploy/cli.py into five flows: fetch, the API route, the Claude route and fallback, ingest, and the site. They share issue.py, trace, routes and digest from the skill's daily package to read, write and validate each issue under data/; deploy/ stays in the repo and is not in the skill.",
     ),
     w=W,
     h=H,

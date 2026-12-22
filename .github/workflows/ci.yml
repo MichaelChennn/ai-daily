@@ -18,7 +18,7 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: web/package-lock.json
-      # check and build run python -m daily export first (npm pre-scripts): uv run puts the project
+      # check and build run python -m deploy export first (npm pre-scripts): uv run puts the project
       # environment on PATH for them.
       - run: npm ci && uv run npm run check && uv run npm run build
         working-directory: web

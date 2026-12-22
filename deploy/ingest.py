@@ -1,4 +1,4 @@
-"""`daily adopt` and `daily ingest`: bring an editor route's digests into the issues on main.
+"""`deploy adopt` and `deploy ingest`: bring an editor route's digests into the issues on main.
 
 publish decides whether a digest becomes the main issue; this module does the reading and writing
 around it: the digest, its trace, digest.md. The routes deliver their runs in two ways:
@@ -10,7 +10,7 @@ around it: the digest, its trace, digest.md. The routes deliver their runs in tw
                        with the run's trace. Nothing else on the branch reaches main.
   a run folder (from_dir)
                        the API route (.github/workflows/editor-api.yml) edits in one job and
-                       publishes in another; `daily edit --out` leaves its digests, English edition
+                       publishes in another; `deploy edit --out` leaves its digests, English edition
                        and traces in a folder, with run.json saying in which order to adopt them.
 """
 

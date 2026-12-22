@@ -17,8 +17,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["daily", "daily.fetchers"]
-# The package lives in the skill it ships with (#88): one copy for the repo and the skill.
+packages = ["daily", "daily.fetchers", "deploy"]
+# daily lives in the skill it ships with, one copy for the repo and the skill; deploy is the
+# repo's daily run, which imports it (#88).
 package-dir = { "daily" = "skills/ai-daily-digest/scripts/daily" }
 
 [tool.pytest.ini_options]

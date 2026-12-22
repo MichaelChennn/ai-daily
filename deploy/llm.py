@@ -1,4 +1,4 @@
-"""Chat completions for the API route (daily.api_editor): providers, HTTP, streaming and retries.
+"""Chat completions for the API route (deploy.api_editor): providers, HTTP, streaming and retries.
 
 One OpenAI compatible client (chat completions) for every provider: a model is named
 "provider:model" (EDITOR_API_MODEL), and PROVIDERS gives each provider's base_url and the

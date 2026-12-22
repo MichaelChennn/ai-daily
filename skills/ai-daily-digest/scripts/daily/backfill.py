@@ -1,9 +1,9 @@
 """补位: what an issue with too few items is filled up with, so that a thin day (Mondays cover a
 Sunday) still has digest.FLOOR items.
 
-`daily fetch` puts the leftovers of earlier issues in candidates.json as `backfill`: candidates the
+`deploy fetch` puts the leftovers of earlier issues in candidates.json as `backfill`: candidates the
 Claude route scored at least QUALIFIES in the last days, and that no main issue has published or
-reported since. They are not candidates of this issue: they are listed apart (`daily list
+reported since. They are not candidates of this issue: they are listed apart (`deploy list
 --backfill`), and an item written from one carries the date it was a candidate (digest.validate
 fills it in). The rules for using them are in the daily-editor skill, section 2.
 """
@@ -55,7 +55,7 @@ def _reported(c: dict[str, Any], history: History) -> bool:
 
 
 def listing(data: dict[str, Any], summary_chars: int = 160) -> str:
-    """`daily list --backfill`: one line per leftover, its summary below."""
+    """`deploy list --backfill`: one line per leftover, its summary below."""
     found = data.get("backfill") or []
     lines = [f"issue {data['date']}: {len(found)} leftovers of earlier issues"]
     for c in found:

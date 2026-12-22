@@ -61,8 +61,8 @@ jobs:
         with:
           message: "digest: fallback for {dates}"
           run: |
-            uv run python -m daily degrade --date "${{ steps.degrade.outputs.date }}"
-            uv run python -m daily render --date "${{ steps.degrade.outputs.date }}"
+            uv run python -m deploy degrade --date "${{ steps.degrade.outputs.date }}"
+            uv run python -m deploy render --date "${{ steps.degrade.outputs.date }}"
       - name: Alert on a second fallback in a row
         env:
           DATE: ${{ steps.degrade.outputs.date }}
