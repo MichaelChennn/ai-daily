@@ -2,6 +2,7 @@ import { getRelativeLocaleUrl } from "astro:i18n"
 
 import { type Lang, strings } from "@/lib/i18n"
 import { modelName } from "@/lib/models"
+import { LOCAL } from "@/lib/output"
 
 // The issues written by `python -m deploy export` (web/data/issues/*.json, the English site's in
 // web/data/en/issues/). Only issues that pass
@@ -103,6 +104,14 @@ export function pagePath(pathname: string, lang: Lang): string {
   const home = pageHref("", lang)
   const page = pathname.startsWith(home) ? pathname.slice(home.length) : ""
   return /^404\b/.test(page) ? "" : page
+}
+
+/** Whether the page at `page` (pagePath's) is there in `lang`. On the website it always is; a user's
+ * own issues (lib/output.ts) may be in one language only, or in both on some days. */
+export function hasPage(page: string, lang: Lang): boolean {
+  const list = issuesIn(lang)
+  const date = page.match(/^\d{4}-\d{2}-\d{2}/)?.[0]
+  return date ? list.some((i) => i.date === date) : !LOCAL || list.length > 0
 }
 
 export const SITE_TITLE = strings.zh.siteTitle

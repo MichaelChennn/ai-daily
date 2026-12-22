@@ -57,7 +57,7 @@ Claude 通道在 Claude Code 里运行 `/daily-editor 2026-10-30`。全部命令
 
 https://github.com/user-attachments/assets/33279cd2-5a56-48a9-ad16-ce98af8ff131
 
-`ai-daily-digest` 是从本仓库打包出来的独立 Claude Code skill。在任意文件夹里输入 `/ai-daily-digest`，它会抓取同一批信源过去一天的内容，写出今天这一期（英文、中文或两种都写），并逐个核对每个数字都出现在原文引文里。输出 `digest.md`，以及日报、生成过程、信息源三个单文件 HTML。不需要 API key，没有定时任务和网站。
+`ai-daily-digest` 是从本仓库打包出来的独立 Claude Code skill。在任意文件夹里输入 `/ai-daily-digest`，它会抓取同一批信源过去一天的内容，写出今天这一期（英文、中文或两种都写），并逐个核对每个数字都出现在原文引文里。输出 `digest.md`，以及一份装着你自己各期日报的本地网站（日报、归档、生成过程、信息源），双击就能打开。不需要 API key，没有定时任务，也不用部署。生成网页要用 Node.js，没有的话 uv 会自动下载一份。
 
 一条命令安装（运行时需要 [uv](https://docs.astral.sh/uv/)）：
 

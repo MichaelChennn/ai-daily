@@ -39,7 +39,9 @@
     sessionStorage.removeItem(SWITCH)
   } catch {}
   const issues = ret.dataset.issues.split(" ")
-  if (from && from !== issues[0] && issues.includes(from)) ret.href = new URL(`${from}/`, ret.href).href
+  // (opened from disk, the links name each folder's index.html: web/local.mjs)
+  const file = ret.href.endsWith("/index.html") ? "index.html" : ""
+  if (from && from !== issues[0] && issues.includes(from)) ret.href = new URL(`${from}/${file}`, ret.href).href
   // Leaving for an issue or the other page with a rail: it plays only the rail's entrance, as this
   // one did.
   const plainClick = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey

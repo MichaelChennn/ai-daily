@@ -3,7 +3,7 @@
 skills/ai-daily-digest/ is the skill as `npx skills add MichaelChennn/ai-daily` copies it out of
 the repo. Its SKILL.md, scripts/ (with the `daily` package, which the repo runs from there too, #88)
 and sources.yaml are the only copy. What lives elsewhere in the repo (GENERATED) is copied in: the
-LICENSE and the website's styles and scripts.
+LICENSE and the website's source (web/), which the skill's render builds from the user's issues (#95).
 
     uv run python skills/build.py                                  # refresh the copied files
     uv run python skills/build.py --check                          # are they up to date?
@@ -27,12 +27,19 @@ ROOT = Path(__file__).resolve().parent.parent
 NAME = "ai-daily-digest"
 SKILL = ROOT / "skills" / NAME
 # Paths inside the skill that build() writes; everything else in it is the source.
-GENERATED = ("LICENSE", "assets/web")
-# The website's issue page styles and scripts, which the skill's HTML inlines.
-WEB = ROOT / "web" / "src"
-WEB_FILES = {"press.css": WEB / "styles" / "press.css", "controls.js": WEB / "scripts" / "controls.js",
-             "press.js": WEB / "scripts" / "press.js", "process.js": WEB / "scripts" / "process.js",
-             "section-rail.js": WEB / "scripts" / "section-rail.js"}  # fmt: skip
+GENERATED = ("LICENSE", "web")
+WEB = ROOT / "web"
+# What building the site takes; not what installing, exporting and building leave in web/.
+WEB_FILES = (
+    "src",
+    "public",
+    "astro.config.mjs",
+    "local.mjs",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+)
+WEB_IGNORE = shutil.ignore_patterns("feed*.xml", ".nojekyll", ".DS_Store")
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
 
 
@@ -52,24 +59,14 @@ def build(out: Path = SKILL) -> Path:
         elif path.exists():
             path.unlink()
     shutil.copy2(ROOT / "LICENSE", out / "LICENSE")
-    web = out / "assets" / "web"
-    web.mkdir(parents=True)
-    for name, source in WEB_FILES.items():
-        text = source.read_text(encoding="utf-8")
-        (web / name).write_text(web_css(text) if name.endswith(".css") else text, encoding="utf-8")
+    for name in WEB_FILES:
+        source, target = WEB / name, out / "web" / name
+        if source.is_dir():
+            shutil.copytree(source, target, ignore=WEB_IGNORE)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
     return out
-
-
-def web_css(text: str) -> str:
-    """press.css without its self-hosted font imports (npm packages): the page loads the same
-    families from Google Fonts, whose names lack fontsource's " Variable"."""
-    lines = [line for line in text.splitlines() if not line.startswith(("@import ", "/* Self-hosted fonts"))]
-    return (
-        "\n".join(lines)
-        .replace('"Inter Variable"', '"Inter Variable","Inter"')
-        .replace('"JetBrains Mono Variable"', '"JetBrains Mono Variable","JetBrains Mono"')
-        + "\n"
-    )
 
 
 def stale(out: Path = SKILL) -> list[str]:

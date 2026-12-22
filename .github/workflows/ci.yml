@@ -22,6 +22,12 @@ jobs:
       # environment on PATH for them.
       - run: npm ci && uv run npm run check && uv run npm run build
         working-directory: web
+      # The same pages as the skill's render builds them from a user's folder (#95).
+      - run: |
+          day=$(ls data | tail -1)
+          mkdir -p "$RUNNER_TEMP/ai-daily" && cp -r "data/$day" "$RUNNER_TEMP/ai-daily/"
+          uv run python skills/ai-daily-digest/scripts/ai_daily.py render --date "$day" --data-dir "$RUNNER_TEMP/ai-daily"
+          test -f "$RUNNER_TEMP/ai-daily/$day/index.html"
 
   # A change to the skill is released only when SKILL.md's version goes up (skill-release.yml):
   # fail a push that changes skills/ai-daily-digest/ against the last release without bumping it.

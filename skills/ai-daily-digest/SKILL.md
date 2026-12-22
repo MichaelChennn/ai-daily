@@ -1,7 +1,7 @@
 ---
 name: ai-daily-digest
-version: 1.0.7
-description: "Write today's AI news digest from about 40 official blogs, paper lists, release pages and newsletters. Fetches and dedupes the last day's posts, scores them, reads the originals, writes 10 to 18 items, and drops any item whose numbers or model names are not in a verbatim quote from its source. Outputs Markdown and single-file HTML pages: the issue with a timeline of past issues, how it was made, and the sources, in English, Chinese or both. Use when the user asks for an AI news digest, today's AI news, or runs /ai-daily-digest [YYYY-MM-DD] [en|zh|both]."
+version: 1.1.0
+description: "Write today's AI news digest from about 40 official blogs, paper lists, release pages and newsletters. Fetches and dedupes the last day's posts, scores them, reads the originals, writes 10 to 18 items, and drops any item whose numbers or model names are not in a verbatim quote from its source. Outputs Markdown and a local website that opens from disk: the issues with a timeline, an archive, how each issue was made, and the sources, in English, Chinese or both. The website needs Node.js; uv downloads a copy if there is none. Use when the user asks for an AI news digest, today's AI news, or runs /ai-daily-digest [YYYY-MM-DD] [en|zh|both]."
 ---
 
 # ai-daily-digest
@@ -10,7 +10,7 @@ You are the only editor of this digest; nobody proofreads it before the user rea
 The reader is an AI developer who has five minutes.
 **Leave out what you are unsure of.** Being short of items is no reason to check less: a thin day is filled up by the floor in step 2, never by loosening the checks. An item that fails the checks is deleted, never reworded until it passes.
 
-`<skill>` below is the folder this SKILL.md is in. Run every command from the user's working folder: issues go to `./ai-daily/<date>/`.
+`<skill>` below is the folder this SKILL.md is in. Run every command from the user's working folder: issues go to `./ai-daily/<date>/`. **Use the same folder every day**: the dedup, the leftovers and the website only know the issues in it. If `./ai-daily/` is missing and the user has run this before, ask which folder they used.
 
 ## What each step does
 
@@ -21,7 +21,7 @@ The reader is an AI developer who has five minutes.
 5. You check each item against its sources.
 6. `validate --check-links` downloads every source and drops each item whose numbers, model names or versions are not in its candidate or its quotes.
 7. Optional: an English edition of a Chinese issue.
-8. `render` writes `digest.md`, `digest.html`, `process.html` and `sources.html`.
+8. `render` writes `digest.md` and rebuilds the local website in `./ai-daily/`.
 
 ## 0. Setup
 
@@ -203,19 +203,26 @@ After the Chinese `digest.json` passes the final validate, write `ai-daily/<date
 ## 8. Render and report
 
 ```bash
-uv run <skill>/scripts/ai_daily.py render    # → digest.md, digest.html, process.html, ../sources.html (and *.en.* for both)
+uv run <skill>/scripts/ai_daily.py render    # → digest.md (and digest.en.md for both), then the website in ./ai-daily/
 ```
 
-Three pages, each one file with its styles and scripts inline:
+The website is every issue in `./ai-daily/`, rebuilt each time. Its pages open from disk with a double click, no server needed:
 
-- `digest.html`: the issue. On the left, a timeline links every issue in `./ai-daily/` (each page's timeline is as of when it was rendered).
-- `process.html`: how the issue was made, from your trace: what each step kept and dropped, and every candidate's scores. The ⓘ button at the bottom right of the issue opens it.
-- `ai-daily/sources.html`: every source with its fetch and pick stats over the issues in `./ai-daily/`. The icon under the timeline opens it.
+- `ai-daily/index.html`: the newest issue. Each issue is also at `ai-daily/<date>/index.html`, with a timeline of all issues on the left.
+- `ai-daily/<date>/process/index.html`: how the issue was made, from your trace: what each step kept and dropped, and every candidate's scores and reason. The ⓘ button at the bottom right of the issue opens it.
+- `ai-daily/archive/index.html` and `ai-daily/sources/index.html`: the past issues by month, and every source with its fetch and pick stats. The icons under the timeline open them.
 
-The bottom-left buttons switch light and dark and, with `both`, the language.
-When opened, the pages load fonts from Google Fonts, and publisher logos and avatars from Google's favicon service, GitHub and Hugging Face. Offline they fall back to system fonts and letter monograms.
+English pages are under `ai-daily/en/` with the same names. An issue has pages only in the languages it was written in; `ai-daily/index.html` always opens the newest one. `render` prints the paths of this issue's pages.
 
-Tell the user in a few lines: the paths of `digest.md` and `digest.html`, how many items made it and how many of them are backfill (and why, if under 10), how many validate dropped and why, how many English items there are (or why there is no English edition), how many fetches and searches you used, and which sources failed.
+Building the website takes Node.js 22.23.4 or newer. `render` uses the system's; without one, uv downloads a copy (about 60 MB) into its cache. The first time, it also installs the site's npm packages in the user's cache folder (about 320 MB on disk), which needs the network and may take a minute.
+
+- **Exit 0 with "No Node.js"**: only `digest.md` was written. Tell the user how to get the pages; after installing Node.js or uv, only `render` needs running again.
+- **Exit 1**: the issue does not pass validate, or the build failed. Tell the user the message; `digest.md` is written either way.
+
+The bottom-left buttons switch light and dark and, where the page exists in both, the language.
+Fonts are included. When opened, the pages load publisher logos and avatars from Google's favicon service, GitHub and Hugging Face; offline they fall back to letter monograms.
+
+Tell the user in a few lines: the paths of `digest.md` and the issue's page, how many items made it and how many of them are backfill (and why, if under 10), how many validate dropped and why, how many English items there are (or why there is no English edition), how many fetches and searches you used, and which sources failed.
 
 ## digest.json schema
 

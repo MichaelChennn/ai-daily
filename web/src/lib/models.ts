@@ -40,3 +40,24 @@ const EDITION_HOSTS: Record<string, string> = {
 
 export const editionLogo = (slug: string): string | null =>
   EDITION_HOSTS[slug] ? `https://www.google.com/s2/favicons?domain=${EDITION_HOSTS[slug]}&sz=64` : null
+
+// The site whose favicon stands for any model, by the first word of its id: a user's own issues
+// can be edited by whichever agent ran the skill (lib/output.ts).
+const MODEL_HOSTS: Record<string, string> = {
+  claude: "claude.ai",
+  gpt: "openai.com",
+  o3: "openai.com",
+  o4: "openai.com",
+  gemini: "gemini.google.com",
+  deepseek: "deepseek.com",
+  qwen: "qwen.ai",
+  minimax: "minimax.io",
+  glm: "z.ai",
+  kimi: "kimi.com",
+  grok: "x.ai",
+}
+
+export function modelLogo(model: string | null): string | null {
+  const host = MODEL_HOSTS[(model ?? "").split("/").pop()!.toLowerCase().split(/[-:._\s]/)[0]]
+  return host ? `https://www.google.com/s2/favicons?domain=${host}&sz=64` : null
+}

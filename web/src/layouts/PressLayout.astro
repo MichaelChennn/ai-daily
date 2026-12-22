@@ -3,7 +3,8 @@
 import stylesheet from "@/styles/press.css?url"
 
 import { langOf, strings } from "@/lib/i18n"
-import { href, pageHref, pagePath } from "@/lib/issues"
+import { hasPage, href, pageHref, pagePath } from "@/lib/issues"
+import { LOCAL } from "@/lib/output"
 
 interface Props {
   title: string
@@ -17,9 +18,9 @@ const lang = langOf(Astro.currentLocale)
 const t = strings[lang]
 // The same page in both languages, for search engines and for the redirect below. Not on a beta
 // page (the English site has none), nor on the 404 page, which
-// stands in for any missing path.
+// stands in for any missing path. The local output has no address, so no links with one.
 const page = pagePath(Astro.url.pathname, lang)
-const bilingual = canonical !== null && !/\/beta\//.test(page)
+const bilingual = canonical !== null && !/\/beta\//.test(page) && hasPage(page, lang === "en" ? "zh" : "en")
 const alternates = bilingual
   ? [
       { hreflang: "zh-CN", href: pageHref(page) },
@@ -71,10 +72,10 @@ const otherLang = bilingual ? (lang === "en" ? "zh" : "en") : undefined
     <link rel="expect" href="#content-end" blocking="render" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {canonical === null ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(canonical, Astro.site)} />}
+    {canonical === null ? <meta name="robots" content="noindex" /> : !LOCAL && <link rel="canonical" href={new URL(canonical, Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href={href("favicon.svg")} />
-    {alternates.map((link) => <link rel="alternate" hreflang={link.hreflang} href={new URL(link.href, Astro.site)} />)}
-    <link rel="alternate" type="application/rss+xml" title={t.siteTitle} href={href(t.feed)} />
+    {!LOCAL && alternates.map((link) => <link rel="alternate" hreflang={link.hreflang} href={new URL(link.href, Astro.site)} />)}
+    {!LOCAL && <link rel="alternate" type="application/rss+xml" title={t.siteTitle} href={href(t.feed)} />}
     <meta name="generator" content={Astro.generator} />
     <script is:inline>
       // The theme before the first paint: the saved choice, else the system's. Without a saved

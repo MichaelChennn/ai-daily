@@ -10,6 +10,9 @@ import zipfile
 import pytest
 import yaml
 
+from daily.digest import validate
+from tests.test_digest import CANDIDATES, DATE, _digest
+
 sys.path.insert(0, "skills")
 import build  # noqa: E402
 
@@ -19,11 +22,11 @@ def skill(tmp_path_factory):
     return build.build(tmp_path_factory.mktemp("out") / build.NAME)
 
 
-def run(skill, *args, cwd):
+def run(skill, *args, cwd, env=None):
     # -I: no PYTHONPATH and no cwd on sys.path, so a module the build forgot fails to import here
     return subprocess.run(
         [sys.executable, "-I", str(skill / "scripts" / "ai_daily.py"), *args],
-        cwd=cwd, capture_output=True, text=True,
+        cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8",
     )  # fmt: skip
 
 
@@ -33,39 +36,31 @@ def test_every_command_imports(skill, tmp_path):
         assert result.returncode == 0, result.stderr
 
 
-def test_render_writes_markdown_and_a_page_like_the_website(skill, tmp_path):
-    item = {
-        "section": "headline", "title": "Lab ships <Model-2>", "summary": "What it is.",
-        "sources": [{"url": "https://example.com/post", "title": "Example"}],
-    }  # fmt: skip
-    for day in ("2026-12-05", "2026-12-07"):
-        folder = tmp_path / "ai-daily" / day
-        folder.mkdir(parents=True)
-        digest = {"date": day, "lang": "en", "mode": "full", "highlights": ["One."], "items": [item]}
-        (folder / "digest.json").write_text(json.dumps(digest), encoding="utf-8")
-    candidates = {"date": "2026-12-07", "candidates": [], "sources": [], "stats": {"raw": 3, "candidates": 3}}
-    (folder / "candidates.json").write_text(json.dumps(candidates), encoding="utf-8")
+def write_issue(folder, digest):
+    validate(digest, CANDIDATES)  # fills in the sources' urls, as the validate step does
+    folder.mkdir(parents=True)
+    (folder / "digest.json").write_text(json.dumps(digest), encoding="utf-8")
+    (folder / "candidates.json").write_text(json.dumps({**CANDIDATES, "date": folder.name}), encoding="utf-8")
 
-    result = run(skill, "render", "--date", "2026-12-07", cwd=tmp_path)
+
+def test_render_without_node_writes_markdown_and_says_how_to_get_the_pages(skill, tmp_path):
+    write_issue(tmp_path / "ai-daily" / DATE, _digest(lang="en"))
+
+    result = run(skill, "render", "--date", DATE, cwd=tmp_path, env={"PATH": str(tmp_path)})
 
     assert result.returncode == 0, result.stderr
-    folder = tmp_path / "ai-daily" / "2026-12-07"
-    assert "## 🔥 Headlines" in (folder / "digest.md").read_text(encoding="utf-8")
-    page = (folder / "digest.html").read_text(encoding="utf-8")
-    assert "Lab ships &lt;Model-2&gt;" in page
-    assert '<article class="stack-card sticky"' in page and "<h2>Headlines</h2>" in page
-    # the website's styles and scripts are inline, without the npm font imports
-    assert "--f-title" in page and "#ticksInner" in page and "@fontsource" not in page
-    # the timeline: the earlier issue is a link, the day between has no issue
-    assert 'href="../2026-12-05/digest.html"' in page
-    assert '<span class="tick empty" data-iso="2026-12-06"' in page
-    # the other two views: the sources under the timeline, how it was made behind the ⓘ
-    assert 'href="../sources.html"' in page and 'href="process.html"' in page
-    process = (folder / "process.html").read_text(encoding="utf-8")
-    assert '<div class="flow" id="flow"' in process and "How it was made" in process
-    assert 'href="digest.html"' in process  # the edition it published
-    sources = (tmp_path / "ai-daily" / "sources.html").read_text(encoding="utf-8")
-    assert '<article class="src drop' in sources and 'href="2026-12-07/digest.html"' in sources
+    assert "## 🔥 Headlines" in (tmp_path / "ai-daily" / DATE / "digest.md").read_text(encoding="utf-8")
+    assert "Install Node.js" in result.stderr
+    assert not (tmp_path / "ai-daily" / "index.html").exists()
+
+
+def test_render_fails_for_an_issue_that_does_not_pass_validate(skill, tmp_path):
+    write_issue(tmp_path / "ai-daily" / DATE, _digest(items=[]))
+
+    result = run(skill, "render", "--date", DATE, cwd=tmp_path, env={"PATH": str(tmp_path)})
+
+    assert result.returncode == 1
+    assert "does not pass validate" in result.stderr
 
 
 def test_list_backfill_shows_the_leftovers_fetch_wrote(skill, tmp_path):
@@ -138,3 +133,8 @@ def test_zip_has_one_top_folder_with_skill_md(skill, tmp_path):
     assert f"{build.NAME}/SKILL.md" in names
     assert all(n.startswith(f"{build.NAME}/") for n in names)
     assert not any("__pycache__" in n for n in names)
+    # the site's source, without what working in web/ leaves there
+    assert (
+        f"{build.NAME}/web/src/pages/index.astro" in names and f"{build.NAME}/web/package-lock.json" in names
+    )
+    assert not any("node_modules" in n or "/web/data/" in n or "feed.xml" in n for n in names)

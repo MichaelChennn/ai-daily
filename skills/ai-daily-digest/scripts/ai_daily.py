@@ -24,13 +24,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True  # the skill folder may be a symlink into a git repo
 
-from daily import commands, digest, issue, process, render  # noqa: E402
+import local_site  # noqa: E402
+from daily import commands, issue, render, site  # noqa: E402
 from daily.config import load_sources  # noqa: E402
 from daily.issue import IssueDir  # noqa: E402
 from daily.window import Window  # noqa: E402
-from render_doc import edition_file, to_html  # noqa: E402
-from render_process import to_process_html  # noqa: E402
-from render_sources import sources_view, to_sources_html  # noqa: E402
 
 SOURCES_FILE = HERE.parent / "sources.yaml"
 DATA_DIR = Path("ai-daily")
@@ -75,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--en", action="store_true", help="check digest.en.json instead")
 
     render = commands.add_parser(
-        "render", help="digest → digest.md, digest.html, process.html, and the data folder's sources.html"
+        "render", help="digest → digest.md, and every issue in the data folder → its website (needs Node)"
     )
     _issue_args(render)
     render.add_argument("--sources", type=Path, default=SOURCES_FILE, help="source list (YAML)")
@@ -136,86 +134,36 @@ def _validate(args: argparse.Namespace) -> int:
 def _render(args: argparse.Namespace) -> int:
     folder = _issue(args)
     candidates = issue.read_if_exists(folder.candidates)
-    # by key: "" for digest.json (English unless the user asked for Chinese), ".en" for digest.en.json
-    editions = {key: path for key, path in (("", folder.digest), (".en", folder.digest_en)) if path.exists()}
+    # digest.json is English unless the user asked for Chinese; digest.en.json goes with a Chinese one
+    editions = [path for path in (folder.digest, folder.digest_en) if path.exists()]
     if not editions:
         print(f"missing {folder.digest}", file=sys.stderr)
         return 1
+    for path in editions:
+        md = path.with_suffix(".md")
+        md.write_text(render.to_markdown(issue.read(path), candidates), encoding="utf-8")
+        print(md)
+    # The pages show only issues that pass validate, as the website does.
+    if folder.date not in {i.slug for i in site.load_issues(args.data_dir)}:
+        print(f"no pages for {folder.date}: it does not pass validate (see above)", file=sys.stderr)
+        return 1
     sources = load_sources(args.sources)
-    names = {s.id: s.name for s in sources}
-    steps = process.issue_process(folder.path, candidates, names) if candidates else None
-    datas = {key: issue.read(path) for key, path in editions.items()}
-    langs = {key: "zh" if data.get("lang", "zh") == "zh" else "en" for key, data in datas.items()}
-    counts = {key: (langs[key], len(data.get("items", []))) for key, data in datas.items()}
-    written = []
-    for key, data in datas.items():
-        lang = langs[key]
-        other = next((x for x in editions if x != key), None)
-        pages = _pages(args.data_dir, key)
-        made = {d for d in pages if (args.data_dir / d / edition_file("process", key)).exists()}
-        sources_page = f"../{edition_file('sources', key)}"
-        md = folder.path / f"digest{key}.md"
-        md.write_text(render.to_markdown(data, candidates), encoding="utf-8")
-        html = folder.path / edition_file("digest", key)
-        html.write_text(
-            to_html(
-                data,
-                candidates,
-                pages=pages,
-                other=edition_file("digest", other) if other is not None else None,
-                sources=sources_page,
-                process=edition_file("process", key) if steps else None,
-                key=key,
-            ),
-            encoding="utf-8",
-        )
-        written += [md, html]
-        if steps:
-            page = folder.path / edition_file("process", key)
-            page.write_text(
-                to_process_html(
-                    steps, lang, key, pages=pages, process_days=made | {folder.date}, editions=counts,
-                    sources=sources_page,
-                ),
-                encoding="utf-8",
-            )  # fmt: skip
-            written.append(page)
-        latest = max(pages) if pages else folder.date
-        page = args.data_dir / edition_file("sources", key)
-        page.write_text(
-            to_sources_html(
-                sources_view(sources, args.data_dir, lang),
-                lang,
-                key,
-                latest=pages[latest][0] if latest in pages else f"{latest}/{edition_file('digest', key)}",
-                issues=sorted(pages, reverse=True),
-                other=edition_file("sources", other) if other is not None else None,
-            ),
-            encoding="utf-8",
-        )
-        written.append(page)
-    for path in written:
-        print(path)
+    node = local_site.find_node()
+    if node is None:
+        print(local_site.NO_NODE.format(version=local_site.min_node()), file=sys.stderr)
+        return 0
+    try:
+        local_site.build(args.data_dir, sources, node)
+    except local_site.BuildError as exc:
+        print(f"no pages: {exc}", file=sys.stderr)
+        return 1
+    pages = [Path("index.html")]
+    for base in (Path(), Path("en")):
+        pages += [base / folder.date / "index.html", base / folder.date / "process" / "index.html"]
+    for page in pages:
+        if (args.data_dir / page).exists():
+            print(args.data_dir / page)
     return 0
-
-
-def _pages(data_dir: Path, key: str) -> dict[str, tuple[str, str]]:
-    """Every issue in data_dir with this edition (render_doc.edition_file), for the timeline: its
-    page from data_dir, and its first item's title."""
-    name = f"digest{key}.json"
-    pages = {}
-    for path in data_dir.glob(f"*/{name}"):
-        try:
-            date.fromisoformat(path.parent.name)
-            items = issue.read(path).get("items", [])
-        except (ValueError, OSError):
-            continue
-        first = next((i for s in digest.SECTIONS for i in items if i.get("section") == s), None)
-        pages[path.parent.name] = (
-            f"{path.parent.name}/{edition_file('digest', key)}",
-            first["title"] if first else "",
-        )
-    return pages
 
 
 if __name__ == "__main__":

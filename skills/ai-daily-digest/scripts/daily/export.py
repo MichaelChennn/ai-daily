@@ -32,7 +32,11 @@ the same in English):
 
 And out/process/YYYY-MM-DD.json, how each issue was made, for its 生成过程 page: see daily/process.py.
 
-And into public/ (web/public, copied as is into the site): feed.xml and feed.en.xml, the RSS
+`export_local` writes the same files for a user's own issues (the skill's render, #95), except that
+an issue is only in the languages it was written in: its digest.json may be the English one
+("lang": "en"), and nothing stands in for an edition nobody wrote. No feeds.
+
+`export` also writes into public/ (web/public, copied as is into the site): feed.xml and feed.en.xml, the RSS
 feeds with absolute links under base_url, and .nojekyll.
 """
 
@@ -40,7 +44,8 @@ from __future__ import annotations
 
 import json
 import shutil
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -160,6 +165,40 @@ def export(
     """Write out/issues/*.json, out/en/issues/*.json, out/beta/*/*.json and out/process/*.json for
     every publishable issue and beta (replacing what an earlier export left), out/sources.json and
     out/en/sources.json, and public/feed.xml, public/feed.en.xml and public/.nojekyll."""
+    issues = load_issues(data_dir)
+    _write_data(out, data_dir, sources, issues, _site_editions)
+    public.mkdir(parents=True, exist_ok=True)
+    base_url = base_url.rstrip("/") + "/"
+    (public / "feed.xml").write_text(feed(issues, base_url), encoding="utf-8")
+    (public / "feed.en.xml").write_text(feed(issues, base_url, "en"), encoding="utf-8")
+    (public / ".nojekyll").write_text("", encoding="utf-8")
+    return issues
+
+
+def export_local(out: Path, data_dir: Path, sources: list[SourceConfig]) -> list[Issue]:
+    """The same JSON for a user's own issues: each only in the languages it was written in."""
+    issues = load_issues(data_dir)
+    _write_data(out, data_dir, sources, issues, _written_editions)
+    return issues
+
+
+def _site_editions(issue: Issue) -> dict[str, dict[str, Any]]:
+    return {"zh": issue_data(issue), "en": issue_data_en(issue)}
+
+
+def _written_editions(issue: Issue) -> dict[str, dict[str, Any]]:
+    if issue.digest.get("lang") == "en":
+        return {"en": issue_data_en(replace(issue, en=issue.digest))}
+    return {"zh": issue_data(issue)} | ({"en": issue_data_en(issue)} if issue.en else {})
+
+
+def _write_data(
+    out: Path,
+    data_dir: Path,
+    sources: list[SourceConfig],
+    issues: list[Issue],
+    editions: Callable[[Issue], dict[str, dict[str, Any]]],
+) -> None:
     folder, beta_folder, en_folder = out / "issues", out / "beta", out / "en" / "issues"
     process_folder = out / "process"
     for each in (folder, en_folder, process_folder):
@@ -167,25 +206,18 @@ def export(
         for stale in each.glob("*.json"):
             stale.unlink()
     shutil.rmtree(beta_folder, ignore_errors=True)
-    issues = load_issues(data_dir)
     names = {source.id: source.name for source in sources}
     for issue in issues:
-        _write_json(folder / f"{issue.slug}.json", issue_data(issue))
+        for lang, data in editions(issue).items():
+            _write_json((en_folder if lang == "en" else folder) / f"{issue.slug}.json", data)
         steps = process.issue_process(data_dir / issue.slug, issue.candidates, names)
         _write_json(process_folder / f"{issue.slug}.json", steps)
-        _write_json(en_folder / f"{issue.slug}.json", issue_data_en(issue))
         for slug in issue.betas:
             (beta_folder / issue.slug).mkdir(parents=True, exist_ok=True)
             _write_json(beta_folder / issue.slug / f"{slug}.json", issue_data(issue, slug))
     stats = source_stats(sources, data_dir, issues)
     _write_json(out / "sources.json", sources_data(sources, stats))
     _write_json(out / "en" / "sources.json", sources_data(sources, stats, "en"))
-    public.mkdir(parents=True, exist_ok=True)
-    base_url = base_url.rstrip("/") + "/"
-    (public / "feed.xml").write_text(feed(issues, base_url), encoding="utf-8")
-    (public / "feed.en.xml").write_text(feed(issues, base_url, "en"), encoding="utf-8")
-    (public / ".nojekyll").write_text("", encoding="utf-8")
-    return issues
 
 
 def _write_json(path: Path, data: Any) -> None:

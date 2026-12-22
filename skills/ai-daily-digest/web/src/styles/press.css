@@ -1,3 +1,9 @@
+/* Self-hosted fonts, imported here so they come in with the one stylesheet. */
+@import "@fontsource/noto-serif-sc/700.css";
+@import "@fontsource/noto-sans-sc/400.css";
+@import "@fontsource/noto-sans-sc/500.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 /* The issue #43 pages (issues, beta, archive, sources), on PressLayout. The design system is
    written up in docs/design-system.md: change a value here and there together.
    Fonts are self-hosted, so the family names are Fontsource's. */
@@ -13,7 +19,7 @@
   --shadow-pop:0 12px 32px -12px rgba(22,26,21,.30);
 
   /* 字体 D：宋体标题，Inter + 苹方/思源黑体正文，JetBrains Mono 等宽。宋体只加载了 700 */
-  --f-title:"Noto Serif SC",serif; --f-body:"Inter Variable","Inter","PingFang SC","Noto Sans SC",sans-serif; --f-mono:"JetBrains Mono Variable","JetBrains Mono","Noto Sans SC",monospace;
+  --f-title:"Noto Serif SC",serif; --f-body:"Inter Variable","PingFang SC","Noto Sans SC",sans-serif; --f-mono:"JetBrains Mono Variable","Noto Sans SC",monospace;
   /* 字号。衬线标题只用 xl / l / m 三档 */
   --fs-xl:24px; --fs-l:20px; --fs-m:15px; --fs-s:13px; --fs-xs:12px; --fs-2xs:11px;
 
