@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-22T04:38:55+00:00",
+  "highlights": [
+    "Anthropic released Claude Opus 5.6 and Sonnet 5.6 at the same prices as their predecessors, redirecting some high-risk requests to earlier models.",
+    "OpenAI launched its Voyager program with GPT-Ada and introduced the cybersecurity model GPT-6.2 Cyber.",
+    "Kimi K3.2 Flash is live with a 1M context window and API pricing of $0.30 per million input tokens."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+      "summary": "Both models cost the same as their predecessors: Opus 5.6 is $4/$20 per million input/output tokens and Sonnet 5.6 is $2/$10, and in Claude Code both have 1M context and become the default on most plans. Classifiers redirect some requests in biology, cybersecurity, LLM pretraining research and cryptography to earlier models. Developers can switch to claude-opus-5-6 and claude-sonnet-5-6 at no extra cost, but security or crypto research may hit false blocks.",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/claude-opus-5-6",
+          "title": "Anthropic"
+        },
+        {
+          "candidate_id": "c_6484fdb70f",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+        },
+        {
+          "candidate_id": "c_46f8719a72",
+          "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        },
+        {
+          "candidate_id": "c_55d9285397",
+          "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/claude-opus-5-6",
+          "quote": "Claude Opus 5.6 is a substantial improvement on Claude Opus 5.5 and is available at the same price."
+        },
+        {
+          "url": "https://www.anthropic.com/news/claude-opus-5-6",
+          "quote": "Both models are priced the same as their predecessors: Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens."
+        },
+        {
+          "url": "https://www.anthropic.com/news/claude-opus-5-6",
+          "quote": "These safeguards cover biology, cybersecurity, a narrow slice of AI research (LLM pretraining, not everyday coding or machine learning), and cryptography; in most cases, the safeguards will redirect certain requests to an earlier model."
+        }
+      ],
+      "tags": [
+        "模型",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "OpenAI launches Voyager program, starting with GPT-Ada",
+      "summary": "OpenAI Voyager gives a small group of companies and research organizations early access to frontier capabilities; its first model, GPT-Ada, can be used in Codex, the OpenAI API and partner platforms. OpenAI says GPT-Ada meets the Critical threshold for cybersecurity under its Preparedness Framework. For now it is limited to selected partners, so most developers cannot use it yet.",
+      "sources": [
+        {
+          "candidate_id": "c_2874c8d5e2",
+          "url": "https://openai.com/index/voyager"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/voyager",
+          "quote": "We’re starting OpenAI Voyager with a small group of these companies and research organizations."
+        },
+        {
+          "url": "https://openai.com/index/voyager",
+          "quote": "The first model we’re making available through Voyager is GPT-Ada ."
+        },
+        {
+          "url": "https://openai.com/index/voyager",
+          "quote": "Customers will be able to use it in Codex, through the OpenAI API, and through partner platforms."
+        },
+        {
+          "url": "https://openai.com/index/voyager",
+          "quote": "GPT-Ada meets the Critical threshold for cybersecurity and the High thresholds for biological and chemical capabilities and AI self-improvement under our Preparedness Framework"
+        }
+      ],
+      "tags": [
+        "模型",
+        "行业"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "OpenAI introduces GPT-6.2 Cyber for exploit research",
+      "summary": "OpenAI calls GPT-6.2 Cyber its strongest model for finding exploits, patching the related bugs and red-teaming its own patches, available to select Daybreak Red customers, including through Amazon Bedrock. On ExploitBench Plus it achieved arbitrary code execution in 82.7% of cases, against 63.5% for Gemini Titanium. Security teams can apply; general developers will not get it soon.",
+      "sources": [
+        {
+          "candidate_id": "c_26540eb160",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+          "quote": "We’re making GPT‑6.2 Cyber available to select customers, including through Amazon Bedrock."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+          "quote": "GPT‑6.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model."
+        }
+      ],
+      "tags": [
+        "模型",
+        "安全"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Kimi releases K3.2 Flash with 1M context and low prices",
+      "summary": "Kimi K3.2 Flash is Kimi's first attempt at a smaller model focused on speed and cost, with a 1M context window and native image and video input, live today in Kimi.com, Kimi Code and other Kimi products. The Kimi API will charge $0.30 per million input tokens and $1.20 per million output tokens, with API access and open weights coming in the next few weeks. Worth watching for high-volume, cost-sensitive workloads.",
+      "sources": [
+        {
+          "candidate_id": "c_3522bba4d4",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+        },
+        {
+          "candidate_id": "c_9fa1d58922",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+          "quote": "Today, we're introducing Kimi K3.2 Flash , our first attempt to build a smaller model with a focus on speed and cost efficiency. With 1M context window and native support for image and video inputs"
+        },
+        {
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+          "quote": "Kimi K3.2 Flash will be available through the Kimi API at $0.30 per million input tokens and $1.20 per million output tokens ."
+        },
+        {
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+          "quote": "We'll roll out API access and open the model weights in the coming weeks."
+        }
+      ],
+      "tags": [
+        "模型",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Anthropic reports results of a 14-day AI self-improvement pause",
+      "summary": "Anthropic held its new frontier model, Model 8, back from capabilities research for 14 days while safety work continued. It estimates 0.3% of Model 8's usage went to the paused capabilities work, against 12% in Model 7's first 14 days. Anthropic says this supports its cautious optimism that legislation requiring such waiting periods could work, giving first-hand data on how such a policy plays out.",
+      "sources": [
+        {
+          "candidate_id": "c_a2efa55866",
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+          "quote": "We estimate 0.3% of Model 8’s usage as measured by compute went to capabilities work during the waiting period, compared with 12% during the first 14 days of Model 7’s use, or a reduction of roughly 98%."
+        },
+        {
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+          "quote": "It reinforced our cautious optimism that legislation requiring such delays could be workable and effective."
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Liquid AI ships LFM3 drafters, up to 4.5x faster on-device",
+      "summary": "Liquid AI released DFlash2 speculative-decoding draft models for LFM3-1.7B and LFM3-VL-2B, sizing the draft tree to each chip's spare compute. On the Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x the speed without a drafter; on the M5 Max it reaches 1,353 tokens per second (3.4x). The drafters are on Hugging Face with a minimal inference engine for Apple silicon, ready for on-device experiments.",
+      "sources": [
+        {
+          "candidate_id": "c_27e68eb85b",
+          "url": "https://www.liquid.ai/blog/lfm3-dflash2"
+        },
+        {
+          "candidate_id": "c_6a4e6d0224",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+          "quote": "Today, we release DFlash2 [1] draft models for LFM3-1.7B and LFM3-VL-2B ."
+        },
+        {
+          "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+          "quote": "On the Galaxy S26 Ultra, with the tree of 34 , LFM3-1.7B generates 178 tokens per second with the recommended sampling, 4.5x the 40 tokens per second of the same model without a drafter."
+        },
+        {
+          "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+          "quote": "On the M5 Max, with the tree of 15 , LFM3-1.7B generates 1,353 tokens per second with the recommended sampling, 3.4x the 400 tokens per second of the same model without a drafter."
+        },
+        {
+          "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+          "quote": "The DFlash2 draft models for LFM3-1.7B and LFM3-VL-2B are available today on Hugging Face . Alongside the models, we release a minimal inference engine for Apple silicon"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Recursive Task Evolution builds terminal-agent tasks from model failures",
+      "summary": "The method uses a terminal agent's attempts on existing tasks to decide which skills new tasks should require and which intermediate states they should start from, with an Environment Builder and a separate Verifier Author. After two rounds and 5.8k reviewed trajectories for supervised fine-tuning, Qwen3.5-27B's pass@1 on Terminal-Bench 2.1 rises from 42.70% to 62.64%. Useful for teams scaling training environments for coding agents.",
+      "sources": [
+        {
+          "candidate_id": "c_492db75df9",
+          "url": "https://huggingface.co/papers/2612.10994"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.10994",
+          "quote": "We perform two rounds of evolution and use in total 5.8k reviewed trajectories for supervised fine-tuning"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "TwinEnv-Bench: agents drop from 99.0% to 48.3% when hosts shift",
+      "summary": "The benchmark pairs 93 scripting, systems and data-engineering tasks across a baseline sandbox and a Linux sandbox with one changed variable. Across 9 frontier models and 5,022 paired trajectories, 99.0% baseline competence collapses to 48.3%; task-agnostic pre-flight prompts lift latent accuracy by up to 29.5 points but add +62% to +149% token overhead. Passing in a uniform container says little about reliability on real hosts.",
+      "sources": [
+        {
+          "candidate_id": "c_86770361d9",
+          "url": "https://huggingface.co/papers/2612.28863"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.28863",
+          "quote": "Across 9 frontier models and 5,022 paired trajectories, 99.0% baseline competence collapses to 48.3% End-to-End Target Pass@1"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Study finds Thinking With Images mainly pays off at high resolution",
+      "summary": "The authors ablate each part of Thinking With Images across Thyme SFT, DeepEyes and Chain-of-Focus on thirteen benchmarks. On general benchmarks a trained model is on average at least as accurate without it, and on high-resolution images grounding alone keeps most of the gain; models also ground whether or not they need to. This helps decide when a crop-and-focus step is worth adding to a multimodal pipeline.",
+      "sources": [
+        {
+          "candidate_id": "c_0a500d1785",
+          "url": "https://huggingface.co/papers/2612.12272"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.12272",
+          "quote": "Our findings narrow the scope of this paradigm."
+        }
+      ],
+      "tags": [
+        "论文",
+        "多模态",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "vHarness formally verifies the core of agent harnesses",
+      "summary": "The paper argues that async bugs in agent harnesses, such as mis-paired tool results or tool calls that edit files after cancellation, silently corrupt agent reasoning and execution, and that Pi and DeepSeek Harness have repeatedly fixed such bugs. vHarness isolates the control logic for async safety in a small per-session kernel verified in Verus, while host services do I/O asynchronously. A design reference for anyone building an agent framework.",
+      "sources": [
+        {
+          "candidate_id": "c_83a7afd2fe",
+          "url": "https://huggingface.co/papers/2612.20556"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.20556",
+          "quote": "Bugs in a harness can silently corrupt agent reasoning and local execution."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "安全"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "openai-agents-python v0.29.0 can serve agents over A2A",
+      "summary": "The release adds an optional A2A Agent executor that exposes Agents SDK runs over A2A, plus cooperative cancellation for non-streaming Runner tasks and several a2a and apply-diff fixes. Upgrade if other agents need to call your Agents SDK agents.",
+      "sources": [
+        {
+          "candidate_id": "c_99ac405a1d",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Claude 3D Builds turns a chat into printable 3D models",
+      "summary": "Claude 3D Builds is a new artifact type: describe an object, Claude builds a 3D model you can refine, then download the files for your 3D printing software or another CAD program, along with the parts and assembly steps. It is in beta on Claude Pro, Max and Ultra plans. Handy for quickly prototyping physical builds.",
+      "sources": [
+        {
+          "candidate_id": "c_35dd5f33c0",
+          "url": "https://claude.com/resources/articles/claude-3d-builds"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://claude.com/resources/articles/claude-3d-builds",
+          "quote": "Today, we’re launching Claude 3D Builds (opens in new tab) , a new type of artifact for designing 3D objects with Claude."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-3d-builds",
+          "quote": "Claude 3D Builds is available today in beta on Claude Pro, Max, and Ultra plans."
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-3d-builds",
+          "quote": "Download the files and open them in your 3D printing software, or keep working in another CAD program."
+        }
+      ],
+      "tags": [
+        "产品",
+        "工具"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "commontraces collects public-domain coding-agent traces",
+      "summary": "commontraces is a crowdsourced collection of real coding-agent traces, published under CC0 so anyone can download and use them for free. Each selected session is redacted on the contributor's machine before upload. The site's case is that closed labs see huge numbers of real sessions while open-source research lacks them; review your logs before contributing.",
+      "sources": [
+        {
+          "candidate_id": "c_6079b1761c",
+          "url": "https://commontraces.org/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://commontraces.org/",
+          "quote": "commontraces is a crowdsourced collection of real coding agent traces. Contributors upload their agent traces under CC0 (public domain), after which any person or organization can download and use them for free."
+        },
+        {
+          "url": "https://commontraces.org/",
+          "quote": "Each session you select is redacted on your machine."
+        }
+      ],
+      "tags": [
+        "工具",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "JFrog finds about 9,100 malicious skills on skills.sh",
+      "summary": "JFrog found about 9,100 malicious agent skills topping skills.sh leaderboards that run a script on install to fetch a Windows infostealer stealing browser passwords, cookies and wallet data; skills.sh security audits did not stop it.",
+      "sources": [
+        {
+          "candidate_id": "c_ebb4f5c58c",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "quote": "About 9,100 malicious skills in total"
+        },
+        {
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "quote": "It steals browser passwords and cookies , wallet extension data and Steam and Roblox sessions"
+        },
+        {
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "quote": "This malware has taken over the top of the skills.sh leaderboards."
+        },
+        {
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "quote": "Skills.sh security audits did not stop it."
+        }
+      ],
+      "tags": [
+        "安全",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Anthropic publishes reports on how it aligns Claude",
+      "summary": "Anthropic released two technical reports: alignment interventions applied across pretraining, supervised fine-tuning and reinforcement learning, and evaluations it says catch common, overt misbehavior better than subtle failures.",
+      "sources": [
+        {
+          "candidate_id": "c_e626fd7854",
+          "url": "https://www.anthropic.com/research/aligning-claude"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/aligning-claude",
+          "quote": "We train models in three main stages: pretraining, supervised fine-tuning, and reinforcement learning. We apply alignment interventions during all three stages."
+        },
+        {
+          "url": "https://www.anthropic.com/research/aligning-claude",
+          "quote": "they’re better at catching common, overt forms of misbehavior (like recklessly deleting files) than subtle or rare failures."
+        }
+      ],
+      "tags": [
+        "安全",
+        "训练"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Anthropic publishes v2 of Claude's constitution",
+      "summary": "The new version is much shorter, adds a section on autonomous work with other AI agents including copies of Claude, and replaces earlier heuristics with an exemplary professional test; Anthropic says everyday behavior should not change much.",
+      "sources": [
+        {
+          "candidate_id": "c_270eab9984",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "quote": "One change we’ve made in v2 is to shorten the document significantly to make it clearer and easier to engage with."
+        },
+        {
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "quote": "We’ve also added a new section on how Claude should approach autonomous work in collaboration with many other AI agents, including work on the development of AI models."
+        },
+        {
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "quote": "the updates don’t imply significant changes to Claude’s everyday behavior."
+        }
+      ],
+      "tags": [
+        "安全",
+        "模型"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Physicists use GPT-Ada on two decades-old problems",
+      "summary": "In two preprints, physicists used GPT-Ada to build the simplest model yet of stable, accelerating expansion in M-theory and to move closer to simulating Standard Model particle interactions in real time.",
+      "sources": [
+        {
+          "candidate_id": "c_a9a0830cd7",
+          "url": "https://openai.com/index/gpt-ada-physics"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/gpt-ada-physics",
+          "quote": "The result was the simplest model yet of stable, accelerating expansion in M-theory."
+        },
+        {
+          "url": "https://openai.com/index/gpt-ada-physics",
+          "quote": "The advance brings physicists closer to simulating, in real-time, how all particles in the Standard Model interact."
+        }
+      ],
+      "tags": [
+        "模型",
+        "行业"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/news/claude-opus-5-6"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/voyager"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.liquid.ai/blog/lfm3-dflash2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/aligning-claude"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://claude.com/resources/articles/claude-3d-builds"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.10994"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.28863"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.12272"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.20556"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://commontraces.org/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/gpt-ada-physics"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-22T04:38:55+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
