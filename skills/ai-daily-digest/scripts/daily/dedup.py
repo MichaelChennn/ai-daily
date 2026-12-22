@@ -301,9 +301,17 @@ class History:
     reported: list[ReportedItem] = field(default_factory=list)  # oldest first
 
 
-def load_reported(data_dir: Path, issue_date: date, days: int = REPORTED_DAYS) -> list[ReportedItem]:
-    from daily.digest import published_urls  # deferred: digest imports dedup
+def published_urls(digest: dict[str, Any]) -> list[str]:
+    return [
+        s["url"]
+        for item in digest.get("items") or []
+        if isinstance(item, dict)
+        for s in item.get("sources") or []
+        if isinstance(s, dict) and isinstance(s.get("url"), str)
+    ]
 
+
+def load_reported(data_dir: Path, issue_date: date, days: int = REPORTED_DAYS) -> list[ReportedItem]:
     reported: list[ReportedItem] = []
     for offset in range(days, 0, -1):
         day = (issue_date - timedelta(days=offset)).isoformat()
@@ -332,8 +340,6 @@ def load_history(
                         seen.setdefault(url_key(url), []).append(day)
         main = folder.read_digest()
         if main is not None:
-            from daily.digest import published_urls  # deferred: digest imports dedup
-
             for url in published_urls(main):
                 published.setdefault(url_key(url), day)
     return History(

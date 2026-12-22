@@ -9,7 +9,37 @@ from daily.dedup import url_key
 from daily.digest import SECTIONS, backfill_label
 from daily.digest import by_id as candidates_by_id
 
-FALLBACK_NOTE = "> 降级版：今天的编辑环节没有完成，以下是按热度挑选的候选标题和原始链接，未经编辑。"
+# What digest.md says around the items, by the digest's "lang": zh for the main issue, en for the
+# English edition and the ai-daily-digest skill's English issues.
+STRINGS = {
+    "zh": {
+        "name": "AI 晨报",
+        "fallback": "降级版：今天的编辑环节没有完成，以下是按热度挑选的候选标题和原始链接，未经编辑。",
+        "highlights": "今日要点",
+        "sections": SECTIONS,
+        "sources": "来源：",
+        "space": "　",
+        "mark": "（{}）",
+        "hosts": {},
+    },
+    "en": {
+        "name": "AI Daily",
+        "fallback": "Fallback: today's editing did not finish. These are the top candidates' titles and "
+        "links, not edited.",
+        "highlights": "Highlights",
+        "sections": {
+            "headline": "🔥 Headlines",
+            "model": "🧠 Models",
+            "paper": "📄 Papers",
+            "tool": "🛠 Open source & tools",
+            "brief": "⚡ In brief",
+        },
+        "sources": "Sources: ",
+        "space": "  ",
+        "mark": " ({})",
+        "hosts": {"HN 讨论": "HN discussion", "Reddit 讨论": "Reddit discussion"},
+    },
+}
 HOST_LABELS = {
     "news.ycombinator.com": "HN 讨论",
     "www.reddit.com": "Reddit 讨论",
@@ -21,28 +51,33 @@ HOST_LABELS = {
 
 
 def to_markdown(digest: dict[str, Any], candidates: dict[str, Any] | None = None) -> str:
+    lang = "en" if digest.get("lang", "zh") == "en" else "zh"
+    s = STRINGS[lang]
     by_id = candidates_by_id(candidates)
-    lines = [f"# {digest['date']} · AI 晨报", ""]
+    lines = [f"# {digest['date']} · {s['name']}", ""]
     if digest.get("mode") == "fallback":
-        lines += [FALLBACK_NOTE, ""]
+        lines += [f"> {s['fallback']}", ""]
     if digest.get("highlights"):
-        lines += ["## 今日要点", ""] + [f"- {h}" for h in digest["highlights"]] + [""]
+        lines += [f"## {s['highlights']}", ""] + [f"- {h}" for h in digest["highlights"]] + [""]
 
-    for section, heading in SECTIONS.items():
-        items = [item for item in digest["items"] if item["section"] == section]
+    for section, heading in s["sections"].items():
+        items = [item for item in digest.get("items", []) if item.get("section") == section]
         if not items:
             continue
         lines += [f"## {heading}", ""]
         for item in items:
-            links = " · ".join(f"[{label}]({s['url']})" for s, label in source_labels(item["sources"], by_id))
-            if mark := backfill_label(item):
-                links += f"（{mark}）"
+            links = " · ".join(
+                f"[{s['hosts'].get(label, label)}]({source['url']})"
+                for source, label in source_labels(item["sources"], by_id)
+            )
+            if mark := backfill_label(item, lang):
+                links += s["mark"].format(mark)
             if section == "brief" or not item.get("summary"):
                 lines.append(f"- **{item['title']}** {item.get('summary', '')} {links}".replace("  ", " "))
                 continue
-            lines += [f"### {item['title']}", "", item["summary"], "", f"来源：{links}"]
+            lines += [f"### {item['title']}", "", item["summary"], "", f"{s['sources']}{links}"]
             if item.get("tags"):
-                lines[-1] += "　" + " ".join(f"`{t}`" for t in item["tags"])
+                lines[-1] += s["space"] + " ".join(f"`{t}`" for t in item["tags"])
             lines.append("")
         if lines[-1] != "":
             lines.append("")

@@ -22,3 +22,23 @@ jobs:
       # environment on PATH for them.
       - run: npm ci && uv run npm run check && uv run npm run build
         working-directory: web
+
+  # A change to the skill is released only when SKILL.md's version goes up (skill-release.yml):
+  # fail a push that changes skills/ai-daily-digest/ against the last release without bumping it.
+  skill-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          last=$(git tag -l 'skill-v*' --sort=-v:refname | head -1)
+          version=$(sed -n 's/^version: *//p' skills/ai-daily-digest/SKILL.md | head -1)
+          if [ -z "$last" ] || git diff --quiet "$last" HEAD -- skills/ai-daily-digest; then
+            echo "skills/ai-daily-digest is unchanged since ${last:-the start}"
+          elif [ "skill-v$version" = "$last" ]; then
+            echo "::error file=skills/ai-daily-digest/SKILL.md::the skill changed since $last: bump its version"
+            exit 1
+          else
+            echo "skill changed since $last, version is now $version"
+          fi

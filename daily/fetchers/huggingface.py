@@ -43,10 +43,6 @@ def noisy_pattern(repo_id: str) -> str | None:
     return next((pattern for pattern in HF_NOISY_PATTERNS if pattern in normalized), None)
 
 
-def is_noisy_model(repo_id: str) -> bool:
-    return noisy_pattern(repo_id) is not None
-
-
 async def fetch_daily_papers(
     client: httpx.AsyncClient, source: SourceConfig, window: Window
 ) -> list[Candidate]:

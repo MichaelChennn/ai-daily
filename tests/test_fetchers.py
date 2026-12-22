@@ -12,7 +12,7 @@ from daily.fetchers.community import fetch_hackernews, fetch_reddit
 from daily.fetchers.feeds import fetch_rss
 from daily.fetchers.github import fetch_releases, fetch_trending
 from daily.fetchers.html_listing import fetch_html_listing
-from daily.fetchers.huggingface import fetch_daily_papers, fetch_trending_models, is_noisy_model
+from daily.fetchers.huggingface import fetch_daily_papers, fetch_trending_models, noisy_pattern
 from daily.fetchers.json_api import fetch_json_api
 from tests.conftest import BEFORE_WINDOW, IN_WINDOW, mock_client, source
 
@@ -247,10 +247,10 @@ async def test_hf_trending_models_filters_noise_and_old_models(window):
 
 
 def test_noise_filter_checks_repo_id_only():
-    assert is_noisy_model("bartowski/Qwen3-8B-GGUF")
-    assert is_noisy_model("x/Model-AWQ")
-    assert is_noisy_model("nvidia/Nemotron-3.5-Super-120B-NVFP4")
-    assert not is_noisy_model("deepseek-ai/DeepSeek-V4.1-Flash")
+    assert noisy_pattern("bartowski/Qwen3-8B-GGUF") == "gguf"
+    assert noisy_pattern("x/Model-AWQ")
+    assert noisy_pattern("nvidia/Nemotron-3.5-Super-120B-NVFP4")
+    assert not noisy_pattern("deepseek-ai/DeepSeek-V4.1-Flash")
 
 
 HN = {

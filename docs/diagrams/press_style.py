@@ -134,12 +134,6 @@ class Svg:
     def dot(self, x, y):
         self.add(f'<circle cx="{x}" cy="{y}" r="4" style="fill:{v("ink")}"/>')
 
-    def legend_swatch(self, x, y, kind, w=20, rx=4):
-        self.box(x, y, w, 16, kind, rx)
-
-    def legend_arrow(self, x, y, w=30):
-        self.path([(x, y), (x + w, y)])
-
 
 def _vars(t: dict) -> str:
     return " ".join(f"--{k}:{val};" for k, val in t.items())

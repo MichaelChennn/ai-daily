@@ -53,16 +53,3 @@ class Filtered:
     url: str
     reason: str  # not_ai | min_stars_today | min_upvotes | max_age_days | noisy_model | exclude_title
     value: str | None = None  # what triggered it, e.g. "stars_today 12 < 20"
-
-
-@dataclass
-class FetchError:
-    source: str
-    message: str
-
-
-@dataclass
-class SourceResult:
-    source: str
-    items: list[Candidate]
-    error: FetchError | None = None

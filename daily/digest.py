@@ -25,7 +25,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from daily import routes
-from daily.dedup import url_key
+from daily.dedup import published_urls, url_key
 
 SCHEMA_VERSION = 1
 SECTIONS = {
@@ -97,16 +97,6 @@ class Report:
     @property
     def ok(self) -> bool:
         return not self.errors and not self.item_errors
-
-
-def published_urls(digest: dict[str, Any]) -> list[str]:
-    return [
-        s["url"]
-        for item in digest.get("items") or []
-        if isinstance(item, dict)
-        for s in item.get("sources") or []
-        if isinstance(s, dict) and isinstance(s.get("url"), str)
-    ]
 
 
 # --- validation ------------------------------------------------------------------------------

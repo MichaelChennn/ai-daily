@@ -414,11 +414,25 @@ def test_render_markdown():
     assert "降级版" in render.to_markdown(fallback.build_fallback(CANDIDATES), CANDIDATES)
 
 
+def test_render_markdown_in_english():
+    data = _digest() | {"lang": "en"}
+    digest.validate(data, CANDIDATES)
+    data["items"][0]["sources"].append(
+        {"candidate_id": "c_gpt", "url": "https://news.ycombinator.com/item?id=1"}
+    )
+    data["items"][0]["backfill"] = digest.LOW_SCORE
+    text = render.to_markdown(data, CANDIDATES)
+    assert text.startswith(f"# {DATE} · AI Daily")
+    assert "## 🔥 Headlines" in text and "头条" not in text
+    assert "Sources: [OpenAI News](https://openai.com/index/gpt-6/) · [HN discussion](" in text
+    assert "(Extra)" in text
+
+
 def test_published_urls_ignore_research():
     data = _digest(research=[{"url": "https://example.com/read-but-not-published", "via": "webfetch"}])
     digest.validate(data, CANDIDATES)
-    assert "https://example.com/read-but-not-published" not in digest.published_urls(data)
-    assert "https://openai.com/index/gpt-6/" in digest.published_urls(data)
+    assert "https://example.com/read-but-not-published" not in dedup.published_urls(data)
+    assert "https://openai.com/index/gpt-6/" in dedup.published_urls(data)
 
 
 @pytest.fixture
