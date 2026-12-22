@@ -26,6 +26,7 @@ uv run pytest -q && uv run ruff check . && uv run ruff format --check .
 ```
 
 Claude 通道的编辑环节在 Claude Code 里运行 skill：`/daily-editor 2026-10-21`（[.claude/skills/daily-editor/SKILL.md](../.claude/skills/daily-editor/SKILL.md)）。
+它只写本 repo 不同的地方（命令、数据目录、中英两版、降级、提交），编辑规则在 [skills/ai-daily-digest/SKILL.md](../skills/ai-daily-digest/SKILL.md)，API 通道也读这一份（#88）。
 
 ## 环境变量
 
@@ -56,7 +57,7 @@ uv run python skills/build.py --zip dist/ai-daily-digest.zip   # 另打一个 zi
 ```
 
 `LICENSE` 和 `assets/web/` 不要手改：pre-commit 的 `skill-build` hook 在相关文件改动时重新复制，`tests/test_skill.py` 在它们和原文件不一致时失败。
-`.claude/skills/daily-editor/` 只在本 repo 内用，frontmatter 里的 `metadata.internal: true` 让 `npx skills` 不列出它。
+`.claude/skills/daily-editor/` 是包在 skill 外面的一层，只在本 repo 内用，frontmatter 里的 `metadata.internal: true` 让 `npx skills` 不列出它。
 SKILL.md 的 frontmatter 要是严格的 YAML（含 `: ` 的 description 要加引号），否则 `npx skills` 会跳过这个 skill。
 
 改了 `skills/ai-daily-digest/` 里的任何文件（包括 `daily` 包和 `sources.yaml`），或 `web/src/` 的 press.css 和页面脚本之后，重新 build 并升 SKILL.md 的 `version`（CI 的 `skill-version` 会检查）：合并到 main 后 `skill-release` workflow 自动发 GitHub Release（tag `skill-v<version>`，附 zip）。

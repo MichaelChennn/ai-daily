@@ -577,10 +577,14 @@ def test_section_targets_only_warn():
 def test_the_skill_states_the_same_targets():
     skill = api_editor.SKILL_FILE.read_text(encoding="utf-8")
     low, high = digest.ITEMS_TARGET
-    assert f"{digest.ITEMS_EXPECTED} 条" in skill and f"{high} 条" in skill and f"{low} 条" in skill
-    assert "8–12" not in skill and "12 条" not in skill
-    assert f"WebFetch 最多 {digest.BUDGET['webfetch']} 次" in skill
-    assert f"{digest.BUDGET['webfetch']} 次的预算" in skill
+    assert f"about **{digest.ITEMS_EXPECTED}**" in skill and f"At most **{high}**" in skill
+    assert f"Under {low} items" in skill and f"Floor of {digest.FLOOR} items" in skill
+    assert "8–12" not in skill
+    assert (
+        f"at most {digest.BUDGET['webfetch']} page fetches and {digest.BUDGET['websearch']} web searches"
+        in skill
+    )
+    assert f"counts toward the {digest.BUDGET['webfetch']} fetches" in skill
 
 
 @pytest.mark.parametrize(

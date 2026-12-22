@@ -130,8 +130,7 @@ def _trace(args: argparse.Namespace) -> int:
 
 
 def _validate(args: argparse.Namespace) -> int:
-    # The floor of items is a rule of the repo's issues; the skill's SKILL.md has none yet (#88 step 3).
-    return commands.validate(_issue(args), args.en, args.check_links, args.drop_invalid, floor=False)
+    return commands.validate(_issue(args), args.en, args.check_links, args.drop_invalid)
 
 
 def _render(args: argparse.Namespace) -> int:

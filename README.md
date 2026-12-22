@@ -8,7 +8,7 @@
 <!-- [![deploy](https://img.shields.io/github/actions/workflow/status/MichaelChennn/ai-daily/pages.yml?branch=main&style=flat&label=deploy&logo=githubactions&logoColor=white)](https://github.com/MichaelChennn/ai-daily/actions/workflows/pages.yml) -->
 [![website](https://img.shields.io/badge/website-AI%20Daily-2563EB?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8%2BPHBhdGggZD0iTTEyIDJhMTQuNSAxNC41IDAgMCAwIDAgMjAgMTQuNSAxNC41IDAgMCAwIDAtMjAiLz48cGF0aCBkPSJNMiAxMmgyMCIvPjwvc3ZnPg%3D%3D)](https://michaelchennn.github.io/ai-daily/en/)
 [![RSS](https://img.shields.io/badge/RSS-feed-F26522?style=flat&logo=rss&logoColor=white)](https://michaelchennn.github.io/ai-daily/feed.en.xml)
-[![edited by Claude](https://img.shields.io/badge/edited%20by-Claude-D97757?style=flat&logo=claude&logoColor=white)](https://github.com/MichaelChennn/ai-daily/tree/main/.claude/skills/daily-editor)
+[![edited by Claude](https://img.shields.io/badge/edited%20by-Claude-D97757?style=flat&logo=claude&logoColor=white)](https://github.com/MichaelChennn/ai-daily/tree/main/skills/ai-daily-digest)
 [![skill on Agensi](https://img.shields.io/badge/skill-on%20Agensi-5763EC?style=flat)](https://www.agensi.io/skills/ai-daily-digest)
 [![code: MIT](https://img.shields.io/badge/code-MIT-16A34A?style=flat)](LICENSE)
 [![content: CC BY-NC 4.0](https://img.shields.io/badge/content-CC%20BY--NC%204.0-EF9421?style=flat&logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by-nc/4.0/)
@@ -72,7 +72,7 @@ Add `-g` to install it for all your projects. It is also on [Agensi](https://www
 
 ```
 skills/ai-daily-digest/        the ai-daily-digest skill, and the one copy of the pipeline
-  SKILL.md                     editing steps for any agent
+  SKILL.md                     the editing rules: for any agent, and both of the repo's routes
   sources.yaml                 the source list
   scripts/ai_daily.py          the skill's command line
   scripts/daily/               the Python pipeline, shared with the repo's daily run
@@ -90,7 +90,7 @@ deploy/                        the repo's daily run, not in the skill (python -m
   ingest.py, fallback.py       bring edits into main; the fallback issue
 web/                Astro website
 data/YYYY-MM-DD/    each issue's candidates and digests (Chinese, English, Beta)
-.claude/skills/daily-editor/   editing rules (shared by both routes)
+.claude/skills/daily-editor/   the Claude route: the skill's rules, run in this repo
 .github/workflows/  fetch, edit, ingest, fallback, deploy
 docs/               developer docs, ADRs, research
 ```

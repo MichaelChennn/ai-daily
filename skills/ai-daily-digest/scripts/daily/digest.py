@@ -1,7 +1,7 @@
 """digest.json, the issue the editor writes, and `deploy validate`, the program gate it must pass.
 
-The editor (Claude, .claude/skills/daily-editor) only writes; this module decides what may be
-published. Item-level failures drop the item and are never "fixed" (charter, principle 5):
+The editor (an agent working by the skill's SKILL.md, or the API route) only writes; this module
+decides what may be published. Item-level failures drop the item and are never "fixed" (charter, principle 5):
 
 - every source is a candidate from candidates.json, or a page the editor recorded as opened;
 - every item has at least one first-hand source, not just a HN / Reddit thread, image or tweet;

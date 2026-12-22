@@ -131,11 +131,10 @@ def validate(
     en: bool = False,
     check_links: bool = False,
     drop_invalid: bool = False,
-    floor: bool = True,
 ) -> int:
     """Check digest.json (digest.en.json with `en`) against the candidates and, with check_links,
     the pages; record the step in the trace. With drop_invalid, write it back without the failing
-    items. `floor` warns when a full issue has fewer than digest.FLOOR items."""
+    items. A full issue under digest.FLOOR items gets a warning (SKILL.md step 2)."""
     candidates = folder.read_candidates()
     path = folder.edition(en)
     data = issue.read(path)
@@ -154,13 +153,7 @@ def validate(
     if not en and trace.needs_self_check(folder, data):
         report.warnings.append(f"no self_check in {routes.trace_name(data)}: run `trace self-check`")
     kept = len(data["items"]) - len(report.item_errors) if not report.errors else 0
-    if (
-        floor
-        and not en
-        and trace.skill_route(data)
-        and data.get("mode") == "full"
-        and 0 < kept < digest.FLOOR
-    ):
+    if not en and trace.skill_route(data) and data.get("mode") == "full" and 0 < kept < digest.FLOOR:
         report.warnings.append(
             f"{kept} items, below the floor of {digest.FLOOR}: fill up from `list --backfill` and "
             "today's candidates with 4 points"

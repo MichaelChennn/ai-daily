@@ -27,7 +27,7 @@ from render_doc import (
     wordmark,
 )
 
-SCORE_MAX = (3, 3, 2)  # 重要性, 实用性, 新颖性: daily-editor SKILL.md section 2
+SCORE_MAX = (3, 3, 2)  # 重要性, 实用性, 新颖性: SKILL.md section 2
 FULL = 5  # a cut's list shows this many rows in full; more scroll in a box (CutBox.astro)
 ROUTE = "claude"  # daily.process's id for the route that edits by a SKILL.md
 # The site whose favicon stands for the model that edited, by the model id's first word.
