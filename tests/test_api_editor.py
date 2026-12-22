@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import httpx
 import pytest
@@ -22,6 +23,8 @@ PAGES = {
 }
 GROUPS = [["c_gpt"], ["c_vllm"], ["c_qwen"], ["c_paper"]]
 GPT, VLLM = 1, 2  # their pages' passages, numbered in the order of GROUPS
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _reply(content, finish_reason="stop", done=True, extra=""):
@@ -161,7 +164,7 @@ def test_edit_picks_writes_and_fixes_in_three_requests(issue_dir, slept, monkeyp
     assert "tools" not in request
     assert web.chats[0].headers["authorization"] == "Bearer nvapi-test"
     system = request["messages"][0]["content"]
-    assert "宁缺毋滥" in system and "写作规范" in system  # the skill's editorial rules
+    assert "Leave out what you are unsure of" in system and "## 4. Writing" in system  # the skill's rules
     assert "git push" not in system  # its steps that run commands are done here
 
     assert "c_gpt" in web.prompt(0) and "c_hn" not in web.prompt(0)  # a discussion thread alone is no story
@@ -595,6 +598,29 @@ def test_commentary_rules_are_in_the_write_prompt(issue_dir, slept, monkeypatch)
     assert "commentary" in web.prompt(1) and "brief" in web.prompt(1)
     system = json.loads(web.chats[0].content)["messages"][0]["content"]
     assert "commentary" in system  # SKILL.md section 2
+
+
+def test_the_rules_are_the_public_skills_editorial_sections():
+    """One prompt for every route (#88): the API route reads the ai-daily-digest skill's SKILL.md,
+    the same file the Claude route's daily-editor sends its editor to."""
+    assert api_editor.SKILL_FILE == ROOT / "skills/ai-daily-digest/SKILL.md"
+    system = api_editor.system_prompt()
+    for heading in ("## 2. Score and select", "## 4. Writing", "## 5. Self-check", "Floor of 10 items"):
+        assert heading in system
+    for left_out in (
+        "## 0. Setup",
+        "## 3. Open",
+        "## 6. Precheck",
+        "## 7. English",
+        "## 8. Render",
+        "name: ",
+    ):
+        assert left_out not in system
+    en = api_editor.system_prompt(api_editor.EN_RULES, api_editor.EN_ROUTE_NOTES)
+    assert "## 7. English edition" in en and "## 2. Score" not in en
+    wrapper = (ROOT / ".claude/skills/daily-editor/SKILL.md").read_text(encoding="utf-8")
+    assert "skills/ai-daily-digest/SKILL.md" in wrapper
+    assert "| Importance |" not in wrapper and "| 重要性 |" not in wrapper  # the rules are not copied
 
 
 def test_the_process_page_leaves_out_the_read_and_skipped_steps():

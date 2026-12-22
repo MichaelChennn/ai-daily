@@ -5,7 +5,7 @@ Sunday) still has digest.FLOOR items.
 Claude route scored at least QUALIFIES in the last days, and that no main issue has published or
 reported since. They are not candidates of this issue: they are listed apart (`deploy list
 --backfill`), and an item written from one carries the date it was a candidate (digest.validate
-fills it in). The rules for using them are in the daily-editor skill, section 2.
+fills it in). The rules for using them are in the skill's SKILL.md, section 2.
 """
 
 from __future__ import annotations

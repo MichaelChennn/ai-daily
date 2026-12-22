@@ -1,9 +1,10 @@
 """`deploy edit`: the API route, an editor that runs on a cloud model API instead of Claude Code.
 
-The rules stay in one place, .claude/skills/daily-editor/SKILL.md: its editorial sections are the
-system prompt, and ROUTE_NOTES says how this route differs. The model picks and writes; opening the
-pages, numbering their passages, turning passage numbers into verbatim evidence, the bookkeeping
-fields and the validate gate are done here. No tool calls: the answers are JSON in the reply text,
+The rules stay in one place, the ai-daily-digest skill's SKILL.md (#88), which the Claude route's
+daily-editor follows too: its editorial sections are the system prompt, and ROUTE_NOTES says how
+this route differs. The model picks and writes; opening the pages, numbering their passages,
+turning passage numbers into verbatim evidence, the bookkeeping fields and the validate gate are
+done here. No tool calls: the answers are JSON in the reply text,
 which streams token by token on every provider and needs no tool call parser. Talking to the
 providers is deploy.llm; a whole run of the route (each model, the English edition) is deploy.edit.
 """
@@ -30,7 +31,7 @@ PICKS = 22  # stories the model shortlists: one page each, inside the webfetch b
 PAGE_CHARS = 8000  # of each page, cut into numbered passages
 PASSAGE_MIN = 15  # shorter pieces are menus and buttons
 CODE_SHARE = 0.08  # pieces with more of {}[]<>"=|\\ than this are inlined JSON and templates, not prose
-SKILL_FILE = Path(__file__).resolve().parents[1] / ".claude/skills/daily-editor/SKILL.md"
+SKILL_FILE = Path(__file__).resolve().parents[1] / "skills/ai-daily-digest/SKILL.md"
 RULES = ("## 2.", "## 4.", "## 5.")  # the skill's editorial sections; this module does the other steps
 EN_RULES = ("## 4.", "## 5.", "## 7.")  # and those for the English edition
 
@@ -39,6 +40,7 @@ ROUTE_NOTES = """
 ## 在 API 通道运行（这一节优先于上文）
 
 你通过云端模型 API 运行：没有 shell、工具和网络。准备、浏览候选、打开原文、校验和提交由程序完成。
+上文的规则用英文写，日报写中文：标题和 summary 按第 4 节 Chinese (zh) 的写法，再加上 Both 下的各条。
 程序分几步问你，每一步只回答一个 JSON 对象，不要别的文字：
 
 1. 挑选：程序给出候选列表，你按第 2 节给每个候选打分，挑出值得写的。
@@ -46,10 +48,10 @@ ROUTE_NOTES = """
    程序把原文逐字放进去，你不用复制引文，也不用写 research。
 3. 修改：程序按 validate 的规则检查，把不合格的条目和原因发回给你，只有这一次机会；稿子没问题就没有这一步。
 
-第 2 节的「保底」不适用：没有补位候选，值得写的不够就少写，不要凑数。
+第 2 节的 Floor of 10 items（保底）不适用：没有补位候选，值得写的不够就少写，不要凑数。
 没有 WebSearch：不做补漏，只用候选。程序打不开的页面，只能依据候选的标题和摘要写。
-生成记录也由程序记：第 2、5 节里的 `deploy trace` 命令不用管，
-分数写在挑选那一步的回答里。
+生成记录也由程序记：第 2、5 节里的 `trace` 命令不用管，分数写在挑选那一步的回答里。
+上文说的 web fetch tool、`page` 命令和 research 都由程序代办。
 """
 
 WRITE_FORMAT = """\
@@ -71,9 +73,9 @@ EN_ROUTE_NOTES = """
 ## 在 API 通道写英文版（这一节优先于上文）
 
 你通过云端模型 API 运行：没有 shell、工具和网络。中文版已经通过校验，程序给出它的每一条：版块、
-候选的标题和摘要、evidence 原文。你按第 7 步为每一条写英文的 title 和 summary，再写英文 highlights；
-复制 digest.json、校验和提交由程序完成，第 5 节里的 `deploy trace` 命令也不用管。只回答一个 JSON 对象，
-不要别的文字。
+候选的标题和摘要、evidence 原文。你按第 7 步和第 4 节 English 的写法为每一条写英文的 title 和
+summary，再写英文 highlights；复制 digest.json、校验和提交由程序完成，第 5 节里的 `trace` 命令也不用管。
+只回答一个 JSON 对象，不要别的文字。
 """
 
 EN_FORMAT = """\

@@ -28,7 +28,7 @@ const flow = buildFlow(process, lang)
 const t = flow.t
 const title = `${process.date} · ${t.title} · ${strings[lang].siteTitle}`
 const n = Math.max(1, flow.lanes.length)
-// the three scores' maximums (daily-editor SKILL.md section 2)
+// the three scores' maximums (skills/ai-daily-digest/SKILL.md section 2)
 const MAX = [3, 3, 2]
 const STATE = { published: t.legend[0], dropped: t.legend[1], unpicked: t.legend[2] }
 ---

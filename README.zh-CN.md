@@ -8,7 +8,7 @@
 [![deploy](https://img.shields.io/github/actions/workflow/status/MichaelChennn/ai-daily/pages.yml?branch=main&style=flat&label=deploy&logo=githubactions&logoColor=white)](https://github.com/MichaelChennn/ai-daily/actions/workflows/pages.yml)
 [![网站](https://img.shields.io/badge/%E7%BD%91%E7%AB%99-AI%20%E6%99%A8%E6%8A%A5-2563EB?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8%2BPHBhdGggZD0iTTEyIDJhMTQuNSAxNC41IDAgMCAwIDAgMjAgMTQuNSAxNC41IDAgMCAwIDAtMjAiLz48cGF0aCBkPSJNMiAxMmgyMCIvPjwvc3ZnPg%3D%3D)](https://michaelchennn.github.io/ai-daily/)
 [![RSS](https://img.shields.io/badge/RSS-%E8%AE%A2%E9%98%85-F26522?style=flat&logo=rss&logoColor=white)](https://michaelchennn.github.io/ai-daily/feed.xml)
-[![edited by Claude](https://img.shields.io/badge/edited%20by-Claude-D97757?style=flat&logo=claude&logoColor=white)](https://github.com/MichaelChennn/ai-daily/tree/main/.claude/skills/daily-editor)
+[![edited by Claude](https://img.shields.io/badge/edited%20by-Claude-D97757?style=flat&logo=claude&logoColor=white)](https://github.com/MichaelChennn/ai-daily/tree/main/skills/ai-daily-digest)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)](pyproject.toml)
 [![built with Astro](https://img.shields.io/badge/built%20with-Astro-BC52EE?style=flat&logo=astro&logoColor=white)](web/)
 [![skill on Agensi](https://img.shields.io/badge/skill-on%20Agensi-5763EC?style=flat)](https://www.agensi.io/skills/ai-daily-digest)
@@ -74,7 +74,7 @@ npx skills add MichaelChennn/ai-daily --skill ai-daily-digest
 
 ```
 skills/ai-daily-digest/        ai-daily-digest skill，也是流水线唯一的一份代码
-  SKILL.md                     给任意 agent 的编辑步骤
+  SKILL.md                     编辑规则：任意 agent 和 repo 的两条通道都用它
   sources.yaml                 信源白名单
   scripts/ai_daily.py          skill 的命令行
   scripts/daily/               Python 流水线，repo 每天运行也用它
@@ -92,7 +92,7 @@ deploy/                        repo 每天运行用的包，不进 skill（pytho
   ingest.py, fallback.py       把日报并入 main；降级版
 web/                Astro 网站
 data/YYYY-MM-DD/    每期的候选、日报（中文、英文、Beta 版）
-.claude/skills/daily-editor/   编辑规则（两条通道共用）
+.claude/skills/daily-editor/   Claude 通道：在本 repo 里按 skill 的规则编辑
 .github/workflows/  抓取、编辑、并入、兜底、部署
 docs/               开发文档、ADR、调研
 ```
