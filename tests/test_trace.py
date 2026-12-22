@@ -5,8 +5,9 @@ import json
 
 import pytest
 
-from daily import cli, digest, fallback, ingest, process, trace
+from daily import digest, process, trace
 from daily.issue import IssueDir
+from deploy import cli, fallback, ingest
 from tests.test_digest import CANDIDATES, DATE, _digest
 
 MODEL = "nvidia:deepseek-ai/deepseek-v4.1-flash"

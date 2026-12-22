@@ -3,7 +3,7 @@
   candidates.json          what was fetched (daily.pipeline)
   digest.json              the main issue; digest.en.json its English edition
   digest.md                the main issue as it reads on GitHub (daily.render)
-  digest.rejected.json     the digest `daily degrade` replaced
+  digest.rejected.json     the digest `deploy degrade` replaced
   digest.<channel>.<slug>.json, digest.en.<slug>.json
                            a per-model route's digest, kept as a beta, and its English edition
   trace.<key>.json         a route's trace (daily.trace)

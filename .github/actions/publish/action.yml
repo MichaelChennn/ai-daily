@@ -2,7 +2,7 @@
 # (pushes made with GITHUB_TOKEN do not trigger other workflows).
 #
 # With `run`, every attempt starts again from the latest main and runs it: the commands that write
-# data/ (daily ingest, degrade) decide on what is there now, so a retry never has to rebase.
+# data/ (deploy ingest, degrade) decide on what is there now, so a retry never has to rebase.
 # Without it, the changes already in data/ are committed once and rebased on retry: for fetch, which
 # cannot run twice, and whose candidates.json nothing else writes.
 name: publish

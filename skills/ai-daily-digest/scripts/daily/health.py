@@ -1,8 +1,8 @@
 """Is the daily run healthy? Two uses, both read from data/ alone, no state of their own:
 
-- `daily fetch` stops fetching a source that failed PAUSE_AFTER issues in a row (status "paused"
+- `deploy fetch` stops fetching a source that failed PAUSE_AFTER issues in a row (status "paused"
   in candidates.json) and tries it again every RETRY_DAYS, so one that recovers comes back by itself;
-- `daily health` (health.yml, every morning) reports on an issue: candidates, scores, items, sources
+- `deploy health` (health.yml, every morning) reports on an issue: candidates, scores, items, sources
   and the API route, with the alerts that were not there the day before.
 """
 

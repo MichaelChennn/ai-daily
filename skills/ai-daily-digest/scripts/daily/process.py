@@ -1,5 +1,5 @@
 """The 生成过程 page's data (issue #26): how one issue was made, from the fetch to what each editor
-route published. `daily export` writes it to out/process/YYYY-MM-DD.json; the page only lays it out.
+route published. `deploy export` writes it to out/process/YYYY-MM-DD.json; the page only lays it out.
 
 It reads candidates.json, the digests and the traces (daily/trace.py). An issue from before the
 traces, or a route without one, shows what its digest's validation still says, and recorded is

@@ -58,7 +58,7 @@ ROUTES = {
 
 
 # The routes whose editor works through the CLI by SKILL.md (scores, self-check, validate rounds),
-# as the Claude route does; `daily trace` and `daily degrade --force` take one of them.
+# as the Claude route does; `deploy trace` and `deploy degrade --force` take one of them.
 SKILL_ROUTES = tuple(r.channel for r in ROUTES.values() if r.traced and not r.per_model)
 
 

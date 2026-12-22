@@ -1,7 +1,7 @@
 # Brings digests the Claude editor pushes into main, then rebuilds the site.
 #
 # The scheduled editor runs in a Claude cloud session, which can only push to its own claude/
-# branch. `daily ingest --ref` (daily/ingest.py) adopts every data/*/digest.json and digest.en.json
+# branch. `deploy ingest --ref` (deploy/ingest.py) adopts every data/*/digest.json and digest.en.json
 # the branch changed, with the run's trace, by the rules of daily.publish; nothing else on the branch
 # reaches main. This workflow only fetches the branch and commits.
 # Run it by hand with a branch name to pick up a branch whose push did not run this workflow
@@ -47,4 +47,4 @@ jobs:
         uses: ./.github/actions/publish
         with:
           message: "digest: {dates} (from ${{ inputs.branch || github.ref_name }})"
-          run: uv run python -m daily ingest --ref refs/ingest/branch
+          run: uv run python -m deploy ingest --ref refs/ingest/branch

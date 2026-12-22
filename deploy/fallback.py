@@ -1,4 +1,4 @@
-"""`daily degrade`: the title + link issue published when the editor did not deliver.
+"""`deploy degrade`: the title + link issue published when the editor did not deliver.
 
 Deterministic, no LLM: official posts first, then the hottest few of each kind by their signals.
 Candidates an earlier main digest already reported (`reported_on`) go last.

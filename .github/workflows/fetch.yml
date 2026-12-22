@@ -42,7 +42,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_DATE: ${{ inputs.date }}
         # Exits 1 (failing the job, which notifies) when no source returned anything.
-        run: uv run python -m daily fetch ${ISSUE_DATE:+--date "$ISSUE_DATE"}
+        run: uv run python -m deploy fetch ${ISSUE_DATE:+--date "$ISSUE_DATE"}
       # Fetching again on a retry would hit every source again: the commit is rebased instead.
       - name: Commit candidates
         uses: ./.github/actions/publish

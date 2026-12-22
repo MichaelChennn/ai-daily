@@ -6,7 +6,8 @@ import json
 
 import pytest
 
-from daily import digest, fallback, process, publish, routes, site
+from daily import digest, process, publish, routes, site
+from deploy import fallback
 from tests.test_digest import CANDIDATES, DATE, _digest
 
 MODEL = "nvidia:minimaxai/minimax-m3.1-flash"

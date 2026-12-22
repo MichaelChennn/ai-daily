@@ -4,7 +4,8 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from daily import cli, digest, export, fallback, publish, site
+from daily import digest, export, publish, site
+from deploy import cli, fallback
 from tests.conftest import source
 from tests.test_digest import CANDIDATES, DATE, _digest
 

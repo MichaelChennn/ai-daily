@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n"
 import { type Lang, strings } from "@/lib/i18n"
 import { modelName } from "@/lib/models"
 
-// The issues written by `python -m daily export` (web/data/issues/*.json, the English site's in
+// The issues written by `python -m deploy export` (web/data/issues/*.json, the English site's in
 // web/data/en/issues/). Only issues that pass
 // the Python validate gate are there; this side just lays them out.
 

@@ -128,8 +128,8 @@ def adopt_record(edition: str, incoming: Any, adopted: bool, reason: str) -> dic
 
 
 # The routes that work by SKILL.md (the Claude route) record their trace through the CLI, step by step:
-# `daily trace scores` starts a run, `daily validate` adds each round, `daily trace self-check` what the
-# self-check dropped, and `daily degrade --force` that the editor gave up.
+# `deploy trace scores` starts a run, `deploy validate` adds each round, `deploy trace self-check` what the
+# self-check dropped, and `deploy degrade --force` that the editor gave up.
 
 
 def skill_route(data: Any) -> str | None:

@@ -1,8 +1,8 @@
 # The API route (docs/adr/0001-two-editor-routes.md): edits today's issue with cloud model APIs,
 # next to the Claude route, and commits each model's digest as data/YYYY-MM-DD/digest.api.<slug>.json
-# (a beta on the site). `daily edit` runs every model; the one whose digest would become the main
+# (a beta on the site). `deploy edit` runs every model; the one whose digest would become the main
 # issue (daily.publish: Claude route > API route > fallback, the first API model in) also writes the
-# English edition. `daily ingest --from-dir` then adopts the run on the latest main: a Claude edit
+# English edition. `deploy ingest --from-dir` then adopts the run on the latest main: a Claude edit
 # that arrives later through ingest.yml still replaces it. Each model's trace
 # (trace.api.<slug>.json: what it picked, what validate dropped, where it failed) is committed too,
 # also for a model that failed.
@@ -54,7 +54,7 @@ jobs:
           date=${ISSUE_DATE:-$(uv run python -c "from daily.window import local_today; print(local_today())")}
           echo "date=$date" >> "$GITHUB_OUTPUT"
           failed=0
-          uv run python -m daily edit --date "$date" --out "$RUNNER_TEMP/api" || failed=1
+          uv run python -m deploy edit --date "$date" --out "$RUNNER_TEMP/api" || failed=1
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.edit.outputs.date != ''
@@ -91,7 +91,7 @@ jobs:
         uses: ./.github/actions/publish
         with:
           message: "digest: {dates} (from the API route)"
-          run: uv run python -m daily ingest --from-dir "$RUNNER_TEMP/api"
+          run: uv run python -m deploy ingest --from-dir "$RUNNER_TEMP/api"
       - name: Fail if a model failed
         if: needs.edit.outputs.failed == '1'
         run: exit 1

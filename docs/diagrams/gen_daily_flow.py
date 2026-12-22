@@ -93,7 +93,7 @@ s.dot(cx(5), under(2))
 connectors = s.take()
 
 # ---- nodes -----------------------------------------------------------------------------------------
-node(0, 0, T("抓取信源并去重", "Fetch, dedup"), "daily fetch")
+node(0, 0, T("抓取信源并去重", "Fetch, dedup"), "deploy fetch")
 node(0, 1, T("候选", "Candidates"), "candidates.json", kind="store")
 
 node(1, 2, T("打分筛选", "Score, pick"), "SKILL.md §1–2")
@@ -102,18 +102,18 @@ node(1, 4, T("自检与校验", "Check, validate"), "trace · validate")
 node(1, 5, T("写英文版", "Write English"), "digest.en.json")
 node(1, 6, T("推到 claude/ 分支", "Push to claude/"), "git push")
 
-node(2, 2, T("各模型选稿", "Each model picks"), "daily edit")
+node(2, 2, T("各模型选稿", "Each model picks"), "deploy edit")
 node(2, 3, T("读原文写稿", "Read, write"), "api_editor")
 node(2, 4, T("校验，不过就重写", "Validate, redo"), "digest.validate")
 node(2, 5, T("主版模型写英文版", "Main writes EN"), "write_en_for")
 
-node(3, 4, T("重新校验后并入", "Recheck, ingest"), "daily ingest")
+node(3, 4, T("重新校验后并入", "Recheck, ingest"), "deploy ingest")
 node(3, 5, T("按优先级选主版", "Pick the main"), "publish.decide")
 node(3, 6, T("提交到 main", "Commit to main"), "data/YYYY-MM-DD/", kind="store")
 
-node(4, 5, T("无合格日报才降级", "If none is valid"), "daily degrade")
+node(4, 5, T("无合格日报才降级", "If none is valid"), "deploy degrade")
 
-node(5, 4, T("导出各期数据", "Export issues"), "daily export")
+node(5, 4, T("导出各期数据", "Export issues"), "deploy export")
 node(5, 5, T("构建网站", "Build the site"), "npm run build")
 node(5, 6, T("网站", "Site"), "GitHub Pages", kind="focal", center=True)
 nodes = s.take()

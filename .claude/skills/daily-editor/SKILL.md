@@ -1,6 +1,6 @@
 ---
 name: daily-editor
-description: 担任 AI 晨报的编辑：读取 data/YYYY-MM-DD/candidates.json，打分筛选、打开原文、写中文日报 digest.json，再依据同一份材料写英文版 digest.en.json，通过 uv run python -m daily validate 后渲染并提交。每天的定时任务调用它；也可以手动运行 /daily-editor [YYYY-MM-DD]。
+description: 担任 AI 晨报的编辑：读取 data/YYYY-MM-DD/candidates.json，打分筛选、打开原文、写中文日报 digest.json，再依据同一份材料写英文版 digest.en.json，通过 uv run python -m deploy validate 后渲染并提交。每天的定时任务调用它；也可以手动运行 /daily-editor [YYYY-MM-DD]。
 metadata:
   internal: true  # repo-only: hidden from npx skills (#79)
 ---
@@ -31,8 +31,8 @@ uv run python -c "from daily.window import local_today; print(local_today())"   
 ## 1. 浏览候选
 
 ```bash
-uv run python -m daily list --date <期号>              # 每条一行：id、类型、信源、标题、热度信号，下面是摘要前 160 字
-uv run python -m daily list --date <期号> --kind blog --summary-chars 1500    # 需要时看某类的完整摘要
+uv run python -m deploy list --date <期号>              # 每条一行：id、类型、信源、标题、热度信号，下面是摘要前 160 字
+uv run python -m deploy list --date <期号> --kind blog --summary-chars 1500    # 需要时看某类的完整摘要
 ```
 
 不要把整个 candidates.json 读进来（太大）。要看某一条的全部字段，用
@@ -56,7 +56,7 @@ uv run python -m daily list --date <期号> --kind blog --summary-chars 1500    
   **每个候选都要写理由**，包括不入选的：一句中文，不超过 40 字，说清分数高或低在哪里（“常规小版本，只修 bug”“12-04 报道过，没有新进展”），不要只复述标题。用户在「生成过程」页靠它检查你的判断。这条命令开始一次新的记录，所以要在写稿和 validate 之前运行：
 
   ```bash
-  uv run python -m daily trace scores --date <期号> <<'EOF'
+  uv run python -m deploy trace scores --date <期号> <<'EOF'
   {"c_1b6d7a5398": [3, 2, 2, "新的开源推理框架，今天就能部署"], "c_9f0e2c4411": [1, 0, 1, "公司内部安全活动，和开发无关"]}
   EOF
   ```
@@ -66,7 +66,7 @@ uv run python -m daily list --date <期号> --kind blog --summary-chars 1500    
 - 版块分配：🔥 头条 3–5 条，📄 论文 2–4 篇，🧠 模型和 🛠 开源与工具看当天情况，⚡ 快讯放其余值得一句话提一下的，不设上限。
 - 少于 8 条时 validate 会提醒这一期可能有信源漏抓了；条数和版块分配不符合目标都只发 WARN。
 - **保底 10 条**：≥ 5 分的候选合并后写不满 10 条时（常见于周日、周一），按下面的顺序补到 10 条为止，够 10 条就不补：
-  1. 前几天的高分候选：`uv run python -m daily list --date <期号> --backfill` 列出过去 7 天 ≥ 5 分、还没发过的候选，附当时的分数，从高到低挑。
+  1. 前几天的高分候选：`uv run python -m deploy list --date <期号> --backfill` 列出过去 7 天 ≥ 5 分、还没发过的候选，附当时的分数，从高到低挑。
      不用重新打分，但要确认它现在还值得读：和本期或以前主版是同一件事的、已经过时的（被新版本取代、活动已结束）跳过。
      照常用它的 `candidate_id`；validate 会自动标上它原来的日期，页面显示「补充 · 12-16」。
   2. 今天总分 4 分的候选：在条目里写 `"backfill": "low_score"`，页面显示「补充」。
@@ -91,10 +91,10 @@ uv run python -m daily list --date <期号> --kind blog --summary-chars 1500    
 - **WebFetch 的回答不是原文**：它由一个小模型转述，连“引用”也可能改了词（例如把 achieves 写成 achieve），这样的引文会被 validate 判为找不到、整条删掉。用 WebFetch 读懂内容之后，引文用下面的命令从原始页面复制；这个命令和 validate 用的是同一份页面文本：
 
   ```bash
-  uv run python -m daily page <url> --grep "500ms" --grep "Apache License"    # 打印每个关键词前后的原文
+  uv run python -m deploy page <url> --grep "500ms" --grep "Apache License"    # 打印每个关键词前后的原文
   ```
 
-  `daily page` 拿不到页面文本（403、需要 JS 渲染、PDF）时，引文无法核对：这个页面的引文不能支撑任何数字或名称，`validate --check-links` 不把它算进材料。
+  `deploy page` 拿不到页面文本（403、需要 JS 渲染、PDF）时，引文无法核对：这个页面的引文不能支撑任何数字或名称，`validate --check-links` 不把它算进材料。
 - GitHub Release 候选的摘要就是 release notes 原文，可以直接依据它写，不必再打开。
 - 打不开的页面（403、需要 JS 渲染）：**只能依据候选标题和摘要写**，WebFetch 读到的内容也不能用，因为没核对过。不写标题和摘要里没有的事实；写不出“是什么 + 为什么重要”就放进快讯或者放弃。
 - **补漏**：可以用 WebSearch 查固定信源可能漏掉的重大事件（Qwen、xAI 等没有被抓取的厂商，或者失败的信源）。只有找到一手链接并用 WebFetch 打开之后才能写入，source 写成 `{"url": ..., "title": ...}`，而且这个 URL 必须出现在 `research` 里，`via` 为 `webfetch`。
@@ -127,7 +127,7 @@ uv run python -m daily list --date <期号> --kind blog --summary-chars 1500    
 - [ ] `generated_at` 是真实时间：用 `date -u +%Y-%m-%dT%H:%M:%S+00:00` 取，不要手写整点。
 
 ```bash
-uv run python -m daily trace self-check --date <期号> <<'EOF'
+uv run python -m deploy trace self-check --date <期号> <<'EOF'
 [{"candidates": ["c_1b6d7a5398"], "title": "DeepSeek 开源推理框架 DeepInfer", "reason": "原文没说开源，摘要写成了开源"}]
 EOF
 ```
@@ -139,14 +139,14 @@ EOF
 ### 预检（只跑一轮）
 
 ```bash
-uv run python -m daily validate --date <期号> --check-links    # 不带 --drop-invalid：只报告，不写文件
+uv run python -m deploy validate --date <期号> --check-links    # 不带 --drop-invalid：只报告，不写文件
 ```
 
 有不合格条目时退出码是 1，这是预期的；看 `DROP` 行逐条处理。如果出现 `ERROR` 行（例如 highlights 提到了不合格的条目），这一轮没有联网核对链接和引文，正式校验时还可能删掉别的条目。
 
 预检之后，**只允许下面三种修改**：
 
-- **补充或延长 evidence 引文**：用 `uv run python -m daily page <url> --grep "<关键词>"` 从原文逐字复制，把缺的数字、模型名、版本号包含进去。evidence 的 url 必须是本条的某个 source。
+- **补充或延长 evidence 引文**：用 `uv run python -m deploy page <url> --grep "<关键词>"` 从原文逐字复制，把缺的数字、模型名、版本号包含进去。evidence 的 url 必须是本条的某个 source。
 - **打开还没打开的一手来源**：用 WebFetch 打开，记进 `research`（`via` 为 `webfetch`），再从中摘 evidence。这里的 WebFetch 算进每天 30 次的预算。
 - **整条删掉**：同时检查 highlights 有没有提到它，提到了就一起删去相关内容。
 
@@ -155,14 +155,14 @@ uv run python -m daily validate --date <期号> --check-links    # 不带 --drop
 ### 正式校验
 
 ```bash
-uv run python -m daily validate --date <期号> --check-links --drop-invalid
+uv run python -m deploy validate --date <期号> --check-links --drop-invalid
 ```
 
 - **退出码 0**：通过。stderr 里的 `DROP` 行是被删掉的条目和原因，已经记录在 digest.json 的 `validation` 里。不要把它们改写后重新加回来。
 - **退出码 1**：整期不合格（`ERROR` 行）。
   - 如果是 highlights 提到了被删掉的条目：只改 highlights，删去相关内容，然后再跑一次。**不要手动删条目**：这次运行什么都没写，重跑时让 validate 删掉它们，原因才会记进 `validation.dropped`。
   - 如果是 JSON 或字段结构的错误：修一次，然后再跑一次。
-  - 剩下的条目少于 3 条，或者修过之后仍然失败：运行 `uv run python -m daily degrade --date <期号> --force`，发布降级版。
+  - 剩下的条目少于 3 条，或者修过之后仍然失败：运行 `uv run python -m deploy degrade --date <期号> --force`，发布降级版。
 - `WARN` 行（条数不在目标范围、链接无法检查等）不阻止发布，看一眼即可。
 
 ## 7. 英文版
@@ -181,7 +181,7 @@ uv run python -m daily validate --date <期号> --check-links --drop-invalid
 - 校验只跑一轮（引文已经在中文版的校验里核对过）：
 
   ```bash
-  uv run python -m daily validate --date <期号> --en --drop-invalid
+  uv run python -m deploy validate --date <期号> --en --drop-invalid
   ```
 
   - **退出码 0**：通过，`DROP` 行的条目已删掉，不要改写后加回来。
@@ -190,7 +190,7 @@ uv run python -m daily validate --date <期号> --check-links --drop-invalid
 ## 8. 渲染与提交
 
 ```bash
-uv run python -m daily render --date <期号>      # → data/<期号>/digest.md
+uv run python -m deploy render --date <期号>      # → data/<期号>/digest.md
 git add data/<期号>/digest.json data/<期号>/digest.md data/<期号>/trace.claude.json data/<期号>/digest.en.json   # 没有英文版就去掉最后一个
 git commit -m "digest: <期号>"
 git push -u origin HEAD                  # 推到当前分支，不要开 PR

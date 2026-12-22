@@ -1,4 +1,4 @@
-"""`daily fetch`: run every enabled source, dedupe, and write data/YYYY-MM-DD/candidates.json."""
+"""`deploy fetch`: run every enabled source, dedupe, and write data/YYYY-MM-DD/candidates.json."""
 
 from __future__ import annotations
 
@@ -143,7 +143,7 @@ def build_candidates(
 
 
 def candidate_listing(data: dict[str, Any], kinds: list[str] | None = None, summary_chars: int = 160) -> str:
-    """`daily list`: one line per candidate for the editor to browse, its summary below."""
+    """`deploy list`: one line per candidate for the editor to browse, its summary below."""
     clusters = {c["id"]: len(c["candidate_ids"]) for c in data["clusters"]}
     failed = [r["id"] for r in data["sources"] if r["status"] == "error"]
     count = len(data["candidates"])

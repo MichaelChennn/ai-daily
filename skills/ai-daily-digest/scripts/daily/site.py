@@ -1,8 +1,8 @@
-"""The published issues and the full-text RSS feeds (feed.xml, feed.en.xml), for `daily export`.
+"""The published issues and the full-text RSS feeds (feed.xml, feed.en.xml), for `deploy export`.
 
 Only digests that pass `validate` (offline) are published, the same gate the editor and the
 fallback go through; items it would drop are left out. Fallback issues carry a visible notice.
-The pages themselves are built by the Astro front end (web/) from what `daily export` writes.
+The pages themselves are built by the Astro front end (web/) from what `deploy export` writes.
 """
 
 from __future__ import annotations

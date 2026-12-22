@@ -1,4 +1,4 @@
-// web/data/sources.json (the English site's in web/data/en/), written by `python -m daily export`.
+// web/data/sources.json (the English site's in web/data/en/), written by `python -m deploy export`.
 import sourcesEn from "../../data/en/sources.json"
 import sourcesZh from "../../data/sources.json"
 import type { Lang } from "./i18n"
