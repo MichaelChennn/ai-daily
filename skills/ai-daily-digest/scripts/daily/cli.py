@@ -27,9 +27,14 @@ from daily import (
     site,
     trace,
 )
-from daily.config import DEFAULT_DATA_DIR, DEFAULT_SOURCES_FILE, load_sources
+from daily.config import DEFAULT_SOURCES_FILE, load_sources
 from daily.issue import IssueDir
 from daily.window import issue_window, local_today
+
+# The ai-daily repo this package sits in, at skills/ai-daily-digest/scripts/daily/: `python -m daily`
+# is the repo's command line, and its issues are in the repo's data/.
+REPO = Path(__file__).resolve().parents[4]
+DEFAULT_DATA_DIR = REPO / "data"
 
 
 def main(argv: list[str] | None = None) -> int:

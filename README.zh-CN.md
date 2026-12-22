@@ -73,19 +73,22 @@ npx skills add MichaelChennn/ai-daily --skill ai-daily-digest
 <summary>展开目录</summary>
 
 ```
-daily/              Python 流水线（python -m daily）
-  fetchers/         各类信源的抓取器
-  dedup.py          三层去重
-  digest.py         digest.json 的 schema 与 validate
-  issue.py          一期目录：文件名与 JSON 读写
-  edit.py           API 通道（编辑步骤在 api_editor.py，模型 API 在 llm.py）
-  publish.py        选主版的规则
-  export.py         各期、信息源和 RSS → 网站数据
+skills/ai-daily-digest/        ai-daily-digest skill，也是流水线唯一的一份代码
+  SKILL.md                     给任意 agent 的编辑步骤
+  sources.yaml                 信源白名单
+  scripts/ai_daily.py          skill 的命令行
+  scripts/daily/               Python 流水线（python -m daily）
+    fetchers/                  各类信源的抓取器
+    dedup.py                   三层去重
+    digest.py                  digest.json 的 schema 与 validate
+    issue.py                   一期目录：文件名与 JSON 读写
+    edit.py                    API 通道（编辑步骤在 api_editor.py，模型 API 在 llm.py）
+    publish.py                 选主版的规则
+    export.py                  各期、信息源和 RSS → 网站数据
+skills/build.py                把 LICENSE 和网站样式、脚本复制进 skill
 web/                Astro 网站
 data/YYYY-MM-DD/    每期的候选、日报（中文、英文、Beta 版）
-sources.yaml        信源白名单
 .claude/skills/daily-editor/   编辑规则（两条通道共用）
-skills/ai-daily-digest/        ai-daily-digest skill（build.py 把 daily/ 和网站样式复制进来）
 .github/workflows/  抓取、编辑、并入、兜底、部署
 docs/               开发文档、ADR、调研
 ```
@@ -96,7 +99,7 @@ docs/               开发文档、ADR、调研
 
 ## 06 信源
 
-在 [`sources.yaml`](sources.yaml) 里登记，网站的[信息源页](https://michaelchennn.github.io/ai-daily/sources/)有每个信源最近 30 期的抓取统计。
+在 [`sources.yaml`](skills/ai-daily-digest/sources.yaml) 里登记，网站的[信息源页](https://michaelchennn.github.io/ai-daily/sources/)有每个信源最近 30 期的抓取统计。
 
 <details>
 <summary>展开信源列表</summary>

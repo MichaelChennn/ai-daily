@@ -1,6 +1,6 @@
 ---
 name: ai-daily-digest
-version: 1.0.4
+version: 1.0.5
 description: "Write today's AI news digest from about 40 official blogs, paper lists, release pages and newsletters. Fetches and dedupes the last day's posts, scores them, reads the originals, writes 8 to 18 items, and drops any item whose numbers or model names are not in a verbatim quote from its source. Outputs Markdown and single-file HTML pages: the issue with a timeline of past issues, how it was made, and the sources, in English, Chinese or both. Use when the user asks for an AI news digest, today's AI news, or runs /ai-daily-digest [YYYY-MM-DD] [en|zh|both]."
 ---
 

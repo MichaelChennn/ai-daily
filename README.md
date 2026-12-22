@@ -71,19 +71,22 @@ Add `-g` to install it for all your projects. It is also on [Agensi](https://www
 <summary>Show the tree</summary>
 
 ```
-daily/              Python pipeline (python -m daily)
-  fetchers/         one fetcher per kind of source
-  dedup.py          three-level dedup
-  digest.py         digest.json schema and validate
-  issue.py          an issue's folder: file names and JSON
-  edit.py           the API route (steps in api_editor.py, model API in llm.py)
-  publish.py        which edit becomes the main issue
-  export.py         issues, sources and RSS → website data
+skills/ai-daily-digest/        the ai-daily-digest skill, and the one copy of the pipeline
+  SKILL.md                     editing steps for any agent
+  sources.yaml                 the source list
+  scripts/ai_daily.py          the skill's command line
+  scripts/daily/               Python pipeline (python -m daily)
+    fetchers/                  one fetcher per kind of source
+    dedup.py                   three-level dedup
+    digest.py                  digest.json schema and validate
+    issue.py                   an issue's folder: file names and JSON
+    edit.py                    the API route (steps in api_editor.py, model API in llm.py)
+    publish.py                 which edit becomes the main issue
+    export.py                  issues, sources and RSS → website data
+skills/build.py                copies the LICENSE and the site's CSS and scripts into the skill
 web/                Astro website
 data/YYYY-MM-DD/    each issue's candidates and digests (Chinese, English, Beta)
-sources.yaml        the source list
 .claude/skills/daily-editor/   editing rules (shared by both routes)
-skills/ai-daily-digest/        the ai-daily-digest skill (build.py copies in daily/ and the site's CSS)
 .github/workflows/  fetch, edit, ingest, fallback, deploy
 docs/               developer docs, ADRs, research
 ```
@@ -94,7 +97,7 @@ Terms are defined in [GLOSSARY.md](GLOSSARY.md); the project charter is [docs/ch
 
 ## 06 Sources
 
-Listed in [`sources.yaml`](sources.yaml). The website's [sources page](https://michaelchennn.github.io/ai-daily/en/sources/) shows each source's fetch stats over the last 30 issues.
+Listed in [`sources.yaml`](skills/ai-daily-digest/sources.yaml). The website's [sources page](https://michaelchennn.github.io/ai-daily/en/sources/) shows each source's fetch stats over the last 30 issues.
 
 <details>
 <summary>Show the source list</summary>

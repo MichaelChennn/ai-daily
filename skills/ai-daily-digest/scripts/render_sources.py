@@ -8,10 +8,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from render_doc import LABELS, PRESS, RET_ARROW, _e, edition_file, footer, icons, lang_switch, page, wordmark
-
 from daily import export, issue, site
 from daily.config import SourceConfig
+from render_doc import LABELS, PRESS, RET_ARROW, _e, edition_file, footer, icons, lang_switch, page, wordmark
 
 STRINGS = {
     "zh": {"title": "信息源", "groups": "按分组跳转", "runs": "统计最近 {n} 期", "disabled": "已停用",

@@ -10,9 +10,9 @@ import yaml
 
 from daily.models import KINDS
 
-ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SOURCES_FILE = ROOT / "sources.yaml"
-DEFAULT_DATA_DIR = ROOT / "data"
+# The skill's own sources.yaml: this package is skills/ai-daily-digest/scripts/daily/, in the repo and
+# in an installed skill alike.
+DEFAULT_SOURCES_FILE = Path(__file__).resolve().parents[2] / "sources.yaml"
 
 
 @dataclass

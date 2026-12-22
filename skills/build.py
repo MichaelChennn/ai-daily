@@ -1,9 +1,9 @@
 """Build the standalone ai-daily-digest skill (issues #75, #79).
 
 skills/ai-daily-digest/ is the skill as `npx skills add MichaelChennn/ai-daily` copies it out of
-the repo. SKILL.md and scripts/*.py there are written by hand. The rest (GENERATED) is copied in
-from this repo, so there is one copy of the code to change: the part of the `daily` package the
-skill runs, sources.yaml, LICENSE and the website's styles and scripts.
+the repo. Its SKILL.md, scripts/ (with the `daily` package, which the repo runs from there too, #88)
+and sources.yaml are the only copy. What lives elsewhere in the repo (GENERATED) is copied in: the
+LICENSE and the website's styles and scripts.
 
     uv run python skills/build.py                                  # refresh the copied files
     uv run python skills/build.py --check                          # are they up to date?
@@ -26,14 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "ai-daily-digest"
 SKILL = ROOT / "skills" / NAME
-# Paths inside the skill that build() writes; everything else in it is written by hand.
-GENERATED = ("scripts/daily", "sources.yaml", "LICENSE", "assets/web")
-# fetch, list, page, trace, validate and render, and what they import (render_doc lays items out
-# with export, which brings in site, publish and process). Not the API route or ingest.
-MODULES = (
-    "__init__", "config", "dedup", "digest", "export", "issue", "models", "pipeline", "process",
-    "publish", "render", "routes", "site", "text", "throttle", "trace", "window",
-)  # fmt: skip
+# Paths inside the skill that build() writes; everything else in it is the source.
+GENERATED = ("LICENSE", "assets/web")
 # The website's issue page styles and scripts, which the skill's HTML inlines.
 WEB = ROOT / "web" / "src"
 WEB_FILES = {"press.css": WEB / "styles" / "press.css", "controls.js": WEB / "scripts" / "controls.js",
@@ -57,12 +51,6 @@ def build(out: Path = SKILL) -> Path:
             shutil.rmtree(path)
         elif path.exists():
             path.unlink()
-    package = out / "scripts" / "daily"
-    package.mkdir()
-    for module in MODULES:
-        shutil.copy2(ROOT / "daily" / f"{module}.py", package / f"{module}.py")
-    shutil.copytree(ROOT / "daily" / "fetchers", package / "fetchers", ignore=IGNORE)
-    shutil.copy2(ROOT / "sources.yaml", out / "sources.yaml")
     shutil.copy2(ROOT / "LICENSE", out / "LICENSE")
     web = out / "assets" / "web"
     web.mkdir(parents=True)

@@ -45,7 +45,8 @@ Claude 通道的编辑环节在 Claude Code 里运行 skill：`/daily-editor 202
 `skills/ai-daily-digest/` 是可以脱离本仓库运行的精简版：在任意文件夹里抓取、编辑、校验，输出 `digest.md` 和三种单文件 HTML（日报、生成过程、信息源，样式和脚本来自网站），没有定时任务、API 通道和网站。
 它提交在 repo 里，`npx skills add MichaelChennn/ai-daily --skill ai-daily-digest` 直接从这里复制（#79）。
 
-SKILL.md 和 `scripts/*.py` 是手写的。它用的 `daily` 模块、`sources.yaml`、`LICENSE` 和网站的 press.css、页面脚本不另写一份，由 `skills/build.py` 复制到 `scripts/daily/`、`sources.yaml`、`LICENSE`、`assets/web/`：
+skill 是唯一的来源（#88）：SKILL.md、`sources.yaml` 和 `scripts/`（含 `daily` 包）只有这一份，本 repo 的 `python -m daily` 也从 `scripts/daily/` 运行（`pyproject.toml` 的 `package-dir`）。
+放在 repo 别处的 `LICENSE` 和网站的 press.css、页面脚本由 `skills/build.py` 复制到 `LICENSE`、`assets/web/`：
 
 ```bash
 uv run python skills/build.py                                  # 重新复制
@@ -53,8 +54,8 @@ uv run python skills/build.py --check                          # 只检查复制
 uv run python skills/build.py --zip dist/ai-daily-digest.zip   # 另打一个 zip（上架 Agensi 等用）
 ```
 
-复制来的文件不要手改：pre-commit 的 `skill-build` hook 在相关文件改动时重新复制，`tests/test_skill.py` 在它们和原文件不一致时失败。
+`LICENSE` 和 `assets/web/` 不要手改：pre-commit 的 `skill-build` hook 在相关文件改动时重新复制，`tests/test_skill.py` 在它们和原文件不一致时失败。
 `.claude/skills/daily-editor/` 只在本 repo 内用，frontmatter 里的 `metadata.internal: true` 让 `npx skills` 不列出它。
 SKILL.md 的 frontmatter 要是严格的 YAML（含 `: ` 的 description 要加引号），否则 `npx skills` 会跳过这个 skill。
 
-改了 `daily/` 里被复制的模块、`sources.yaml`、`web/src/` 的 press.css 和页面脚本或 `skills/ai-daily-digest/` 里手写的文件之后，重新 build 并升 SKILL.md 的 `version`：合并到 main 后 `skill-release` workflow 自动发 GitHub Release（tag `skill-v<version>`，附 zip）。
+改了 `skills/ai-daily-digest/` 里的任何文件（包括 `daily` 包和 `sources.yaml`），或 `web/src/` 的 press.css 和页面脚本之后，重新 build 并升 SKILL.md 的 `version`（CI 的 `skill-version` 会检查）：合并到 main 后 `skill-release` workflow 自动发 GitHub Release（tag `skill-v<version>`，附 zip）。
