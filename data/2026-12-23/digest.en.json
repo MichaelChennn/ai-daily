@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-23T04:37:37+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "Prime Intellect open-sourced INTELLECT-4, an MoE agent model with 284B total and 13B active parameters under the MIT license.",
+    "Google DeepMind's security oversight agent checks agent actions before they run and is rolling out in Google Antigravity's Auto mode.",
+    "SGLang v1.0.1 adds training-free layer looping with --training-free-loop and online NVFP4 quantization."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Prime Intellect open-sources INTELLECT-4, a 284B MoE agent model",
+      "summary": "INTELLECT-4 is a Mixture-of-Experts model with 284B total and 13B active parameters, post-trained from DeepSeek-V4-Flash-Base, with a 1M-token context and an MIT license; it works natively as a recursive language model that writes Python, calls tools from code and delegates to sub-agents. The weights ship with the prime-rl, verifiers and prime-agent stack, and it beats DeepSeek-V4-Flash-0731 on 13 of 14 agentic suites. Teams building long-horizon agents get open weights plus the full RL pipeline to reproduce or extend.",
+      "sources": [
+        {
+          "candidate_id": "c_7414ff09f2",
+          "url": "https://huggingface.co/papers/2612.35428"
+        },
+        {
+          "candidate_id": "c_8868efc8e0",
+          "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "quote": "INTELLECT-4 is a Mixture-of-Experts model with 284B total and 13B active parameters. We post-trained it from DeepSeek-V4-Flash-Base for long-running agentic work."
+        },
+        {
+          "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "quote": "Context length 1M tokens"
+        },
+        {
+          "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "quote": "INTELLECT-4 is released under the MIT License ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Google DeepMind adds a real-time security oversight agent for AI agents",
+      "summary": "The oversight agent governs what an autonomous agent does before it acts, inspecting real actions across multi-step workflows rather than only prompts and outputs. It already protects tens of millions of internal developer actions at Google and is rolling out in Google Antigravity's Auto mode and Gemini app code execution; attacks went through 4x less often than with a purely AI-based monitor while nearly 99% of internal actions pass uninterrupted. An action-level gate in front of agents is a defense pattern worth copying in agent products.",
+      "sources": [
+        {
+          "candidate_id": "c_425f3accf7",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "quote": "our security oversight agent is an active defense that governs what an autonomous agent does before it acts—inspecting real actions across multi-step workflows rather than just checking prompts and outputs."
+        },
+        {
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "quote": "It already protects tens of millions of live internal developer actions at Google, and we’ve begun an initial rollout for individuals in Google Antigravity’s Auto mode —starting with key actions like running commands and accessing web links—as well as for code execution in the Gemini app."
+        },
+        {
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "quote": "attacks went through 4x less often than with a purely AI-based monitor."
+        },
+        {
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "quote": "the system lets nearly 99% of actions across Google’s live internal workflows pass without interruption."
+        }
+      ],
+      "tags": [
+        "安全",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Microsoft Research lets agent teams manage their own organization",
+      "summary": "Self-Managing Agent Teams (SMAT) give every member equal authority to decide when teammates join, pause, resume and leave, and to curate shared context. On ProgramBench, SWE-sweep and Terminal-Bench 4.1 it beats independent runs, orchestrator-led and fixed-size teams at no greater cost, beating 32-agent teams by 8.9 points at 43% lower cost on ProgramBench. Multi-agent builders may get more from letting the team organize itself than from a fixed orchestrator.",
+      "sources": [
+        {
+          "candidate_id": "c_c878c23fd9",
+          "url": "https://huggingface.co/papers/2612.34628"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "ProgramBench Pro tests coding agents on rebuilding full GUI apps",
+      "summary": "The benchmark has 37 mature applications across full-stack web, browser front-end, desktop document, desktop media and terminal TUI; agents explore each through a black-box interface and rebuild it within eight hours without source code, feature lists or hidden tests. Across 21 model-effort combinations of 11 frontier models the best score is 69.1, and 7 models stay below 35. Building complete software end to end is still far from solved.",
+      "sources": [
+        {
+          "candidate_id": "c_7784e7ecc0",
+          "url": "https://huggingface.co/papers/2612.33947"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Tsinghua's CyberPlayground benchmarks repo-level vulnerability hunting",
+      "summary": "CyberPlayground has 178 audit tasks and 501 synthesized vulnerabilities across 90 real open-source projects, synthesizing new flaws instead of reusing known CVEs to avoid pre-training contamination. Of 9 frontier models, the strongest reaches only 61.7% verified recall. Teams using agents for security audits can use it to see which kinds of flaws their agents miss.",
+      "sources": [
+        {
+          "candidate_id": "c_5ae8e1e2a9",
+          "url": "https://huggingface.co/papers/2612.18102"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.18102",
+          "quote": "Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall ."
+        }
+      ],
+      "tags": [
+        "论文",
+        "安全",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "SGLang v1.0.1 adds training-free layer looping and online NVFP4",
+      "summary": "With --training-free-loop, SGLang runs a model's middle layers more than once at inference time with no retraining, and gpt-oss-20b at low reasoning effort scores 7.6 points higher on AIME 2025 using about 40% more reasoning tokens. --quantization nvfp4_online serves a BF16 or FP8 checkpoint in NVFP4 without converting it, making Qwen3.6-27B decode 1.8x faster on one B300 in 19 GB instead of 51 GB. Self-hosters can try both flags on upgrade.",
+      "sources": [
+        {
+          "candidate_id": "c_fef1989f23",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+          "quote": "SGLang can now run a model's middle layers more than once at inference time, with no retraining needed. With --training-free-loop , gpt-oss-20b at low reasoning effort scores 7.6 points higher on AIME 2025 and uses about 40% more reasoning tokens"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+          "quote": "--quantization nvfp4_online now works on dense models, so you can serve a BF16 or FP8 checkpoint in NVFP4 without converting it first. Qwen3.6-27B then decodes 1.8x faster on one B300 and takes 19 GB instead of 51 GB"
+        }
+      ],
+      "tags": [
+        "工具",
+        "推理",
+        "开源"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Codex 0.180.0 adds --effort to codex exec and tracks long MCP tasks",
+      "summary": "codex exec and codex review gain --effort for reasoning effort, and local runs also support --verbosity and --reasoning-summary; Codex can follow long-running MCP tasks to completion with live progress in the TUI and codex exec. Eligible workspace-write sessions now default to automatic approval review. Scripts and CI jobs that call Codex can now tune reasoning cost per task.",
+      "sources": [
+        {
+          "candidate_id": "c_db1727f362",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "NVIDIA open-sources NOCA, a toolkit for studying computer-use agents",
+      "summary": "NOCA is an experimental toolkit for researchers studying secure computer use across desktop apps, browsers and terminals on an isolated target machine: a planner proposes steps, executors act, and an assessor checks results. Planning and execution roles can use different OpenAI-compatible endpoints, no model weights are bundled, and NVIDIA's code is under the Apache License 2.0. It is a test bench for how sandboxing and tool approvals constrain agents.",
+      "sources": [
+        {
+          "candidate_id": "c_04ce89b123",
+          "url": "https://github.com/NVIDIA/NOCA"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/NOCA",
+          "quote": "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals."
+        },
+        {
+          "url": "https://github.com/NVIDIA/NOCA",
+          "quote": "Agent roles: a planner proposes steps, executors act through computer, browser or terminal tools, and an assessor evaluates results against task requirements."
+        },
+        {
+          "url": "https://github.com/NVIDIA/NOCA",
+          "quote": "planning and execution roles can use different OpenAI-compatible endpoints. The assessor uses the planner model configuration. No model weights are bundled."
+        },
+        {
+          "url": "https://github.com/NVIDIA/NOCA",
+          "quote": "NVIDIA-authored project code is licensed under the Apache License 2.0"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Mistral launches Mistral Discovery, a science research team",
+      "summary": "Mistral announced Mistral Discovery, a research team of a dozen scientists, and says Mistral 5 Flash earned a perfect 42/42 at this year's IMO.",
+      "sources": [
+        {
+          "candidate_id": "c_5b1c7656bf",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "quote": "Today, we are announcing Mistral Discovery , a new research team and partnership inside Mistral dedicated to scientific discovery."
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "quote": "It numbers a dozen scientists and will grow significantly in the coming year"
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "quote": "For this year’s International Mathematical Olympiad (IMO), Mistral 5 Flash and Claude Fable 5 both earned a perfect 42/42"
+        }
+      ],
+      "tags": [
+        "行业",
+        "模型"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Riemann-8K mines verified training data from a Riemann hypothesis proof",
+      "summary": "SJTU turns a Riemann hypothesis Lean library into 8,058 Lean-verified demonstrations; after fine-tuning, Qwen3.8-27B's pass@4 on miniF2F rises from 39.34% to 70.49%.",
+      "sources": [
+        {
+          "candidate_id": "c_21253b7008",
+          "url": "https://huggingface.co/papers/2612.32252"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "推理",
+        "训练"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "SpaghettiCodeBench measures how maintainable agent-built code is",
+      "summary": "Peking University's benchmark has independent maintainers extend agent-built repositories; Future Pass@20 for 10 builder models ranges from 50.3% to 74.7%, below the 93.3% reference rate.",
+      "sources": [
+        {
+          "candidate_id": "c_56247bfdd2",
+          "url": "https://huggingface.co/papers/2612.25624"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "代码"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "StrideKV reuses retrieved KV cache on a fixed stride in batched decoding",
+      "summary": "StrideKV retrieves KV entries once every s steps on a schedule shared across the batch, targeting retrieval that takes up to 77.1% of the critical path at 60K context.",
+      "sources": [
+        {
+          "candidate_id": "c_5037571d6f",
+          "url": "https://huggingface.co/papers/2612.35527"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "推理"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/openai-safety-cases-update"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/NVIDIA/NOCA"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.34628"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.33947"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.33656"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.18102"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-23T04:37:37+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": [
+      "2 headline items (target 3-5)"
+    ]
+  }
+}
