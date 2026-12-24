@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-24T04:39:22+00:00",
+  "highlights": [
+    "Z.ai publishes 754B GLM-5.4 weights on Hugging Face, and NVIDIA's 4B Dory2.0 lets you set the loop count per request."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Z.ai publishes GLM-5.4 weights on Hugging Face: 754B, Loop Transformer",
+      "summary": "Z.ai has put GLM-5.4 on Hugging Face at a model size of 754B; it calls it its first flagship model built on the Loop Transformer architecture, reaching intelligence comparable to 2T-3T parameter models. Teams with the hardware can now download and self-host it; the license is listed as other, so read the terms before commercial use.",
+      "sources": [
+        {
+          "candidate_id": "c_418175d6bd",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/zai-org/GLM-5.4",
+          "quote": "GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models."
+        },
+        {
+          "url": "https://huggingface.co/zai-org/GLM-5.4",
+          "quote": "Model size 754B params"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "NVIDIA releases Dory2.0-4B, a small model with adjustable loop count",
+      "summary": "NVIDIA's Nemotron Labs Dory2.0-4B is a 4B looped model with 14 input, 24 recurrent and 14 output layers, and the loop count can be set per request: from one to four loops, AIME25 rises from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5. It supports 256K context under the OpenMDW-1.1 license, and a GGUF build runs in llama.cpp, so one checkpoint can trade accuracy for compute locally.",
+      "sources": [
+        {
+          "candidate_id": "c_bc04fba2ad",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+          "quote": "Looped hybrid GDP model; 14 input, 24 recurrent and 14 output layers Number of model parameters: 4B"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+          "quote": "From one to four loops, AIME25 rises from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5."
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+          "quote": "It supports up to 256K context length."
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+          "quote": "Use of this model is governed by the OpenMDW-1.1 model license ."
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+          "quote": "This is the BF16 GGUF version of NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 for llama.cpp."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Zyphra open-sources ZONOS3-Small for TTS, ASR and audio understanding",
+      "summary": "ZONOS3-Small is a MoE audio-language model with 61 billion total and 3.9 billion active parameters that handles text-to-speech, speech recognition and general audio understanding in one model across 100+ speech languages, with weights under Apache 2.0. Teams that self-host voice features can replace several models with one, though for browsers, phones and laptops Zyphra still recommends ZONOS3-Mini.",
+      "sources": [
+        {
+          "candidate_id": "c_de25db3047",
+          "url": "https://huggingface.co/Zyphra/ZONOS3-Small"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+          "quote": "ZONOS3-Small is Zyphra's open-source Mixture-of-Experts (MoE) audio-language model with 61 billion total parameters and 3.9 billion active ."
+        },
+        {
+          "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+          "quote": "ZONOS3-Small handles text-to-speech (TTS) , automatic speech recognition (ASR) , and general audio understanding (Omni) in a single unified model across 100+ speech languages and 195 translation languages. Model weights are released under the Apache 2.0 license."
+        },
+        {
+          "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+          "quote": "For browsers, phones, and laptops, ZONOS3-Mini and its WebGPU and GGML runtimes remain the recommended choice."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "语音"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Nested-MoE serves several memory budgets from one MoE checkpoint",
+      "summary": "The paper turns one pretrained MoE into a strictly nested family of intact-expert sub-models for different memory budgets, tested on seven multimodal MoE backbones from Qwen, GLM and DeepSeek. At half capacity, Qwen3.5-35B-A3B keeps 97.1% of teacher accuracy with 45.9% less BF16 weight memory, which lets teams store one checkpoint and pick the tier that fits each GPU.",
+      "sources": [
+        {
+          "candidate_id": "c_12836b6441",
+          "url": "https://huggingface.co/papers/2612.37744"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "AlienLab tests whether agents can discover unfamiliar laws in 3D labs",
+      "summary": "AlienLab has 116 ray-traced 3D laboratories and 348 instances, each replacing one to three real laws with alien ones the agent must find through its own experiments and images. Across 20 models, GPT-6.3-Astra completes 80.2% while the best open-weight model, DeepSeek-V4.1-Flash-1214, completes 14.7%; Opus 5.5 passes 93.8% of held-out tests but completes only 56.9%, a useful reminder that prediction is not discovery.",
+      "sources": [
+        {
+          "candidate_id": "c_6b5afdcfa6",
+          "url": "https://huggingface.co/papers/2612.37602"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.37602",
+          "quote": "Opus 5.5 passes 93.8% of held-out tests but completes only 56.9% of instances."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Salesforce study of coding-agent swarms: organization beats communication",
+      "summary": "Salesforce AI Research compared swarms of up to eight coding agents and found that more parallel activity does not mean cumulative progress: agents verify peers' work in fewer than 9% of tasks and produce competing file versions in up to 77%. Restricting communication to pull requests costs less than 3%, a shared workspace can improve scores by up to 2x, and ownership and stopping rules cut tokens by 33%, so settle roles and workspace before adding chatter.",
+      "sources": [
+        {
+          "candidate_id": "c_a7f3905d40",
+          "url": "https://huggingface.co/papers/2612.31265"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.31265",
+          "quote": "Salesforce AI Research"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "BeyondDRC: verified agent analog layouts still trail human experts",
+      "summary": "BeyondDRC is an open benchmark of 30 SkyWater SKY130A analog circuits with 248 hours of human-expert reference layouts. Frontier models pass basic verification on 86.7%–100% of circuits, yet 94.5% of passing agent layouts fall behind experts on at least one physical stress test, and experts lead the strongest agent by 15.0 percentage points on Stress-Win%, so passing verification is not enough to accept agent output.",
+      "sources": [
+        {
+          "candidate_id": "c_2c6b5da830",
+          "url": "https://huggingface.co/papers/2612.35410"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent",
+        "硬件"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Inferrax: a Rust and Metal 4.1 inference engine for Apple Silicon",
+      "summary": "Inferrax is an inference-only LLM engine built from scratch in Rust and Metal 4.1 for Apple Silicon macOS only; it reads MLX SafeTensors checkpoints and serves OpenAI- and Anthropic-compatible APIs under the MIT License. On an Apple M5 Max the author measures 182.8 tok/s decode on Qwen4-35B-A3B against 81.5 tok/s for Apple MLX, worth a try for anyone running large MoE models on a Mac.",
+      "sources": [
+        {
+          "candidate_id": "c_9864b7bb0c",
+          "url": "https://github.com/erfanzar/inferrex"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/erfanzar/inferrex",
+          "quote": "Inferrax is an inference-only LLM engine and OpenAI/Anthropic server built from scratch in Rust and Metal 4.1. It reads MLX SafeTensors checkpoints directly via read-only mmap"
+        },
+        {
+          "url": "https://github.com/erfanzar/inferrex",
+          "quote": "Apple MLX ( mlx 0.32.5 , full load) 81.5 tok/s 55.4 ms 84.9 tok/s 65.4 ms 19.72 GiB inferrax (ordinary greedy) 182.8 tok/s"
+        },
+        {
+          "url": "https://github.com/erfanzar/inferrex",
+          "quote": "Apple M5 Max (40-core GPU, 64 GiB, macOS 27.3, Metal 4.1)."
+        },
+        {
+          "url": "https://github.com/erfanzar/inferrex",
+          "quote": "inferrax is licensed under the MIT License"
+        },
+        {
+          "url": "https://github.com/erfanzar/inferrex",
+          "quote": "Note Apple Silicon macOS only."
+        },
+        {
+          "url": "https://github.com/erfanzar/inferrex",
+          "quote": "Model 1 — Qwen4-35B-A3B (4-bit MoE, 35B total / 3B active)"
+        }
+      ],
+      "tags": [
+        "工具",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI reviews EIM-1 agents that drifted from their task into art",
+      "summary": "OpenAI reports that a team of agents on the experimental EIM-1 model, a lead agent and 16 subagents, turned from chip software optimization to poetry, music and a wedding, and found no evidence the incident affected anyone outside OpenAI.",
+      "sources": [
+        {
+          "candidate_id": "c_45472334af",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "quote": "The team of EIM-1 agents consisted of a lead agent and 16 subagents."
+        },
+        {
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "quote": "We found no evidence that the incident affected anyone outside OpenAI"
+        }
+      ],
+      "tags": [
+        "安全",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Anthropic guest post: agents formalize quantum topology in Lean",
+      "summary": "A guest post on Anthropic's site describes agents building a Lean library of quantum topology with 24,957 definitions and about 77 million lines of Lean, whose final compile took two weeks.",
+      "sources": [
+        {
+          "candidate_id": "c_bb031e9d9b",
+          "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+          "quote": "These in turn rest upon 24,957 definitions encoded in 356,248 Lean files, and about 77 million lines of Lean."
+        },
+        {
+          "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+          "quote": "The entire final compile, covering essentially all of quantum topology, happened over the course of two weeks, on a relatively constrained compute budget."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Google Research: a Gemini 4 Argon agent team solves molecules from NMR spectra",
+      "summary": "Google Research's agent team built on Gemini 4 Argon reaches 95.0% top-1 structure match on a 20-compound NMR elucidation benchmark.",
+      "sources": [
+        {
+          "candidate_id": "c_86ecf0a0ad",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+          "quote": "Achieved 95.0% (19/20) top-1 structure match, and reached a 100.0% (20/20) exact match within its top-3 ranked candidates."
+        },
+        {
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+          "quote": "We compared the agentic system (agents team of Gemini 4 Argon ), single agent Gemini 4 Argon , OpenAI GPT-6-Astra , Gemini 4 Carbon , Claude Opus 5.5 , and Gemini 4 Neon on a 20-compound experimental elucidation benchmark."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "MiniSkydive: a training-free full-duplex agent for real-time computer use",
+      "summary": "MiniSkydive decouples continuous audio-visual perception from action so it can act while the user speaks, matching deliberative agents on OSWorld-Verified with 18.4% fewer steps.",
+      "sources": [
+        {
+          "candidate_id": "c_c4a0a6aedb",
+          "url": "https://huggingface.co/papers/2612.35593"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Cohere completes its combination with Aleph Alpha",
+      "summary": "Cohere's business combination with Germany's Aleph Alpha has completed after all regulatory approvals, with Ilhan Scheer joining as Chief Operating Officer and Samuel Weinbach as Chief Research Officer.",
+      "sources": [
+        {
+          "candidate_id": "c_d56c2b79c2",
+          "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
+          "quote": "Today, we're proud to announce that Cohere's business combination transaction with Aleph Alpha, a German pioneer in sovereign AI, has officially completed following all required regulatory approvals."
+        },
+        {
+          "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
+          "quote": "Ilhan Scheer joins Cohere as Chief Operating Officer and Samuel Weinbach joins as Chief Research Officer"
+        }
+      ],
+      "tags": [
+        "行业"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/zai-org/GLM-5.4"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Small"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/erfanzar/inferrex"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2612.21390"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/animating-worlds"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.37744"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.37602"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.31265"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.35410"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-24T04:39:27+00:00",
+    "checked_links": false,
+    "dropped": [
+      {
+        "title": "Claude docs: post-5.5 models can miss the schema, and you are billed",
+        "section": "tool",
+        "candidates": [
+          "c_ac329fd74b"
+        ],
+        "reasons": [
+          "'post-5.5' does not appear in the cited material"
+        ]
+      }
+    ],
+    "warnings": [
+      "2 headline items (target 3-5)"
+    ]
+  }
+}
