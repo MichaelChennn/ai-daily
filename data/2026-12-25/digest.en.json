@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-25T04:37:40+00:00",
+  "highlights": [
+    "Jensen Huang said on the No Priors podcast that Nvidia is going to be a frontier AI model company.",
+    "Tencent released Hy4.1 flash with 220B total and 12B active parameters, and WebsiteBench found eight frontier models pass only 7.3% to 26.1% of its website-rebuilding tests."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Jensen Huang says Nvidia will be a frontier AI model company",
+      "summary": "Vector Wire reports that Huang told the No Priors podcast Nvidia is going to be a frontier AI model company, saying it already leads in physical AI, robotics and biology but not yet in language. He also said Nvidia will rent rather than sell chips wherever end-use questions exist. Developers can watch for more releases from Nvidia's open model lines.",
+      "sources": [
+        {
+          "candidate_id": "c_970477074c",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "quote": "“There’s a whole new area that, you know, Nvidia’s gonna be a frontier AI model company,” Huang said on the No Priors podcast, alongside investor Gavin Baker. “We’re frontier not just in language, we’re frontier in physical AI, robotics technology, biology, transportation”."
+        },
+        {
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "quote": "“Rather than selling the product, we’re essentially going to be renting the product,” Huang said of chips wherever end-use questions exist"
+        },
+        {
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "quote": "claimed the lead in four: “With the exception of language, we are the frontier."
+        }
+      ],
+      "tags": [
+        "行业",
+        "模型"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Tencent releases Hy4.1 flash, a 220B MoE with 12B active parameters",
+      "summary": "Tencent's model card lists 220B total parameters (including 64B Engram parameters), 12B active per token, text and image input and a context window of up to 1M tokens, with a 74.9% task success rate on OSWorld 2.1. The card pitches it for everyday computer-use tasks like web navigation, form filling and file organization; check the Tencent Hy License before commercial use.",
+      "sources": [
+        {
+          "candidate_id": "c_4982f71a2c",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "quote": "Hy4.1 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "quote": "It achieves a 74.9% task success rate on OSWorld 2.1, up 6.8 points from Hy4 flash."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "quote": "Hy4.1 flash is released under the Tencent Hy License ."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "quote": "It's well suited for everyday tasks like web navigation, form filling, and file organization"
+        }
+      ],
+      "tags": [
+        "模型",
+        "多模态",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "WebsiteBench: the best agent passes 26.1% of website-rebuilding tests",
+      "summary": "WebsiteBench gives an agent 16 hours to explore one of 70 full-stack websites through a browser and build an offline replica, graded by 46,916 hidden tests; eight frontier models score 7.3% to 26.1% overall. The top model, Claude Opus 5.5, passes 71.2% of page-response tests but only 21.8% of interactive workflows, so stateful multi-step behavior is where coding agents fall short.",
+      "sources": [
+        {
+          "candidate_id": "c_501fbb811e",
+          "url": "https://huggingface.co/papers/2612.39766"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.39766",
+          "quote": "Results (8 frontier models): 7.3% (Qwen3.8-Max) to 26.1% (Claude Opus 5.5) overall."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.39766",
+          "quote": "Opus 5.5 passes 71.2% of HTTP requests (T1) but only 21.8% of interactive browser workflows (T2), a 49.4 pp drop."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Telegram releases TinyASR, on-device speech recognition for 75 languages",
+      "summary": "TinyASR is a Rust speech recognition library with INT4 models of ~30–38 MiB each, covering 75 languages and script variants on mobile, desktop and the browser (WebAssembly), at about ~120× realtime on an M5 Pro. It is a ready option for offline transcription, but it is licensed GPL v3.0 or later, which matters before shipping it in a closed-source app.",
+      "sources": [
+        {
+          "candidate_id": "c_0d89c97562",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+          "quote": "Tiny download & memory footprint : ~30–38 MiB gzipped models (~46 MB loaded in RAM, INT4 weights kept quantized in memory) covering 75 languages and script variants. Fast on-device inference : ~39× realtime on Samsung Galaxy Z Fold7, ~120× realtime on Apple Silicon (M5 Pro, 4 threads)"
+        },
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+          "quote": "for 75 languages to every device — mobile, desktop, and browser (WebAssembly). GitHub Repository (Rust / C API / WebAssembly)"
+        },
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+          "quote": "is licensed under the GNU General Public License v3.0 or later ."
+        }
+      ],
+      "tags": [
+        "语音",
+        "开源",
+        "模型"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Agent-Venus: open-weight MoE agents trained for capability and safety",
+      "summary": "The paper introduces Agent-Venus-125BA6B (6B active) and Agent-Venus-35BA3B (3B active), open-weight MoE agents with a 256K multimodal context. The authors report that the 125BA6B model beats all evaluated baselines on 18/20 capability tasks and that both lead on a 10-benchmark agentic behavioral safety aggregate, a useful reference for teams deploying small-active-parameter agents.",
+      "sources": [
+        {
+          "candidate_id": "c_9311168b90",
+          "url": "https://huggingface.co/papers/2612.39625"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.39625",
+          "quote": "Meet Agent-Venus , our open-weight family of intrinsically safe MoE agents— Agent-Venus-125BA6B (6B active) and Agent-Venus-35BA3B (3B active)—with a 256K multimodal context."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.39625",
+          "quote": "Agent-Venus-125BA6B beats all evaluated baselines on 18/20 tasks with 6B active parameters"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.39625",
+          "quote": "all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "安全"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Memor: one 6B scene memory serves many 3D tasks",
+      "summary": "Memor builds a single latent scene memory from pose and geometry pretraining that each task reads with its own queries; at 6B parameters it is the most accurate feed-forward reconstruction model offline and online, and matches or outperforms SfM on up to 2,048 views without bundle adjustment. With the backbone frozen, task decoders handle 4D tracking, 3D language grounding and navigation, and the authors say they will release the model, benchmarks and training recipe.",
+      "sources": [
+        {
+          "candidate_id": "c_6e98fb7074",
+          "url": "https://huggingface.co/papers/2612.38632"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.38632",
+          "quote": "at 6B parameters it is the most accurate feed-forward reconstruction model offline and online and, without bundle adjustment , matches or outperforms SfM on up to 2,048 views."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.38632",
+          "quote": "They rival or outperform specialized methods in 4D tracking , 3D language grounding , robot navigation , and static plus dynamic novel view synthesis ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.38632",
+          "quote": "We will release the model, benchmarks, and training recipe."
+        }
+      ],
+      "tags": [
+        "论文",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "MemoraX W1: a dedicated memory-writing model built on Qwen3.5-9B",
+      "summary": "MemoraX-Text-Writer-1.0 (MemoraX W1) is a family of memory-writing models built on Qwen3.5-9B with supervised fine-tuning followed by two reinforcement learning phases. Its Efficient Writer cuts serialized memory tokens by 52.1% relative to Quality Writer, at a 3.13-point drop in mean offline QA, showing one way to trade memory quality against cost in long-term agents.",
+      "sources": [
+        {
+          "candidate_id": "c_a88d129ab1",
+          "url": "https://huggingface.co/papers/2612.37536"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.37536",
+          "quote": "On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer , while mean offline QA decreases by 3.13 points."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "OneFlow generates robot actions from a flow policy in one pass",
+      "summary": "Instead of cutting computation, OneFlow denoises multiple timesteps in parallel within a single forward pass, amortizing sequential denoising across replanning steps, and works with any pretrained flow-based robot policy. It offers teams limited by denoising latency another route to faster closed-loop control.",
+      "sources": [
+        {
+          "candidate_id": "c_05fa84d7e8",
+          "url": "https://huggingface.co/papers/2612.37079"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "推理"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Ollama v0.40.26 improves Muse Glimmer tool calling and Claude Code caching",
+      "summary": "The release makes tool calling with Muse Glimmer 1.0 and 1.5 more reliable, keeps the prompt cache on the MLX runner when a client edits a reply so Claude Code responds faster, and streams long responses faster through the OpenAI-compatible Responses API.",
+      "sources": [
+        {
+          "candidate_id": "c_7abbfd3f1d",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI previews editable animation made with a Voyager model",
+      "summary": "Through OpenAI Voyager, select companies and research organizations get early access to a model that writes code and uses professional 3D tools to build characters, environments and camera moves that artists can edit one by one.",
+      "sources": [
+        {
+          "candidate_id": "c_9d24767065",
+          "url": "https://openai.com/index/animating-worlds"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/animating-worlds",
+          "quote": "Through OpenAI Voyager ⁠ , we’re giving select companies and research organizations earlier access to these most advanced AI capabilities."
+        },
+        {
+          "url": "https://openai.com/index/animating-worlds",
+          "quote": "a model that can write code and use professional 3D tools to create the characters, environments, and camera movements that make up an animated film."
+        }
+      ],
+      "tags": [
+        "产品",
+        "视频"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/codex/issues/70477"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/animating-worlds"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2612.00000"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.39766"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.37536"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.39625"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.37079"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.38632"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://latent.space/p/greptile/"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-25T04:37:41+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
