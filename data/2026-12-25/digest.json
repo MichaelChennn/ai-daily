@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-25T04:35:58+00:00",
+  "highlights": [
+    "黄仁勋在 No Priors 播客中表示，英伟达将成为一家前沿 AI 模型公司。",
+    "腾讯发布总参数 220B、每 token 激活 12B 的 Hy4.1 flash；WebsiteBench 显示 8 个前沿模型复刻网站的总体通过率只有 7.3% 到 26.1%。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "黄仁勋：英伟达将成为前沿 AI 模型公司",
+      "summary": "据 Vector Wire 报道，黄仁勋在 No Priors 播客中说英伟达将成为前沿 AI 模型公司，称其在物理 AI、机器人、生物等领域已处前沿，语言领域仍在追赶。他还表示，对存在最终用途疑问的芯片将改为出租而非出售。英伟达把自研模型摆到台前，开发者可以留意它各条开放模型线的后续发布。",
+      "sources": [
+        {
+          "candidate_id": "c_970477074c",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "quote": "“There’s a whole new area that, you know, Nvidia’s gonna be a frontier AI model company,” Huang said on the No Priors podcast, alongside investor Gavin Baker. “We’re frontier not just in language, we’re frontier in physical AI, robotics technology, biology, transportation”."
+        },
+        {
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "quote": "“Rather than selling the product, we’re essentially going to be renting the product,” Huang said of chips wherever end-use questions exist"
+        },
+        {
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "quote": "claimed the lead in four: “With the exception of language, we are the frontier."
+        }
+      ],
+      "tags": [
+        "行业",
+        "模型"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "腾讯发布 Hy4.1 flash：220B 总参、12B 激活的多模态 MoE",
+      "summary": "腾讯在 Hugging Face 发布 Hy4.1 flash，模型卡称其总参数 220B（含 64B Engram 参数），每 token 激活 12B，支持文本和图像输入、最长 1M tokens 上下文，在 OSWorld 2.1 上任务成功率 74.9%。模型卡称它适合网页导航、填表、整理文件等日常电脑操作任务；许可为 Tencent Hy License，商用前需核对条款。",
+      "sources": [
+        {
+          "candidate_id": "c_4982f71a2c",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "quote": "Hy4.1 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "quote": "It achieves a 74.9% task success rate on OSWorld 2.1, up 6.8 points from Hy4 flash."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "quote": "Hy4.1 flash is released under the Tencent Hy License ."
+        },
+        {
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "quote": "It's well suited for everyday tasks like web navigation, form filling, and file organization"
+        }
+      ],
+      "tags": [
+        "模型",
+        "多模态",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "WebsiteBench：最强模型只通过 26.1% 的网站复刻测试",
+      "summary": "WebsiteBench 让 agent 用 16 小时通过浏览器探索 70 个全栈网站并做出离线复刻，用 46,916 个隐藏测试评分；8 个前沿模型总体通过率在 7.3% 到 26.1% 之间。表现最好的 Claude Opus 5.5 单页响应测试通过 71.2%，交互流程只有 21.8%。这说明 agent 写代码的短板在有状态的多步交互，评估网页类 agent 时值得用它补上这一块。",
+      "sources": [
+        {
+          "candidate_id": "c_501fbb811e",
+          "url": "https://huggingface.co/papers/2612.39766"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.39766",
+          "quote": "Results (8 frontier models): 7.3% (Qwen3.8-Max) to 26.1% (Claude Opus 5.5) overall."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.39766",
+          "quote": "Opus 5.5 passes 71.2% of HTTP requests (T1) but only 21.8% of interactive browser workflows (T2), a 49.4 pp drop."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "代码"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Telegram 开源端侧语音识别 TinyASR，覆盖 75 种语言",
+      "summary": "TinyASR 是一套 Rust 语音识别库和 INT4 量化模型，每个模型约 ~30–38 MiB，覆盖 75 种语言及书写变体，可在手机、桌面和浏览器（WebAssembly）运行，在 M5 Pro 上约 120× 实时。想在本地或网页里做离线转写可以直接试；许可是 GPL v3.0 or later，集成进闭源应用前要想清楚。",
+      "sources": [
+        {
+          "candidate_id": "c_0d89c97562",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+          "quote": "Tiny download & memory footprint : ~30–38 MiB gzipped models (~46 MB loaded in RAM, INT4 weights kept quantized in memory) covering 75 languages and script variants. Fast on-device inference : ~39× realtime on Samsung Galaxy Z Fold7, ~120× realtime on Apple Silicon (M5 Pro, 4 threads)"
+        },
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+          "quote": "for 75 languages to every device — mobile, desktop, and browser (WebAssembly). GitHub Repository (Rust / C API / WebAssembly)"
+        },
+        {
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+          "quote": "is licensed under the GNU General Public License v3.0 or later ."
+        }
+      ],
+      "tags": [
+        "语音",
+        "开源",
+        "模型"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Agent-Venus：兼顾能力与安全的开放权重 MoE agent",
+      "summary": "论文推出 Agent-Venus-125BA6B（6B 激活）和 Agent-Venus-35BA3B（3B 激活）两款开放权重 MoE agent 模型，支持 256K 多模态上下文。作者称 125BA6B 在 20 项能力基准中的 18 项上超过所有对比基线，两款模型在 10 项 agent 行为安全综合指标上都领先。想用小激活参数部署、又在意越权和误操作的 agent 团队可以参考。",
+      "sources": [
+        {
+          "candidate_id": "c_9311168b90",
+          "url": "https://huggingface.co/papers/2612.39625"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.39625",
+          "quote": "Meet Agent-Venus , our open-weight family of intrinsically safe MoE agents— Agent-Venus-125BA6B (6B active) and Agent-Venus-35BA3B (3B active)—with a 256K multimodal context."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.39625",
+          "quote": "Agent-Venus-125BA6B beats all evaluated baselines on 18/20 tasks with 6B active parameters"
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.39625",
+          "quote": "all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "安全"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Memor：一份 6B 场景记忆服务多种 3D 任务",
+      "summary": "Memor 只用位姿和几何预训练得到一份场景记忆，各任务用自己的查询读取；6B 参数时是离线和在线下最准确的前馈重建模型，不做 bundle adjustment 也能在最多 2,048 个视角上匹配或超过 SfM。冻结骨干、只训练任务解码器即可做 4D 跟踪、3D 语言定位和导航，作者表示将发布模型、基准和训练配方。",
+      "sources": [
+        {
+          "candidate_id": "c_6e98fb7074",
+          "url": "https://huggingface.co/papers/2612.38632"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.38632",
+          "quote": "at 6B parameters it is the most accurate feed-forward reconstruction model offline and online and, without bundle adjustment , matches or outperforms SfM on up to 2,048 views."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.38632",
+          "quote": "They rival or outperform specialized methods in 4D tracking , 3D language grounding , robot navigation , and static plus dynamic novel view synthesis ."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.38632",
+          "quote": "We will release the model, benchmarks, and training recipe."
+        }
+      ],
+      "tags": [
+        "论文",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "MemoraX W1：基于 Qwen3.5-9B 的专用记忆写入模型",
+      "summary": "论文推出 MemoraX-Text-Writer-1.0 (MemoraX W1)，在 Qwen3.5-9B 上先 SFT 再两阶段 RL，专门从交互历史中提取结构化记忆。其中 Efficient Writer 相比 Quality Writer 记忆 token 减少 52.1%，离线 QA 平均下降 3.13 分。做长期记忆 agent 时，用小模型专职写记忆、在质量和成本之间取舍，是一个可参考的做法。",
+      "sources": [
+        {
+          "candidate_id": "c_a88d129ab1",
+          "url": "https://huggingface.co/papers/2612.37536"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.37536",
+          "quote": "On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer , while mean offline QA decreases by 3.13 points."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "OneFlow：一次前向生成流式机器人策略的动作",
+      "summary": "OneFlow 不靠削减计算提速，而是在单次前向中并行对多个时间步去噪，把顺序去噪分摊到连续的重规划步骤里，可用于任何预训练的流式机器人策略。对受去噪延迟拖累闭环响应的机器人团队，这是另一条提速路线。",
+      "sources": [
+        {
+          "candidate_id": "c_05fa84d7e8",
+          "url": "https://huggingface.co/papers/2612.37079"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "推理"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Ollama v0.40.26：改进 Muse Glimmer 工具调用和 Claude Code 缓存",
+      "summary": "新版让 Muse Glimmer 1.0 和 1.5 的工具调用更可靠；MLX 运行时在客户端编辑回复后仍保留 prompt cache，Claude Code 响应更快；OpenAI 兼容的 Responses API 流式输出长回复也更快。本地跑 agent 的用户值得升级。",
+      "sources": [
+        {
+          "candidate_id": "c_7abbfd3f1d",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "推理"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI 展示用 Voyager 模型制作可编辑动画",
+      "summary": "OpenAI 通过 Voyager 计划向部分公司和研究机构提前开放其最先进的模型，首批模型之一能写代码并操作专业 3D 工具生成角色、场景和镜头，每个元素都可单独编辑。",
+      "sources": [
+        {
+          "candidate_id": "c_9d24767065",
+          "url": "https://openai.com/index/animating-worlds"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/animating-worlds",
+          "quote": "Through OpenAI Voyager ⁠ , we’re giving select companies and research organizations earlier access to these most advanced AI capabilities."
+        },
+        {
+          "url": "https://openai.com/index/animating-worlds",
+          "quote": "a model that can write code and use professional 3D tools to create the characters, environments, and camera movements that make up an animated film."
+        }
+      ],
+      "tags": [
+        "产品",
+        "视频"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/codex/issues/70477"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/animating-worlds"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2612.00000"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.39766"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.37536"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.39625"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.37079"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.38632"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://latent.space/p/greptile/"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-25T04:37:24+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": []
+  }
+}
