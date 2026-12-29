@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-29T04:37:13+00:00",
+  "highlights": [
+    "Anthropic 撤下了 Claude Desktop 中覆盖不到 10% 个人账户的反欺诈设备检测，并删除了收集的数据。",
+    "FastAPI 内置了基于 FastMCP 的 MCP 服务器，用 app.mcp() 就能把函数暴露成工具。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Anthropic 撤下 Claude Desktop 中的反欺诈设备检测",
+      "summary": "Anthropic 称这项防滥用测试 12 月 15 日至 27 日在 Claude Desktop 中运行，覆盖不到 10% 的 Free、Pro、Max 和 Ultra 账户，不读取聊天和文档；它承认相关代码超出了测试所需，现已对所有用户关闭并删除收集的数据。用 stable 渠道的用户更新到 20.3155.2 即可移除这段代码，Team、Enterprise、API 账户和终端里的 Claude Code 不受影响。",
+      "sources": [
+        {
+          "candidate_id": "c_98ac1aee06",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "candidate_id": "c_8560bb7bb9",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        },
+        {
+          "candidate_id": "c_de2ba993a0",
+          "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "quote": "The test ran in Claude Desktop from December 15 to 27 and reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It never ran on Team or Enterprise plans, API accounts, or Claude Code in the terminal."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "quote": "While our intention was only to gather limited data that would help us prevent abuse, this code was broader than the test required, and could have allowed for access to data that we did not collect."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "quote": "The test did not read your chats, documents, or anything you typed. Additionally, we are deleting the information collected as part of this test. This test has been turned off for all users."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "quote": "Version 20.3155.2 on the “stable” release channel (the default channel)."
+        }
+      ],
+      "tags": [
+        "安全",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "FastAPI 内置 MCP 服务器支持，基于 FastMCP",
+      "summary": "安装 mcp extra 后，app.mcp() 会在 /mcp 创建一个 FastMCP 服务器，用 @mcp.tool 装饰器就能把函数暴露成 AI 应用可调用的工具。要注意 FastAPI 的依赖（包括全局依赖）对 MCP 工具不生效，默认能访问服务器的人都能调用工具，上线前应通过 app.mcp(auth=...) 加上认证。",
+      "sources": [
+        {
+          "candidate_id": "c_4d48da13e1",
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "quote": "app.mcp() creates a FastMCP server at /mcp . The decorator @mcp.tool makes get_stock available as a tool."
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "quote": "By default, anyone who can reach the MCP server can call its tools. FastAPI dependencies, including global dependencies , don't apply to MCP tools ."
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "quote": "To protect your MCP server, pass a FastMCP authentication provider when you create it with app.mcp(auth=...) ."
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "quote": "Install FastAPI with the mcp extra to include FastMCP ."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Sand AI 开放 MAGI-2 权重：482B 音视频联合生成模型",
+      "summary": "MAGI-2 共 482B 参数、每 token 激活约 27B，一次生成视频和同步声音，支持文生视频、首帧图生视频和参考图像/视频/音频生成，输出 540p 或 720p。推理需要 8 张约 240 GB 显存的 GPU；许可证只允许非商业用途免费使用，营利组织的任何使用都需另签书面许可。",
+      "sources": [
+        {
+          "candidate_id": "c_5d0462a341",
+          "url": "https://huggingface.co/sand-ai/MAGI-2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "quote": "MAGI-2 is an audio-video generation model with 482B parameters, about 27B of them active per token. It generates a video together with its sound in one pass: from a text prompt (T2V), from a prompt plus a first-frame image (I2V), or from a prompt plus reference images, videos and audio (R2V)."
+        },
+        {
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "quote": "Output 540p or 720p, at 25 or 12.5 fps, with stereo 44.1 kHz audio, generated directly at that size"
+        },
+        {
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "quote": "Inference needs 8 GPUs with about 240 GB of memory each"
+        },
+        {
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "quote": "Commercial use needs a separate written license, whatever the scale. That includes any use by a for-profit organization, internal evaluation included, and offering MAGI-2 to others as a hosted service. Write to opensource@sand.ai ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "视频",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "论文：Angle-Scheduled Muon 显式调度 Muon 的更新角步长",
+      "summary": "作者观察到用 Muon 训练时权重范数持续增长而更新范数几乎不变，每步更新相对权重的比例在隐式衰减；ASM 保留 Muon 的正交化更新方向，把每次更新长度设为当前权重范数的预定比例，让所有权重矩阵按同一角步长调度。它只增加范数计算，可直接替换 Muon，作者称在语言建模和图像分类上稳定优于 Muon 及其近期变体。",
+      "sources": [
+        {
+          "candidate_id": "c_f427f3c85b",
+          "url": "https://huggingface.co/papers/2612.34357"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "论文：Basil 1B，低算力训练的扩散推理语言模型",
+      "summary": "Basil 1B 是从零训练、面向数学、代码和科学推理的块扩散语言模型，预训练和微调约用 89B token 和 1,500 H200 GPU 小时，单节点完成。作者称它在四个推理基准上追平训练算力多 55 到 185 倍的 1.7B 到 8B 扩散模型，在一张 H200 上每秒约生成 900 token，论文公开了完整训练配方和各阶段成本。",
+      "sources": [
+        {
+          "candidate_id": "c_e563dace9e",
+          "url": "https://huggingface.co/papers/2612.37545"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "模型",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "论文：Uspace 用一个 MLLM 同时做流式 3D 重建和空间问答",
+      "summary": "Uspace 在单次因果处理视频流时，直接从 MLLM 隐状态解码每帧稠密深度和相机位姿，同时回答空间问题并决定何时回应，不需要外部几何模块。Uspace-4B 在 VSI-Bench 上得到 74.2，在 Stream3D-Bench 上回答时机准确率为 96.1%，适合需要边看视频边理解空间的机器人和 AR 应用参考。",
+      "sources": [
+        {
+          "candidate_id": "c_a3fb4e9792",
+          "url": "https://huggingface.co/papers/2612.41456"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "论文：NumericBridge 用 agent 排查 GPU 与 NPU 间的数值差异",
+      "summary": "NumericBridge 是一个开源框架，用户只需一句自然语言请求，agent 就能配置两套环境、跑实验、定位原因、实现并验证修复，还能起草上游 pull request，覆盖推理、监督微调和强化学习。截至 2026 年 12 月，社区已记录 1,109 个案例和 279 个经过验证的修复，把模型从 GPU 迁到 NPU 的团队可以先查已有案例。",
+      "sources": [
+        {
+          "candidate_id": "c_3c1539ea4f",
+          "url": "https://huggingface.co/papers/2612.41334"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "硬件",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Agent Sprite Forge：让编码 agent 生成 2D 游戏美术",
+      "summary": "这套 agent 技能可根据一句请求生成角色、动作、地图，乃至能在浏览器里玩的完整游戏，支持 Claude Code、Codex、Grok 和 Antigravity，不需要 API key。README 说 Codex、Grok 或 Antigravity 都能单独完成，Claude Code 擅长指挥但不能作画，需要搭配其中之一；做独立游戏原型的开发者可以直接试用。",
+      "sources": [
+        {
+          "candidate_id": "c_735575ffd6",
+          "url": "https://github.com/0x0funky/agent-sprite-forge"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/0x0funky/agent-sprite-forge",
+          "quote": "For Claude Code, Codex, Grok and Antigravity. One AI subscription is enough , and you need no API key."
+        },
+        {
+          "url": "https://github.com/0x0funky/agent-sprite-forge",
+          "quote": "Codex, Grok or Antigravity can each do it alone. Claude Code directs very well but cannot paint, so it needs one of them beside it."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "图像"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI 公开安全案例实践与输出暂停统计",
+      "summary": "OpenAI 介绍用安全案例决定训练运行何时开始或暂停，称在主线前沿强化学习和后训练中记录了至少 41 次模型输出暂停，其中 33 次源于监控或其他控制失效，并公开了一份删节版安全案例。",
+      "sources": [
+        {
+          "candidate_id": "c_a7d0e6c6f1",
+          "url": "https://openai.com/index/openai-safety-cases-update"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/openai-safety-cases-update",
+          "quote": "From September through November, we documented at least 41 pauses in model output across our mainline frontier reinforcement learning and post-training runs. Failures of monitoring or other controls accounted for 33 of them."
+        },
+        {
+          "url": "https://openai.com/index/openai-safety-cases-update",
+          "quote": "We’re also publishing a redacted safety case ⁠ (opens in a new window) for one of our recent frontier training runs, showing what the team changed before training began and how we determined in advance what would trigger a stop to the run."
+        }
+      ],
+      "tags": [
+        "安全",
+        "训练"
+      ],
+      "backfill": "2026-12-23"
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
+    },
+    {
+      "via": "websearch",
+      "query": "Mistral Vibe sandbox breach rotate credentials"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/sand-ai/MAGI-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.34357"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.37545"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.41456"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.41334"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/0x0funky/agent-sprite-forge"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/openai-safety-cases-update"
+    }
+  ],
+  "validation": {
+    "validated_at": "2026-12-29T04:37:30+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "Mistral 披露 Vibe 沙箱遭入侵，提醒用户轮换凭据",
+        "section": "headline",
+        "candidates": [
+          "c_5b1cd0f641"
+        ],
+        "reasons": [
+          "number 11 does not appear in the cited material"
+        ]
+      }
+    ],
+    "warnings": [
+      "Anthropic 撤下 Claude Desktop 中的反欺诈设备检测: could not check https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/ (403)",
+      "2 headline items (target 3-5)",
+      "9 items, below the floor of 10: fill up from `list --backfill` and today's candidates with 4 points"
+    ]
+  }
+}

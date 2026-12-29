@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-29T04:37:47+00:00",
+  "highlights": [
+    "Anthropic removed a fraud prevention test from Claude Desktop that reached fewer than 10% of Free, Pro, Max and Ultra accounts, and is deleting the data it collected.",
+    "FastAPI now ships a built-in MCP server powered by FastMCP: app.mcp() exposes functions as tools."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Anthropic removes a fraud prevention test from Claude Desktop",
+      "summary": "Anthropic says the test ran in Claude Desktop from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts, did not read chats or documents, and admits the code was broader than the test required. It is now off for all users and the collected data is being deleted; on the stable channel, version 20.3155.2 removes the code, and Team, Enterprise, API accounts and Claude Code in the terminal were never included.",
+      "sources": [
+        {
+          "candidate_id": "c_98ac1aee06",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "candidate_id": "c_8560bb7bb9",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        },
+        {
+          "candidate_id": "c_de2ba993a0",
+          "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "quote": "The test ran in Claude Desktop from December 15 to 27 and reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It never ran on Team or Enterprise plans, API accounts, or Claude Code in the terminal."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "quote": "While our intention was only to gather limited data that would help us prevent abuse, this code was broader than the test required, and could have allowed for access to data that we did not collect."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "quote": "The test did not read your chats, documents, or anything you typed. Additionally, we are deleting the information collected as part of this test. This test has been turned off for all users."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "quote": "Version 20.3155.2 on the “stable” release channel (the default channel)."
+        }
+      ],
+      "tags": [
+        "安全",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "FastAPI adds a built-in MCP server, powered by FastMCP",
+      "summary": "With the mcp extra installed, app.mcp() creates a FastMCP server at /mcp, and the @mcp.tool decorator exposes a function as a tool AI applications can call. FastAPI dependencies, including global ones, don't apply to MCP tools, so anyone who can reach the server can call them by default: pass an auth provider with app.mcp(auth=...) before deploying.",
+      "sources": [
+        {
+          "candidate_id": "c_4d48da13e1",
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "quote": "app.mcp() creates a FastMCP server at /mcp . The decorator @mcp.tool makes get_stock available as a tool."
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "quote": "By default, anyone who can reach the MCP server can call its tools. FastAPI dependencies, including global dependencies , don't apply to MCP tools ."
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "quote": "To protect your MCP server, pass a FastMCP authentication provider when you create it with app.mcp(auth=...) ."
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "quote": "Install FastAPI with the mcp extra to include FastMCP ."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Sand AI releases MAGI-2 weights, a 482B audio-video generation model",
+      "summary": "MAGI-2 has 482B parameters with about 27B active per token and generates video together with its sound in one pass, from text, a first-frame image, or reference images, videos and audio, at 540p or 720p. Inference needs 8 GPUs with about 240 GB of memory each, and the license is free only for non-commercial use: any use by a for-profit organization needs a separate written license.",
+      "sources": [
+        {
+          "candidate_id": "c_5d0462a341",
+          "url": "https://huggingface.co/sand-ai/MAGI-2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "quote": "MAGI-2 is an audio-video generation model with 482B parameters, about 27B of them active per token. It generates a video together with its sound in one pass: from a text prompt (T2V), from a prompt plus a first-frame image (I2V), or from a prompt plus reference images, videos and audio (R2V)."
+        },
+        {
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "quote": "Output 540p or 720p, at 25 or 12.5 fps, with stereo 44.1 kHz audio, generated directly at that size"
+        },
+        {
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "quote": "Inference needs 8 GPUs with about 240 GB of memory each"
+        },
+        {
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "quote": "Commercial use needs a separate written license, whatever the scale. That includes any use by a for-profit organization, internal evaluation included, and offering MAGI-2 to others as a hosted service. Write to opensource@sand.ai ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "视频",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Paper: Angle-Scheduled Muon replaces Muon's implicit step decay with a schedule",
+      "summary": "The authors observe that under Muon weight norms keep growing while update norms stay nearly constant, so each update moves the weights by a shrinking fraction. ASM keeps Muon's orthogonalized direction but sets each update's length to a prescribed fraction of the current weight norm; it is a drop-in change that adds only norm computations, and the authors report consistent gains over Muon and its variants in language modeling and image classification.",
+      "sources": [
+        {
+          "candidate_id": "c_f427f3c85b",
+          "url": "https://huggingface.co/papers/2612.34357"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Paper: Basil 1B, a reasoning diffusion language model trained on a small budget",
+      "summary": "Basil 1B is a block diffusion language model trained from scratch for math, code and science, using about 89B tokens and 1,500 H200 GPU-hours on a single node. The authors say it matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute and generates about 900 tokens per second on one H200, and the paper lays out the full recipe and each stage's cost.",
+      "sources": [
+        {
+          "candidate_id": "c_e563dace9e",
+          "url": "https://huggingface.co/papers/2612.37545"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "模型",
+        "推理"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Paper: Uspace, one MLLM for streaming 3D reconstruction and spatial reasoning",
+      "summary": "In a single causal pass over a video stream, Uspace decodes per-frame depth and camera pose straight from the MLLM's hidden states while answering spatial questions and deciding when to respond, with no external geometry module. Uspace-4B reaches 74.2 on VSI-Bench and 96.1% answer-timing accuracy on Stream3D-Bench, a reference point for robotics or AR apps that must reason about space as frames arrive.",
+      "sources": [
+        {
+          "candidate_id": "c_a3fb4e9792",
+          "url": "https://huggingface.co/papers/2612.41456"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Paper: NumericBridge uses agents to fix GPU–NPU numerical discrepancies",
+      "summary": "NumericBridge is an open-source framework where, from one natural-language request, an agent sets up both environments, runs experiments, finds the cause, implements and verifies a fix and drafts an upstream pull request, across inference, supervised fine-tuning and reinforcement learning. By December 2026 its community had documented 1,109 cases and 279 validated repairs, worth checking before moving a workload from GPU to NPU.",
+      "sources": [
+        {
+          "candidate_id": "c_3c1539ea4f",
+          "url": "https://huggingface.co/papers/2612.41334"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "硬件",
+        "Agent"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Agent Sprite Forge turns coding agents into 2D game artists",
+      "summary": "These agent skills turn a request into characters, moves, maps and whole games playable in the browser, for Claude Code, Codex, Grok and Antigravity, with no API key needed. The README says Codex, Grok or Antigravity can each do it alone, while Claude Code directs well but cannot paint and needs one of them beside it; handy for prototyping indie games.",
+      "sources": [
+        {
+          "candidate_id": "c_735575ffd6",
+          "url": "https://github.com/0x0funky/agent-sprite-forge"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/0x0funky/agent-sprite-forge",
+          "quote": "For Claude Code, Codex, Grok and Antigravity. One AI subscription is enough , and you need no API key."
+        },
+        {
+          "url": "https://github.com/0x0funky/agent-sprite-forge",
+          "quote": "Codex, Grok or Antigravity can each do it alone. Claude Code directs very well but cannot paint, so it needs one of them beside it."
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "图像"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "OpenAI shares how it uses safety cases, with pause statistics",
+      "summary": "OpenAI explains how safety cases decide when training runs start or pause, reports at least 41 pauses in model output across mainline frontier RL and post-training runs (33 from monitoring or control failures), and publishes a redacted safety case.",
+      "sources": [
+        {
+          "candidate_id": "c_a7d0e6c6f1",
+          "url": "https://openai.com/index/openai-safety-cases-update"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/index/openai-safety-cases-update",
+          "quote": "From September through November, we documented at least 41 pauses in model output across our mainline frontier reinforcement learning and post-training runs. Failures of monitoring or other controls accounted for 33 of them."
+        },
+        {
+          "url": "https://openai.com/index/openai-safety-cases-update",
+          "quote": "We’re also publishing a redacted safety case ⁠ (opens in a new window) for one of our recent frontier training runs, showing what the team changed before training began and how we determined in advance what would trigger a stop to the run."
+        }
+      ],
+      "tags": [
+        "安全",
+        "训练"
+      ],
+      "backfill": "2026-12-23"
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
+    },
+    {
+      "via": "websearch",
+      "query": "Mistral Vibe sandbox breach rotate credentials"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/sand-ai/MAGI-2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.34357"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.37545"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.41456"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.41334"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/0x0funky/agent-sprite-forge"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://openai.com/index/openai-safety-cases-update"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-29T04:37:47+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": [
+      "2 headline items (target 3-5)"
+    ]
+  }
+}
