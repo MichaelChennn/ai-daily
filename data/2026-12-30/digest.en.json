@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-30T04:37:14+00:00",
+  "highlights": [
+    "OpenBMB released MiniCPM-o 5.5, a 35B-A3B MoE model that calls tools during real-time full-duplex audio and video interaction.",
+    "Ant's inclusionAI open-sourced the LLaDA3.0-Live full-duplex speech model, and ByteDance Seed previewed its programmable world model SeedWorld 1.0 Preview."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "OpenBMB releases MiniCPM-o 5.5, a full-duplex omni-modal agent model",
+      "summary": "MiniCPM-o 5.5 is built on a 35B-A3B MoE architecture and keeps processing live video and audio streams while it speaks, reasons and executes actions, with weights and code under the Apache License 2.0. OpenBMB says on-device optimizations cut memory footprint by 82%, enabling real-time local full-duplex interaction on M4 iPad. It is an open base for voice assistants that see, listen and use tools at once.",
+      "sources": [
+        {
+          "candidate_id": "c_020d01bfd9",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+          "quote": "MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model . Built on a 35B-A3B MoE architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reaso"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+          "quote": "it reduces memory footprint by 82% ( 42.4 → 7.58 GiB ) and P95 frame-level decision latency from 2.28 s to 0.88 s , enabling real-time local full-duplex interaction on M4 iPad ."
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+          "quote": "The MiniCPM-o 5.5 model weights and code are released under the Apache License 2.0 ."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Ant's inclusionAI open-sources LLaDA3.0-Live full-duplex speech model",
+      "summary": "LLaDA3.0-Live is an open-source, full-duplex speech-to-speech model for Chinese and English whose Thinker is a 7.9B mixture-of-experts backbone with 1.3B parameters active per token. It handles pauses, backchannels and interruptions, and hands search and computer-use tasks to background agents. The inference code is under Apache 2.0, a starting point for interruptible voice agents that delegate work.",
+      "sources": [
+        {
+          "candidate_id": "c_890781368b",
+          "url": "https://huggingface.co/papers/2612.44721"
+        },
+        {
+          "candidate_id": "c_4d029ffb8a",
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+          "quote": "LLaDA3.0-Live is an open-source, full-duplex speech-to-speech model for Chinese and English. It listens while it speaks, so it can keep talking through a brief “mm-hmm” or pause when you interrupt."
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+          "quote": "The Thinker processes them with a 7.9B mixture-of-experts backbone that activates 1.3B parameters per token ."
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+          "quote": "The inference source code is licensed under Apache 2.0."
+        }
+      ],
+      "tags": [
+        "语音",
+        "开源",
+        "Agent"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "ByteDance Seed previews SeedWorld 1.0, a programmable world model",
+      "summary": "SeedWorld generates realistic scenes with natively generated audio and lets users control a world's spatial layout, object motion, camera viewpoints and event logic. ByteDance says SeedWorld 1.0 Preview surpassed the previous best published results on five public benchmarks. Access is limited to invited enterprise partners with a waitlist, so developers cannot build on it yet.",
+      "sources": [
+        {
+          "candidate_id": "c_5ecff0b675",
+          "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+          "quote": "SeedWorld simulates worlds with high realism, natural, natively generated audio, and clear geometric structure."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+          "quote": "Beyond that, SeedWorld explores a new Programmable World Model paradigm. The model allows people to precisely control a digital world's spatial layout, object motion, camera viewpoints, and event logic"
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+          "quote": "we evaluated the model on five public benchmarks covering physical prediction, audio-visual physics, camera control, interactive navigation, and long-horizon simulation. SeedWorld 1.0 Preview surpassed the previous best published results across all benchmarks."
+        },
+        {
+          "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+          "quote": "SeedWorld 1.0 Preview is now available to invited enterprise partners and will gradually expand access based on feedback."
+        }
+      ],
+      "tags": [
+        "模型",
+        "视频",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Simeron releases Marlin-4B, a 2.6 GB looped model with recurrent KV memory",
+      "summary": "Marlin-4B is trained on Qwen3.5-4B, weighs 2.6 GB in 4-bit with 256K context, and its authors report a 66.0% 6-exam average at 114.9 tok/s on Apple M4 Max, under Apache-2.0. It runs with Ollama, llama.cpp or vLLM, a candidate for local laptop use; all scores are self-reported.",
+      "sources": [
+        {
+          "candidate_id": "c_3ced92e3f2",
+          "url": "https://github.com/simeronAI/marlin"
+        },
+        {
+          "candidate_id": "c_3ced92e3f2",
+          "url": "https://news.ycombinator.com/item?id=51105330"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/simeronAI/marlin",
+          "quote": "Marlin-4B (2.6 GB, trained on Qwen3.5-4B, 256K context): 66.0% 6-exam average at 114.9 tok/s on Apple M4 Max"
+        },
+        {
+          "url": "https://github.com/simeronAI/marlin",
+          "quote": "marlin-kv , Marlin-4B , and Marlin-9B are released under Apache-2.0 ."
+        },
+        {
+          "url": "https://github.com/simeronAI/marlin",
+          "quote": "ollama run marlin-4b --hidethinking vllm serve SimeronAI/Marlin-4B"
+        },
+        {
+          "url": "https://github.com/simeronAI/marlin",
+          "quote": "Or with llama.cpp (full stacked speed flags)"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Meta open-sources Stem Fission for music source separation",
+      "summary": "Stem Fission splits a song into vocals, bass, drums and other instruments, and Meta says human listeners rate its outputs as highly as ground truth stems on average. Code and weights are under the MIT license and it runs from one command after a pip install, useful for music editing or karaoke apps.",
+      "sources": [
+        {
+          "candidate_id": "c_3d6affbaea",
+          "url": "https://huggingface.co/facebook/stem-fission"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/facebook/stem-fission",
+          "quote": "Stem Fission is a music source separation model. It takes a song and splits it into vocals, bass, drums, and other instruments."
+        },
+        {
+          "url": "https://huggingface.co/facebook/stem-fission",
+          "quote": "At the time of release, it's state-of-the-art, providing extremely high quality results. Human listeners rate the quality of its outputs just as highly as ground truth stems (on average)."
+        },
+        {
+          "url": "https://huggingface.co/facebook/stem-fission",
+          "quote": "The code and the weights are released under the MIT license ."
+        },
+        {
+          "url": "https://huggingface.co/facebook/stem-fission",
+          "quote": "pip install git+https://github.com/facebookresearch/stem-fission stem-fission song.wav The weights are downloaded on first use."
+        }
+      ],
+      "tags": [
+        "语音",
+        "开源",
+        "模型"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Semantic Router Labs releases MOBIUS-1 Flash, a loop transformer for decisions",
+      "summary": "MOBIUS-1 Flash runs its middle layers twice and takes text, an image, a video or a PDF, returning an answer and how sure it is; its authors report 93.1% on Decision Bench in their own run and up to 4,096 questions in one request. The INT4 version is 6.4 GiB and fits a 12 GB graphics card, handy for batch classification, extraction and verification.",
+      "sources": [
+        {
+          "candidate_id": "c_0bb05d386f",
+          "url": "https://huggingface.co/vllm-sr/mobius-1-flash"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+          "quote": "A Loop Transformer built to decide. Give it a text, an image, a video or a PDF. It gives you an answer, and how sure it is."
+        },
+        {
+          "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+          "quote": "93.1% on Decision Bench in our own run, above Claude Sonnet 5, GPT-5.6 Luna and GLM-5.3-Flash. Ask everything at once. 64 questions in 222 ms, up to 4,096 in one request."
+        },
+        {
+          "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+          "quote": "6.4 GiB in INT4. A 12 GB graphics card holds it with everything on."
+        },
+        {
+          "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+          "quote": "title = {{MOBIUS-1 Flash}: A Loop Transformer for Decisions}"
+        },
+        {
+          "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+          "quote": "Follow Semantic Router Labs"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Paper: SpeedCUA pairs a 4B executor with a 27B supervisor for real-time computer use",
+      "summary": "In SpeedCUA a 4B executor performs GUI and coding actions while a 27B supervisor plans, corrects and takes over difficult tasks, trained together with collaborative self-play RL. The authors report state-of-the-art task scores among specialized CUA models of comparable size on OSWorld-Verified and OSWorld 2.0, finishing tasks substantially faster, a recipe for lowering agent latency.",
+      "sources": [
+        {
+          "candidate_id": "c_e2f100e89b",
+          "url": "https://huggingface.co/papers/2612.41976"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.41976",
+          "quote": "A 4B executor performs GUI and coding actions , while a 27B supervisor provides plans and corrective guidance, reviews task completion, and takes over difficult tasks."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.41976",
+          "quote": "SpeedCUA achieves state-of-the-art task scores among specialized CUA models with comparable size on OSWorld-Verified and OSWorld 2.0 , while completing tasks substantially faster than baselines."
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Paper: ReDAPT turns post-trained Transformers into looped models",
+      "summary": "ReDAPT adapts fully post-trained Transformers to three passes through their middle layers with SFT, then improves reasoning with on-policy distillation, tested on six models across the Qwen3, OLMo 3 and Ministral 3 families. Average gains are 13.4 percentage points on competition math and 19.3 points on code generation, adding reasoning depth without training from scratch.",
+      "sources": [
+        {
+          "candidate_id": "c_8e63cca884",
+          "url": "https://huggingface.co/papers/2612.44397"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.44397",
+          "quote": "We apply ReDAPT to six models across the Qwen3, OLMo 3, and Ministral 3 families, ranging from a 1.7B dense model to a 30B mixture-of-experts model. The average gains over the starting models are 13.4 percentage points on competition math and 19.3 points on code generation for all six models"
+        }
+      ],
+      "tags": [
+        "论文",
+        "推理",
+        "训练"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Kanti Tiny: a 254 KB open-source English TTS for microcontrollers",
+      "summary": "Kanti Tiny is an open-source English neural voice that fits on a microcontroller at 254 KB with its engine, outputs 24 kHz mono audio, and ships code and weights under Apache-2.0, free in products you sell. The larger Kanti Small can be played on the site, with open weights coming in the next days; a fit for offline voice in firmware and IoT devices.",
+      "sources": [
+        {
+          "candidate_id": "c_1b59f7b0c4",
+          "url": "https://kantiai.com/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://kantiai.com/",
+          "quote": "Kanti Tiny is an open-source English voice that fits on a microcontroller. It’s 254 KB , engine included."
+        },
+        {
+          "url": "https://kantiai.com/",
+          "quote": "Output 24 kHz mono. Both voices are plain C99"
+        },
+        {
+          "url": "https://kantiai.com/",
+          "quote": "Apache-2.0 for the code and the weights. Free in products you sell."
+        },
+        {
+          "url": "https://kantiai.com/",
+          "quote": "Kanti Small is next: you can play it here now, and its open weights are coming in the next days."
+        }
+      ],
+      "tags": [
+        "语音",
+        "开源",
+        "工具"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/simeronAI/marlin"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/facebook/stem-fission"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-flash"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.44721"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.41976"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.44397"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://kantiai.com/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-30T04:37:14+00:00",
+    "checked_links": false,
+    "dropped": [],
+    "warnings": []
+  }
+}
