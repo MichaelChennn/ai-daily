@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2026-12-31T04:36:32+00:00",
+  "highlights": [
+    "Alibaba ATH introduced Qwen-Image-3.5, a new model for image generation and editing.",
+    "NAVER's HyperCLOVA X OMNI completes 88.3% of 692 tasks on 24 live Korean sites, at 0.46 US cents per task.",
+    "The open-source SWE-Xplorer tree search lifts SWE-bench Verified from 54.6% to 61.4% at lower API cost."
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "Alibaba introduces Qwen-Image-3.5 for image generation and editing",
+      "summary": "Alibaba ATH introduced Qwen-Image-3.5, a new model for both image generation and editing that supports text-to-image. The launch post's title, \"From Generation to the 100th Edit\", puts creating and repeatedly editing an image in one model; developers building image apps should watch for how it can be accessed.",
+      "sources": [
+        {
+          "candidate_id": "c_dbf9b63887",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "模型",
+        "图像",
+        "多模态"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "NAVER's HyperCLOVA X OMNI targets agents on real-world services",
+      "summary": "HyperCLOVA X OMNI takes text, images, video and audio and replies with text and tool calls; on 692 tasks across 24 live Korean sites it completes 88.3% in a vision-based mode, within 3.9 points of the best commercial API model compared, at 0.46 US cents per task, the lowest of six measured models. The report also finds that a policy in the prompt is not enough, and stating the facts of a request first raises policy-following from 34.4% to 47.2% of episodes, a useful lesson for teams shipping service agents.",
+      "sources": [
+        {
+          "candidate_id": "c_0170506490",
+          "url": "https://huggingface.co/papers/2612.43893"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.43893",
+          "quote": "On K-OnlineWebArena, our internal web agent benchmark of 692 tasks on 24 live Korean sites, it completes 88.3% in a vision-based mode, within 3.9 points of the best commercial API model we compare."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.43893",
+          "quote": "Its efficient mixture-of-experts architecture and vision-based input keep one task at 0.46 US cents at the GPU rental price, the lowest of six measured models."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "多模态",
+        "论文"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "SWE-Xplorer scales coding agents with iterative tree search",
+      "summary": "SWE-Xplorer explores alternative repair paths in each iteration, merges paths with the same code state and picks a final patch by tournament. On SWE-bench Verified (gpt-5-mini), going from three to five iterations lifts it from 54.6% to 61.4%, while SWE-Search moves from 54.2% to 54.8%, with 64.9% lower reported API cost; the resources are open-sourced for teams trading compute for repair rate.",
+      "sources": [
+        {
+          "candidate_id": "c_e594445947",
+          "url": "https://huggingface.co/papers/2612.44936"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.44936",
+          "quote": "increasing from three to five iterations improves SWE-Xplorer from 54.6% to 61.4%, while the prior tree-search framework SWE-Search improves from 54.2% to 54.8%."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.44936",
+          "quote": "SWE-Xplorer achieves this higher accuracy with 64.9% lower reported API cost and 32.2% lower average runtime"
+        }
+      ],
+      "tags": [
+        "代码",
+        "Agent",
+        "论文"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Study tests coding agents that edit model weights without gradients",
+      "summary": "Coding agents found it hard to improve reasoning by editing weights directly: fixing a repetition bug explained much of a previously reported MATH-500 gain. They did better at controlling reply format and repairing training faults: GPT-6.3 reached 95.6% mean compliance across five output rules and recovered 78.2% of the lost score across twelve damaged RL runs, versus 23.5% for a fixed script, suggesting weight editing as a third way to steer training.",
+      "sources": [
+        {
+          "candidate_id": "c_55497710ae",
+          "url": "https://huggingface.co/papers/2612.44245"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "训练",
+        "Agent",
+        "论文"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "YiMu v1 generates a directable audiovisual avatar in real time",
+      "summary": "Given a reference image, a voice reference and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video, and users can direct movements, object interactions and scene edits during generation; it adapts the bidirectional MiniMax-H3 backbone to causal autoregressive generation. YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms, worth following for real-time avatar and interactive video work.",
+      "sources": [
+        {
+          "candidate_id": "c_3ce61dbc3a",
+          "url": "https://huggingface.co/papers/2612.45409"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.45409",
+          "quote": "YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms."
+        }
+      ],
+      "tags": [
+        "视频",
+        "多模态",
+        "论文"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "PixelWorld has an LLM write code that outputs video frames directly",
+      "summary": "PixelWorld is a training-free framework in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames, with no physics engine, 3D renderer or diffusion model. Across 9 benchmarks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics, an approach to physically consistent video that can cost less than commercial video APIs.",
+      "sources": [
+        {
+          "candidate_id": "c_5d37fe1672",
+          "url": "https://huggingface.co/papers/2612.47147"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "视频",
+        "代码",
+        "论文"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Cast co-locates agents to cut multi-agent LLM serving latency",
+      "summary": "Cast picks which agents share a serving instance with a cost model for prefix KV reuse, cutting mean call latency by up to 44% and mean job completion time by up to 42% relative to Agentix across four multi-agent workflows.",
+      "sources": [
+        {
+          "candidate_id": "c_6eeeb221c4",
+          "url": "https://huggingface.co/papers/2612.46239"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "推理",
+        "Agent",
+        "论文"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "LossSlice speeds up agent fine-tuning by updating only supervised positions",
+      "summary": "In Shared-KV Transformers, LossSlice updates only supervised positions in upper layers while preserving all parameter gradients, speeding up fine-tuning on Gemma-4-E4B by 1.47times on search and 1.37times on coding.",
+      "sources": [
+        {
+          "candidate_id": "c_04a39dcfbc",
+          "url": "https://huggingface.co/papers/2612.46746"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "训练",
+        "Agent",
+        "论文"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Ruler-SI adapts evaluation budgets for self-improving agents",
+      "summary": "Ruler-SI allocates evaluation tasks based on score differences and evaluation noise and rejects weak candidates early, cutting evaluation tokens by 35% with test-set gains comparable to native validation.",
+      "sources": [
+        {
+          "candidate_id": "c_f6421ddf3e",
+          "url": "https://huggingface.co/papers/2612.43788"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "Agent",
+        "论文"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "A coding agent's pure-Python classifier beats AlexNet on ImageNet",
+      "summary": "In this post, 6.3 Astra wrote an ImageNet classifier with no neural networks or gradient descent that reaches 66.0% top-1, ahead of AlexNet at 56.5% and less than four points shy of ResNet-18 at 69.8%, with steps to reproduce the experiments.",
+      "sources": [
+        {
+          "candidate_id": "c_15b0264858",
+          "url": "https://trinkle23897.github.io/beating-neural-nets/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trinkle23897.github.io/beating-neural-nets/",
+          "quote": "Six months later, 6.3 Astra wrote it. It got 66.0% top-1 accuracy on ImageNet, ahead of AlexNet at 56.5% and less than four percentage points shy of ResNet-18 at 69.8%."
+        }
+      ],
+      "tags": [
+        "代码",
+        "Agent"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.44245"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.43893"
+    },
+    {
+      "via": "websearch",
+      "query": "Qwen-Image-3.5 release December 2026"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.44936"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.45409"
+    }
+  ],
+  "lang": "en",
+  "validation": {
+    "validated_at": "2026-12-31T04:36:32+00:00",
+    "checked_links": false,
+    "dropped": [
+      {
+        "title": "Microsoft's FocalRL repairs key actions for long-horizon agent RL",
+        "section": "brief",
+        "candidates": [
+          "c_744553a23f"
+        ],
+        "reasons": [
+          "summary longer than 250 characters"
+        ]
+      }
+    ],
+    "warnings": [
+      "2 headline items (target 3-5)"
+    ]
+  }
+}
