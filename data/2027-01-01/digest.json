@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2027-01-01T04:38:43+00:00",
+  "highlights": [
+    "SpaceX Super Intelligence 发布 Grok 5 测试版，API 定价为输入 $2/M、输出 $6/M。",
+    "River 开放 2.66T 参数的基座模型 River-1 Base。",
+    "Gemini 3.8 Flash 和 3.6 Flash 的 API 价格从 1 月 1 日起翻倍。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "SpaceX Super Intelligence 发布 Grok 5 测试版",
+      "summary": "Grok 5 是 1.8 trillion 参数的 looped transformer，在 100 trillion tokens 上训练，定位编码、工程和知识工作，目前以 beta 形式开放申请。API 定价为输入 $2/M、输出 $6/M、缓存 $0.2/M，beta 期间 API 五折；想比较前沿模型的开发者可以申请试用，官方称它在 SpaceX 和 Tesla 的工程基准上超过所有公开模型。",
+      "sources": [
+        {
+          "candidate_id": "c_c00eb5695d",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "candidate_id": "c_c00eb5695d",
+          "url": "https://news.ycombinator.com/item?id=51138528"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://spacexsi.com/news/grok-5",
+          "quote": "Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens."
+        },
+        {
+          "url": "https://spacexsi.com/news/grok-5",
+          "quote": "Grok 5 is priced at $2/M input, $6/M output, and $0.2/M cached tokens. During the beta, API pricing is 50% off and we have substantially higher usage limits."
+        },
+        {
+          "url": "https://spacexsi.com/news/grok-5",
+          "quote": "On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models."
+        }
+      ],
+      "tags": [
+        "模型",
+        "代码",
+        "产品"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "River 开放 2.66T 参数基座模型 River-1 Base",
+      "summary": "新实验室 River（CEO 为 xAI 联合创始人 Igor Babuschkin）在 Hugging Face 发布 River-1 Base：2.66T 总参数、每 token 激活 52.8B 的 MoE 基座模型，原生 1M 上下文，训练了 15.42T tokens，按 River Open Model License Agreement 发布。它是未经指令微调的基座检查点，许可要求下游模型名称带上 River，适合有算力做后训练或研究的团队。",
+      "sources": [
+        {
+          "candidate_id": "c_df685ceb83",
+          "url": "https://huggingface.co/riverai-org/River-1-Base"
+        },
+        {
+          "candidate_id": "c_5d8903b037",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/riverai-org/River-1-Base",
+          "quote": "River-1 Base is a 2.66T-parameter ( 52.8B active per token, 50.4× sparsity), native 1M-context pretrained Mixture-of-Experts foundation model trained on 15.42T tokens."
+        },
+        {
+          "url": "https://huggingface.co/riverai-org/River-1-Base",
+          "quote": "River-1 Base is a pretrained base checkpoint, not an instruction-tuned or chat model."
+        },
+        {
+          "url": "https://huggingface.co/riverai-org/River-1-Base",
+          "quote": "Released under the River Open Model License Agreement"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "quote": "River’s CEO and co-founder is Igor Babuschkin , who previously co-founded xAI."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "quote": "released under an open weight license that requires that any downstream model clearly carry “River” in its name."
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "训练"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "Gemini 3.8 Flash 与 3.6 Flash 的 API 价格今起翻倍",
+      "summary": "从 1 月 1 日起，Gemini 3.8 Flash 和 3.6 Flash 的付费 API 输入价从 $0.75 涨到 $1.50、输出从 $3.75 涨到 $7.50（每 1M tokens），Caching、Batch 和 Priority 也同步翻倍。用这两个模型跑量的开发者要重新核算成本，或评估 Flash-Lite 等替代。",
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing",
+          "title": "Gemini API pricing"
+        },
+        {
+          "candidate_id": "c_cb37b1584e",
+          "url": "https://news.ycombinator.com/item?id=51130664"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "产品",
+        "行业"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "Agnes AI 发布 Agnes 3.1 Flash 与 Pro 多模态 MoE 模型",
+      "summary": "Agnes AI 在 Hugging Face 发布两个视觉语言 MoE 模型：Agnes 3.1 Flash 约 42B 参数、每 token 激活约 4.4B，权重和代码以 Apache License 2.0 发布；Agnes 3.1 Pro 约 147B 参数、激活约 8.3B，使用自定义许可。Flash 的宽松许可适合想本地部署多模态模型的团队，模型卡里的评测是自家给出的。",
+      "sources": [
+        {
+          "candidate_id": "c_727c790733",
+          "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash"
+        },
+        {
+          "candidate_id": "c_37a79c18e3",
+          "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+          "quote": "The language model has ~42B parameters with ~4.4B activated per token"
+        },
+        {
+          "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+          "quote": "The model weights and the code in this repository are released under the Apache License 2.0 ."
+        },
+        {
+          "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+          "quote": "The language model has ~147B parameters with ~8.3B activated per token"
+        }
+      ],
+      "tags": [
+        "模型",
+        "开源",
+        "多模态"
+      ]
+    },
+    {
+      "section": "model",
+      "title": "字节发布端侧生图与编辑模型 DreamLite2",
+      "summary": "ByteDance 的 DreamLite2 是 0.39B 的紧凑 Diffusion Transformer，在移动端统一文生图和单图、多图指令编辑；蒸馏版 DreamLite2 Mobile 只需 4 步去噪、不用 CFG。权重为 CC BY-NC 4.0，不能商用，适合研究端侧图像生成。",
+      "sources": [
+        {
+          "candidate_id": "c_2e120446cf",
+          "url": "https://huggingface.co/ByteDance/DreamLite2"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/ByteDance/DreamLite2",
+          "quote": "DreamLite2 is a compact Diffusion Transformer ( 0.39B ) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices."
+        },
+        {
+          "url": "https://huggingface.co/ByteDance/DreamLite2",
+          "quote": "DreamLite2 Mobile performs inference in 4 denoising steps without classifier-free guidance (CFG)."
+        },
+        {
+          "url": "https://huggingface.co/ByteDance/DreamLite2",
+          "quote": "The model weights are released under CC BY-NC 4.0. Commercial use is not permitted by this license."
+        }
+      ],
+      "tags": [
+        "模型",
+        "图像"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "llama.cpp v1.3.0：新增 GLM-5.4 等模型支持与磁盘级 MoE 缓存",
+      "summary": "llama.cpp v1.3.0 新增 GLM-5.4、MiniCPM-o 5.5、Granite Docling V2 等模型支持，MoE 缓存加入磁盘支撑的 host 层，并新增 BF16 激活、sparse-KV offload 和持久化的服务端 prompt 缓存，ggml 升到 v1.4.0。本地跑大 MoE 模型、或用 llama serve 做服务的开发者值得升级。",
+      "sources": [
+        {
+          "candidate_id": "c_a93ec21ebe",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "工具",
+        "开源",
+        "推理"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "Hugging Face 发布 ARD 1.0 与数据发现服务 Banyan",
+      "summary": "Agentic Resource Discovery（ARD）1.0 让 agent 在运行时按标准方式查找 MCP 服务器、Agent Skills、Spaces 和数据；基于它的 Banyan 收录 SEC、World Bank 等发布方的 125,000 多个公开变量，只描述数据源，agent 再去发布方取实时数据。把 MCP 客户端指向 Banyan 的端点即可使用，无需 API key。",
+      "sources": [
+        {
+          "candidate_id": "c_2b4060367b",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "quote": "Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census."
+        },
+        {
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "quote": "giving agents a standard way to search for MCP servers, Agent Skills, and Spaces at runtime"
+        },
+        {
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "quote": "No API key required. ARD reaches 1.0: From tools and skills to data"
+        }
+      ],
+      "tags": [
+        "Agent",
+        "工具"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "OmniALE：专业音视频任务上，最强 agent 平均仅 62.34 分",
+      "summary": "OmniALE 基准包含 8 个领域的 88 个长程专业音视频任务，agent 在带专业媒体软件和 24 个本地专家模型的 GPU 环境中交付成品。17 个模型-harness 配置中排名第一的 Claude Opus 5.6 平均只有 62.34/100，70.5% 的零分来自缺少交付物或未过校验，做多模态 agent 的团队可以用它找短板。",
+      "sources": [
+        {
+          "candidate_id": "c_4726852480",
+          "url": "https://huggingface.co/papers/2612.48994"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.48994",
+          "quote": "top-ranked Claude Opus 5.6 averages 62.34 / 100"
+        }
+      ],
+      "tags": [
+        "论文",
+        "Agent",
+        "多模态"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "WoRV-0：在仿真中训练的 9B 机器人控制 VLM",
+      "summary": "WoRV-0 是在仿真中训练的 9B VLM，能记住已不可见的证据、从动作结果推断规则，并通过文本化的 Adaptive Keypose 控制机器人。只用 401 H200 GPU-hours、26K 条仿真示范，单个检查点在 RoboMME 上成功率 93.1%、LIBERO-PRO 上 71.5%；权重、代码和数据已公开。",
+      "sources": [
+        {
+          "candidate_id": "c_295f3805bc",
+          "url": "https://huggingface.co/papers/2612.47164"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.47164",
+          "quote": "After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations , a single checkpoint achieves 93.1% success on RoboMME"
+        }
+      ],
+      "tags": [
+        "论文",
+        "多模态",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "SkyCUA：快慢双速的实时电脑操作 agent",
+      "summary": "SkyCUA 在共享的冻结骨干上学会直接预测点击，把慢速教师推理前的隐状态蒸馏给快速策略，难的步骤再交给冻结模型并留下短计划。它在桌面、网页和移动网页任务上降低推理时间，多数多步基准上超过原生推理，对需要低延迟的 computer-use agent 有参考价值。",
+      "sources": [
+        {
+          "candidate_id": "c_a8d63299f8",
+          "url": "https://huggingface.co/papers/2612.48821"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "Youtu-VL-GUI：只靠屏幕、鼠标和键盘的小型桌面 agent",
+      "summary": "Youtu-VL-GUI 用紧凑模型仅通过截图、鼠标和键盘操作 macOS、Windows 和 Ubuntu，训练结合已验证示范的 SFT 和在真实桌面上的强化学习，用前缀树给单个回合分配奖励。在纯 GUI 评测中，它以最强开源 agent 一小部分的激活参数取得有竞争力的表现，说明不依赖 shell 或应用 API 的路线可行。",
+      "sources": [
+        {
+          "candidate_id": "c_78853a626e",
+          "url": "https://huggingface.co/papers/2612.48633"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "论文",
+        "Agent"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Raschka 年度回顾《The State of LLMs 2026》",
+      "summary": "Sebastian Raschka 回顾 2026 年 LLM 进展，统计全年 98 个主要开放权重 LLM 发布，并讨论架构变化、训练和文本分类器回归等话题。",
+      "sources": [
+        {
+          "candidate_id": "c_071e9c9d43",
+          "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "行业",
+        "模型"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Claude Desktop 隐私集体诉讼在加州北区联邦法院提起",
+      "summary": "Hall Attorneys 公布 Boswell v. Anthropic, PBC 的起诉状，针对 Claude Desktop 隐私问题，目前仅为指控，尚未认证集体。",
+      "sources": [
+        {
+          "candidate_id": "c_ebd13d862c",
+          "url": "https://www.hallattorneys.com/dockets/anthropic"
+        },
+        {
+          "candidate_id": "c_f846567c4e",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hallattorneys.com/dockets/anthropic",
+          "quote": "Boswell v. Anthropic, PBC · 56 pages. The complaint contains allegations only; no findings have been made and no class has been certified."
+        }
+      ],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://spacexsi.com/news/grok-5"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/riverai-org/River-1-Base"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/ByteDance/DreamLite2"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.48994"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.47164"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.48821"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.48633"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.hallattorneys.com/dockets/anthropic"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://pathguided.com/reports/workhorses"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/"
+    },
+    {
+      "via": "websearch",
+      "query": "Kimi 3.2 Flash 332B Moonshot release"
+    }
+  ],
+  "validation": {
+    "validated_at": "2027-01-01T04:38:49+00:00",
+    "checked_links": true,
+    "dropped": [
+      {
+        "title": "独立评测：三款低价模型加引导后在编码任务上超过 Opus 5.5",
+        "section": "brief",
+        "candidates": [
+          "c_7a9b007253"
+        ],
+        "reasons": [
+          "summary longer than 120 characters"
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}
