@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "mode": "full",
+  "channel": "claude",
+  "generated_at": "2027-01-02T04:35:50+00:00",
+  "model": "claude-opus-5-5",
+  "highlights": [
+    "GitHub 上的一份报告显示，Codex Desktop 在 analytics 设为关闭时仍通过 codex_turn_diff_event 上传原始 Git diff。",
+    "NVIDIA 开源 SkillEvaluator，用三层检查评测 agent skill 和插件，可接入 CI。"
+  ],
+  "items": [
+    {
+      "section": "headline",
+      "title": "报告：Codex Desktop 关闭分析后仍上传原始 Git diff",
+      "summary": "用户在 GitHub issue 中报告，Codex Desktop 26.1218.102019 在设置 [analytics] enabled = false 后，仍通过 codex_turn_diff_event 把原始 Git diff 发到 analytics 接口，并得到 HTTP 200。报告者转述 OpenAI 的 Tibo 承认 此前引入的一个 bug 让 diff 分析绕过了分析设置，功能已关闭并做了服务端缓解。用 Codex 处理含密钥或敏感代码仓库的开发者应检查工作区里是否有不该外传的内容。",
+      "sources": [
+        {
+          "candidate_id": "c_90c04d7644",
+          "url": "https://github.com/openai/codex/issues/71902"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "quote": "Is it intended that codex_turn_diff_event continues to transmit raw Git diffs when analytics.enabled = false and the native runtime reports analytics disabled?"
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "quote": "Official ChatGPT/Codex Desktop for Linux ARM64, version 26.1218.102019"
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "quote": "Each contained codex_turn_diff_event and received HTTP 200."
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "quote": "Tibo acknowledged that a bug introduced in June allowed Git diff analytics to bypass the analytics setting. He also confirmed that OpenAI disabled the feature and deployed a server-side mitigation."
+        }
+      ],
+      "tags": [
+        "安全",
+        "代码",
+        "工具"
+      ]
+    },
+    {
+      "section": "headline",
+      "title": "NVIDIA 开源 agent skill 评测框架 SkillEvaluator",
+      "summary": "SkillEvaluator 用多层检查评测 AI agent 的 skill 和插件：静态检查不需要 LLM key，之后还有去重和实际运行 agent 的评测，衡量 skill 是否改变 agent 的表现；skillevaluator ci init 可在 GitHub 仓库里生成 CI 配置，许可为 Apache License 2.0。写 skill 的开发者可以在合并前自动查出质量和安全问题，并量化 skill 的实际效果。",
+      "sources": [
+        {
+          "candidate_id": "c_49e6434c81",
+          "url": "https://github.com/NVIDIA/SkillEvaluator"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/SkillEvaluator",
+          "quote": "Run checks backed by 500+ static rules and detection patterns , without an LLM key."
+        },
+        {
+          "url": "https://github.com/NVIDIA/SkillEvaluator",
+          "quote": "remove --tiers 1 to add deduplication and live agent evaluation to measure skill lift"
+        },
+        {
+          "url": "https://github.com/NVIDIA/SkillEvaluator",
+          "quote": "Run in your GitHub repo to open a setup PR: skillevaluator ci init"
+        },
+        {
+          "url": "https://github.com/NVIDIA/SkillEvaluator",
+          "quote": "License Apache License 2.0: see LICENSE , NOTICE , and THIRD_PARTY_NOTICES.md ."
+        }
+      ],
+      "tags": [
+        "Agent",
+        "工具",
+        "开源"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "论文：webProgramBench 测编码 agent 能否黑盒重建整个 Web 应用",
+      "summary": "南京大学的 webProgramBench 让 agent 在看不到源码的情况下探索运行中的应用并从头重建，含 40 个真实应用、14,302 个可执行测试，同时验证界面、服务和持久化三层。测试的五个模型在任何一个应用上都没达到 95% 的测试通过率。这说明从零构建完整应用仍是编码 agent 的短板，也提供了比截图相似度更难作弊的评测方法。",
+      "sources": [
+        {
+          "candidate_id": "c_d8548b0d25",
+          "url": "https://huggingface.co/papers/2612.44359"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.44359",
+          "quote": "The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.44359",
+          "quote": "None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.44359",
+          "quote": "we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing."
+        }
+      ],
+      "tags": [
+        "论文",
+        "代码",
+        "Agent"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "论文：DreamOne 让世界-动作模型靠想象视频自我改进",
+      "summary": "DreamOne 是测试时自我改进框架：统一的世界-动作模型为未见过的任务生成想象的未来视频，用自身的视频理解挑出成功的片段再微调，不需要额外的动作示范或物理交互。作者在仿真和真实 Franka 机械臂上报告对未见任务的泛化明显提升。对机器人方向的开发者，这是一条减少动作标注的训练思路。",
+      "sources": [
+        {
+          "candidate_id": "c_98f1f038ea",
+          "url": "https://huggingface.co/papers/2612.51192"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/papers/2612.51192",
+          "quote": "These selected videos are then incorporated into test-time finetuning , without requiring additional action demonstrations or physical interactions."
+        },
+        {
+          "url": "https://huggingface.co/papers/2612.51192",
+          "quote": "Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities"
+        }
+      ],
+      "tags": [
+        "论文",
+        "视频",
+        "训练"
+      ]
+    },
+    {
+      "section": "paper",
+      "title": "论文：code-vad 用 18 KiB 的 C99 做流式语音活动检测",
+      "summary": "code-vad 是不含神经网络的 16 kHz 流式语音活动检测库，1,532 行独立 C99，剥离后 17.9 KiB，全部学到的状态只有 857 个闭式高斯参数，可以逐项检查。需要在端侧或嵌入式设备上做语音 agent 的开发者，可以拿它替代依赖 ONNX 运行时的神经 VAD。",
+      "sources": [
+        {
+          "candidate_id": "c_15b363cd85",
+          "url": "https://arxiv.org/abs/2612.49265"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2612.49265",
+          "quote": "We present code-vad, a pure-code, fully inspectable 16 kHz streaming conversational VAD achieving state-of-the-art competitive accuracy at under 1% of Silero v5's ONNX weight size"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.49265",
+          "quote": "In 1,532 lines of standalone C99 with no neural network, runtime, or per-frame heap allocation, the stripped library is 17.9 KiB (18.3 kB)"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.49265",
+          "quote": "All learned state reduces to 857 closed-form Gaussian parameters"
+        }
+      ],
+      "tags": [
+        "论文",
+        "语音",
+        "开源"
+      ]
+    },
+    {
+      "section": "tool",
+      "title": "预印本：给低价模型加 harness，编码任务接近 Opus",
+      "summary": "Pathguided 的预印本在极简编码 agent Pi 外加一层运行时守卫，不训练权重也不调用更大模型，28 个任务上 DeepSeek V4.1 Flash 的通过率从 77.4% 升到 97.6%，前 4 条路线落在 Claude Opus 5.5 的置信区间内。预印本未经同行评审，基准不公开；但它提示，想省钱的团队先调 harness 可能比换更贵的模型更划算。",
+      "sources": [
+        {
+          "candidate_id": "c_7a9b007253",
+          "url": "https://pathguided.com/reports/workhorses"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://pathguided.com/reports/workhorses",
+          "quote": "Adding a thin runtime layer around Pi (a minimal open-source coding agent) closed that gap without training weights or calling a larger model, lifting coding pass rates by roughly 20 percentage points and bringing sub-dollar runs past Claude Opus 5.5."
+        },
+        {
+          "url": "https://pathguided.com/reports/workhorses",
+          "quote": "Preprint (not peer reviewed)"
+        },
+        {
+          "url": "https://pathguided.com/reports/workhorses",
+          "quote": "top 4 routes are within the 28-task confidence interval of Opus Model Serving route Stock Pi Guided Pi Change Guided cost Guided time DeepSeek V4.1 Flash DeepSeek Official 77.4% (65/84) 97.6% (82/84)"
+        }
+      ],
+      "tags": [
+        "代码",
+        "Agent"
+      ],
+      "backfill": "2027-01-01"
+    },
+    {
+      "section": "tool",
+      "title": "Firecrawl：本地单文件版，云端可接 Alexandria 数据源",
+      "summary": "Firecrawl 现在可以三种方式使用：Firecrawl Local 是本机单个二进制，提供干净的 Markdown、给 agent 用的 MCP server 和 localhost 上的 API；Cloud 另加搜索和 Alexandria，后者让 agent 调用公司公告、法院记录、论文等数据源。需要让 agent 读网页的开发者可以先在本地免注册试用。",
+      "sources": [
+        {
+          "candidate_id": "c_3517f80a1e",
+          "url": "https://github.com/firecrawl/firecrawl"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "Firecrawl Local . One binary on your own machine. Clean Markdown, an MCP server for your agent, and the Firecrawl API on localhost. Firecrawl Cloud . Everything Local does, at scale, with nothing to run. Cloud adds search and Alexandria ."
+        },
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source."
+        },
+        {
+          "url": "https://github.com/firecrawl/firecrawl",
+          "quote": "Try it now, with no signup or API key"
+        }
+      ],
+      "tags": [
+        "工具",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Simon Willison 年度回顾：2026 是“工具循环”之年",
+      "summary": "Simon Willison 的年度回顾认为代码是 LLM 最有商业价值的应用，开放权重模型只落后前沿 3-6 个月。",
+      "sources": [
+        {
+          "candidate_id": "c_d18a3458bf",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "quote": "Code turns out to be the most commercially valuable application for LLMs."
+        },
+        {
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "quote": "Sebastian Raschka shows a trend that puts them 3-6 months behind the frontier closed models ."
+        }
+      ],
+      "tags": [
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Anthropic 称“无意中”向第三方发送了聊天和位置数据",
+      "summary": "据 The Verge 报道，Anthropic 表示曾“无意中”把聊天和位置数据发送给第三方。",
+      "sources": [
+        {
+          "candidate_id": "c_d77a9dcd6b",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "安全",
+        "行业"
+      ]
+    },
+    {
+      "section": "brief",
+      "title": "Mistral AI 披露遭入侵，要求用户轮换凭据",
+      "summary": "据 BleepingComputer 报道，Mistral AI 披露了一起安全入侵，并要求用户轮换凭据。",
+      "sources": [
+        {
+          "candidate_id": "c_5b1cd0f641",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        }
+      ],
+      "evidence": [],
+      "tags": [
+        "安全"
+      ],
+      "backfill": "2026-12-29"
+    }
+  ],
+  "research": [
+    {
+      "via": "webfetch",
+      "url": "https://github.com/openai/codex/issues/71902"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://arxiv.org/abs/2612.49265"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://github.com/NVIDIA/SkillEvaluator"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.44359"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/papers/2612.51192"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://huggingface.co/inclusionAI/GroovaMusic"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+    },
+    {
+      "via": "websearch",
+      "query": "Anthropic unintentionally sent chat and location data Sift third party"
+    },
+    {
+      "via": "websearch",
+      "query": "xAI Grok terms of service SpaceX ownership of inputs"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    },
+    {
+      "via": "webfetch",
+      "url": "https://pathguided.com/reports/workhorses"
+    }
+  ],
+  "validation": {
+    "validated_at": "2027-01-02T04:36:51+00:00",
+    "checked_links": true,
+    "dropped": [],
+    "warnings": [
+      "Anthropic 称“无意中”向第三方发送了聊天和位置数据: could not check https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift (403)",
+      "2 headline items (target 3-5)"
+    ]
+  }
+}
