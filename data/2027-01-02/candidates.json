@@ -1,0 +1,2521 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T04:14:22+00:00",
+  "window": {
+    "start": "2027-01-01T03:00:00+00:00",
+    "end": "2027-01-02T04:14:18.806390+00:00"
+  },
+  "stats": {
+    "filtered": 77,
+    "raw": 60,
+    "after_url_merge": 59,
+    "dropped_already_published": 14,
+    "candidates": 45,
+    "clusters": 1,
+    "seen_before": 15,
+    "reported_before": 13
+  },
+  "sources": [
+    {
+      "id": "openai-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.4463084550000005,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "anthropic-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.43560996899999793,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "anthropic-research",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.41258911299999923,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "deepmind-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.10395455899999817,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "google-ai-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.1393160309999999,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "mistral-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.5864419219999988,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "huggingface-blog",
+      "status": "ok",
+      "count": 1,
+      "seconds": 0.11282759999999925,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "meta-ai-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.16566890799999712,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "minimax-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.8268676289999988,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "kimi-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.9907060859999994,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "deepseek-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.9818895079999983,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "deepseek-website",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.45007543699999886,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "qwen-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 2.0192503090000002,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "seed-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.6534564009999997,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "google-research",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.4590149729999986,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "microsoft-research",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.4149039640000005,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "apple-ml-research",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.5045266579999996,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "ai2-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.5002803610000015,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "thinking-machines",
+      "status": "paused",
+      "count": 0,
+      "seconds": 0.0,
+      "error": "paused: failing since 2026-12-03 or earlier, last tried 2026-12-28: HTTPStatusError: Client error '404 Not Found' for url 'https://thinkingmachines.ai/blog/index.xml'",
+      "filtered": {}
+    },
+    {
+      "id": "stability-news",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.5140461599999995,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "baidu-ernie",
+      "status": "paused",
+      "count": 0,
+      "seconds": 0.0,
+      "error": "paused: failing since 2026-12-03 or earlier, last tried 2026-12-28: HTTPStatusError: Client error '404 Not Found' for url 'https://ernie.baidu.com/blog/index.xml'",
+      "filtered": {}
+    },
+    {
+      "id": "xai-news",
+      "status": "ok",
+      "count": 1,
+      "seconds": 0.5469233990000006,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "claude-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.4424917150000027,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "black-forest-labs",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.3361115170000026,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "liquid-ai",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.9950181309999984,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "cohere-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.636847123999999,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "cursor-blog",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.8340303280000008,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "hf-daily-papers",
+      "status": "ok",
+      "count": 6,
+      "seconds": 0.5477185969999994,
+      "error": null,
+      "filtered": {
+        "min_upvotes": 15
+      }
+    },
+    {
+      "id": "github-releases",
+      "status": "ok",
+      "count": 1,
+      "seconds": 3.248097187999999,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "github-trending",
+      "status": "ok",
+      "count": 9,
+      "seconds": 1.9953548480000016,
+      "error": null,
+      "filtered": {
+        "not_ai": 6
+      }
+    },
+    {
+      "id": "hf-trending-models",
+      "status": "ok",
+      "count": 30,
+      "seconds": 0.5082565439999982,
+      "error": null,
+      "filtered": {
+        "noisy_model": 14,
+        "max_age_days": 6
+      }
+    },
+    {
+      "id": "simon-willison",
+      "status": "ok",
+      "count": 1,
+      "seconds": 0.641024201999997,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "interconnects",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.8175847350000005,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "import-ai",
+      "status": "disabled",
+      "count": 0,
+      "seconds": 0.0,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "latent-space",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.9859640630000008,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "sebastian-raschka",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.3261767799999973,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "karpathy",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.5311169999999983,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "lilian-weng",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.46575877200000093,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "answer-ai",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.9688386820000012,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "sam-altman",
+      "status": "ok",
+      "count": 0,
+      "seconds": 1.0162024859999974,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "ethan-mollick",
+      "status": "ok",
+      "count": 0,
+      "seconds": 0.7443132169999984,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "kexue-fm",
+      "status": "ok",
+      "count": 0,
+      "seconds": 2.021568938999998,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "recode-china-ai",
+      "status": "disabled",
+      "count": 0,
+      "seconds": 0.0,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "chinai",
+      "status": "disabled",
+      "count": 0,
+      "seconds": 0.0,
+      "error": null,
+      "filtered": {}
+    },
+    {
+      "id": "hackernews",
+      "status": "ok",
+      "count": 12,
+      "seconds": 1.4128437289999987,
+      "error": null,
+      "filtered": {
+        "not_ai": 36
+      }
+    },
+    {
+      "id": "reddit-ai",
+      "status": "paused",
+      "count": 0,
+      "seconds": 0.0,
+      "error": "paused: failing since 2026-12-03 or earlier, last tried 2026-12-28: HTTPStatusError: Client error '404 Not Found' for url 'https://www.reddit.com/r/LocalLLaMA+MachineLearning/top/.rss?t=day&limit=50'",
+      "filtered": {}
+    }
+  ],
+  "clusters": [
+    {
+      "id": "k_ec698c6527",
+      "title": "InfronAI/Qwen4-35B-A3B-Cyber",
+      "candidate_ids": [
+        "c_ec698c6527",
+        "c_6d2ff8d8e3"
+      ]
+    }
+  ],
+  "filtered": [
+    {
+      "source": "hf-daily-papers",
+      "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+      "url": "https://huggingface.co/papers/2612.49296",
+      "reason": "min_upvotes",
+      "value": "upvotes 9 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+      "url": "https://huggingface.co/papers/2612.48314",
+      "reason": "min_upvotes",
+      "value": "upvotes 9 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "url": "https://huggingface.co/papers/2612.51119",
+      "reason": "min_upvotes",
+      "value": "upvotes 6 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+      "url": "https://huggingface.co/papers/2612.47860",
+      "reason": "min_upvotes",
+      "value": "upvotes 4 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+      "url": "https://huggingface.co/papers/2612.47348",
+      "reason": "min_upvotes",
+      "value": "upvotes 3 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "In Search of Lost Consistency in Dataset Distillation",
+      "url": "https://huggingface.co/papers/2612.43762",
+      "reason": "min_upvotes",
+      "value": "upvotes 3 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+      "url": "https://huggingface.co/papers/2612.51060",
+      "reason": "min_upvotes",
+      "value": "upvotes 2 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
+      "url": "https://huggingface.co/papers/2612.49429",
+      "reason": "min_upvotes",
+      "value": "upvotes 2 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era",
+      "url": "https://huggingface.co/papers/2612.50249",
+      "reason": "min_upvotes",
+      "value": "upvotes 2 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
+      "url": "https://huggingface.co/papers/2609.37656",
+      "reason": "min_upvotes",
+      "value": "upvotes 2 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+      "url": "https://huggingface.co/papers/2612.49288",
+      "reason": "min_upvotes",
+      "value": "upvotes 1 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+      "url": "https://huggingface.co/papers/2612.48018",
+      "reason": "min_upvotes",
+      "value": "upvotes 1 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning",
+      "url": "https://huggingface.co/papers/2612.49350",
+      "reason": "min_upvotes",
+      "value": "upvotes 1 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "Successful, but Lucky: Policy-Free Physical Health Checks and Repair for Robot Demonstrations",
+      "url": "https://huggingface.co/papers/2612.36489",
+      "reason": "min_upvotes",
+      "value": "upvotes 0 < 10"
+    },
+    {
+      "source": "hf-daily-papers",
+      "title": "ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting",
+      "url": "https://huggingface.co/papers/2612.41929",
+      "reason": "min_upvotes",
+      "value": "upvotes 0 < 10"
+    },
+    {
+      "source": "github-trending",
+      "title": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "github-trending",
+      "title": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "github-trending",
+      "title": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "github-trending",
+      "title": "soxoj/maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "github-trending",
+      "title": "google/osv-scanner",
+      "url": "https://github.com/google/osv-scanner",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "github-trending",
+      "title": "LadybirdBrowser/ladybird",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "unsloth/Qwen4-35B-A3B-GGUF",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "Lightricks/LTX-2.5",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "reason": "max_age_days",
+      "value": "162 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "pewdsiepie/Ajax-9B-GGUF",
+      "url": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "url": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "black-forest-labs/flux-3-image-klein-comfy",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+      "reason": "max_age_days",
+      "value": "79 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "facebook/sam-3d-body-dinov3",
+      "url": "https://huggingface.co/facebook/sam-3d-body-dinov3",
+      "reason": "max_age_days",
+      "value": "410 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+      "reason": "max_age_days",
+      "value": "989 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "openbmb/MiniCPM-o-5_5-gguf",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "facebook/sam3",
+      "url": "https://huggingface.co/facebook/sam3",
+      "reason": "max_age_days",
+      "value": "420 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "reason": "max_age_days",
+      "value": "513 days old > 45"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-V2-GGUF",
+      "url": "https://huggingface.co/Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-V2-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hf-trending-models",
+      "title": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "reason": "noisy_model",
+      "value": "repo id contains gguf"
+    },
+    {
+      "source": "hackernews",
+      "title": "Stewart Brand has died",
+      "url": "https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "174 new Polymarket accounts bet 18.6x normal before the Iran strike",
+      "url": "https://www.petervijeh.com/projects/iran-strike",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "OpenAudible has been discontinued",
+      "url": "https://openaudible.org/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "U.S. and Israel launch major strikes against Iran",
+      "url": "https://www.axios.com/2027/01/01/us-strikes-iran-major-combat",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Is there anything left in the dream of cold fusion?",
+      "url": "https://www.quantamagazine.org/is-there-anything-left-in-the-dream-of-cold-fusion-20261102/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Weirdstuff Warehouse Reopens",
+      "url": "https://weirdstuff.com/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "The 1931 Joy of Cooking's ePub is ready for your phone or e-reader",
+      "url": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Fil-C's Legacy Capability Models",
+      "url": "https://fil-c.org/legacy_capability_models",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing",
+      "url": "https://news.ycombinator.com/item?id=51150910",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "2026 Letter",
+      "url": "https://danwang.co/2026-letter/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Tell HN: Travis CI shutting down by July 2027",
+      "url": "https://news.ycombinator.com/item?id=51150413",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "OoOpsie: watch a CPU run code out of order",
+      "url": "https://ooopsie.dev/#program=sum-array",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Print magazines worth supporting?",
+      "url": "https://news.ycombinator.com/item?id=51149801",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "TRELLIS.3",
+      "url": "https://microsoft.github.io/TRELLIS.3/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "A list of disposable email domains",
+      "url": "https://github.com/disposable-email-domains/disposable-email-domains",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "The Kernel is Optional: Running wi-fi drivers in userspace [video]",
+      "url": "https://media.ccc.de/v/40c3-2663-the-kernel-is-optional-running-wi-fi-drivers-in-userspace",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Chongqing on Cyberpunk 35mm",
+      "url": "https://shellzine.net/chongqing-on-cyberpunk-35mm/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "6K Monitors",
+      "url": "https://etbe.coker.com.au/2027/01/01/6k-monitors/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Functor, Applicative, Monad",
+      "url": "https://vitez.me/functor-applicative-monad",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "What if the bottleneck is software demand, not supply?",
+      "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "DINO.mp4: A tiny vision model compiled to H.264",
+      "url": "https://github.com/dimentary/dino-mp4",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "We exposed customer account details on December 30",
+      "url": "https://37signals.com/notice/2026-12-30/post-mortem",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Public Domain Day 2027 in Literature",
+      "url": "https://standardebooks.org/blog/public-domain-day-2027",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Happy Super Prime 2027 New Year to All",
+      "url": "https://t5k.org/curios/page.php?number_id=6053386",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: OoOpsie - Out-of-order pipeline simulator and interactive explorer",
+      "url": "https://ooopsie.dev/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "My ears are getting worse and disk space is getting more expensive",
+      "url": "https://shkspr.mobi/blog/2027/01/my-ears-are-getting-worse-and-disk-space-is-getting-more-expensive/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "localhost has automatic subdomains",
+      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "How not to release historic source code (2024)",
+      "url": "https://www.os2museum.com/wp/how-not-to-release-historic-source-code/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
+      "url": "https://github.com/ianchitdas/Cadence",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: What hidden gems did you ship in 2026?",
+      "url": "https://news.ycombinator.com/item?id=51144935",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Welp, my thesis problem is probably solved now",
+      "url": "https://juliptic.github.io/posts/2026/12/welp/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "A toy phone sold on Amazon had a hidden program in it to check in and send texts",
+      "url": "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: PhotoBomb3D - Print any image and fold it into a 3D cube",
+      "url": "https://henrygetz.github.io/PhotoBomb3D/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
+      "url": "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "The Joy of Kintsugi",
+      "url": "https://www.autodidacts.io/the-joy-of-kintsugi/",
+      "reason": "not_ai",
+      "value": null
+    },
+    {
+      "source": "hackernews",
+      "title": "We got a copy of a scammer's computer drive",
+      "url": "https://techxplore.com/news/2026-12-scammer-revealed.html",
+      "reason": "not_ai",
+      "value": null
+    }
+  ],
+  "dropped": [
+    {
+      "id": "c_2b4060367b",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "published_on": "2027-01-01"
+    },
+    {
+      "id": "c_c00eb5695d",
+      "title": "Introducing Grok 5",
+      "url": "https://spacexsi.com/news/grok-5",
+      "published_on": "2027-01-01"
+    },
+    {
+      "id": "c_020d01bfd9",
+      "title": "openbmb/MiniCPM-o-5_5",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "published_on": "2026-12-30"
+    },
+    {
+      "id": "c_5d0462a341",
+      "title": "sand-ai/MAGI-2",
+      "url": "https://huggingface.co/sand-ai/MAGI-2",
+      "published_on": "2026-12-29"
+    },
+    {
+      "id": "c_fdbfddea98",
+      "title": "neuphonic/neutts-mini-1",
+      "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "published_on": "2026-12-26"
+    },
+    {
+      "id": "c_df685ceb83",
+      "title": "riverai-org/River-1-Base",
+      "url": "https://huggingface.co/riverai-org/River-1-Base",
+      "published_on": "2027-01-01"
+    },
+    {
+      "id": "c_3d6affbaea",
+      "title": "facebook/stem-fission",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "published_on": "2026-12-30"
+    },
+    {
+      "id": "c_727c790733",
+      "title": "Agnes-AI/Agnes-3.1-Flash",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "published_on": "2027-01-01"
+    },
+    {
+      "id": "c_3ca1173efd",
+      "title": "inclusionAI/Ling-3.3-flash",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "published_on": "2026-12-26"
+    },
+    {
+      "id": "c_37a79c18e3",
+      "title": "Agnes-AI/Agnes-3.1-Pro",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "published_on": "2027-01-01"
+    },
+    {
+      "id": "c_0bb05d386f",
+      "title": "vllm-sr/mobius-1-flash",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+      "published_on": "2026-12-30"
+    },
+    {
+      "id": "c_18685160ee",
+      "title": "inclusionAI/Agent-Venus-35BA3B",
+      "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+      "published_on": "2026-12-28"
+    },
+    {
+      "id": "c_2e120446cf",
+      "title": "ByteDance/DreamLite2",
+      "url": "https://huggingface.co/ByteDance/DreamLite2",
+      "published_on": "2027-01-01"
+    },
+    {
+      "id": "c_4d029ffb8a",
+      "title": "inclusionAI/LLaDA3.0-Live",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "published_on": "2026-12-30"
+    }
+  ],
+  "candidates": [
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "url": "https://huggingface.co/papers/2612.51192",
+      "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond...",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 37,
+        "comments": 3,
+        "github_repo": "https://github.com/jyzhang1208/DreamOne",
+        "github_stars": 3,
+        "organization": "Amazon Frontier AI & Robotics"
+      },
+      "tags": [
+        "world-action models",
+        "WAMs",
+        "video generation",
+        "video understanding",
+        "language grounding",
+        "multimodal understanding",
+        "self-rewarded video dreaming",
+        "test-time self-improvement"
+      ],
+      "links": [],
+      "id": "c_98f1f038ea",
+      "key": "arxiv:2612.51192",
+      "cluster_id": "k_98f1f038ea",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "url": "https://huggingface.co/papers/2612.49973",
+      "summary": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 28,
+        "comments": 2,
+        "github_repo": "https://github.com/SlowGuess/Abforge",
+        "github_stars": 0
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_8a938c5955",
+      "key": "arxiv:2612.49973",
+      "cluster_id": "k_8a938c5955",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+      "url": "https://huggingface.co/papers/2612.48539",
+      "summary": "Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the task harder, because rigid free-form objects are difficult to express in code and take many render-and-compare edits to approximate. We argue that such objects should be generated by a dedicated 3D model, so that the VLM can focus on the room structure, objects with moving parts, materials and lighting. Based on this insight, we introduce ReconViaGen-Agent, a framework that improves the scene reconstruction capability of open-weight VLMs without changing their weights. To learn accurate object placement in real scenes, we construct ReconSceneNet, which pairs real RGB-D observations with complete meshes and geometrically verified poses for 61,062 object instances from over 1,000 indoor scenes. We use it to fine-tune the pose branch of ReconViaGen-Occ, an object model that generates posed meshes from RGB-D views and achieves state-of-the-art surface accuracy on SCANnotate++ and ADT Static. Geometric alignment then refines the mesh poses against the input views, and a coding agent builds the rest of the scene around the aligned meshes with per-object error feedback. On ScanNet++ rooms, ReconViaGen-Agent improves the rendering quality and depth accuracy of both DeepSeek-V4.1-Flash and Mistral 5 Flash.",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 13,
+        "comments": 3
+      },
+      "tags": [
+        "vision-language models (VLMs)",
+        "open-weight VLMs",
+        "coding agents",
+        "RGB-D observations",
+        "RGB-D views",
+        "meshes",
+        "posed meshes",
+        "object placement"
+      ],
+      "links": [],
+      "id": "c_b9b79aeeb1",
+      "key": "arxiv:2612.48539",
+      "cluster_id": "k_b9b79aeeb1",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+      "url": "https://huggingface.co/papers/2612.47935",
+      "summary": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1) promises lower runtime and cost, yet existing hierarchical RUAs still face instruction mismatch, frequent and costly VLM verification, and poor failure recovery in novel scenes. To address these issues, we present Reflex-RUA, an efficient hierarchical RUA built on three core designs. First, a fast-slow mixture-of-policies routes routine manipulation to ReflexWAM, a world-action model trained on 1.56M fine-grained subtasks, and switches to a slow VLM-driven 3D-grounded branch for error recovery, stalls, and precision-critical steps. Second, a learnable wrapper of two lightweight VLMs reduces VLM overhead during execution: an advisor supplies in-distribution subtask phrasing to prevent costly retries, while a fast judge monitors execution on the fly and wakes System 2 only when needed. Third, offline recursive co-evolution improves the system iteratively: an external agent diagnoses failures to refine harness strategies and its own diagnosis process, while data flywheels retrain both wrapper models from closed-loop rollouts. Our framework offers two modes: in Reflex-RUA-Turbo, System 2 decides when to use each branch for peak accuracy, whereas Reflex-RUA-Flash defaults to the fast branch and turns to the...",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 13,
+        "comments": 2
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_ddb452e7c7",
+      "key": "arxiv:2612.47935",
+      "cluster_id": "k_ddb452e7c7",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+      "url": "https://huggingface.co/papers/2612.44359",
+      "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application...",
+      "published_at": "2026-12-29T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 21,
+        "comments": 6,
+        "github_repo": "https://github.com/NJUNLP/webProgramBench",
+        "github_stars": 20,
+        "organization": "Nanjing University"
+      },
+      "tags": [
+        "coding agents",
+        "large language models (LLMs)",
+        "frontier LLMs"
+      ],
+      "links": [],
+      "id": "c_d8548b0d25",
+      "key": "arxiv:2612.44359",
+      "cluster_id": "k_d8548b0d25",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-daily-papers",
+      "source_name": "Hugging Face Daily Papers",
+      "tier": 1,
+      "kind": "paper",
+      "title": "MetaEnv: Learning to Build an Agent-Native World",
+      "url": "https://huggingface.co/papers/2612.39189",
+      "summary": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be adapted to better support AI agents. We introduce Agentic World Optimization, a new optimization paradigm that adapts the interconnected ecosystem of human-oriented environments to the distinct capabilities and constraints of AI agents. As an initial step toward realizing this paradigm in existing human-oriented environments, we introduce MetaEnv, an experience-guided framework that uses shared human-centered conventions to motivate experience transfer across environments. MetaEnv draws on adaptation experience at two complementary levels: it distills general principles reflecting differences between agents and humans in their capabilities and constraints, and retrieves environment-specific experiences based on similarity to the target environment, combining experience with local exploration to construct environment-specific adapters. Theoretically, we analyze the gain from experience transfer and the expressiveness of MetaEnv adapters. We evaluate MetaEnv across a diverse set of benchmarks spanning various real-world scenarios. Compared with a range of baselines, MetaEnv consistently achieves state-of-the-art performance.",
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "published_precision": "day",
+      "discussion_url": null,
+      "signals": {
+        "upvotes": 43,
+        "comments": 2,
+        "github_repo": "https://github.com/Violet24K/MetaEnv",
+        "github_stars": 0,
+        "organization": "University of Illinois at Urbana-Champaign"
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_ee0f1760fb",
+      "key": "arxiv:2612.39189",
+      "cluster_id": "k_ee0f1760fb",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 2,
+        "stars_today": 1051,
+        "stars": 365039
+      },
+      "tags": [
+        "Shell"
+      ],
+      "links": [],
+      "id": "c_611cc6c637",
+      "key": "github.com/mattpocock/skills",
+      "cluster_id": "k_611cc6c637",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-05",
+          "title": "mattpocock/skills 登上 GitHub Trending 第一"
+        }
+      ]
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 3,
+        "stars_today": 909,
+        "stars": 228483
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "links": [],
+      "id": "c_3517f80a1e",
+      "key": "github.com/firecrawl/firecrawl",
+      "cluster_id": "k_3517f80a1e",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "t8y2/motty",
+      "url": "https://github.com/t8y2/motty",
+      "summary": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window - Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 4,
+        "stars_today": 124,
+        "stars": 7014
+      },
+      "tags": [
+        "Go"
+      ],
+      "links": [],
+      "id": "c_b37ab6329e",
+      "key": "github.com/t8y2/motty",
+      "cluster_id": "k_b37ab6329e",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "summary": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 7,
+        "stars_today": 444,
+        "stars": 56524
+      },
+      "tags": [
+        "TypeScript"
+      ],
+      "links": [],
+      "id": "c_13c0d56c4b",
+      "key": "github.com/keygraphhq/shannon",
+      "cluster_id": "k_13c0d56c4b",
+      "also_from": [],
+      "seen_on": [
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-14",
+          "title": "Shannon：只报告能复现漏洞的开源 AI 渗透测试 agent"
+        }
+      ]
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "summary": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 11,
+        "stars_today": 200,
+        "stars": 86653
+      },
+      "tags": [
+        "Python"
+      ],
+      "links": [],
+      "id": "c_8f1be69c23",
+      "key": "github.com/unslothai/unsloth",
+      "cluster_id": "k_8f1be69c23",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "huggingface/speech-to-speech",
+      "url": "https://github.com/huggingface/speech-to-speech",
+      "summary": "Build voice agents with open-source models",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 12,
+        "stars_today": 195,
+        "stars": 14826
+      },
+      "tags": [
+        "Python"
+      ],
+      "links": [],
+      "id": "c_5547f4b641",
+      "key": "github.com/huggingface/speech-to-speech",
+      "cluster_id": "k_5547f4b641",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "summary": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 13,
+        "stars_today": 309,
+        "stars": 9195
+      },
+      "tags": [
+        "Go"
+      ],
+      "links": [],
+      "id": "c_3d39d825cf",
+      "key": "github.com/hatchet-dev/hatchet",
+      "cluster_id": "k_3d39d825cf",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "summary": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 14,
+        "stars_today": 177,
+        "stars": 5976
+      },
+      "tags": [
+        "Python"
+      ],
+      "links": [],
+      "id": "c_49e6434c81",
+      "key": "github.com/nvidia/skillevaluator",
+      "cluster_id": "k_49e6434c81",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "github-trending",
+      "source_name": "GitHub Trending",
+      "tier": 1,
+      "kind": "repo",
+      "title": "DavidHDev/react-bits",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "summary": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+      "published_at": null,
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 15,
+        "stars_today": 397,
+        "stars": 56824
+      },
+      "tags": [
+        "JavaScript"
+      ],
+      "links": [],
+      "id": "c_f16dc61b7d",
+      "key": "github.com/davidhdev/react-bits",
+      "cluster_id": "k_f16dc61b7d",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "pewdsiepie/Ajax-9B",
+      "url": "https://huggingface.co/pewdsiepie/Ajax-9B",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-12-29T20:47:05+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 27,
+        "trending_score": 170,
+        "likes": 216,
+        "downloads": 54
+      },
+      "tags": [
+        "pewdsiepie"
+      ],
+      "links": [],
+      "id": "c_0d9ebc77cd",
+      "key": "huggingface.co/pewdsiepie/ajax-9b",
+      "cluster_id": "k_0d9ebc77cd",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "speridlabs/mundus-dev",
+      "url": "https://huggingface.co/speridlabs/mundus-dev",
+      "summary": "image-to-3d, mundus, license:other",
+      "published_at": "2026-12-28T19:02:47+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 45,
+        "trending_score": 120,
+        "likes": 188,
+        "downloads": 0
+      },
+      "tags": [
+        "speridlabs"
+      ],
+      "links": [],
+      "id": "c_826f9e93ab",
+      "key": "huggingface.co/speridlabs/mundus-dev",
+      "cluster_id": "k_826f9e93ab",
+      "also_from": [],
+      "seen_on": [
+        "2027-01-01"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "Alissonerdx/MAGI-2-ComfyUI",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI",
+      "summary": "text-to-video, magi-2, license:other",
+      "published_at": "2026-12-28T16:49:27+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 30,
+        "trending_score": 164,
+        "likes": 290,
+        "downloads": 0
+      },
+      "tags": [
+        "Alissonerdx"
+      ],
+      "links": [],
+      "id": "c_e4d62e8244",
+      "key": "huggingface.co/alissonerdx/magi-2-comfyui",
+      "cluster_id": "k_e4d62e8244",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "InfronAI/Qwen4-35B-A3B-Cyber",
+      "url": "https://huggingface.co/InfronAI/Qwen4-35B-A3B-Cyber",
+      "summary": "text-generation, peft, license:apache-2.0",
+      "published_at": "2026-12-28T05:45:59+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 47,
+        "trending_score": 114,
+        "likes": 182,
+        "downloads": 552
+      },
+      "tags": [
+        "InfronAI"
+      ],
+      "links": [],
+      "id": "c_ec698c6527",
+      "key": "huggingface.co/infronai/qwen4-35b-a3b-cyber",
+      "cluster_id": "k_ec698c6527",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        },
+        {
+          "date": "2026-12-19",
+          "title": "Hugging Face 为 Qwen4-35B-A3B 训练 Pi 编码 agent 适配器"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "subash/H3-Vanish-Anything",
+      "url": "https://huggingface.co/subash/H3-Vanish-Anything",
+      "summary": "video-to-video, minimax-h3, license:other",
+      "published_at": "2026-12-27T09:54:38+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 42,
+        "trending_score": 139,
+        "likes": 292,
+        "downloads": 4352
+      },
+      "tags": [
+        "subash"
+      ],
+      "links": [],
+      "id": "c_02c908a8ce",
+      "key": "huggingface.co/subash/h3-vanish-anything",
+      "cluster_id": "k_02c908a8ce",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "FermionResearch/Neutrino-2",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "summary": "text-generation, license:other",
+      "published_at": "2026-12-23T13:48:21+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 7,
+        "trending_score": 456,
+        "likes": 1301,
+        "downloads": 22745
+      },
+      "tags": [
+        "FermionResearch"
+      ],
+      "links": [],
+      "id": "c_221133e612",
+      "key": "huggingface.co/fermionresearch/neutrino-2",
+      "cluster_id": "k_221133e612",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "tencent/Hy4.1-flash",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "summary": "image-text-to-text, transformers, license:other",
+      "published_at": "2026-12-22T12:27:47+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 35,
+        "trending_score": 151,
+        "likes": 791,
+        "downloads": 13063
+      },
+      "tags": [
+        "tencent"
+      ],
+      "links": [],
+      "id": "c_4982f71a2c",
+      "key": "huggingface.co/tencent/hy4.1-flash",
+      "cluster_id": "k_4982f71a2c",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [
+        {
+          "date": "2026-12-25",
+          "title": "腾讯发布 Hy4.1 flash：220B 总参、12B 激活的多模态 MoE"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "summary": "text-generation, transformers, license:other",
+      "published_at": "2026-12-18T05:31:50+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 24,
+        "trending_score": 192,
+        "likes": 1496,
+        "downloads": 32667
+      },
+      "tags": [
+        "nvidia"
+      ],
+      "links": [],
+      "id": "c_5577afdf3d",
+      "key": "huggingface.co/nvidia/nemotron-labs-cascade-3-30b-a3b",
+      "cluster_id": "k_5577afdf3d",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-20",
+          "title": "NVIDIA 开放 Nemotron-Labs Cascade-3：3B 激活的编码 agent 模型"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "Zyphra/ZONOS3-Small",
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+      "summary": "any-to-any, zonos3, license:apache-2.0",
+      "published_at": "2026-12-17T10:29:15+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 50,
+        "trending_score": 109,
+        "likes": 489,
+        "downloads": 190001
+      },
+      "tags": [
+        "Zyphra"
+      ],
+      "links": [],
+      "id": "c_de25db3047",
+      "key": "huggingface.co/zyphra/zonos3-small",
+      "cluster_id": "k_de25db3047",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [
+        {
+          "date": "2026-12-24",
+          "title": "Zyphra 开源 ZONOS3-Small：TTS、ASR 和音频理解合一"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "TelegramMessenger/TinyASR",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "summary": "automatic-speech-recognition, tinyasr, license:apache-2.0",
+      "published_at": "2026-12-17T03:48:21+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 1,
+        "trending_score": 3476,
+        "likes": 4271,
+        "downloads": 284439
+      },
+      "tags": [
+        "TelegramMessenger"
+      ],
+      "links": [],
+      "id": "c_0d89c97562",
+      "key": "huggingface.co/telegrammessenger/tinyasr",
+      "cluster_id": "k_0d89c97562",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [
+        {
+          "date": "2026-12-25",
+          "title": "Telegram 开源端侧语音识别 TinyASR，覆盖 75 种语言"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "inclusionAI/GroovaMusic",
+      "url": "https://huggingface.co/inclusionAI/GroovaMusic",
+      "summary": "text-to-audio, pytorch, license:other",
+      "published_at": "2026-12-17T02:19:30+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 44,
+        "trending_score": 127,
+        "likes": 166,
+        "downloads": 231
+      },
+      "tags": [
+        "inclusionAI"
+      ],
+      "links": [],
+      "id": "c_dc9cfddc04",
+      "key": "huggingface.co/inclusionai/groovamusic",
+      "cluster_id": "k_dc9cfddc04",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "summary": "image-text-to-text, license:other",
+      "published_at": "2026-12-16T13:29:19+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 11,
+        "trending_score": 367,
+        "likes": 3382,
+        "downloads": 66182
+      },
+      "tags": [
+        "mistralai"
+      ],
+      "links": [],
+      "id": "c_ab04a0a6d6",
+      "key": "huggingface.co/mistralai/nemochonk-nano-95b-a7b-preview",
+      "cluster_id": "k_ab04a0a6d6",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-18",
+          "title": "Mistral 发布 Mistral 5 Nano 和 Flash 预览版开放权重"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "LoyalAI/loyal-6gb",
+      "url": "https://huggingface.co/LoyalAI/loyal-6gb",
+      "summary": "text-generation, gguf, license:apache-2.0",
+      "published_at": "2026-12-16T02:51:33+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 39,
+        "trending_score": 144,
+        "likes": 1361,
+        "downloads": 638692
+      },
+      "tags": [
+        "LoyalAI"
+      ],
+      "links": [],
+      "id": "c_98ca0122a7",
+      "key": "huggingface.co/loyalai/loyal-6gb",
+      "cluster_id": "k_98ca0122a7",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": []
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "summary": "image-text-to-text, transformers, license:mit",
+      "published_at": "2026-12-12T15:40:56+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 12,
+        "trending_score": 356,
+        "likes": 5814,
+        "downloads": 289252
+      },
+      "tags": [
+        "deepseek-ai"
+      ],
+      "links": [],
+      "id": "c_9d341224c8",
+      "key": "huggingface.co/deepseek-ai/deepseek-v4.1-flash-1214",
+      "cluster_id": "k_9d341224c8",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-15",
+          "title": "DeepSeek 发布 V4.1-Flash-1214：并行工具调用、电脑操作"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "meta-models/Muse-Glimmer-1.5-30B",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-12-10T21:32:05+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 8,
+        "trending_score": 434,
+        "likes": 2694,
+        "downloads": 120281
+      },
+      "tags": [
+        "meta-models"
+      ],
+      "links": [],
+      "id": "c_eb95d50ea6",
+      "key": "huggingface.co/meta-models/muse-glimmer-1.5-30b",
+      "cluster_id": "k_eb95d50ea6",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-19",
+          "title": "Meta 发布 Muse Glimmer 1.5 开放权重，面向本地 agent 与编码"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "summary": "image-to-image, diffusion-single-file, license:other",
+      "published_at": "2026-12-07T17:02:52+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 34,
+        "trending_score": 151,
+        "likes": 2234,
+        "downloads": 684507
+      },
+      "tags": [
+        "ideogram-ai"
+      ],
+      "links": [],
+      "id": "c_6745ebec11",
+      "key": "huggingface.co/ideogram-ai/ideogram-4.6-dev-comfy",
+      "cluster_id": "k_6745ebec11",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-12",
+          "title": "Ideogram 4.6 dev 推出 ComfyUI 版模型文件"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "summary": "image-text-to-text, transformers, license:apache-2.0",
+      "published_at": "2026-12-03T02:45:46+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 3,
+        "trending_score": 626,
+        "likes": 12876,
+        "downloads": 657885
+      },
+      "tags": [
+        "Qwen"
+      ],
+      "links": [],
+      "id": "c_6d2ff8d8e3",
+      "key": "huggingface.co/qwen/qwen4-35b-a3b",
+      "cluster_id": "k_ec698c6527",
+      "also_from": [],
+      "seen_on": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-04",
+          "title": "Qwen 发布 Qwen4-35B-A3B 开放权重，主打本地部署"
+        },
+        {
+          "date": "2026-12-19",
+          "title": "Hugging Face 为 Qwen4-35B-A3B 训练 Pi 编码 agent 适配器"
+        }
+      ]
+    },
+    {
+      "source": "hf-trending-models",
+      "source_name": "Hugging Face Trending Models",
+      "tier": 1,
+      "kind": "model",
+      "title": "zai-org/GLM-5.4",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "summary": "image-text-to-text, transformers, license:other",
+      "published_at": "2026-12-01T12:44:53+00:00",
+      "published_precision": "second",
+      "discussion_url": null,
+      "signals": {
+        "trending_rank": 13,
+        "trending_score": 352,
+        "likes": 1502,
+        "downloads": 28564
+      },
+      "tags": [
+        "zai-org"
+      ],
+      "links": [],
+      "id": "c_418175d6bd",
+      "key": "huggingface.co/zai-org/glm-5.4",
+      "cluster_id": "k_418175d6bd",
+      "also_from": [],
+      "seen_on": [
+        "2027-01-01"
+      ],
+      "reported_on": [
+        {
+          "date": "2026-12-24",
+          "title": "Z.ai 在 Hugging Face 发布 GLM-5.4 权重：754B，Loop Transformer"
+        }
+      ]
+    },
+    {
+      "source": "simon-willison",
+      "source_name": "Simon Willison",
+      "tier": 2,
+      "kind": "commentary",
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "summary": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're seeing the first glimpses of Recursive Self-Improvement. It's a lot . This post is my annual attempt to capture the key trends from the past year. It's the fourth time I've done this see Stuff we figured out about AI in 2023 , Things we learned about LLMs in 2024 , and 2025: The year in LLMs for previous editions. Agents as tools in a loop Imagination-class models The transformation of the discipline of software engineering Deep Blue comes for software engineers The AI labs found their business model, and the business model was code The individual subscription plans are a bargain The open weight models are only 3-6 months behind Agent swarms and multi-agent collaboration Rogue agents The vulnerability apocalypse Is cryptography broken now? Deep Blue comes for mathematics AI-driven game development Have the labs hit Recursive Self-Improvement? The pelican benchmark is saturated Donate to pelican rescue! Agents as tools in a loop In 2024 I complained that everybody had a different definition of what the term \"agent\" even meant. In 2025 I noted that \" an agent runs tools in a loop to...",
+      "published_at": "2027-01-01T23:58:18+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51154827",
+      "signals": {
+        "hn_points": 90,
+        "hn_comments": 32
+      },
+      "tags": [
+        "ai",
+        "openai",
+        "generative-ai",
+        "llms",
+        "anthropic",
+        "gemini",
+        "coding-agents",
+        "deep-blue"
+      ],
+      "links": [],
+      "id": "c_d18a3458bf",
+      "key": "simonwillison.net/2027/Jan/1/2026-in-llms",
+      "cluster_id": "k_d18a3458bf",
+      "also_from": [
+        {
+          "source": "hackernews",
+          "source_name": "Hacker News",
+          "title": "2026 in LLMs: The year of tools in a loop",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "discussion_url": "https://news.ycombinator.com/item?id=51154827"
+        }
+      ],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Detecting speech without AI in just 18 KiB of C",
+      "url": "https://arxiv.org/abs/2612.49265",
+      "summary": "",
+      "published_at": "2027-01-01T20:54:03+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51152038",
+      "signals": {
+        "hn_points": 173,
+        "hn_comments": 31
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_15b363cd85",
+      "key": "arxiv:2612.49265",
+      "cluster_id": "k_15b363cd85",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "SpaceX takes ownership of all inputs to Grok",
+      "url": "https://twitter.com/Senerman/status/2138786177440219534",
+      "summary": "",
+      "published_at": "2027-01-01T17:37:41+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51149357",
+      "signals": {
+        "hn_points": 289,
+        "hn_comments": 92
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_8d2690b285",
+      "key": "twitter.com/Senerman/status/2138786177440219534",
+      "cluster_id": "k_8d2690b285",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Anthropic says it 'unintentionally' sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "summary": "",
+      "published_at": "2027-01-01T17:20:37+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51149095",
+      "signals": {
+        "hn_points": 63,
+        "hn_comments": 13
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_d77a9dcd6b",
+      "key": "theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "cluster_id": "k_d77a9dcd6b",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Newer Claude seems more willing to implement user tracking",
+      "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "summary": "",
+      "published_at": "2027-01-01T16:38:30+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51148557",
+      "signals": {
+        "hn_points": 279,
+        "hn_comments": 100
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_6e7b40c5c8",
+      "key": "lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "cluster_id": "k_6e7b40c5c8",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Crusader Kings III and AI Use",
+      "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/",
+      "summary": "",
+      "published_at": "2027-01-01T16:24:32+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51148392",
+      "signals": {
+        "hn_points": 104,
+        "hn_comments": 145
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_1d0fe8770f",
+      "key": "forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809",
+      "cluster_id": "k_1d0fe8770f",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "The frustrations of Show HN in the AI age",
+      "url": "https://timjansen.id/p/feed/post/21",
+      "summary": "",
+      "published_at": "2027-01-01T15:42:20+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51147905",
+      "signals": {
+        "hn_points": 324,
+        "hn_comments": 195
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_4a7db4e52f",
+      "key": "timjansen.id/p/feed/post/21",
+      "cluster_id": "k_4a7db4e52f",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
+      "summary": "",
+      "published_at": "2027-01-01T15:04:49+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51147543",
+      "signals": {
+        "hn_points": 438,
+        "hn_comments": 389
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_f3a723f5d8",
+      "key": "thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+      "cluster_id": "k_f3a723f5d8",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "url": "https://news.ycombinator.com/item?id=51147014",
+      "summary": "If 2026 has taught us anything, it's that AI coding agents have become an irreplaceable critical piece of business infrastructure and that they will only become more important moving forward. With Anthropic's recent fall from grace people are also re-learning that relying on a single vendor for critical business functions is a recipe for disaster. Furthermore, there is also a tremendous amount of volatility in the market. More capable models are being introduced every few weeks, there's talk of banning open weight models and then there's the omnipresent specter of a mass wave of bankruptcies if and when the bubble pops. With all of that in mind, what tools and models are you using to avoid vendor lock in?",
+      "published_at": "2027-01-01T14:12:19+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51147014",
+      "signals": {
+        "hn_points": 383,
+        "hn_comments": 342
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_a23f221236",
+      "key": "news.ycombinator.com/item?id=51147014",
+      "cluster_id": "k_a23f221236",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "url": "https://news.ycombinator.com/item?id=51146328",
+      "summary": "Last time I posted this, 11 months ago:",
+      "published_at": "2027-01-01T13:04:49+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51146328",
+      "signals": {
+        "hn_points": 456,
+        "hn_comments": 939
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_17ac7d43e5",
+      "key": "news.ycombinator.com/item?id=51146328",
+      "cluster_id": "k_17ac7d43e5",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Tell HN: You can't ever change your Anthropic email",
+      "url": "https://news.ycombinator.com/item?id=51145835",
+      "summary": "I am sure this \"isn't news\" to many of you, but until my partner's mail provider locked her out of her account this morning I didn't realise that you cannot ever change your email associated with your Anthropic personal account. She has an active subscription with Claude and downloading / exporting information sends it to the (now inaccessible) email account. The helpful chatbot just says \"By design, it is not possible to change your email account on a personal subscription. Export your data, cancel the subscription and delete this account and then create and import data into a new one\". I cannot believe how user-hostile this is. Most providers let you have more than one address associated with an account precisely to mitigate against this problem. See, e.g.: \"It's not possible to change the email address associated with your Claude account at this time.\"",
+      "published_at": "2027-01-01T12:02:37+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51145835",
+      "signals": {
+        "hn_points": 420,
+        "hn_comments": 283
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_320b1af6e0",
+      "key": "news.ycombinator.com/item?id=51145835",
+      "cluster_id": "k_320b1af6e0",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+      "url": "https://github.com/openai/codex/issues/71902",
+      "summary": "",
+      "published_at": "2027-01-01T07:21:10+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51143884",
+      "signals": {
+        "hn_points": 972,
+        "hn_comments": 2
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_90c04d7644",
+      "key": "github.com/openai/codex/issues/71902",
+      "cluster_id": "k_90c04d7644",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": []
+    }
+  ],
+  "backfill": [
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "summary": "",
+      "published_at": "2026-12-28T18:06:20+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51091536",
+      "signals": {
+        "hn_points": 153,
+        "hn_comments": 24
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_5b1cd0f641",
+      "key": "bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach",
+      "cluster_id": "k_5b1cd0f641",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [],
+      "backfill": {
+        "date": "2026-12-29",
+        "score": [
+          2,
+          2,
+          2
+        ],
+        "why": "Mistral Vibe 沙箱遭入侵，用户需轮换凭据"
+      }
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks",
+      "url": "https://pathguided.com/reports/workhorses",
+      "summary": "",
+      "published_at": "2027-01-01T02:27:19+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51141956",
+      "signals": {
+        "hn_points": 58,
+        "hn_comments": 5
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_7a9b007253",
+      "key": "pathguided.com/reports/workhorses",
+      "cluster_id": "k_7a9b007253",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [],
+      "backfill": {
+        "date": "2027-01-01",
+        "score": [
+          1,
+          2,
+          2
+        ],
+        "why": "独立评测：低价模型加 harness 接近 Opus"
+      }
+    },
+    {
+      "source": "hackernews",
+      "source_name": "Hacker News",
+      "tier": 2,
+      "kind": "discussion",
+      "title": "US bill would require identity checks to download certain AI models",
+      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+      "summary": "",
+      "published_at": "2026-12-26T23:38:35+00:00",
+      "published_precision": "second",
+      "discussion_url": "https://news.ycombinator.com/item?id=51068225",
+      "signals": {
+        "hn_points": 111,
+        "hn_comments": 53
+      },
+      "tags": [],
+      "links": [],
+      "id": "c_74f6055f20",
+      "key": "biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+      "cluster_id": "k_74f6055f20",
+      "also_from": [],
+      "seen_on": [],
+      "reported_on": [],
+      "backfill": {
+        "date": "2026-12-27",
+        "score": [
+          2,
+          1,
+          2
+        ],
+        "why": "TRACE 法案拟对模型下载实名，影响开源分发"
+      }
+    }
+  ]
+}
